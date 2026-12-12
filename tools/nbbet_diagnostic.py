@@ -137,7 +137,7 @@ def inspect_league(name, url):
     # initializes league data: /page-soccer-league/{leagueId}/{seasonId}/...
     # Probe its default filter tuple to determine whether it can supply later
     # embedded windows without the cursor endpoint.
-    route_match = re.search(r"/Tournaments/(\\d+)-", url)
+    route_match = re.search(r"/Tournaments/(\d+)-", url)
     page_route_probe = None
     if route_match and isinstance(league, dict):
         league_id = route_match.group(1)
