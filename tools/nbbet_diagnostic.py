@@ -62,6 +62,21 @@ def safe_diagnostic_value(value, depth=0):
     return str(value)[:500]
 
 
+def compact_match_record(item):
+    if not isinstance(item, dict):
+        return None
+    slug = str(item.get("3", ""))
+    return {
+        "event_id": slug.split("-", 1)[0] if slug else None,
+        "event_slug": slug,
+        "date_unix_ms": item.get("4"),
+        "home_team": item.get("7"),
+        "home_score": item.get("10"),
+        "away_team": item.get("15"),
+        "away_score": item.get("18"),
+    }
+
+
 def inspect_league(name, url):
     response = SESSION.get(url, timeout=40)
     response.raise_for_status()
@@ -267,6 +282,7 @@ def inspect_league(name, url):
                         "json": body is not None,
                         "match_count": len(matches) if isinstance(matches, list) else None,
                         "match_ids": page_ids,
+                        "match_records": [compact_match_record(x) for x in matches[:150] if isinstance(x, dict)] if isinstance(matches, list) else [],
                         "next_last_match_id": next_cursor,
                         "first_match_id": page_ids[0] if page_ids else None,
                         "last_match_id": page_ids[-1] if page_ids else None,
@@ -327,6 +343,7 @@ def inspect_league(name, url):
             "is_list": True,
             "count": len(items),
             "match_ids": ids,
+            "match_records": [compact_match_record(x) for x in items if isinstance(x, dict)],
             "unique_field_key_sets": len({
                 tuple(sorted(x.keys(), key=str)) for x in items if isinstance(x, dict)
             }),
@@ -364,6 +381,34 @@ def inspect_league(name, url):
             "status": "reconciled_by_event_id" if variant_audits else "api_continuation_unavailable",
         }
 
+    record_validation = {}
+    for label in ("results", "fixtures"):
+        html_items = results if label == "results" else fixtures
+        records = [compact_match_record(x) for x in html_items if isinstance(x, dict)]
+        for variant in probes.get(label, {}).get("variants", [])[:1]:
+            for page in variant.get("pages", []):
+                records.extend(page.get("match_records", []))
+        records = [x for x in records if x and x.get("event_id")]
+        ids = [x["event_id"] for x in records]
+        timestamps = [x["date_unix_ms"] for x in records if isinstance(x.get("date_unix_ms"), (int, float))]
+        teams = sorted({str(x.get(k)) for x in records for k in ("home_team", "away_team") if x.get(k)})
+        missing_teams = sum(1 for x in records if not x.get("home_team") or not x.get("away_team"))
+        complete_scores = sum(1 for x in records if x.get("home_score") is not None and x.get("away_score") is not None)
+        partial_scores = sum(1 for x in records if (x.get("home_score") is None) != (x.get("away_score") is None))
+        validation[label] = {
+            "record_count": len(records),
+            "unique_event_ids": len(set(ids)),
+            "duplicate_event_ids": sorted({x for x in ids if ids.count(x) > 1}),
+            "date_min_utc": min(timestamps) if timestamps else None,
+            "date_max_utc": max(timestamps) if timestamps else None,
+            "records_with_both_teams": len(records) - missing_teams,
+            "records_missing_team_name": missing_teams,
+            "records_with_both_scores": complete_scores,
+            "records_with_partial_score": partial_scores,
+            "records_with_no_score": len(records) - complete_scores - partial_scores,
+            "distinct_team_names": teams,
+        }
+
     return {
         "name": name, "requested_url": url, "final_url": response.url,
         "status_code": response.status_code, "html_bytes": len(response.content),
@@ -383,6 +428,7 @@ def inspect_league(name, url):
         "page_soccer_league_probes": page_route_probes,
         "api_probes": probes,
         "cross_source_reconciliation": reconciliation,
+        "record_validation": record_validation,
         "browser_header_factory": {
             "webpack_module": "33957",
             "header_keys_for_client_pagination": ["Authorization", "Accept-Language"],
