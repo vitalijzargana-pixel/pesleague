@@ -571,3 +571,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `tools/nbbet_diagnostic.py` to call the frontend-confirmed route forms only when a live-directory record explicitly has `is_live=true`. Query parameters now follow the frontend's request builder.
 - Important limitation: Run #66's sampled live directory contained no confirmed `is_live=true` event (the earlier Run #63 snapshot likewise had none). Therefore the route construction is confirmed from frontend JavaScript, but live API response shape and actual live status values are not yet validated against an active match.
 - No production `index.html` changes and no importer writes were made.
+
+
+## 2026-12-13 — first read-only importer preview implementation
+
+- Added `tools/nbbet_import.py` on `test/nb-bet-import-2026-27`. It fetches each competition's embedded initial state, follows the verified results/fixtures cursor API with loop and page-count guards, deduplicates by NB-Bet event ID, and writes only `nbbet-import-preview.json`.
+- Added `.github/workflows/nbbet-import-preview.yml` to run the collector and upload the JSON preview as a GitHub Actions artifact. The workflow has read-only repository permissions.
+- Safety boundary: the preview never modifies `index.html`, season data, or any PESLEAGUE records. It deliberately sets `import_eligible=false` and `source_status=not_verified` for every record because fixture/result list membership and score presence are not sufficient; event-detail `STATUS=3` must be validated before a later integration.
+- The report explicitly records pagination completeness. Champions League fixtures currently have no initial cursor in the captured page state; that list must remain marked incomplete rather than guessed complete.
+- Manual/verified-result protection is documented as a future merge invariant: records marked `manual` or `verified` must be immutable to automated updates. No merge/write routine is connected yet.
+- Initial validation is pending the GitHub Actions run triggered by the new workflow files. Do not merge this preview into `main`.
