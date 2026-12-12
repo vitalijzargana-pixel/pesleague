@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-12 (continued development)_
 
 ## Purpose of this file
 
@@ -80,7 +80,7 @@ Do not hardcode guessed API endpoints or cursor rules. Verify them against actua
 
 ## Next steps
 
-1. Inspect the NB-Bet page bundle's imported modules and identify the exact request used by the result-loading action and fixture-loading action.
+1. Run the expanded diagnostic workflow on `test/nb-bet-import-2026-27` and inspect the JavaScript chunk excerpts. Identify the exact request used by the result-loading action and fixture-loading action.
 2. Confirm the request parameters, headers/cookies if required, response schema, and cursor progression.
 3. Test pagination on one competition first (EPL): fetch the first page and subsequent pages until the source indicates there are no more records.
 4. Verify that pages do not overlap or skip matches; deduplicate using a stable event/match identifier.
@@ -106,3 +106,8 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Inspected the embedded Next.js state and found the initial result/fixture limits.
 - Inspected the tournament page bundle and identified a cursor-based “load more” lead using `seasonId`, `teamId`, and `lastMatchId`.
 - Next: identify and validate the exact request used for pagination.
+- Latest diagnostic workflow run #5 (run ID `48993471813`) completed successfully on the test branch; all six job steps succeeded and artifact `nbbet-multi-league-diagnostic` was produced.
+- The latest diagnostic artifact was downloaded and inspected. It confirms the EPL initial embedded state contains 100 result records and 100 fixture records, with a reported match count of 143 at the time of that run; the source's live match count changes over time, so these are diagnostic snapshots, not fixed totals.
+- Updated `tools/nbbet_diagnostic.py` to inspect all same-origin JavaScript chunks referenced by the tournament page and save excerpts around `lastMatchId`, `LAST_MATCH_ID_RESULTS`, `LAST_MATCH_ID_FIXTURES`, `typeOfMatches`, and `seasonId`. This is the next diagnostic run to execute.
+
+- Continued development: inspected the latest successful run #5 and downloaded its JSON artifact; expanded the diagnostic script to inspect all same-origin JavaScript chunks for pagination action implementations. The expanded workflow has not yet been run.
