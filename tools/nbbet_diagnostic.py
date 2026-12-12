@@ -39,6 +39,29 @@ def snippets(text, needles, radius=1800, limit=10):
             count += 1
     return found
 
+def safe_diagnostic_value(value, depth=0):
+    """Keep server diagnostics useful while removing secret-like fields."""
+    if depth > 5:
+        return "<max-depth>"
+    sensitive = ("token", "authorization", "cookie", "secret", "password", "credential", "session")
+    if isinstance(value, dict):
+        safe = {}
+        for key, item in list(value.items())[:40]:
+            key_text = str(key)
+            if any(word in key_text.lower() for word in sensitive):
+                safe[key_text] = "<redacted>"
+            else:
+                safe[key_text] = safe_diagnostic_value(item, depth + 1)
+        return safe
+    if isinstance(value, list):
+        return [safe_diagnostic_value(item, depth + 1) for item in value[:30]]
+    if isinstance(value, str):
+        return value[:1200]
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    return str(value)[:500]
+
+
 def inspect_league(name, url):
     response = SESSION.get(url, timeout=40)
     response.raise_for_status()
@@ -170,6 +193,7 @@ def inspect_league(name, url):
                 "response_bytes": len(page_response.content),
                 "json": page_body is not None,
                 "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
+                "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
                 "data_keys": list(page_body.get("data", {}).keys()) if isinstance(page_body, dict) and isinstance(page_body.get("data"), dict) else None,
                 "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
                 "results_count": len(page_results) if isinstance(page_results, list) else None,
