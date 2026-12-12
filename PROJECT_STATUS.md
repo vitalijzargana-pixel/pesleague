@@ -158,3 +158,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The page's own Redux action confirms the exact route `/soccer-league-matches/{type}/{seasonId}/{teamId}/{lastMatchId}`; page code obtains headers from its header helper and sends `Accept-Language` for the current language.
 - Updated the diagnostic to probe `https://app.nb-bet.com/v1/soccer-league-matches/...` with `Accept-Language: ru`, Origin, and Referer headers. This remains read-only and reports the full request URL/status/JSON shape/cursor.
 - Next: run #10; inspect whether the corrected endpoint returns JSON/200. If it does not, inspect the page's header helper and reproduce its exact headers before implementing pagination.
+
+### 2026-12-12 — diagnostic run #10: API responds, pagination still unresolved
+
+- Run #10 completed successfully on `test/nb-bet-import-2026-27` (run ID `49000991577`, commit `105fedaf392e6b0e128856d39b55e45149db83ac`); artifact inspected directly.
+- Correct API origin/path is confirmed: `https://app.nb-bet.com/v1/soccer-league-matches/{type}/{seasonId}/{teamId}/{lastMatchId}`.
+- Both EPL probes returned HTTP 200 and JSON, but `data.matches` was empty. The response also included `extraData.countryCode = US`, consistent with the GitHub-hosted runner's network location; this is a clue to investigate, not yet proof of geo-blocking.
+- Found a diagnostic parsing defect: the code looked for `body.data.data`, while the actual response is `body.data.matches` and `body.data.lastMatchId`. Corrected it so match counts and cursors are now read from the real response shape.
+- Expanded the report to compare the page-provided cursor with a zero/start cursor for results and fixtures, and to capture the returned country code. Added an explicit empty Authorization header as used by the unauthenticated browser helper.
+- Next: run #11. Compare the two cursor variants and response country codes. If still empty, inspect the exact request construction and regional behavior before considering any import implementation.
