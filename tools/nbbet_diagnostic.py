@@ -159,6 +159,7 @@ def inspect_league(name, url):
                     "url": script_url,
                     "bytes": len(js_response.content),
                     "page_prefix": js[:10000] if not is_app else None,
+                    "full_event_page_js": js if "/pages/Events/" in script_url or "/pages/LiveEvents/" in script_url else None,
                     "pagination_contexts": snippets(
                         js,
                         ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
