@@ -10,7 +10,7 @@ jobs:
   inspect-nb-bet:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out selected branch
+      - name: Check out test branch
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -18,13 +18,13 @@ jobs:
           python-version: "3.12"
       - name: Install parser dependencies
         run: python -m pip install requests beautifulsoup4
-      - name: Inspect NB-Bet EPL page
+      - name: Inspect NB-Bet league pages
+        env:
+          NB_BET_AUTHORIZATION: ${{ secrets.NB_BET_AUTHORIZATION }}
         run: python tools/nbbet_diagnostic.py
-      - name: Upload diagnostic files
+      - name: Upload diagnostic report
         uses: actions/upload-artifact@v4
         with:
-          name: nbbet-epl-diagnostic
-          path: |
-            nbbet-diagnostic.json
-            nbbet-page.html
+          name: nbbet-multi-league-diagnostic
+          path: nbbet-multi-league-diagnostic.json
           retention-days: 7
