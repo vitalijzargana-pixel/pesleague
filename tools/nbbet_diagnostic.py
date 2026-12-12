@@ -16,47 +16,40 @@ LEAGUES = {
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; PESLEAGUE-HUB-test/1.0)",
     "Accept-Language": "ru,en;q=0.8",
+    "Accept": "application/json, text/plain, */*",
 }
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
-PAGE_BUNDLE_RE = re.compile(r"pages/Tournaments/\\[leagueId\\]")
 
+def snippets(text, needles, radius=1800, limit=10):
+    found = []
+    for needle in needles:
+        start = 0
+        count = 0
+        while count < limit:
+            pos = text.find(needle, start)
+            if pos < 0:
+                break
+            item = {"needle": needle, "offset": pos,
+                    "text": text[max(0, pos-radius):min(len(text), pos+radius)]}
+            if item["text"] not in [x["text"] for x in found]:
+                found.append(item)
+            start = pos + len(needle)
+            count += 1
+    return found
 
 def inspect_league(name, url):
     response = SESSION.get(url, timeout=40)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
-
     next_data_tag = soup.find("script", id="__NEXT_DATA__")
     if not next_data_tag or not next_data_tag.string:
         raise RuntimeError(f"{name}: __NEXT_DATA__ not found")
-
     next_data = json.loads(next_data_tag.string)
     state = next_data.get("props", {}).get("initialState", {})
-    league_state = state.get("pageSoccerLeague", {})
-    league = league_state.get("league", {})
-
-    season_options = []
-    for select in soup.find_all("select"):
-        if select.get("name") == "seasonId":
-            season_options = [
-                {"label": option.get_text(" ", strip=True), "id": option.get("value")}
-                for option in select.find_all("option")
-            ]
-
+    league = state.get("pageSoccerLeague", {}).get("league", {})
     results = league.get("19", []) if isinstance(league, dict) else []
     fixtures = league.get("20", []) if isinstance(league, dict) else []
-    standings = league.get("21", []) if isinstance(league, dict) else []
-
-    def match_sample(item):
-        return {
-            "event_slug": item.get("3"),
-            "date_unix_ms": item.get("4"),
-            "home_team": item.get("7"),
-            "home_score": item.get("10"),
-            "away_team": item.get("15"),
-            "away_score": item.get("18"),
-        }
 
     all_script_urls = list(dict.fromkeys(
         urljoin(url, tag.get("src"))
@@ -73,95 +66,97 @@ def inspect_league(name, url):
                 continue
             if any(token in js for token in (
                 "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
-                "typeOfMatches", "seasonId", "pageSoccerLeague"
+                "typeOfMatches", "seasonId", "pageSoccerLeague", "soccer-league-matches"
             )):
-                excerpts = []
-                needles = (
-                    "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
-                    "typeOfMatches", "seasonId"
-                )
-                for needle in needles:
-                    start = 0
-                    found_for_needle = 0
-                    while found_for_needle < 8:
-                        pos = js.find(needle, start)
-                        if pos < 0:
-                            break
-                        left, right = max(0, pos - 1400), min(len(js), pos + 2200)
-                        excerpt = js[left:right]
-                        if excerpt not in excerpts:
-                            excerpts.append(excerpt)
-                        start = pos + len(needle)
-                        found_for_needle += 1
+                is_app = "/_app-" in script_url
                 js_chunks.append({
                     "url": script_url,
-                    "status_code": js_response.status_code,
                     "bytes": len(js_response.content),
-                    "contains_pagination_terms": True,
-                    "excerpts": excerpts[:24],
+                    "page_prefix": js[:10000] if not is_app else None,
+                    "pagination_contexts": snippets(
+                        js,
+                        ["soccer-league-matches", "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
+                         "x.A)(null", "axios.create", "baseURL", "payload.request"],
+                        radius=3000, limit=8
+                    ),
+                    "transport_contexts": snippets(
+                        js,
+                        ["axios.create", "baseURL", "payload.request", "withCredentials",
+                         "Authorization", "Content-Type", "fetch("],
+                        radius=1600, limit=8
+                    ) if is_app else [],
                 })
         except Exception as exc:
-            js_chunks.append({
-                "url": script_url,
-                "error": f"{type(exc).__name__}: {exc}",
-            })
+            js_chunks.append({"url": script_url, "error": f"{type(exc).__name__}: {exc}"})
 
-    def structure(value):
-        if isinstance(value, list):
-            first = value[0] if value else None
-            return {
-                "type": "list",
-                "length": len(value),
-                "first_item_type": type(first).__name__ if first is not None else None,
-                "first_item_keys": list(first.keys()) if isinstance(first, dict) else None,
-                "first_item_sample": first if isinstance(first, dict) else None,
+    probes = {}
+    for match_type, cursor, label in (
+        (1, league.get("27"), "results"),
+        (2, league.get("28"), "fixtures"),
+    ):
+        if cursor is None:
+            probes[label] = {"skipped": "No cursor available in initial state"}
+            continue
+        path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{cursor}"
+        try:
+            api_response = SESSION.get(urljoin(response.url, path), timeout=35)
+            body_text = api_response.text
+            try:
+                body = api_response.json()
+            except Exception:
+                body = None
+            data = body.get("data", {}).get("data") if isinstance(body, dict) else None
+            probes[label] = {
+                "method": "GET",
+                "path": path,
+                "status_code": api_response.status_code,
+                "content_type": api_response.headers.get("Content-Type"),
+                "response_bytes": len(api_response.content),
+                "json": body is not None,
+                "top_level_keys": list(body.keys()) if isinstance(body, dict) else None,
+                "data_keys": list(data.keys()) if isinstance(data, dict) else None,
+                "match_count": len(data.get("matches", [])) if isinstance(data, dict) and isinstance(data.get("matches"), list) else None,
+                "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
+                "sample": data.get("matches", [])[:2] if isinstance(data, dict) else body_text[:1200],
+                "response_headers": {k:v for k,v in api_response.headers.items()
+                                     if k.lower() in ("content-type","server","cache-control")},
             }
-        return {"type": type(value).__name__}
+        except Exception as exc:
+            probes[label] = {"path": path, "error": f"{type(exc).__name__}: {exc}"}
 
+    def match_sample(item):
+        return {
+            "event_slug": item.get("3"), "date_unix_ms": item.get("4"),
+            "home_team": item.get("7"), "home_score": item.get("10"),
+            "away_team": item.get("15"), "away_score": item.get("18"),
+        }
     return {
-        "name": name,
-        "requested_url": url,
-        "final_url": response.url,
-        "status_code": response.status_code,
-        "html_bytes": len(response.content),
-        "page_title": soup.title.get_text(strip=True) if soup.title else None,
+        "name": name, "requested_url": url, "final_url": response.url,
+        "status_code": response.status_code, "html_bytes": len(response.content),
         "league_name": league.get("1") if isinstance(league, dict) else None,
-        "country_name": league.get("11") if isinstance(league, dict) else None,
         "match_count_reported": league.get("4") if isinstance(league, dict) else None,
-        "season_options": season_options,
         "selected_season_id": league.get("26") if isinstance(league, dict) else None,
-        "data_structure": {
-            "league_keys": list(league.keys()) if isinstance(league, dict) else None,
-            "key_19": structure(results),
-            "key_20": structure(fixtures),
-            "key_21": structure(standings),
-        },
         "results_count_in_initial_html": len(results),
         "fixtures_count_in_initial_html": len(fixtures),
-        "standings_rows_in_initial_html": len(standings),
         "last_result_id": league.get("27") if isinstance(league, dict) else None,
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
-        "results_samples": [match_sample(item) for item in results[:3]],
-        "fixtures_samples": [match_sample(item) for item in fixtures[:3]],
+        "results_samples": [match_sample(x) for x in results[:2]],
+        "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
+        "api_probes": probes,
         "pagination_script_chunks": js_chunks,
     }
-
 
 reports = []
 for league_name, league_url in LEAGUES.items():
     try:
         reports.append(inspect_league(league_name, league_url))
     except Exception as exc:
-        reports.append({
-            "name": league_name,
-            "requested_url": league_url,
-            "error": f"{type(exc).__name__}: {exc}",
-        })
+        reports.append({"name": league_name, "requested_url": league_url,
+                        "error": f"{type(exc).__name__}: {exc}"})
 
 report = {
-    "source": "NB-Bet",
-    "season_target": "2026/2027",
-    "purpose": "Inspect all page JavaScript chunks for the exact result/fixture pagination implementation. Read-only; no PESLEAGUE data is changed.",
+    "source": "NB-Bet", "season_target": "2026/2027",
+    "purpose": "Read-only investigation of exact soccer pagination endpoint, browser request headers and response cursors.",
     "leagues": reports,
 }
 Path("nbbet-multi-league-diagnostic.json").write_text(
