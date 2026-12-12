@@ -165,10 +165,14 @@ def inspect_league(name, url):
     if route_match and isinstance(league, dict):
         league_id = route_match.group(1)
         page_path = (
-            f"/page-soccer-league/{league_id}/{league.get('26')}/0/0/0/0/0"
+            f"/page-soccer-league/{league_id}/{league.get('26')}/"
+            "48/1/1/1"
         )
         page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
         try:
+            # Match the live tournament page's actual defaults. The page component
+            # initializes tableCountOfMonths=48, refereesSortType=1,
+            # totalsMarketType=1 and totalsSortType=1. Zeroes here produce HTTP 404.
             page_response = SESSION.get(
                 page_url,
                 headers={
@@ -184,17 +188,19 @@ def inspect_league(name, url):
                 page_body = page_response.json()
             except Exception:
                 page_body = None
-            page_data = page_body.get("data", {}).get("league", {}) if isinstance(page_body, dict) else {}
+            page_data_root = page_body.get("data", {}) if isinstance(page_body, dict) else {}
+            page_data = page_data_root.get("league", {}) if isinstance(page_data_root, dict) else {}
             page_results = page_data.get("19", []) if isinstance(page_data, dict) else []
             page_fixtures = page_data.get("20", []) if isinstance(page_data, dict) else []
             page_route_probe = {
                 "path": page_path,
+                "request_url": page_url,
                 "status_code": page_response.status_code,
                 "response_bytes": len(page_response.content),
                 "json": page_body is not None,
                 "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
                 "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
-                "data_keys": list(page_body.get("data", {}).keys()) if isinstance(page_body, dict) and isinstance(page_body.get("data"), dict) else None,
+                "data_keys": list(page_data_root.keys()) if isinstance(page_data_root, dict) else None,
                 "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
                 "results_count": len(page_results) if isinstance(page_results, list) else None,
                 "fixtures_count": len(page_fixtures) if isinstance(page_fixtures, list) else None,
