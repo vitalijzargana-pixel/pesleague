@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (browser headers reviewed; custom Window header scan added)_
+_Last updated: 2026-12-12 (run #17 inspected; NB-Bet header helper clarified)_
 
 ## Purpose of this file
 
@@ -268,3 +268,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Current Python request is not yet an exact browser match: it adds Origin (not present in the 10 headers shown) and lacks Sec-CH-UA*, User-Agent Chrome 158, and Window.
 - Added read-only bundle scanning for the string `Window`, timezone header, Sec-CH-UA, and common viewport/screen properties. This is intended to locate how the app generates the custom Window header before reproducing it; do not hardcode the screenshot's numeric Window value because it may be session/request-specific.
 - Next: run diagnostic scan to inspect the app's Window header generation and then add only confirmed browser-equivalent headers. Credentials remain in GitHub Actions secret only; no secret values stored in repo or reports.
+
+### 2026-12-12 — run #17 inspected
+
+- Run #17 completed successfully on `test/nb-bet-import-2026-27` (run ID `49009082012`, commit `969e663c2a05f87641791862a6c07a5da066ff40`). Artifact `nbbet-multi-league-diagnostic` downloaded and inspected.
+- All five competition pages still expose embedded initial HTML match data (EPL, LaLiga, Serie A, Ligue 1, Champions League); API cursor probes from Actions remain empty. EPL results cursor `1608106` returns HTTP 200 with 0 matches; fixtures cursor `1607908` returns HTTP 200 with 0 matches.
+- Crucial source-code finding: webpack module `33957` is the shared header factory for API requests. In client-side pagination it constructs only `Authorization` and `Accept-Language`, and adds `Timezone-Offset` only when token exists. It does NOT construct a `Window` header. In server-side context it may add `Client-Url`, `Client-IP`, `Client-User-Agent`, `Client-Cookie`, `Client-HTTP-Version`, and `Client-Referer`.
+- Therefore do NOT hardcode or try to reproduce the numeric `Window` value: it is not part of the discovered NB-Bet application header helper and may be injected by browser tooling/another layer. The prior hypothesis that Window is the missing app-generated header is unsupported.
+- The authenticated Python requests already match the client header factory's core auth/language/timezone behavior. The outstanding mismatch is likely elsewhere (request environment, IP/region, session binding, backend anti-automation, or the user's screenshot request context); none is proven. GitHub Actions reports countryCode US, while user browser session is in Ukraine; treat regional behavior as a hypothesis only.
+- Next investigation should pivot away from adding browser fingerprint headers: compare the exact browser response metadata and app's pagination action/transport configuration, and test whether API access is tied to origin/session/region. Never log or share Authorization/Cookie; no IP spoofing. No data changed; main branch untouched.
