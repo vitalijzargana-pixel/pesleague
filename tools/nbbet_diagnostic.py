@@ -166,7 +166,7 @@ def inspect_league(name, url):
         league_id = route_match.group(1)
         page_path = (
             f"/page-soccer-league/{league_id}/{league.get('26')}/"
-            "48/1/1/1"
+            "0/48/1/1/1"
         )
         page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
         try:
@@ -257,6 +257,8 @@ def inspect_league(name, url):
                     "match_count": len(matches) if isinstance(matches, list) else None,
                     "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
                     "country_code": body.get("extraData", {}).get("countryCode") if isinstance(body, dict) else None,
+                    "extra_data": safe_diagnostic_value(body.get("extraData")) if isinstance(body, dict) and "extraData" in body else None,
+                    "response_summary": safe_diagnostic_value(body) if isinstance(body, (dict, list)) and not matches else None,
                     "sample": safe_diagnostic_value(matches[:2]) if isinstance(matches, list) else safe_diagnostic_value(body) if isinstance(body, (dict, list)) else body_text[:1000],
                 })
             except Exception as exc:
