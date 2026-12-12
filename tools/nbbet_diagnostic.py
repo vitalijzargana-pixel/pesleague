@@ -148,6 +148,7 @@ def inspect_league(name, url):
                 "Accept": "application/json, text/plain, */*",
                 "Accept-Language": "ru",
                 "Authorization": api_token,
+                "Timezone-Offset": "-120",
                 "Origin": "https://nb-bet.com",
                 "Referer": response.url,
             }
