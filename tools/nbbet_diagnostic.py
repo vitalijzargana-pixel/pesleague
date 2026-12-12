@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -19,6 +19,7 @@ HEADERS = {
 }
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
+PAGE_BUNDLE_RE = re.compile(r"pages/Tournaments/\\[leagueId\\]")
 
 
 def inspect_league(name, url):
@@ -57,29 +58,51 @@ def inspect_league(name, url):
             "away_score": item.get("18"),
         }
 
-    bundle_urls = [
+    all_script_urls = list(dict.fromkeys(
         urljoin(url, tag.get("src"))
         for tag in soup.find_all("script")
-        if tag.get("src") and "pages/Tournaments/" in tag.get("src")
-    ]
-    bundle_diagnostics = []
-    for bundle_url in bundle_urls:
+        if tag.get("src") and urlparse(urljoin(url, tag.get("src"))).netloc == urlparse(url).netloc
+    ))
+    js_chunks = []
+    for script_url in all_script_urls:
         try:
-            js_response = SESSION.get(bundle_url, timeout=40)
+            js_response = SESSION.get(script_url, timeout=35)
             js_response.raise_for_status()
             js = js_response.text
-            candidates = sorted(set(
-                re.findall(r"""['"]([^'"]*(?:/api/|api/|seasonId|leagueId|matches|events|tournament)[^'"]*)['"]""", js, re.I)
-            ))
-            bundle_diagnostics.append({
-                "url": bundle_url,
-                "status_code": js_response.status_code,
-                "bytes": len(js_response.content),
-                "candidate_endpoint_strings": candidates[:250],
-            })
+            if not script_url.endswith(".js"):
+                continue
+            if any(token in js for token in (
+                "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
+                "typeOfMatches", "seasonId", "pageSoccerLeague"
+            )):
+                excerpts = []
+                needles = (
+                    "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
+                    "typeOfMatches", "seasonId"
+                )
+                for needle in needles:
+                    start = 0
+                    found_for_needle = 0
+                    while found_for_needle < 8:
+                        pos = js.find(needle, start)
+                        if pos < 0:
+                            break
+                        left, right = max(0, pos - 1400), min(len(js), pos + 2200)
+                        excerpt = js[left:right]
+                        if excerpt not in excerpts:
+                            excerpts.append(excerpt)
+                        start = pos + len(needle)
+                        found_for_needle += 1
+                js_chunks.append({
+                    "url": script_url,
+                    "status_code": js_response.status_code,
+                    "bytes": len(js_response.content),
+                    "contains_pagination_terms": True,
+                    "excerpts": excerpts[:24],
+                })
         except Exception as exc:
-            bundle_diagnostics.append({
-                "url": bundle_url,
+            js_chunks.append({
+                "url": script_url,
                 "error": f"{type(exc).__name__}: {exc}",
             })
 
@@ -120,7 +143,7 @@ def inspect_league(name, url):
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
         "results_samples": [match_sample(item) for item in results[:3]],
         "fixtures_samples": [match_sample(item) for item in fixtures[:3]],
-        "page_bundle_diagnostics": bundle_diagnostics,
+        "pagination_script_chunks": js_chunks,
     }
 
 
@@ -138,7 +161,7 @@ for league_name, league_url in LEAGUES.items():
 report = {
     "source": "NB-Bet",
     "season_target": "2026/2027",
-    "purpose": "Inspect underlying data shape, pagination hints, and API endpoint strings; no PESLEAGUE data is changed.",
+    "purpose": "Inspect all page JavaScript chunks for the exact result/fixture pagination implementation. Read-only; no PESLEAGUE data is changed.",
     "leagues": reports,
 }
 Path("nbbet-multi-league-diagnostic.json").write_text(
