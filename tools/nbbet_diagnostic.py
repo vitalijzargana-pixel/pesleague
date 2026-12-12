@@ -82,12 +82,21 @@ def inspect_league(name, url):
                     "transport_contexts": snippets(
                         js,
                         ["axios.create", "baseURL", "payload.request", "withCredentials",
-                         "Authorization", "Content-Type", "fetch("],
-                        radius=1600, limit=8
+                         "Authorization", "Content-Type", "fetch(", "app.nb-bet.com",
+                         "15952:", "83763:", "y0:", "XV:"],
+                        radius=2400, limit=12
                     ) if is_app else [],
                 })
         except Exception as exc:
             js_chunks.append({"url": script_url, "error": f"{type(exc).__name__}: {exc}"})
+
+    # Capture API base URL and locale-prefix constants from the shared webpack bundle.
+    transport_config = []
+    for chunk in js_chunks:
+        if "/_app-" in chunk.get("url", ""):
+            for ctx in chunk.get("transport_contexts", []):
+                if ctx.get("needle") in ("15952:", "83763:", "app.nb-bet.com", "y0:", "XV:"):
+                    transport_config.append(ctx)
 
     probes = {}
     for match_type, cursor, label in (
@@ -143,6 +152,7 @@ def inspect_league(name, url):
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "api_probes": probes,
+        "transport_config_contexts": transport_config,
         "pagination_script_chunks": js_chunks,
     }
 
