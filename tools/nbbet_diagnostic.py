@@ -142,7 +142,7 @@ def inspect_league(name, url):
     if route_match and isinstance(league, dict):
         league_id = route_match.group(1)
         page_path = (
-            f"/page-soccer-league/{league_id}/{league.get('26')}/0/0/0/0"
+            f"/page-soccer-league/{league_id}/{league.get('26')}/0/0/0/0/0"
         )
         page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
         try:
