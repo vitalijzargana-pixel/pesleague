@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (page initialization endpoint probe added for run #19)_
+_Last updated: 2026-12-12 (run #33 verified results and fixture pagination)_
 
 ## Purpose of this file
 
@@ -410,3 +410,20 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The report contained no page-route probes. Inspection found the tournament-ID regex had been over-escaped, so the page-route probe never ran. Corrected the regex to match the actual `/Tournaments/{id}-...` URLs.
 - Next Actions run will verify the page route against both API origins. No importer or match data changed; main remains untouched.
 - Diagnostic code commit: 4cc887f5dcfd86ce3d7a3beb828435bd14bfcbfb.
+
+
+### 2026-12-12 — browser request confirmed; run #32 and run #33
+
+- User captured the real browser request from the EPL tournament page:
+  `GET https://app.nb-bet.com/v1/soccer-league-matches/19/9532/0/1608106`.
+- The response contains 43 result records and `lastMatchId: null`. This is consistent with the current completed-results list being exhausted; no second request is expected merely from scrolling the page. Do not interpret the absence of another request as a pagination failure.
+- The browser-confirmed enum values are `19 = RESULTS` and `20 = FIXTURES`. This supersedes the earlier incorrect assumption of values 1 and 2 in this diagnostic workstream.
+- Updated `tools/nbbet_diagnostic.py` to use 19/20 and to follow fixture cursors until the server returns no next cursor, with repeated-cursor protection, page counts, unique match IDs and duplicate reporting. Commit: `bac1568b6d26380d853a14224ed35fb05c0233ee`.
+- Run #32 (run ID `49027112803`) completed successfully and verified the corrected result endpoint. Run #33 (run ID `49027305454`) completed successfully and its artifact was inspected.
+- Run #33 results API counts: EPL 43, LaLiga 55, Serie A 44, Ligue 1 23, Champions League 98. Each results response ended with `lastMatchId: null`; no duplicate IDs within those API result responses.
+- Run #33 fixture API counts: EPL 137 across 2 pages (100 + 37); LaLiga 125 across 2 pages (100 + 25); Serie A 136 across 2 pages (100 + 36); Ligue 1 83 in 1 page. All page cursors progressed and ended with `null`; no duplicate IDs within the fetched API fixture pages.
+- Champions League initial HTML contains 36 fixture records but exposes no fixture cursor, so the fixture API continuation was not attempted. This remains an explicit gap.
+- Important correction to prior chat summary: the counts above are API continuation counts, not totals to add blindly to the initial HTML counts. The initial embedded arrays and API continuation records may overlap; a stable-ID cross-source reconciliation is still required before claiming total unique fixture counts or a complete import.
+- The run #33 report also shows a discrepancy between current tournament page reported match counts and older handover values: Serie A 144, Ligue 1 123, Champions League 198 in this snapshot. Treat page counts as live snapshots, not fixed season totals.
+- No importer or PESLEAGUE match-data write has been implemented. The work remains read-only in `test/nb-bet-import-2026-27`; `main` remains untouched.
+- Next: reconcile embedded HTML records with API continuation records by stable event ID for every league; inspect why Champions League has no fixture cursor; validate date range, team names, scores and played/unplayed status; only then prepare a normalized read-only import preview.
