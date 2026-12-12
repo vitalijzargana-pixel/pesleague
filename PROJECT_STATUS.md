@@ -402,3 +402,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Confirmed browser header factory sends the token as the raw `Authorization` value (no `Bearer` prefix), alongside `Accept-Language` and `Timezone-Offset`. The diagnostic already uses the raw token from the configured GitHub Actions secret; token values remain excluded from reports.
 - Updated read-only probes to compare both supported API origin/locale combinations for the page and pagination endpoints across all five competitions. No import logic or match data changed; `main` remains untouched.
 - Diagnostic code commit: `a03a4f1c1789b575ca79450fb36ccb67ea96c59a`. Awaiting the Actions run and its artifact.
+
+
+### 2026-12-12 — run #29 findings and diagnostic regex correction
+
+- Both API origins (`app.nb-bet.com` with `ru`, and `app.nb-bet-kz.com` with `ru-kz`) returned HTTP 200 but identical empty match arrays for the tested cursors. This does not establish that either origin can provide missing matches.
+- The report contained no page-route probes. Inspection found the tournament-ID regex had been over-escaped, so the page-route probe never ran. Corrected the regex to match the actual `/Tournaments/{id}-...` URLs.
+- Next Actions run will verify the page route against both API origins. No importer or match data changed; main remains untouched.
+- Diagnostic code commit: 4cc887f5dcfd86ce3d7a3beb828435bd14bfcbfb.
