@@ -135,7 +135,12 @@ def inspect_league(name, url):
                          "transformRequest", "transformResponse", "paramsSerializer",
                          "withCredentials", "baseURL", "payload.request",
                          '"Window"', '"Timezone-Offset"', '"Sec-CH-UA"', "window.innerWidth",
-                         "window.outerWidth", "screen.width", "devicePixelRatio"],
+                         "window.outerWidth", "screen.width", "devicePixelRatio",
+                         '["9"]', "['9']", '["17"]', "['17']", '["10"]', "['10']",
+                         '["18"]', "['18']", ".get(9)", ".get(17)", ".get(10)", ".get(18)",
+                         "homeTeam", "awayTeam", "homeScore", "awayScore",
+                         "isHome", "isAway", "isLive", "isFinished", "matchStatus",
+                         "statusId", "eventStatus", "teamStatus", "scoreStatus"],
                         radius=4200, limit=12
                     ),
                     "transport_contexts": snippets(
@@ -327,11 +332,13 @@ def inspect_league(name, url):
     def html_list_audit(items):
         if not isinstance(items, list):
             return {"is_list": False, "count": None}
-        statuses = {}
+        field_value_counts = {key: {} for key in ("5", "9", "17")}
         for item in items:
             if isinstance(item, dict):
-                status = str(item.get("5", "missing"))
-                statuses[status] = statuses.get(status, 0) + 1
+                for key in field_value_counts:
+                    value = item.get(key, "<missing>")
+                    label = json.dumps(value, ensure_ascii=False, sort_keys=True)
+                    field_value_counts[key][label] = field_value_counts[key].get(label, 0) + 1
         ids = []
         for item in items:
             if isinstance(item, dict):
@@ -347,7 +354,7 @@ def inspect_league(name, url):
             "unique_field_key_sets": len({
                 tuple(sorted(x.keys(), key=str)) for x in items if isinstance(x, dict)
             }),
-            "status_field_5_counts": statuses,
+            "field_value_counts_5_9_17": field_value_counts,
             "first_record": items[0] if items else None,
             "last_record": items[-1] if items else None,
         }
@@ -415,6 +422,10 @@ def inspect_league(name, url):
         "league_name": league.get("1") if isinstance(league, dict) else None,
         "match_count_reported": league.get("4") if isinstance(league, dict) else None,
         "selected_season_id": league.get("26") if isinstance(league, dict) else None,
+        "league_state_keys": sorted(league.keys(), key=str) if isinstance(league, dict) else [],
+        "league_state_cursor_fields": {
+            key: league.get(key) for key in ("27", "28", "29", "30", "31", "32", "33", "34")
+        } if isinstance(league, dict) else {},
         "results_count_in_initial_html": len(results),
         "fixtures_count_in_initial_html": len(fixtures),
         "html_embedded_data_audit": {
