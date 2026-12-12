@@ -160,7 +160,7 @@ def inspect_league(name, url):
     # ru -> app.nb-bet.com/v1; ru-kz -> app.nb-bet-kz.com/v1.
     # Probe both supported combinations using the exact browser header factory
     # (Authorization is the raw token, not a Bearer-prefixed value).
-    route_match = re.search(r"/Tournaments/(\\d+)-", url)
+    route_match = re.search(r"/Tournaments/(\d+)-", url)
     league_id = route_match.group(1) if route_match else None
     api_origins = [
         {"origin": "https://app.nb-bet.com/v1/", "language": "ru", "label": "ru_main"},
