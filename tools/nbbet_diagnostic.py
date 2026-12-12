@@ -125,19 +125,19 @@ def inspect_league(name, url):
                 route = route_match.group(1)
                 chunk_paths = re.findall(r'"([^"]+\.js)"', route_match.group(2))
                 build_manifest["event_routes"].append({"route": route, "chunks": chunk_paths})
-                all_script_urls.extend(urljoin(url, "/" + path.lstrip("/")) for path in chunk_paths)
+                all_script_urls.extend(urljoin(url, "/_next/" + path.lstrip("/")) for path in chunk_paths)
             # Include any manifest route with event/soccer in its key, preserving exact paths.
             # Extract event page chunk paths independently: route keys and filenames contain square brackets.
             direct_event_chunks = re.findall(r'"(static/chunks/[^"]*(?:Events|events)[^"]+\.js)"', manifest_text, re.I)
             if direct_event_chunks:
                 build_manifest["event_routes"].append({"route": "direct_event_chunk_paths", "chunks": direct_event_chunks})
-                all_script_urls.extend(urljoin(url, "/" + path.lstrip("/")) for path in direct_event_chunks)
+                all_script_urls.extend(urljoin(url, "/_next/" + path.lstrip("/")) for path in direct_event_chunks)
             for route, body in re.findall(r'"([^"]*(?:soccer|event)[^"]*)":\s*\[([^]]*)\]', manifest_text, re.I):
                 chunk_paths = re.findall(r'"([^"]+\.js)"', body)
                 entry = {"route": route, "chunks": chunk_paths}
                 if entry not in build_manifest["event_routes"]:
                     build_manifest["event_routes"].append(entry)
-                all_script_urls.extend(urljoin(url, "/" + path.lstrip("/")) for path in chunk_paths)
+                all_script_urls.extend(urljoin(url, "/_next/" + path.lstrip("/")) for path in chunk_paths)
         except Exception as exc:
             build_manifest["error"] = f"{type(exc).__name__}: {exc}"
     all_script_urls = list(dict.fromkeys(all_script_urls))
