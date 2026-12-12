@@ -62,6 +62,7 @@ def fetch_json(url, referer):
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "ru",
         "Authorization": os.environ.get("NB_BET_AUTHORIZATION", "").strip(),
+        "Timezone-Offset": "-120",
         "Origin": "https://nb-bet.com",
         "Referer": referer,
     }
@@ -94,6 +95,7 @@ def fetch_list(competition, kind, season_id, cursor, referer):
         if not isinstance(matches, list):
             raise RuntimeError(f"Missing data.matches for {competition} type={kind}")
         page_ids = []
+        before_count = len(seen_ids)
         for item in matches:
             if not isinstance(item, dict):
                 continue
@@ -107,14 +109,14 @@ def fetch_list(competition, kind, season_id, cursor, referer):
         pages.append({
             "page": page_no, "http_status": 200,
             "record_count": len(matches),
-            "unique_ids_added": len(set(page_ids) - (seen_ids - set(page_ids))),
+            "unique_ids_added": len(seen_ids) - before_count,
             "next_last_match_id": next_cursor,
         })
-        if not matches:
-            complete, reason = True, "empty_page"
-            break
         if next_cursor in (None, "", 0, "0"):
             complete, reason = True, "server_end_of_list"
+            break
+        if not matches:
+            complete, reason = False, "empty_page_with_cursor"
             break
         current = str(next_cursor)
     return records, {
@@ -153,6 +155,11 @@ def inspect_competition(name, page_url):
         pagination["initial_html_records"] = len(initial)
         pagination["combined_unique_records"] = len(all_records[list_name])
         pagination["season_id"] = season_id
+        if list_name == "results" and isinstance(league.get("4"), int):
+            pagination["reported_match_count"] = league.get("4")
+            if len(all_records[list_name]) != league.get("4"):
+                pagination["complete"] = False
+                pagination["reason"] = "reported_count_mismatch"
         all_records[list_name + "_pagination"] = pagination
 
     # Do not infer completion from score presence or from list membership.
