@@ -376,3 +376,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - User again reported visible “Никитин” / “Заргана” labels beside teams. Re-inspected the latest source: team-name color classes were correct, but obsolete owner-badge styling remained. Removed the old badge styles and added an explicit hide rule for owner-label/badge elements. Removed the obsolete standalone .owner styling as well.
 - Ownership is communicated only by the club name color (Nikitin blue, Zargana green) and the subtle standings-row tint. No owner text should appear beside a club.
 - Commits: 72b181f313c62a4412ffd96b09e698bb1b9b0058 (HTML) and follow-up status update. Test branch only; main and season data unchanged.
+
+
+### 2026-12-12 — continue NB-Bet pagination diagnosis (run #24 prepared)
+
+- Reopened the latest successful diagnostic artifact, run #23 (GitHub Actions run ID `49012393115`). The probe used an obsolete zero-valued filter tuple for `/page-soccer-league`, which explains why that experiment did not test the actual page defaults.
+- Re-inspected the live page bundle: the page initializes filters as `{seasonId:0, teamId:0}` and sorting as `{tableCountOfMonths:48, refereesSortType:1, totalsMarketType:1, totalsSortType:1}`; its initial-load action uses those exact values. The current test-branch script now uses `48/1/1/1`, unlike the older run #23 commit.
+- Expanded the read-only diagnostic artifact to include sanitized API/page-route response summaries so the next run records the server's actual error response without exposing token, authorization, cookie, password, or session fields.
+- Enabled automatic diagnostic execution only on pushes to `test/nb-bet-import-2026-27` (manual workflow_dispatch remains available). This is limited to diagnostic GET requests; no importer writes, match-data changes, or main-branch changes.
+- Next: inspect the resulting run #24 artifact. Do not implement import until complete pagination and record mapping are demonstrated for all five competitions.
