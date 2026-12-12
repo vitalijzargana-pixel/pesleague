@@ -205,8 +205,6 @@ def inspect_league(name, url):
                 page_route_probes.append({"origin_variant": origin["label"], "error": f"{type(exc).__name__}: {exc}"})
 
     probes = {}
-    # The live browser request confirms the API enum values are 19=RESULTS
-    # and 20=FIXTURES (not the previously assumed 1 and 2).
     for match_type, cursor, label in (
         (19, league.get("27"), "results"),
         (20, league.get("28"), "fixtures"),
@@ -214,45 +212,91 @@ def inspect_league(name, url):
         if cursor is None:
             probes[label] = {"skipped": "No cursor available in initial state"}
             continue
-        path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{cursor}"
         variant_reports = []
         for origin in api_origins:
-            api_url = urljoin(origin["origin"], path.lstrip("/"))
-            api_headers = {
-                "Accept": "application/json, text/plain, */*",
-                "Accept-Language": origin["language"],
-                "Authorization": api_token,
-                "Timezone-Offset": "-120",
-                "Origin": "https://nb-bet.com",
-                "Referer": response.url,
-            }
-            try:
-                api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
-                body_text = api_response.text
+            current_cursor = str(cursor)
+            pages = []
+            seen_cursors = set()
+            seen_match_ids = set()
+            duplicate_match_ids = []
+            total_matches = 0
+            terminal_cursor = None
+            stop_reason = "max_pages_reached"
+            for page_number in range(1, 21):
+                if current_cursor in seen_cursors:
+                    stop_reason = "repeated_cursor"
+                    break
+                seen_cursors.add(current_cursor)
+                path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{current_cursor}"
+                api_url = urljoin(origin["origin"], path.lstrip("/"))
+                api_headers = {
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": origin["language"],
+                    "Authorization": api_token,
+                    "Timezone-Offset": "-120",
+                    "Origin": "https://nb-bet.com",
+                    "Referer": response.url,
+                }
                 try:
-                    body = api_response.json()
-                except Exception:
-                    body = None
-                data = body.get("data") if isinstance(body, dict) else None
-                matches = data.get("matches", []) if isinstance(data, dict) else []
-                variant_reports.append({
-                    "origin_variant": origin["label"],
-                    "path": path,
-                    "request_url": api_url,
-                    "status_code": api_response.status_code,
-                    "content_type": api_response.headers.get("Content-Type"),
-                    "response_bytes": len(api_response.content),
-                    "json": body is not None,
-                    "top_level_keys": list(body.keys()) if isinstance(body, dict) else None,
-                    "data_keys": list(data.keys()) if isinstance(data, dict) else None,
-                    "match_count": len(matches) if isinstance(matches, list) else None,
-                    "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
-                    "extra_data": safe_diagnostic_value(body.get("extraData")) if isinstance(body, dict) and "extraData" in body else None,
-                    "response_summary": safe_diagnostic_value(body) if isinstance(body, (dict, list)) and not matches else None,
-                    "sample": safe_diagnostic_value(matches[:2]) if isinstance(matches, list) else safe_diagnostic_value(body) if isinstance(body, (dict, list)) else body_text[:1000],
-                })
-            except Exception as exc:
-                variant_reports.append({"origin_variant": origin["label"], "path": path, "error": f"{type(exc).__name__}: {exc}"})
+                    api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
+                    try:
+                        body = api_response.json()
+                    except Exception:
+                        body = None
+                    data = body.get("data") if isinstance(body, dict) else None
+                    matches = data.get("matches", []) if isinstance(data, dict) else []
+                    next_cursor = data.get("lastMatchId") if isinstance(data, dict) else None
+                    page_ids = []
+                    if isinstance(matches, list):
+                        for item in matches:
+                            if not isinstance(item, dict):
+                                continue
+                            event_slug = str(item.get("3", ""))
+                            match_id = event_slug.split("-", 1)[0] if event_slug else ""
+                            if match_id:
+                                page_ids.append(match_id)
+                                if match_id in seen_match_ids:
+                                    duplicate_match_ids.append(match_id)
+                                seen_match_ids.add(match_id)
+                    total_matches += len(matches) if isinstance(matches, list) else 0
+                    pages.append({
+                        "page": page_number,
+                        "request_url": api_url,
+                        "status_code": api_response.status_code,
+                        "response_bytes": len(api_response.content),
+                        "json": body is not None,
+                        "match_count": len(matches) if isinstance(matches, list) else None,
+                        "next_last_match_id": next_cursor,
+                        "first_match_id": page_ids[0] if page_ids else None,
+                        "last_match_id": page_ids[-1] if page_ids else None,
+                    })
+                    if api_response.status_code != 200:
+                        stop_reason = "http_error"
+                        break
+                    if not matches:
+                        stop_reason = "empty_page"
+                        terminal_cursor = next_cursor
+                        break
+                    if next_cursor is None:
+                        stop_reason = "server_end_of_list"
+                        terminal_cursor = None
+                        break
+                    current_cursor = str(next_cursor)
+                except Exception as exc:
+                    pages.append({"page": page_number, "error": f"{type(exc).__name__}: {exc}"})
+                    stop_reason = "request_error"
+                    break
+            variant_reports.append({
+                "origin_variant": origin["label"],
+                "initial_state_cursor": cursor,
+                "pages": pages,
+                "pages_fetched": len(pages),
+                "total_matches_across_pages": total_matches,
+                "unique_match_ids": len(seen_match_ids),
+                "duplicate_match_ids": sorted(set(duplicate_match_ids)),
+                "terminal_cursor": terminal_cursor,
+                "stop_reason": stop_reason,
+            })
         probes[label] = {"initial_state_cursor": cursor, "variants": variant_reports}
 
     def match_sample(item):
