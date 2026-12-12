@@ -598,3 +598,21 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - This is a source/API request-context discrepancy, not a successful full import. The artifact is rejected for import. No records are eligible, and no site data was changed.
 - Next: compare importer request headers and API response metadata against the diagnostic's successful pagination requests at the same time; add the proven locale/origin fallback and capture safe response metadata. Do not loosen completeness checks or treat HTTP 200/empty arrays as end-of-list.
 - Restricted the diagnostic workflow's push trigger to diagnostic-script/workflow changes so ordinary status-document and importer commits do not launch redundant diagnostic scans.
+
+
+### 2026-12-13 — preview run #3: pagination fixed and domestic lists complete
+
+- Corrected two mismatches in the preview collector: NB-Bet's frontend-confirmed API list selectors are `19 = RESULTS` and `20 = FIXTURES` (not 1/2), and API requests must carry the authorization token supplied in the tournament page's initial state (unless the GitHub Actions secret overrides it). The token is never written to the preview artifact or logs.
+- Collector fix commit: `2993fc6dfde369d529729dc93dc7d5db39043ded`.
+- Preview run #3: Actions run ID `49037989070`; artifact ID `16643636752`; completed successfully.
+- The new artifact now reconciles every result list to NB-Bet's reported total and completes pagination for all four domestic fixture lists:
+  - EPL: 143 results (complete), 237 fixtures (complete).
+  - LaLiga: 155 results (complete), 225 fixtures (complete).
+  - Serie A: 144 results (complete), 236 fixtures (complete).
+  - Ligue 1: 123 results (complete), 183 fixtures (complete).
+  - Champions League: 198 results (complete), 36 embedded fixtures (incomplete; NB-Bet page state still exposes no fixture cursor).
+- Current artifact audit: zero duplicate event IDs, zero missing event IDs/team names, and zero partial score pairs across all five competitions. Results date ranges end on 2026-12-12 (UCL on 2026-12-09); domestic fixture ranges extend through May 2027.
+- The 36 Champions League fixture records are only the currently embedded page-state records; no claim is made that they represent the full remaining UCL schedule.
+- This is still a READ_ONLY_PREVIEW. Every record remains `source_status=not_verified` and `import_eligible=false`; event-detail status validation and safe integration rules have not yet been implemented. In particular, scored records in fixture lists must not be treated as completed automatically.
+- No `index.html`, season results, manual entries, or live site data were modified. All changes remain on `test/nb-bet-import-2026-27`; `main` remains untouched.
+- Next: determine a complete UCL fixture source/cursor, then add batched event-detail status verification (only STATUS=3 can be considered a normal completed result) and a dry-run comparison against the existing PESLEAGUE data before any write integration.
