@@ -75,9 +75,11 @@ def inspect_league(name, url):
                     "page_prefix": js[:10000] if not is_app else None,
                     "pagination_contexts": snippets(
                         js,
-                        ["soccer-league-matches", "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
-                         "x.A)(null", "axios.create", "baseURL", "payload.request"],
-                        radius=3000, limit=8
+                        ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
+                         "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
+                         "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
+                         "axios.create", "baseURL", "payload.request"],
+                        radius=4200, limit=12
                     ),
                     "transport_contexts": snippets(
                         js,
@@ -106,43 +108,50 @@ def inspect_league(name, url):
         if cursor is None:
             probes[label] = {"skipped": "No cursor available in initial state"}
             continue
-        path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{cursor}"
-        try:
-            # Reproduce the browser API client: https://app.nb-bet.com/v1
-            # The public tournament page is NOT the API origin.
+
+        # Compare the initial-state cursor with the API's zero/start cursor.
+        cursor_variants = list(dict.fromkeys([str(cursor), "0"]))
+        variant_reports = []
+        for probe_cursor in cursor_variants:
+            path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{probe_cursor}"
             api_url = urljoin("https://app.nb-bet.com/v1/", path.lstrip("/"))
             api_headers = {
                 "Accept": "application/json, text/plain, */*",
                 "Accept-Language": "ru",
+                "Authorization": "",
                 "Origin": "https://nb-bet.com",
                 "Referer": response.url,
             }
-            api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
-            body_text = api_response.text
             try:
-                body = api_response.json()
-            except Exception:
-                body = None
-            data = body.get("data", {}).get("data") if isinstance(body, dict) else None
-            probes[label] = {
-                "method": "GET",
-                "path": path,
-                "request_url": api_url,
-                "request_headers": {"Accept-Language": "ru", "Origin": "https://nb-bet.com", "Referer": response.url},
-                "status_code": api_response.status_code,
-                "content_type": api_response.headers.get("Content-Type"),
-                "response_bytes": len(api_response.content),
-                "json": body is not None,
-                "top_level_keys": list(body.keys()) if isinstance(body, dict) else None,
-                "data_keys": list(data.keys()) if isinstance(data, dict) else None,
-                "match_count": len(data.get("matches", [])) if isinstance(data, dict) and isinstance(data.get("matches"), list) else None,
-                "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
-                "sample": data.get("matches", [])[:2] if isinstance(data, dict) else body_text[:1200],
-                "response_headers": {k:v for k,v in api_response.headers.items()
-                                     if k.lower() in ("content-type","server","cache-control")},
-            }
-        except Exception as exc:
-            probes[label] = {"path": path, "error": f"{type(exc).__name__}: {exc}"}
+                api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
+                body_text = api_response.text
+                try:
+                    body = api_response.json()
+                except Exception:
+                    body = None
+                # Actual response shape is {data:{matches,lastMatchId},extraData:{...}}.
+                data = body.get("data") if isinstance(body, dict) else None
+                matches = data.get("matches", []) if isinstance(data, dict) else []
+                variant_reports.append({
+                    "path": path,
+                    "request_url": api_url,
+                    "status_code": api_response.status_code,
+                    "content_type": api_response.headers.get("Content-Type"),
+                    "response_bytes": len(api_response.content),
+                    "json": body is not None,
+                    "top_level_keys": list(body.keys()) if isinstance(body, dict) else None,
+                    "data_keys": list(data.keys()) if isinstance(data, dict) else None,
+                    "match_count": len(matches) if isinstance(matches, list) else None,
+                    "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
+                    "country_code": body.get("extraData", {}).get("countryCode") if isinstance(body, dict) else None,
+                    "sample": matches[:2] if isinstance(matches, list) else body_text[:1200],
+                })
+            except Exception as exc:
+                variant_reports.append({"path": path, "error": f"{type(exc).__name__}: {exc}"})
+        probes[label] = {
+            "initial_state_cursor": cursor,
+            "variants": variant_reports,
+        }
 
     def match_sample(item):
         return {
