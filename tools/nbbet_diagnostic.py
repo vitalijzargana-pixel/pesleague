@@ -205,9 +205,11 @@ def inspect_league(name, url):
                 page_route_probes.append({"origin_variant": origin["label"], "error": f"{type(exc).__name__}: {exc}"})
 
     probes = {}
+    # The live browser request confirms the API enum values are 19=RESULTS
+    # and 20=FIXTURES (not the previously assumed 1 and 2).
     for match_type, cursor, label in (
-        (1, league.get("27"), "results"),
-        (2, league.get("28"), "fixtures"),
+        (19, league.get("27"), "results"),
+        (20, league.get("28"), "fixtures"),
     ):
         if cursor is None:
             probes[label] = {"skipped": "No cursor available in initial state"}
