@@ -616,3 +616,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - This is still a READ_ONLY_PREVIEW. Every record remains `source_status=not_verified` and `import_eligible=false`; event-detail status validation and safe integration rules have not yet been implemented. In particular, scored records in fixture lists must not be treated as completed automatically.
 - No `index.html`, season results, manual entries, or live site data were modified. All changes remain on `test/nb-bet-import-2026-27`; `main` remains untouched.
 - Next: determine a complete UCL fixture source/cursor, then add batched event-detail status verification (only STATUS=3 can be considered a normal completed result) and a dry-run comparison against the existing PESLEAGUE data before any write integration.
+
+
+### 2026-12-13 — event-detail status verification experiment
+
+- Added read-only event-detail checks using the verified NB-Bet route `/soccer/events/page/{slug}/50/12/true/false/true/false/true/true`; authoritative status is read from `data.data.match.11`. Confirmed sample statuses: 3 = finished, 1 = scheduled.
+- First full pass (run `49038431900`, artifact `16643004965`) queried 1,680 result+fixture records with 10 concurrent workers. NB-Bet began returning HTTP 503 under this request rate: 254 checks succeeded (119 finished, 135 scheduled), 1,426 failed due to 503. This run is NOT suitable for a completeness claim.
+- Follow-up collector change commit `dde0a2e9ee410e872a4dd56ede76efce489daf6f`: status checks are now limited to result records (fixture records are schedule-only and never import candidates), with two concurrent workers, a short inter-request delay, and exponential retry for HTTP 429/503. Follow-up run ID `49038788142` is in progress at the time of this note.
+- Import eligibility remains disabled for every record. No result or calendar data has been written to the website.
+- Reconciliation constraint: the deployed HTML stores the actual season database in browser `localStorage` under key `pesleague_2026_2027_v1`; GitHub's `index.html` does not contain the user's current results. The existing Export button downloads `PESLEAGUE_2026-2027_backup.json`. A true duplicate/conflict/manual-result comparison requires that browser export; no assumptions will be made from an empty repository-side database.
+- Main branch and current live site remain untouched. All code and diagnostics are on `test/nb-bet-import-2026-27`.
