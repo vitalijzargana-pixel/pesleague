@@ -483,3 +483,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The current report's UCL fixture list remains 36 embedded records with no continuation cursor. No completeness claim is made for the UCL future schedule.
 - No importer or match-data write has been created. All work remains on `test/nb-bet-import-2026-27`; `main` remains untouched.
 - Next: inspect the raw UCL league state and frontend action/route for a fixture cursor or separate fixture source; identify the meaning of boolean fields `9`/`17` and the match status representation before defining import eligibility.
+
+### 2026-12-12 — expanded NB-Bet field/cursor diagnostics queued
+
+- Extended `tools/nbbet_diagnostic.py` to inspect frontend bundle references for compact match fields `5`, `9`, `17`, score fields `10`/`18`, and likely status property names.
+- Added per-list value distributions for fields `5`, `9`, `17` and captured raw league-state keys/candidate cursor fields `27`–`34`.
+- Diagnostic script commit: `7817a1fefc091aaf309c2aaa165a9d30c43d42cb`.
+- This status update triggers the existing diagnostic workflow on the test branch. No importer or match-data write; `main` remains untouched.
