@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #16 inspected; auth and timezone ruled out as sole cause)_
+_Last updated: 2026-12-12 (browser headers reviewed; custom Window header scan added)_
 
 ## Purpose of this file
 
@@ -260,3 +260,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Browser Headers screenshot also visibly included a `Window` request header (a numeric value) in addition to Authorization, Accept-Language, Referer, User-Agent, and Timezone-Offset. The browser request screenshot showed 10 request headers total; only visible non-secret header names/values should be captured for further comparison. Do not ask user to share Authorization, Cookie, or other secret values.
 - Next: inspect the exact browser request's remaining non-secret headers (especially `Window`) and whether a cookie is present; use DevTools "Copy as cURL" only locally to compare, with all credentials removed before any sharing. Also investigate whether the backend ties the token to a browser/session/window context. Do not spoof IP or fabricate credentials.
 - No match data changed; all work remains on the test branch; secret remains outside source and artifacts.
+
+### 2026-12-12 — browser request headers reviewed
+
+- Latest user screenshot shows 10 browser Request Headers: Accept, Accept-Language, Authorization, Referer, Sec-CH-UA, Sec-CH-UA-Mobile, Sec-CH-UA-Platform, Timezone-Offset, User-Agent, and Window.
+- Browser values visible: Accept `application/json, text/plain, */*`; Accept-Language `ru`; Referer `https://nb-bet.com/`; Sec-CH-UA indicates Chromium/Google Chrome 158; Sec-CH-UA-Mobile `?0`; Sec-CH-UA-Platform `"Windows"`; Timezone-Offset `-120`; User-Agent Chrome 158 on Windows. The screenshot again exposes Authorization; treat the token as compromised and rotate/revoke it. Never ask the user to share it again.
+- Current Python request is not yet an exact browser match: it adds Origin (not present in the 10 headers shown) and lacks Sec-CH-UA*, User-Agent Chrome 158, and Window.
+- Added read-only bundle scanning for the string `Window`, timezone header, Sec-CH-UA, and common viewport/screen properties. This is intended to locate how the app generates the custom Window header before reproducing it; do not hardcode the screenshot's numeric Window value because it may be session/request-specific.
+- Next: run diagnostic scan to inspect the app's Window header generation and then add only confirmed browser-equivalent headers. Credentials remain in GitHub Actions secret only; no secret values stored in repo or reports.
