@@ -1,0 +1,36 @@
+name: NB-Bet read-only import preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/nb-bet-import-2026-27
+    paths:
+      - "tools/nbbet_import.py"
+      - ".github/workflows/nbbet-import-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Build read-only NB-Bet preview
+        env:
+          NB_BET_AUTHORIZATION: ${{ secrets.NB_BET_AUTHORIZATION }}
+        run: python tools/nbbet_import.py
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nbbet-import-preview
+          path: nbbet-import-preview.json
+          retention-days: 14
