@@ -386,3 +386,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `.github/workflows/nbbet-diagnostic.yml` on main first to resolve the pre-existing add/add divergence; the tested diagnostic workflow is now included in the merge.
 - Verified the published `main/index.html` matches the tested source (blob SHA `8a3d19f6ad3cf2d047f5de111e4c3c12da775565`). Confirmed the obsolete `ownerBadge()` function and its render calls are absent; owner labels are hidden, while the penalties renderer remains, the add-player button remains removed, and native anchor navigation remains.
 - No manual match-result data was migrated, reset, or overwritten by this code merge. Browser/Pages visual publication is still pending cache/deployment verification.
+
+
+### 2026-12-12 — Champions League ownership highlighting
+
+- Applied the same owner color treatment to the Champions League table: Nikitin-owned clubs (Barcelona, Manchester City, Inter) use blue team-name text and a subtle blue row tint; Zargana-owned clubs (Real Madrid, Liverpool, PSG) use green text and a subtle green row tint.
+- Applied matching owner text colors to those clubs in the five-round fixture cards.
+- Removed the visible notice naming the Excel file used for the approved squad/calendar. Fixture data and pairings were not changed.
+- JavaScript syntax validated; all targeted source replacements and post-edit checks passed.
+- Commit: `f05507e786d243386aae962617a147fbedbe07de` on `main`.
