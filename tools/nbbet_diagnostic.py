@@ -192,7 +192,28 @@ def inspect_league(name, url):
             "event_slug": item.get("3"), "date_unix_ms": item.get("4"),
             "home_team": item.get("7"), "home_score": item.get("10"),
             "away_team": item.get("15"), "away_score": item.get("18"),
+            "field_keys": sorted(item.keys(), key=lambda value: int(value) if str(value).isdigit() else str(value)),
         }
+
+    def html_list_audit(items):
+        if not isinstance(items, list):
+            return {"is_list": False, "count": None}
+        statuses = {}
+        for item in items:
+            if isinstance(item, dict):
+                status = str(item.get("5", "missing"))
+                statuses[status] = statuses.get(status, 0) + 1
+        return {
+            "is_list": True,
+            "count": len(items),
+            "unique_field_key_sets": len({
+                tuple(sorted(x.keys(), key=str)) for x in items if isinstance(x, dict)
+            }),
+            "status_field_5_counts": statuses,
+            "first_record": items[0] if items else None,
+            "last_record": items[-1] if items else None,
+        }
+
     return {
         "name": name, "requested_url": url, "final_url": response.url,
         "status_code": response.status_code, "html_bytes": len(response.content),
@@ -201,6 +222,10 @@ def inspect_league(name, url):
         "selected_season_id": league.get("26") if isinstance(league, dict) else None,
         "results_count_in_initial_html": len(results),
         "fixtures_count_in_initial_html": len(fixtures),
+        "html_embedded_data_audit": {
+            "results": html_list_audit(results),
+            "fixtures": html_list_audit(fixtures),
+        },
         "last_result_id": league.get("27") if isinstance(league, dict) else None,
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
         "results_samples": [match_sample(x) for x in results[:2]],
