@@ -225,6 +225,7 @@ function renderPenalties(){
  root.querySelectorAll('[data-penalty-delete]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.penaltyDelete,index=Number(btn.dataset.penaltyIndex);db.penalties[key].splice(index,1);save();}));
  root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
 }
-\nrenderUCL();renderAll();
+
+renderUCL();renderAll();
 </script>
 </body></html>
