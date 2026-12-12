@@ -119,15 +119,15 @@ def inspect_league(name, url):
             manifest_response = SESSION.get(manifest_url, timeout=35)
             build_manifest["status_code"] = manifest_response.status_code
             manifest_text = manifest_response.text
-            route_match = re.search(r'"([^"]*(?:soccer|event)[^"]*)":\\s*\\[([^]]*)\\]', manifest_text, re.I)
+            route_match = re.search(r'"([^"]*(?:soccer|event)[^"]*)":\s*\[([^]]*)\\]', manifest_text, re.I)
             if route_match:
                 route = route_match.group(1)
-                chunk_paths = re.findall(r'"([^"]+\\.js)"', route_match.group(2))
+                chunk_paths = re.findall(r'"([^"]+\.js)"', route_match.group(2))
                 build_manifest["event_routes"].append({"route": route, "chunks": chunk_paths})
                 all_script_urls.extend(urljoin(url, path) for path in chunk_paths)
             # Include any manifest route with event/soccer in its key, preserving exact paths.
-            for route, body in re.findall(r'"([^"]*(?:soccer|event)[^"]*)":\\s*\\[([^]]*)\\]', manifest_text, re.I):
-                chunk_paths = re.findall(r'"([^"]+\\.js)"', body)
+            for route, body in re.findall(r'"([^"]*(?:soccer|event)[^"]*)":\s*\[([^]]*)\\]', manifest_text, re.I):
+                chunk_paths = re.findall(r'"([^"]+\.js)"', body)
                 entry = {"route": route, "chunks": chunk_paths}
                 if entry not in build_manifest["event_routes"]:
                     build_manifest["event_routes"].append(entry)
