@@ -10,9 +10,9 @@
 header{padding:24px 16px 18px;text-align:center;background:linear-gradient(180deg,#12233a,#091321);border-bottom:1px solid var(--line)}
 .trophy{font-size:32px}h1{font-size:27px;margin:7px 0 4px;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}
 nav{display:flex;gap:5px;overflow-x:auto;padding:10px max(12px,calc((100% - 1180px)/2));background:#091522;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-nav button,.btn{border:1px solid #38516f;background:#142840;color:var(--text);border-radius:9px;padding:9px 12px;white-space:nowrap;cursor:pointer;font-weight:700}
-nav button.active,.btn.primary{background:#1c4b77;border-color:#4da3ff}button:hover{filter:brightness(1.15)}
-main{max-width:1180px;margin:auto;padding:18px 14px 50px}.view{display:none}.view.active{display:block}
+nav button,nav .nav-tab,.btn{display:inline-block;text-decoration:none;border:1px solid #38516f;background:#142840;color:var(--text);border-radius:9px;padding:9px 12px;white-space:nowrap;cursor:pointer;font-weight:700}
+nav button.active,nav .nav-tab.active,nav .nav-tab:target,.btn.primary{background:#1c4b77;border-color:#4da3ff}button:hover,nav .nav-tab:hover{filter:brightness(1.15)}
+main{max-width:1180px;margin:auto;padding:18px 14px 50px}.view{display:none}.view.active{display:block}main:has(.view:target) .view.active:not(:target){display:none}.view:target{display:block}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 15px}
 h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}
 .muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.45}
@@ -75,11 +75,11 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 <body>
 <header><div class="trophy">🏆</div><h1>PESLEAGUE HUB</h1><div class="sub">СЕЗОН 2026 / 2027 · НОВЫЙ СЕЗОН С НУЛЯ</div></header>
 <nav id="nav">
-<button class="active" data-view="home">Главная</button>
-<button data-view="epl">АПЛ</button><button data-view="laliga">Ла Лига</button>
-<button data-view="seriea">Серия А</button><button data-view="ligue1">Лига 1</button>
-<button data-view="ucl">Лига чемпионов</button><button data-view="results">Результаты</button>
-<button data-view="bigwins">Крупные победы</button><button data-view="penalties">Штрафы</button><button data-view="backup">Резервная копия</button>
+<a class="nav-tab active" href="#home" data-view="home">Главная</a>
+<a class="nav-tab" href="#epl" data-view="epl">АПЛ</a><a class="nav-tab" href="#laliga" data-view="laliga">Ла Лига</a>
+<a class="nav-tab" href="#seriea" data-view="seriea">Серия А</a><a class="nav-tab" href="#ligue1" data-view="ligue1">Лига 1</a>
+<a class="nav-tab" href="#ucl" data-view="ucl">Лига чемпионов</a><a class="nav-tab" href="#results" data-view="results">Результаты</a>
+<a class="nav-tab" href="#bigwins" data-view="bigwins">Крупные победы</a><a class="nav-tab" href="#penalties" data-view="penalties">Штрафы</a><a class="nav-tab" href="#backup" data-view="backup">Резервная копия</a>
 </nav>
 <main>
 <section class="view active" id="home">
