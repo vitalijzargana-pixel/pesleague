@@ -589,3 +589,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The first preview correctly kept all records ineligible and did not write to the site, but its initial empty-page logic could incorrectly mark an empty response with a non-null continuation cursor as complete.
 - Corrected tools/nbbet_import.py: added the same Timezone-Offset request header used in the validated diagnostic, made empty pages with a remaining cursor explicitly incomplete, and required the combined results count to match NB-Bet's reported count before marking results complete.
 - The corrected importer must be rerun and its artifact inspected before accepting any collection totals. The first artifact is rejected as an incomplete preview; it is not an import dataset.
+
+
+### 2026-12-13 — preview run #2 inspected; source continuation still empty
+
+- Corrected preview run #2 completed successfully (Actions run 49037537694; artifact 16643423294). The request now includes the diagnostic's Timezone-Offset header, and empty responses with non-null cursors are correctly marked incomplete.
+- Artifact inspection shows HTTP 200 responses but zero continuation matches from the importer requests. Consequently results remain at the 100 records embedded in HTML and fail the reported-count check (EPL 143, LaLiga 155, Serie A 144, Ligue 1 123, UCL 198). Domestic fixture continuation responses are also empty; three return a non-null cursor and are explicitly incomplete. UCL fixtures remain incomplete because the page state has no cursor.
+- This is a source/API request-context discrepancy, not a successful full import. The artifact is rejected for import. No records are eligible, and no site data was changed.
+- Next: compare importer request headers and API response metadata against the diagnostic's successful pagination requests at the same time; add the proven locale/origin fallback and capture safe response metadata. Do not loosen completeness checks or treat HTTP 200/empty arrays as end-of-list.
+- Restricted the diagnostic workflow's push trigger to diagnostic-script/workflow changes so ordinary status-document and importer commits do not launch redundant diagnostic scans.
