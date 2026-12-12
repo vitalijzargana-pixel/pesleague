@@ -59,7 +59,7 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 .penalty-table th:nth-child(2),.penalty-table td:nth-child(2),.penalty-table th:nth-child(3),.penalty-table td:nth-child(3){width:14%}
 .penalty-table th:last-child,.penalty-table td:last-child{width:24%}
 .penalty-table input{width:100%;padding:7px 4px;text-align:center}
-.penalty-table .player-input{text-align:left}
+.penalty-table .player-input{text-align:left;flex:1;min-width:0}.penalty-player-cell{display:flex;align-items:center;gap:4px}.penalty-player-cell .penalty-delete{flex:0 0 auto}
 .penalty-table .yellow-cell{color:#111;background:#ffd34e;font-weight:900;border-radius:5px}
 .penalty-table .red-cell{color:#fff;background:#d93645;font-weight:900;border-radius:5px}
 .penalty-table .fee{font-weight:800;white-space:nowrap}
@@ -217,8 +217,8 @@ function renderPenalties(){
   const yellow=rows.reduce((s,r)=>s+(Number(r.yellow)||0),0);
   const red=rows.reduce((s,r)=>s+(Number(r.red)||0),0);
   const fee=rows.reduce((s,r)=>s+penaltyFee(r),0);
-  return '<div class="penalty-owner"><h3>'+label+'</h3><div class="table-wrap"><table class="penalty-table"><thead><tr><th>Игрок</th><th class="yellow-cell">ЖК</th><th class="red-cell">КК</th><th>Штраф</th><th></th></tr></thead><tbody>'+
-   (rows.length?rows.map((r,i)=>'<tr><td><input class="player-input" aria-label="Игрок" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="player" value="'+safe(r.player||'')+'" placeholder="Фамилия игрока"></td><td><input class="yellow-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="yellow" value="'+(Number(r.yellow)||0)+'"></td><td><input class="red-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="red" value="'+(Number(r.red)||0)+'"></td><td class="fee">'+penaltyFee(r)+' грн</td><td><button class="penalty-delete" data-penalty-delete="'+key+'" data-penalty-index="'+i+'" title="Удалить строку">×</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Карточки пока не внесены</td></tr>')+
+  return '<div class="penalty-owner"><h3>'+label+'</h3><div class="table-wrap"><table class="penalty-table"><thead><tr><th>Игрок</th><th class="yellow-cell">ЖК</th><th class="red-cell">КК</th><th>Штраф</th></tr></thead><tbody>'+
+   (rows.length?rows.map((r,i)=>'<tr><td><div class="penalty-player-cell"><input class="player-input" aria-label="Игрок" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="player" value="'+safe(r.player||'')+'" placeholder="Фамилия игрока"><button class="penalty-delete" data-penalty-delete="'+key+'" data-penalty-index="'+i+'" title="Удалить строку">×</button></div></td><td><input class="yellow-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="yellow" value="'+(Number(r.yellow)||0)+'"></td><td><input class="red-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="red" value="'+(Number(r.red)||0)+'"></td><td class="fee">'+penaltyFee(r)+' грн</td></tr>').join(''):'<tr><td colspan="4" class="muted">Карточки пока не внесены</td></tr>')+
    '</tbody></table></div><div class="penalty-actions"><button class="penalty-add" data-penalty-add="'+key+'">＋ Добавить игрока</button><span class="hint">Итого по '+label+'</span></div><div class="penalty-summary-new"><div class="penalty-total"><b>'+yellow+'</b><span>Жёлтые карточки</span></div><div class="penalty-total"><b>'+red+'</b><span>Красные карточки</span></div><div class="penalty-total"><b>'+fee+' грн</b><span>Общий штраф</span></div></div></div>';
  }).join('');
  root.querySelectorAll('[data-penalty-add]').forEach(btn=>btn.addEventListener('click',()=>{db.penalties[btn.dataset.penaltyAdd].push({player:'',yellow:0,red:0});save();}));
