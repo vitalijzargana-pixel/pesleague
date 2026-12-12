@@ -85,14 +85,19 @@ def inspect_league(name, url):
                         ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
                          "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
                          "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
-                         "axios.create", "baseURL", "payload.request"],
+                         "92237:", "interceptors.request.use", "interceptors.response.use",
+                         "transformRequest", "transformResponse", "paramsSerializer",
+                         "withCredentials", "baseURL", "payload.request"],
                         radius=4200, limit=12
                     ),
                     "transport_contexts": snippets(
                         js,
                         ["axios.create", "baseURL", "payload.request", "withCredentials",
                          "Authorization", "Content-Type", "fetch(", "app.nb-bet.com",
-                         "15952:", "83763:", "y0:", "XV:"],
+                         "15952:", "83763:", "y0:", "XV:", "92237:",
+                         "interceptors.request.use", "interceptors.response.use",
+                         "transformRequest", "transformResponse", "paramsSerializer",
+                         "withCredentials"],
                         radius=2400, limit=12
                     ) if is_app else [],
                     # The page calls a shared header factory before dispatching the
@@ -100,7 +105,8 @@ def inspect_league(name, url):
                     "header_helper_contexts": snippets(
                         js,
                         ["33957:", "Authorization:s||", "Accept-Language", "countryCode", "getHeaders",
-                         "Authorization", "headers:"],
+                         "Authorization", "headers:", "92237:", "interceptors.request.use",
+                         "interceptors.response.use", "withCredentials", "baseURL"],
                         radius=5200, limit=20
                     ),
                 })
