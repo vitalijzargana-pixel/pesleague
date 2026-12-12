@@ -109,6 +109,32 @@ def inspect_league(name, url):
         for tag in soup.find_all("script")
         if tag.get("src") and urlparse(urljoin(url, tag.get("src"))).netloc == urlparse(url).netloc
     ))
+    # Next.js page chunks for event details are not loaded on tournament pages.
+    # Read the public build manifest and add event-route chunks to the inspection set.
+    build_id = next_data.get("buildId")
+    build_manifest = {"build_id": build_id, "status_code": None, "event_routes": [], "error": None}
+    if build_id:
+        manifest_url = urljoin(url, f"/_next/static/{build_id}/_buildManifest.js")
+        try:
+            manifest_response = SESSION.get(manifest_url, timeout=35)
+            build_manifest["status_code"] = manifest_response.status_code
+            manifest_text = manifest_response.text
+            route_match = re.search(r'"([^"]*(?:soccer|event)[^"]*)":\\s*\\[([^]]*)\\]', manifest_text, re.I)
+            if route_match:
+                route = route_match.group(1)
+                chunk_paths = re.findall(r'"([^"]+\\.js)"', route_match.group(2))
+                build_manifest["event_routes"].append({"route": route, "chunks": chunk_paths})
+                all_script_urls.extend(urljoin(url, path) for path in chunk_paths)
+            # Include any manifest route with event/soccer in its key, preserving exact paths.
+            for route, body in re.findall(r'"([^"]*(?:soccer|event)[^"]*)":\\s*\\[([^]]*)\\]', manifest_text, re.I):
+                chunk_paths = re.findall(r'"([^"]+\\.js)"', body)
+                entry = {"route": route, "chunks": chunk_paths}
+                if entry not in build_manifest["event_routes"]:
+                    build_manifest["event_routes"].append(entry)
+                all_script_urls.extend(urljoin(url, path) for path in chunk_paths)
+        except Exception as exc:
+            build_manifest["error"] = f"{type(exc).__name__}: {exc}"
+    all_script_urls = list(dict.fromkeys(all_script_urls))
     js_chunks = []
     for script_url in all_script_urls:
         try:
@@ -440,6 +466,7 @@ def inspect_league(name, url):
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "page_soccer_league_probes": page_route_probes,
+        "next_build_manifest_event_routes": build_manifest,
         "api_probes": probes,
         "cross_source_reconciliation": reconciliation,
         "record_validation": record_validation,
