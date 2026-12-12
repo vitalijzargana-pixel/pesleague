@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -51,9 +52,16 @@ def inspect_league(name, url):
     # Browser header factory module 33957 reads user.token and Accept-Language.
     # Record only whether a token exists; never persist the token value.
     page_user = page_props.get("user") or state.get("user") or {}
-    api_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
-    if not isinstance(api_token, str):
-        api_token = ""
+    page_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
+    if not isinstance(page_token, str):
+        page_token = ""
+    # Prefer a freshly rotated token supplied as a GitHub Actions secret.
+    # Never print or persist the token value in the diagnostic artifact.
+    secret_token = os.environ.get("NB_BET_AUTHORIZATION", "").strip()
+    api_token = secret_token or page_token
+    token_source = "github_actions_secret" if secret_token else (
+        "page_state" if page_token else "none"
+    )
     league = state.get("pageSoccerLeague", {}).get("league", {})
     results = league.get("19", []) if isinstance(league, dict) else []
     fixtures = league.get("20", []) if isinstance(league, dict) else []
@@ -197,6 +205,7 @@ def inspect_league(name, url):
             "webpack_module": "33957",
             "header_keys_for_client_pagination": ["Authorization", "Accept-Language"],
             "authorization_token_present": bool(api_token),
+            "authorization_token_source": token_source,
             "accept_language": "ru",
             "token_value_recorded": False,
             "request_headers_match_browser_factory": True,
