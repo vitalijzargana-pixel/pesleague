@@ -95,7 +95,9 @@ def inspect_league(name, url):
                          "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
                          "78407:", "interceptors.request.use", "interceptors.response.use",
                          "transformRequest", "transformResponse", "paramsSerializer",
-                         "withCredentials", "baseURL", "payload.request"],
+                         "withCredentials", "baseURL", "payload.request",
+                         '"Window"', '"Timezone-Offset"', '"Sec-CH-UA"', "window.innerWidth",
+                         "window.outerWidth", "screen.width", "devicePixelRatio"],
                         radius=4200, limit=12
                     ),
                     "transport_contexts": snippets(
@@ -105,7 +107,9 @@ def inspect_league(name, url):
                          "15952:", "83763:", "y0:", "XV:", "78407:",
                          "interceptors.request.use", "interceptors.response.use",
                          "transformRequest", "transformResponse", "paramsSerializer",
-                         "withCredentials"],
+                         "withCredentials", '"Window"', '"Timezone-Offset"', '"Sec-CH-UA"',
+                         "window.innerWidth", "window.outerWidth", "screen.width",
+                         "devicePixelRatio"],
                         radius=2400, limit=12
                     ) if is_app else [],
                     # The page calls a shared header factory before dispatching the
