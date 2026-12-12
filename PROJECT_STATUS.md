@@ -538,3 +538,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The first Run #60 implementation incorrectly looked for numeric key `3` in these named live-directory records, so it did not send live event detail probes. This was identified from the artifact and corrected in the diagnostic script (commit `00c0ef3bb3cf4ce122e9552f49fc34c5a7ffa726`); Run #61 will validate actual live event detail status.
 - The extended fixture sample (first 20 additional fixtures per competition) and initial result/fixture samples returned HTTP 200. Observed statuses remained 1 (SCHEDULED) and 3 (FINISHED); no exceptional status 4–10 was observed in this sample.
 - No importer execution or match-data writes. `main` remains untouched.
+
+
+## Run #61 — live directory records and route mismatch (2026-12-12)
+
+- Run ID: 49034021461; artifact ID: 16641479839; successful.
+- The live directory returned HTTP 200. Its first popular match record was `Жил Висенте — Спортинг`, with `link=1634821-zhil-visente-sporting-live-prognoz-na-match` and `is_live=true`.
+- The ordinary event-detail route `/soccer/events/page/{slug}/...` returned HTTP 404 for this live slug, while it returned HTTP 200 for sampled non-live records. The live slug therefore cannot be sent through the ordinary event detail route.
+- The live directory also returned non-live popular matches (`is_live=false`); their ordinary event detail responses had STATUS=1, confirming the directory is a mixed popular-match feed and the `is_live` flag must be respected.
+- The dedicated live endpoints were not yet probed in Run #61. Added probes for `/soccer/events-live/page/{slug}/...` and `/soccer/events-live/matches/{slug}` in the diagnostic script (commit `a7fff0eb5092ff030550424879bba25deec88116`). The next workflow run will validate the correct route and status payload.
+- Run #61 and the documentation-triggered Run #62 completed successfully. No importer or match-data writes; `main` remains untouched.
