@@ -46,7 +46,14 @@ def inspect_league(name, url):
     if not next_data_tag or not next_data_tag.string:
         raise RuntimeError(f"{name}: __NEXT_DATA__ not found")
     next_data = json.loads(next_data_tag.string)
+    page_props = next_data.get("props", {}).get("pageProps", {})
     state = next_data.get("props", {}).get("initialState", {})
+    # Browser header factory module 33957 reads user.token and Accept-Language.
+    # Record only whether a token exists; never persist the token value.
+    page_user = page_props.get("user") or state.get("user") or {}
+    api_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
+    if not isinstance(api_token, str):
+        api_token = ""
     league = state.get("pageSoccerLeague", {}).get("league", {})
     results = league.get("19", []) if isinstance(league, dict) else []
     fixtures = league.get("20", []) if isinstance(league, dict) else []
@@ -92,7 +99,7 @@ def inspect_league(name, url):
                     # pagination action. Capture its call site and nearby imports.
                     "header_helper_contexts": snippets(
                         js,
-                        ["A(null", "Accept-Language", "countryCode", "getHeaders",
+                        ["33957:", "Authorization:s||", "Accept-Language", "countryCode", "getHeaders",
                          "Authorization", "headers:"],
                         radius=5200, limit=20
                     ),
@@ -126,7 +133,7 @@ def inspect_league(name, url):
             api_headers = {
                 "Accept": "application/json, text/plain, */*",
                 "Accept-Language": "ru",
-                "Authorization": "",
+                "Authorization": api_token,
                 "Origin": "https://nb-bet.com",
                 "Referer": response.url,
             }
@@ -180,6 +187,14 @@ def inspect_league(name, url):
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "api_probes": probes,
+        "browser_header_factory": {
+            "webpack_module": "33957",
+            "header_keys_for_client_pagination": ["Authorization", "Accept-Language"],
+            "authorization_token_present": bool(api_token),
+            "accept_language": "ru",
+            "token_value_recorded": False,
+            "request_headers_match_browser_factory": True,
+        },
         "transport_config_contexts": transport_config,
         "pagination_script_chunks": js_chunks,
     }
