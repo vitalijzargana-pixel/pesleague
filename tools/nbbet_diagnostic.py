@@ -108,7 +108,16 @@ def inspect_league(name, url):
             continue
         path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{cursor}"
         try:
-            api_response = SESSION.get(urljoin(response.url, path), timeout=35)
+            # Reproduce the browser API client: https://app.nb-bet.com/v1
+            # The public tournament page is NOT the API origin.
+            api_url = urljoin("https://app.nb-bet.com/v1/", path.lstrip("/"))
+            api_headers = {
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": "ru",
+                "Origin": "https://nb-bet.com",
+                "Referer": response.url,
+            }
+            api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
             body_text = api_response.text
             try:
                 body = api_response.json()
@@ -118,6 +127,8 @@ def inspect_league(name, url):
             probes[label] = {
                 "method": "GET",
                 "path": path,
+                "request_url": api_url,
+                "request_headers": {"Accept-Language": "ru", "Origin": "https://nb-bet.com", "Referer": response.url},
                 "status_code": api_response.status_code,
                 "content_type": api_response.headers.get("Content-Type"),
                 "response_bytes": len(api_response.content),
