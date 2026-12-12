@@ -362,3 +362,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Removed the visible “Добавить игрока” button from both penalty tables and removed its event handler. Existing penalty records, editable card/player fields, delete controls, calculations (5 UAH per yellow, 20 UAH per red), and LocalStorage data remain intact. New player rows will be added by the project maintainer from user-provided dictation/text/screenshots after clarification.
 - Added existing owner color badges to league standings and match result cards using the current ownership mapping: Nikitin in blue; Zargana in green. Applied only where `owner(league, team)` returns an owner; other clubs remain unchanged. No team ownership mapping or data was altered.
 - Commit `cadae0a72f9fd559a2da473d0931cd011e332267` on `test/nb-bet-import-2026-27`. Inline JavaScript syntax checked. `main` untouched.
+
+
+### 2026-12-12 — owner teams highlighted by color only
+
+- User clarified that owner names must not appear beside clubs. Removed the visible NIKITIN/ZARGANA text badges from league standings and match result cards.
+- Team names are now highlighted directly: Nikitin-owned clubs in blue, Zargana-owned clubs in green. Standings rows also receive a subtle matching tint. Ownership mapping and all match/penalty data remain unchanged.
+- JavaScript syntax validated. Commit `0ba9ae0f71fd391acf7c100a49a26e7fea73fbfc` on `test/nb-bet-import-2026-27`; `main` untouched.
