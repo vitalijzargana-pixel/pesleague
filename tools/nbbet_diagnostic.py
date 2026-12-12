@@ -480,9 +480,11 @@ def inspect_league(name, url):
         live_directory_probe["sample"] = safe_diagnostic_value(live_payload) if isinstance(live_payload, dict) else safe_diagnostic_value(live_body)
         popular = live_payload.get("popularMatches", []) if isinstance(live_payload, dict) else []
         for item in popular[:10]:
-            slug = str(item.get("3", "")) if isinstance(item, dict) else ""
+            # Live directory records use named fields, unlike compact league records.
+            slug = str(item.get("link", "")) if isinstance(item, dict) else ""
             if slug:
-                live_event_probes.append({"source_list": "live_directory", "event_slug": slug})
+                live_event_probes.append({"source_list": "live_directory", "event_slug": slug,
+                                          "directory_is_live": item.get("is_live")})
     except Exception as exc:
         live_directory_probe["error"] = f"{type(exc).__name__}: {exc}"
 
