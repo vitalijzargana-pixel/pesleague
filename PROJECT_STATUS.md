@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #11 inspected; API header investigation ongoing)_
+_Last updated: 2026-12-12 (run #12 prepared: header helper call-site capture)_
 
 ## Purpose of this file
 
@@ -179,3 +179,9 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Crucial unresolved point: the browser does not send only generic Accept/Origin/Referer headers. The tournament page calls a shared header-builder helper `x.A(null, user, false, lang)` before dispatching pagination. Need identify this helper's webpack module and reproduce its exact headers (and any locale/user context) before concluding the endpoint is empty or geo-restricted.
 - No import/write operation has been implemented; existing season data and main branch remain untouched.
 - Next: inspect the shared header-builder implementation and its dependencies in the app bundle, add a diagnostic that records the generated header names/values safely (redacting any credentials), then retry the same EPL cursor request. Do not add guessed auth tokens or hardcode secrets.
+
+### 2026-12-12 — diagnostic run #12 prepared
+
+- Updated `tools/nbbet_diagnostic.py` on the test branch to capture the NB-Bet browser header-helper call site (including `A(null,...)`), nearby import context, and related locale/user/header clues from every relevant JavaScript chunk.
+- This is a read-only diagnostic change only. It does not call any write endpoints, modify PESLEAGUE match data, or touch `main`.
+- Next: manually dispatch `NB-Bet EPL diagnostic` on `test/nb-bet-import-2026-27`; inspect the new artifact to identify the imported webpack module behind the header helper. Then extract that exact module from the shared app bundle and reproduce only the necessary public request context in a follow-up diagnostic.
