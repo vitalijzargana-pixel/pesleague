@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -56,6 +57,44 @@ def inspect_league(name, url):
             "away_score": item.get("18"),
         }
 
+    bundle_urls = [
+        urljoin(url, tag.get("src"))
+        for tag in soup.find_all("script")
+        if tag.get("src") and "pages/Tournaments/" in tag.get("src")
+    ]
+    bundle_diagnostics = []
+    for bundle_url in bundle_urls:
+        try:
+            js_response = SESSION.get(bundle_url, timeout=40)
+            js_response.raise_for_status()
+            js = js_response.text
+            candidates = sorted(set(
+                re.findall(r"""['"]([^'"]*(?:/api/|api/|seasonId|leagueId|matches|events|tournament)[^'"]*)['"]""", js, re.I)
+            ))
+            bundle_diagnostics.append({
+                "url": bundle_url,
+                "status_code": js_response.status_code,
+                "bytes": len(js_response.content),
+                "candidate_endpoint_strings": candidates[:250],
+            })
+        except Exception as exc:
+            bundle_diagnostics.append({
+                "url": bundle_url,
+                "error": f"{type(exc).__name__}: {exc}",
+            })
+
+    def structure(value):
+        if isinstance(value, list):
+            first = value[0] if value else None
+            return {
+                "type": "list",
+                "length": len(value),
+                "first_item_type": type(first).__name__ if first is not None else None,
+                "first_item_keys": list(first.keys()) if isinstance(first, dict) else None,
+                "first_item_sample": first if isinstance(first, dict) else None,
+            }
+        return {"type": type(value).__name__}
+
     return {
         "name": name,
         "requested_url": url,
@@ -68,6 +107,12 @@ def inspect_league(name, url):
         "match_count_reported": league.get("4") if isinstance(league, dict) else None,
         "season_options": season_options,
         "selected_season_id": league.get("26") if isinstance(league, dict) else None,
+        "data_structure": {
+            "league_keys": list(league.keys()) if isinstance(league, dict) else None,
+            "key_19": structure(results),
+            "key_20": structure(fixtures),
+            "key_21": structure(standings),
+        },
         "results_count_in_initial_html": len(results),
         "fixtures_count_in_initial_html": len(fixtures),
         "standings_rows_in_initial_html": len(standings),
@@ -75,12 +120,7 @@ def inspect_league(name, url):
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
         "results_samples": [match_sample(item) for item in results[:3]],
         "fixtures_samples": [match_sample(item) for item in fixtures[:3]],
-        "initial_state_keys": list(state.keys()),
-        "page_bundle_urls": [
-            urljoin(url, tag.get("src"))
-            for tag in soup.find_all("script")
-            if tag.get("src") and "pages/Tournaments/" in tag.get("src")
-        ],
+        "page_bundle_diagnostics": bundle_diagnostics,
     }
 
 
@@ -98,6 +138,7 @@ for league_name, league_url in LEAGUES.items():
 report = {
     "source": "NB-Bet",
     "season_target": "2026/2027",
+    "purpose": "Inspect underlying data shape, pagination hints, and API endpoint strings; no PESLEAGUE data is changed.",
     "leagues": reports,
 }
 Path("nbbet-multi-league-diagnostic.json").write_text(
