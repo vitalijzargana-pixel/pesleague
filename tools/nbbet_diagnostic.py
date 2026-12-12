@@ -88,6 +88,14 @@ def inspect_league(name, url):
                          "15952:", "83763:", "y0:", "XV:"],
                         radius=2400, limit=12
                     ) if is_app else [],
+                    # The page calls a shared header factory before dispatching the
+                    # pagination action. Capture its call site and nearby imports.
+                    "header_helper_contexts": snippets(
+                        js,
+                        ["A(null", "Accept-Language", "countryCode", "getHeaders",
+                         "Authorization", "headers:"],
+                        radius=5200, limit=20
+                    ),
                 })
         except Exception as exc:
             js_chunks.append({"url": script_url, "error": f"{type(exc).__name__}: {exc}"})
