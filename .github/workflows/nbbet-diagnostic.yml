@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - test/nb-bet-import-2026-27
+    paths:
+      - 'tools/nbbet_diagnostic.py'
+      - '.github/workflows/nbbet-diagnostic.yml'
 
 permissions:
   contents: read
