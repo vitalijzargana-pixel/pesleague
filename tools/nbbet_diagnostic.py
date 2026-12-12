@@ -160,6 +160,7 @@ def inspect_league(name, url):
                     "bytes": len(js_response.content),
                     "page_prefix": js[:10000] if not is_app else None,
                     "full_event_page_js": js if "/pages/Events/" in script_url or "/pages/LiveEvents/" in script_url else None,
+                    "full_app_js": js if is_app else None,
                     "pagination_contexts": snippets(
                         js,
                         ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
@@ -175,7 +176,7 @@ def inspect_league(name, url):
                          "homeTeam", "awayTeam", "homeScore", "awayScore",
                          "isHome", "isAway", "isLive", "isFinished", "matchStatus",
                          "statusId", "eventStatus", "teamStatus", "scoreStatus",
-                         "pageSoccerEvent", "soccer/events/page", "47706:", "47513:",
+                         "pageSoccerEvent", "soccer/events/page", "47706:", "47513:", "80667:",
                          "STATUS", "LIVE_STATE", "MATCH_STATUS", "EVENT_STATUS"],
                         radius=18000 if any(x in js for x in ("36848:", "47706:", "47513:")) else 4200, limit=30
                     ),
