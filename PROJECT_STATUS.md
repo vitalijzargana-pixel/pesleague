@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #12 inspected; header factory module identified)_
+_Last updated: 2026-12-12 (run #13 inspected; run #14 Axios transport scan prepared)_
 
 ## Purpose of this file
 
@@ -205,3 +205,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important correction: do not assume the missing token is the cause; anonymous browser headers are correctly reproduced. Country/IP-dependent behavior is a hypothesis only, not confirmed.
 - Next investigation: inspect the page's exact Redux action and API transport/interceptor around the pagination request, including any required query/body fields and headers beyond the helper; compare the route's server implementation contract with the actual request dispatch. If the endpoint is intentionally region-dependent, test from the user's own browser context rather than inventing client IP headers.
 - No import writes or production changes. Main branch and season data remain untouched.
+
+### 2026-12-12 — run #13 deeper code inspection and run #14 prepared
+
+- Independently reopened and inspected the exact run #13 artifact. All five leagues reproduce the same pattern: embedded HTML contains match records, while cursor API calls return HTTP 200 with empty `data.matches`; the zero cursor returns 404.
+- Inspected the actual minified page bundle around webpack module `40782`. This module defines both pagination actions:
+  - `YC` (results) and `GZ` (fixtures);
+  - both construct a request with URL `/soccer-league-matches/{typeOfMatches}/{seasonId}/{teamId}/{lastMatchId}`;
+  - request method defaults to GET in the shared request client; no `data` or body is supplied in the action.
+- The page component calls the shared header helper and dispatches these actions with the active season ID, selected team filter (0 for all teams), and current last-match cursor. Thus the URL parameters and page action are now directly confirmed from source, not inferred.
+- Remaining unknown is the shared network/request module (webpack module `92237`): Axios instance setup, request/response interceptors, default method/headers, URL normalization, and any request transformation. Updated the diagnostic scan to capture module `92237` and nearby strings for interceptors, credentials, transforms, params serialization, and baseURL.
+- Run #14 is ready to execute. It remains read-only and only downloads public page scripts / makes GET requests. No write operations, no changes to PESLEAGUE match data, and no changes to `main`.
+- Next: dispatch diagnostic #14 on this test branch; inspect module `92237` excerpts and compare the browser transport contract against the Python request. If the client config is still not enough to explain empty responses, the next step is a user-browser DevTools Network capture of the actual successful pagination request, rather than inventing headers or spoofing client IP data.
