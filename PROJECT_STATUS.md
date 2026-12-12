@@ -338,3 +338,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated only presentation CSS in `index.html`: team names can wrap instead of being truncated in standings, match rows and UCL fixtures; removed the stray literal `\\n` text immediately before the backup section. Kept all stored team keys, match data, penalty data, and fee logic unchanged.
 - New commit: `e44d21d05ca52db5d1f08a4d7defb2ff37f0efbf` on `test/nb-bet-import-2026-27`. Re-fetched the committed file and verified the single inline JavaScript block compiles; penalties navigation/section/render hook and full-name rendering are present.
 - `main` remains unchanged. A live browser rendering check is still needed; GitHub branch source verification alone does not prove that a previously shared preview URL is serving this latest branch commit.
+
+
+### 2026-12-12 — resilient tab navigation and runtime diagnostics
+
+- User reported every tab from EPL through backup was unresponsive after the penalties tab appeared.
+- Added a delegated capture-phase navigation handler at the very start of the inline script. It switches `.active` on the matching nav button and view section, and also supports the home-page league cards. This handler is registered before the rest of the application initialization so a later runtime exception cannot prevent tab navigation.
+- Added a visible JavaScript error banner for runtime errors to make any remaining initialization failure diagnosable in the browser.
+- Inline JavaScript syntax revalidated. Commit `70069eebb0720c0ebba8a69f034a6be3f08a7694` on `test/nb-bet-import-2026-27` only. `main` untouched.
+- Next verification: hard-refresh the test preview and check tab switching. If the app still has an initialization error, the page should now display its exact JavaScript error in a red banner.
