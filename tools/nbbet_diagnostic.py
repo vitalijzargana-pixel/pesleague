@@ -133,6 +133,54 @@ def inspect_league(name, url):
                 if ctx.get("needle") in ("15952:", "83763:", "app.nb-bet.com", "y0:", "XV:"):
                     transport_config.append(ctx)
 
+    # The page's own Redux action reveals a second read-only route that
+    # initializes league data: /page-soccer-league/{leagueId}/{seasonId}/...
+    # Probe its default filter tuple to determine whether it can supply later
+    # embedded windows without the cursor endpoint.
+    route_match = re.search(r"/Tournaments/(\\d+)-", url)
+    page_route_probe = None
+    if route_match and isinstance(league, dict):
+        league_id = route_match.group(1)
+        page_path = (
+            f"/page-soccer-league/{league_id}/{league.get('26')}/0/0/0/0"
+        )
+        page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
+        try:
+            page_response = SESSION.get(
+                page_url,
+                headers={
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "ru",
+                    "Authorization": api_token,
+                    "Timezone-Offset": "-120",
+                    "Referer": response.url,
+                },
+                timeout=35,
+            )
+            try:
+                page_body = page_response.json()
+            except Exception:
+                page_body = None
+            page_data = page_body.get("data", {}).get("league", {}) if isinstance(page_body, dict) else {}
+            page_results = page_data.get("19", []) if isinstance(page_data, dict) else []
+            page_fixtures = page_data.get("20", []) if isinstance(page_data, dict) else []
+            page_route_probe = {
+                "path": page_path,
+                "status_code": page_response.status_code,
+                "response_bytes": len(page_response.content),
+                "json": page_body is not None,
+                "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
+                "data_keys": list(page_body.get("data", {}).keys()) if isinstance(page_body, dict) and isinstance(page_body.get("data"), dict) else None,
+                "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
+                "results_count": len(page_results) if isinstance(page_results, list) else None,
+                "fixtures_count": len(page_fixtures) if isinstance(page_fixtures, list) else None,
+                "reported_match_count": page_data.get("4") if isinstance(page_data, dict) else None,
+                "sample_result_ids": [x.get("3") for x in page_results[:3] if isinstance(x, dict)],
+                "sample_fixture_ids": [x.get("3") for x in page_fixtures[:3] if isinstance(x, dict)],
+            }
+        except Exception as exc:
+            page_route_probe = {"path": page_path, "error": f"{type(exc).__name__}: {exc}"}
+
     probes = {}
     for match_type, cursor, label in (
         (1, league.get("27"), "results"),
@@ -230,6 +278,7 @@ def inspect_league(name, url):
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
+        "page_soccer_league_probe": page_route_probe,
         "api_probes": probes,
         "browser_header_factory": {
             "webpack_module": "33957",
