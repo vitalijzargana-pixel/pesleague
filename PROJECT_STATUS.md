@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #14 inspected; actual Axios client identified)_
+_Last updated: 2026-12-12 (browser Authorization identified; Actions secret support prepared)_
 
 ## Purpose of this file
 
@@ -231,3 +231,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated the diagnostic scan to target actual module `78407` and Axios implementation module `39989`, replacing the incorrect `92237` target.
 - Next recommended step: capture one real successful pagination request in the user's browser DevTools Network panel while clicking the NB-Bet "show more" control. Compare exact Request URL, method, request headers, cookies (do not share cookie values or authorization secrets), response status, response body, and Initiator. A screenshot with sensitive values hidden or a HAR with cookies/authorization redacted is sufficient. This is now more reliable than further guessing at headers.
 - No importer or match-data writes were performed. All work remains on `test/nb-bet-import-2026-27`; `main` and existing season data are untouched.
+
+### 2026-12-12 — browser Authorization difference and secret support
+
+- User captured the real browser pagination request for EPL season ID 9532. Request URL was `/v1/soccer-league-matches/1/9532/0/1608106`, method GET, status 200. Response contained a non-empty `data.matches` array (visible first record Brighton–Arsenal), proving the API endpoint and cursor work in the browser.
+- The browser Request Headers included `Authorization` with a JWT-shaped value, while earlier GitHub Actions diagnostics had no token in serialized page state. This is a strong candidate for the empty API responses, but still requires a controlled test.
+- The screenshot exposed the authorization value. Treat it as compromised: user should invalidate/log out existing sessions if NB-Bet supports it, sign in again to obtain a fresh token, and must not send the token value in chat or commit it to the repository.
+- Updated `tools/nbbet_diagnostic.py` to prefer environment variable `NB_BET_AUTHORIZATION` over any token found in public page state. Reports only whether a token was present and its source; never records the token itself.
+- Updated `.github/workflows/nbbet-diagnostic.yml` to pass GitHub Actions secret `NB_BET_AUTHORIZATION` into the diagnostic process.
+- User action required: add a repository Actions secret named `NB_BET_AUTHORIZATION` containing the fresh Authorization header value exactly as shown in their own browser, without sharing it. Then run the diagnostic workflow on this test branch.
+- All changes remain on `test/nb-bet-import-2026-27`. No token values, cookies, or credentials were added to source, reports, or commit history; no match data was modified.
