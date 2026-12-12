@@ -453,6 +453,51 @@ def inspect_league(name, url):
             "distinct_team_names": teams,
         }
 
+    # Event detail route, as built by frontend module 47706.
+    event_detail_probes = []
+    sample_event_slugs = []
+    for source_name, source_items in (("result", results), ("fixture", fixtures)):
+        if isinstance(source_items, list):
+            for item in source_items[:1]:
+                slug = str(item.get("3", "")) if isinstance(item, dict) else ""
+                if slug and slug not in sample_event_slugs:
+                    sample_event_slugs.append(slug)
+                    event_detail_probes.append({"source_list": source_name, "event_slug": slug})
+    event_headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "ru",
+        "Authorization": api_token,
+        "Timezone-Offset": "-120",
+        "Origin": "https://nb-bet.com",
+        "Referer": response.url,
+    }
+    for probe in event_detail_probes:
+        params = [probe["event_slug"], "50", "12", "true", "false", "true", "false", "true", "true"]
+        event_url = urljoin("https://app.nb-bet.com/v1/", "soccer/events/page/" + "/".join(params))
+        try:
+            event_response = SESSION.get(event_url, headers=event_headers, timeout=35)
+            try:
+                event_body = event_response.json()
+            except Exception:
+                event_body = None
+            root = event_body.get("data", {}) if isinstance(event_body, dict) else {}
+            payload = root.get("data", root) if isinstance(root, dict) else {}
+            match = payload.get("match") if isinstance(payload, dict) else None
+            probe.update({
+                "request_url": event_url,
+                "status_code": event_response.status_code,
+                "json": event_body is not None,
+                "top_level_keys": list(event_body.keys()) if isinstance(event_body, dict) else None,
+                "payload_keys": list(payload.keys()) if isinstance(payload, dict) else None,
+                "match_field_keys": sorted(match.keys(), key=str) if isinstance(match, dict) else None,
+                "match_status_field_11": match.get("11") if isinstance(match, dict) else None,
+                "match_live_status_field_12": match.get("12") if isinstance(match, dict) else None,
+                "match_sample": safe_diagnostic_value(match) if isinstance(match, dict) else None,
+                "response_sample": safe_diagnostic_value(event_body) if not isinstance(match, dict) else None,
+            })
+        except Exception as exc:
+            probe["error"] = f"{type(exc).__name__}: {exc}"
+
     return {
         "name": name, "requested_url": url, "final_url": response.url,
         "status_code": response.status_code, "html_bytes": len(response.content),
@@ -474,6 +519,7 @@ def inspect_league(name, url):
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "page_soccer_league_probes": page_route_probes,
+        "event_detail_probes": event_detail_probes,
         "next_build_manifest_event_routes": build_manifest,
         "api_probes": probes,
         "cross_source_reconciliation": reconciliation,
