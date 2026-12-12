@@ -156,61 +156,53 @@ def inspect_league(name, url):
                 if ctx.get("needle") in ("15952:", "83763:", "app.nb-bet.com", "y0:", "XV:"):
                     transport_config.append(ctx)
 
-    # The page's own Redux action reveals a second read-only route that
-    # initializes league data: /page-soccer-league/{leagueId}/{seasonId}/...
-    # Probe its default filter tuple to determine whether it can supply later
-    # embedded windows without the cursor endpoint.
-    route_match = re.search(r"/Tournaments/(\d+)-", url)
-    page_route_probe = None
-    if route_match and isinstance(league, dict):
-        league_id = route_match.group(1)
-        page_path = (
-            f"/page-soccer-league/{league_id}/{league.get('26')}/"
-            "0/48/1/1/1"
-        )
-        page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
-        try:
-            # Match the live tournament page's actual defaults. The page component
-            # initializes tableCountOfMonths=48, refereesSortType=1,
-            # totalsMarketType=1 and totalsSortType=1. Zeroes here produce HTTP 404.
-            page_response = SESSION.get(
-                page_url,
-                headers={
-                    "Accept": "application/json, text/plain, */*",
-                    "Accept-Language": "ru",
-                    "Authorization": api_token,
-                    "Timezone-Offset": "-120",
-                    "Referer": response.url,
-                },
-                timeout=35,
-            )
-            try:
-                page_body = page_response.json()
-            except Exception:
-                page_body = None
-            page_data_root = page_body.get("data", {}) if isinstance(page_body, dict) else {}
-            page_data = page_data_root.get("league", {}) if isinstance(page_data_root, dict) else {}
-            page_results = page_data.get("19", []) if isinstance(page_data, dict) else []
-            page_fixtures = page_data.get("20", []) if isinstance(page_data, dict) else []
-            page_route_probe = {
-                "path": page_path,
-                "request_url": page_url,
-                "status_code": page_response.status_code,
-                "response_bytes": len(page_response.content),
-                "json": page_body is not None,
-                "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
-                "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
-                "response_summary": safe_diagnostic_value(page_body) if isinstance(page_body, (dict, list)) else (page_response.text[:1000] if page_response.text else None),
-                "data_keys": list(page_data_root.keys()) if isinstance(page_data_root, dict) else None,
-                "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
-                "results_count": len(page_results) if isinstance(page_results, list) else None,
-                "fixtures_count": len(page_fixtures) if isinstance(page_fixtures, list) else None,
-                "reported_match_count": page_data.get("4") if isinstance(page_data, dict) else None,
-                "sample_result_ids": [x.get("3") for x in page_results[:3] if isinstance(x, dict)],
-                "sample_fixture_ids": [x.get("3") for x in page_fixtures[:3] if isinstance(x, dict)],
+    # Browser axios configuration selects the API origin from Accept-Language:
+    # ru -> app.nb-bet.com/v1; ru-kz -> app.nb-bet-kz.com/v1.
+    # Probe both supported combinations using the exact browser header factory
+    # (Authorization is the raw token, not a Bearer-prefixed value).
+    route_match = re.search(r"/Tournaments/(\\d+)-", url)
+    league_id = route_match.group(1) if route_match else None
+    api_origins = [
+        {"origin": "https://app.nb-bet.com/v1/", "language": "ru", "label": "ru_main"},
+        {"origin": "https://app.nb-bet-kz.com/v1/", "language": "ru-kz", "label": "ru_kz"},
+    ]
+    page_route_probes = []
+    if league_id and isinstance(league, dict):
+        page_path = f"/page-soccer-league/{league_id}/{league.get('26')}/0/48/1/1/1"
+        for origin in api_origins:
+            page_url = urljoin(origin["origin"], page_path.lstrip("/"))
+            headers = {
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": origin["language"],
+                "Authorization": api_token,
+                "Timezone-Offset": "-120",
+                "Origin": "https://nb-bet.com",
+                "Referer": response.url,
             }
-        except Exception as exc:
-            page_route_probe = {"path": page_path, "error": f"{type(exc).__name__}: {exc}"}
+            try:
+                page_response = SESSION.get(page_url, headers=headers, timeout=35)
+                try:
+                    page_body = page_response.json()
+                except Exception:
+                    page_body = None
+                page_data_root = page_body.get("data", {}) if isinstance(page_body, dict) else {}
+                page_data = page_data_root.get("league", {}) if isinstance(page_data_root, dict) else {}
+                page_results = page_data.get("19", []) if isinstance(page_data, dict) else []
+                page_fixtures = page_data.get("20", []) if isinstance(page_data, dict) else []
+                page_route_probes.append({
+                    "origin_variant": origin["label"],
+                    "request_url": page_url,
+                    "status_code": page_response.status_code,
+                    "response_bytes": len(page_response.content),
+                    "json": page_body is not None,
+                    "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
+                    "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
+                    "response_summary": safe_diagnostic_value(page_body) if isinstance(page_body, (dict, list)) else (page_response.text[:1000] if page_response.text else None),
+                    "results_count": len(page_results) if isinstance(page_results, list) else None,
+                    "fixtures_count": len(page_fixtures) if isinstance(page_fixtures, list) else None,
+                })
+            except Exception as exc:
+                page_route_probes.append({"origin_variant": origin["label"], "error": f"{type(exc).__name__}: {exc}"})
 
     probes = {}
     for match_type, cursor, label in (
@@ -220,16 +212,13 @@ def inspect_league(name, url):
         if cursor is None:
             probes[label] = {"skipped": "No cursor available in initial state"}
             continue
-
-        # Compare the initial-state cursor with the API's zero/start cursor.
-        cursor_variants = list(dict.fromkeys([str(cursor), "0"]))
+        path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{cursor}"
         variant_reports = []
-        for probe_cursor in cursor_variants:
-            path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{probe_cursor}"
-            api_url = urljoin("https://app.nb-bet.com/v1/", path.lstrip("/"))
+        for origin in api_origins:
+            api_url = urljoin(origin["origin"], path.lstrip("/"))
             api_headers = {
                 "Accept": "application/json, text/plain, */*",
-                "Accept-Language": "ru",
+                "Accept-Language": origin["language"],
                 "Authorization": api_token,
                 "Timezone-Offset": "-120",
                 "Origin": "https://nb-bet.com",
@@ -242,10 +231,10 @@ def inspect_league(name, url):
                     body = api_response.json()
                 except Exception:
                     body = None
-                # Actual response shape is {data:{matches,lastMatchId},extraData:{...}}.
                 data = body.get("data") if isinstance(body, dict) else None
                 matches = data.get("matches", []) if isinstance(data, dict) else []
                 variant_reports.append({
+                    "origin_variant": origin["label"],
                     "path": path,
                     "request_url": api_url,
                     "status_code": api_response.status_code,
@@ -256,17 +245,13 @@ def inspect_league(name, url):
                     "data_keys": list(data.keys()) if isinstance(data, dict) else None,
                     "match_count": len(matches) if isinstance(matches, list) else None,
                     "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
-                    "country_code": body.get("extraData", {}).get("countryCode") if isinstance(body, dict) else None,
                     "extra_data": safe_diagnostic_value(body.get("extraData")) if isinstance(body, dict) and "extraData" in body else None,
                     "response_summary": safe_diagnostic_value(body) if isinstance(body, (dict, list)) and not matches else None,
                     "sample": safe_diagnostic_value(matches[:2]) if isinstance(matches, list) else safe_diagnostic_value(body) if isinstance(body, (dict, list)) else body_text[:1000],
                 })
             except Exception as exc:
-                variant_reports.append({"path": path, "error": f"{type(exc).__name__}: {exc}"})
-        probes[label] = {
-            "initial_state_cursor": cursor,
-            "variants": variant_reports,
-        }
+                variant_reports.append({"origin_variant": origin["label"], "path": path, "error": f"{type(exc).__name__}: {exc}"})
+        probes[label] = {"initial_state_cursor": cursor, "variants": variant_reports}
 
     def match_sample(item):
         return {
@@ -311,7 +296,7 @@ def inspect_league(name, url):
         "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
         "results_samples": [match_sample(x) for x in results[:2]],
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
-        "page_soccer_league_probe": page_route_probe,
+        "page_soccer_league_probes": page_route_probes,
         "api_probes": probes,
         "browser_header_factory": {
             "webpack_module": "33957",
