@@ -25,7 +25,7 @@ h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}
 select,input{background:#091625;border:1px solid #38516f;border-radius:8px;color:var(--text);padding:9px;min-width:0}
 table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}th:nth-child(1),td:nth-child(1){width:4%}th:nth-child(2),td:nth-child(2){width:31%}th:nth-child(3),td:nth-child(3){width:6%}th:nth-child(4),td:nth-child(4){width:12%}th:nth-child(5),td:nth-child(5){width:8%}th:nth-child(6),td:nth-child(6){width:7%}th:nth-child(7),td:nth-child(7){width:7%}th:nth-child(8),td:nth-child(8){width:7%}th:nth-child(9),td:nth-child(9){width:7%}th,td{padding:6px 2px;border-bottom:1px solid #26384f;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 th{background:#192b42;color:#b9cbe0;font-size:10px;text-transform:uppercase;position:sticky;top:0}
-td.team{text-align:left;font-weight:700;white-space:nowrap;min-width:0;width:auto}.teamcell{display:flex;align-items:center;gap:5px;min-width:0;width:100%;overflow:hidden}.teamlogo{width:18px;height:18px;object-fit:contain;flex:0 0 18px}.teamfallback{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:#203954;border:1px solid #45617f;color:#dcecff;font-size:8px;font-weight:900}.teamname{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}.owner{display:block;width:max-content;margin-top:3px;padding:2px 6px;border-radius:99px;font-size:9px}
+td.team{text-align:left;font-weight:700;white-space:nowrap;min-width:0;width:auto}.teamcell{display:flex;align-items:flex-start;gap:5px;min-width:0;width:100%;overflow:visible}.teamlogo{width:18px;height:18px;object-fit:contain;flex:0 0 18px}.teamfallback{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:#203954;border:1px solid #45617f;color:#dcecff;font-size:8px;font-weight:900}.teamname{display:block;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;line-height:1.2}.owner{display:block;width:max-content;margin-top:3px;padding:2px 6px;border-radius:99px;font-size:9px}
 .owner.nikitin{color:#d8ecff;background:#173b63;border:1px solid #4da3ff}.owner.zargana{color:#e0ffdc;background:#1b4224;border:1px solid #62d84e}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
@@ -34,8 +34,8 @@ td.team{text-align:left;font-weight:700;white-space:nowrap;min-width:0;width:aut
 .match small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .ucl-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .ucl-fixture{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:4px;background:#0d1a2a;border:1px solid #263a54;border-radius:8px;padding:6px;min-width:0}
-.ucl-club{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;overflow:hidden}
-.ucl-club b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ucl-club{display:flex;align-items:flex-start;gap:5px;min-width:0;font-size:11px;overflow:visible}
+.ucl-club b{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .ucl-club.right{justify-content:flex-end}
 .ucl-vs{text-align:center;color:var(--muted);font-size:10px}
 .ucl-fixture .teamlogo,.ucl-team .teamlogo{width:22px;height:22px;flex:0 0 22px}
@@ -114,7 +114,9 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 
 <section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Автоматически отображаются победы команд Никитина или Зарганы с разницей не менее четырёх мячей. Матчи остаются также в обычных результатах.</p><div id="bigResults"></div></div></section>
 
-<section class="view" id="penalties"><div class="panel"><h2>🟨 Штрафы · сезон 2026/2027</h2><p class="hint">Учёт карточек ведётся отдельно для каждого владельца. ЖК — 5 грн, КК — 20 грн. Накопительные дисквалификации и дополнительные наказания не применяются.</p><div id="penaltiesContent"></div></div></section>\n\n<section class="view" id="backup"><div class="panel"><h2>Резервная копия и данные</h2><p class="hint">Здесь можно сохранить резервную копию данных сезона. Результаты, которые ты передаёшь в чате, будут вноситься в файл данных проекта и затем загружаться в GitHub. Ручные записи имеют приоритет над автоматическими.</p>
+<section class="view" id="penalties"><div class="panel"><h2>🟨 Штрафы · сезон 2026/2027</h2><p class="hint">Учёт карточек ведётся отдельно для каждого владельца. ЖК — 5 грн, КК — 20 грн. Накопительные дисквалификации и дополнительные наказания не применяются.</p><div id="penaltiesContent"></div></div></section>
+
+<section class="view" id="backup"><div class="panel"><h2>Резервная копия и данные</h2><p class="hint">Здесь можно сохранить резервную копию данных сезона. Результаты, которые ты передаёшь в чате, будут вноситься в файл данных проекта и затем загружаться в GitHub. Ручные записи имеют приоритет над автоматическими.</p>
 <div class="toolbar"><button class="btn primary" id="exportBtn">Скачать резервную копию</button><label class="btn" for="importFile">Импорт JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 <div id="backupStatus" class="hint"></div>
 </div></section>
