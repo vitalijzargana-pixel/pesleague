@@ -50,6 +50,26 @@ td.team{text-align:left;font-weight:700;white-space:nowrap;min-width:0;width:aut
 footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 @media(max-width:760px){h1{font-size:22px}table{width:100%;min-width:0}th,td{padding:5px 1px;font-size:10px}.teamname{max-width:100%;font-size:10px}.teamlogo,.teamfallback{width:14px;height:14px;flex-basis:14px}.cards{grid-template-columns:repeat(2,1fr)}.league-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.match{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:5px}.club{font-size:12px}.score{font-size:15px}}
 @media(max-width:420px){table{width:100%;min-width:0}.formgrid{grid-template-columns:1fr 1fr}.metric b{font-size:19px}th,td{padding:4px 1px;font-size:9px}.teamcell{gap:2px}.teamname{font-size:9px}.teamlogo,.teamfallback{width:13px;height:13px;flex-basis:13px}}
+
+.penalty-owner{background:#0d1a2a;border:1px solid #293e58;border-radius:12px;padding:12px;margin:12px 0}
+.penalty-owner h3{margin:0 0 9px;font-size:16px}
+.penalty-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.penalty-table th,.penalty-table td{padding:8px 5px;border-bottom:1px solid #26384f;text-align:center;font-size:12px}
+.penalty-table th:first-child,.penalty-table td:first-child{text-align:left;width:48%}
+.penalty-table th:nth-child(2),.penalty-table td:nth-child(2),.penalty-table th:nth-child(3),.penalty-table td:nth-child(3){width:14%}
+.penalty-table th:last-child,.penalty-table td:last-child{width:24%}
+.penalty-table input{width:100%;padding:7px 4px;text-align:center}
+.penalty-table .player-input{text-align:left}
+.penalty-table .yellow-cell{color:#111;background:#ffd34e;font-weight:900;border-radius:5px}
+.penalty-table .red-cell{color:#fff;background:#d93645;font-weight:900;border-radius:5px}
+.penalty-table .fee{font-weight:800;white-space:nowrap}
+.penalty-summary-new{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.penalty-total{background:#16263b;border:1px solid #293e58;border-radius:9px;padding:9px 5px;text-align:center}
+.penalty-total b{display:block;font-size:17px}.penalty-total span{font-size:10px;color:#9db0c8}
+.penalty-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:9px}
+.penalty-add{border:1px solid #4da3ff;background:#173b63;color:#fff;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer}
+.penalty-delete{border:1px solid #75404a;background:#39202a;color:#ffd9de;border-radius:6px;padding:5px 7px;cursor:pointer}
+@media(max-width:520px){.penalty-owner{padding:9px}.penalty-table th,.penalty-table td{padding:6px 2px;font-size:10px}.penalty-table th:first-child,.penalty-table td:first-child{width:42%}.penalty-table th:nth-child(2),.penalty-table td:nth-child(2),.penalty-table th:nth-child(3),.penalty-table td:nth-child(3){width:15%}.penalty-table th:last-child,.penalty-table td:last-child{width:28%}.penalty-table input{font-size:11px;padding:7px 2px}.penalty-summary-new{gap:5px}.penalty-total b{font-size:14px}.penalty-total span{font-size:9px}}
 </style>
 </head>
 <body>
@@ -59,7 +79,7 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 <button data-view="epl">АПЛ</button><button data-view="laliga">Ла Лига</button>
 <button data-view="seriea">Серия А</button><button data-view="ligue1">Лига 1</button>
 <button data-view="ucl">Лига чемпионов</button><button data-view="results">Результаты</button>
-<button data-view="bigwins">Крупные победы</button><button data-view="backup">Резервная копия</button>
+<button data-view="bigwins">Крупные победы</button><button data-view="penalties">Штрафы</button><button data-view="backup">Резервная копия</button>
 </nav>
 <main>
 <section class="view active" id="home">
@@ -94,7 +114,7 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 
 <section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Автоматически отображаются победы команд Никитина или Зарганы с разницей не менее четырёх мячей. Матчи остаются также в обычных результатах.</p><div id="bigResults"></div></div></section>
 
-<section class="view" id="backup"><div class="panel"><h2>Резервная копия и данные</h2><p class="hint">Здесь можно сохранить резервную копию данных сезона. Результаты, которые ты передаёшь в чате, будут вноситься в файл данных проекта и затем загружаться в GitHub. Ручные записи имеют приоритет над автоматическими.</p>
+<section class="view" id="penalties"><div class="panel"><h2>🟨 Штрафы · сезон 2026/2027</h2><p class="hint">Учёт карточек ведётся отдельно для каждого владельца. ЖК — 5 грн, КК — 20 грн. Накопительные дисквалификации и дополнительные наказания не применяются.</p><div id="penaltiesContent"></div></div></section>\n\n<section class="view" id="backup"><div class="panel"><h2>Резервная копия и данные</h2><p class="hint">Здесь можно сохранить резервную копию данных сезона. Результаты, которые ты передаёшь в чате, будут вноситься в файл данных проекта и затем загружаться в GitHub. Ручные записи имеют приоритет над автоматическими.</p>
 <div class="toolbar"><button class="btn primary" id="exportBtn">Скачать резервную копию</button><label class="btn" for="importFile">Импорт JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 <div id="backupStatus" class="hint"></div>
 </div></section>
@@ -146,7 +166,7 @@ function teamMark(team){const url=LOGO_OVERRIDES[team]||TEAM_LOGOS[team],abbr=SH
 function teamDisplay(team){return `<span class="teamcell">${teamMark(team)}<span class="teamname" title="${safe(team)}">${safe(team)}</span></span>`;}
 const MANUAL_EXTRA=new Set(['Marseille']);
 let db=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.season==='2026/2027'&&Array.isArray(x.matches)){x.ucl=x.ucl||{};x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];return x;}}catch(e){}return {season:'2026/2027',matches:[],ucl:{matches:[]}};}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.season==='2026/2027'&&Array.isArray(x.matches)){x.ucl=x.ucl||{};x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];x.penalties=x.penalties||{nikitin:[],zargana:[]};x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];return x;}}catch(e){}return {season:'2026/2027',matches:[],ucl:{matches:[]},penalties:{nikitin:[],zargana:[]}};}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();}
 function owner(league,team){return OWNERS[league]?.[team]||'';}
 function ownerBadge(o){return o?`<span class="owner ${o}">${o==='nikitin'?'НИКИТИН':'ЗАРГАНА'}</span>`:'';}
@@ -162,7 +182,7 @@ function renderAllResults(){const league=document.getElementById('filterLeague')
 function bigWins(){return db.matches.filter(m=>{const diff=m.homeGoals-m.awayGoals;return(diff>=4&&owner(m.league,m.home))||(diff<=-4&&owner(m.league,m.away));});}
 function renderBig(){const ms=bigWins();document.getElementById('bigResults').innerHTML=ms.length?ms.map(renderMatch).join(''):'<div class="empty">Крупных побед пока нет.</div>';document.getElementById('bigCount').textContent=ms.length;}
 function renderHome(){document.getElementById('matchCount').textContent=db.matches.length;}
-function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();}
+function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();renderPenalties();}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));}));
 document.querySelectorAll('[data-open]').forEach(x=>x.addEventListener('click',()=>document.querySelector(`#nav button[data-view="${x.dataset.open}"]`).click()));
 document.getElementById('filterLeague').addEventListener('change',renderAllResults);document.getElementById('filterSource').addEventListener('change',renderAllResults);
@@ -187,6 +207,24 @@ function renderUCL(){
  document.getElementById('uclTable').innerHTML=`<div class="hint">Статистика по сыгранным матчам. Пока результаты не внесены, все команды начинают с нуля.</div><div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>И</th><th>Г</th><th>РМ</th><th>О</th><th>В</th><th>Н</th><th>П</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="team"><div class="teamcell">${teamMark(r.team)}<span class="teamname" title="${safe(r.team)}">${safe(r.team)}</span></div></td><td>${r.p}</td><td title="Забитые : пропущенные">${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td></tr>`).join('')}</tbody></table></div>`;
  document.getElementById('uclRounds').innerHTML=UCL_FIXTURES.map((round,i)=>`<div class="panel" style="margin-top:10px"><h3>Тур ${i+1} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${round.map(([a,b])=>{const result=(db.ucl.matches||[]).find(m=>m.round===i+1&&((m.home===a&&m.away===b)||(m.home===b&&m.away===a)));let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b>${safe(a)}</b></span><span class="ucl-vs">${score}</span><span class="ucl-club right"><b>${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`).join('');
 }
-renderUCL();renderAll();
+
+const PENALTY_OWNERS=[['nikitin','Никитин'],['zargana','Заргана']];
+function penaltyFee(row){return (Number(row.yellow)||0)*5+(Number(row.red)||0)*20;}
+function renderPenalties(){
+ const root=document.getElementById('penaltiesContent');if(!root)return;
+ root.innerHTML=PENALTY_OWNERS.map(([key,label])=>{
+  const rows=db.penalties[key]||[];
+  const yellow=rows.reduce((s,r)=>s+(Number(r.yellow)||0),0);
+  const red=rows.reduce((s,r)=>s+(Number(r.red)||0),0);
+  const fee=rows.reduce((s,r)=>s+penaltyFee(r),0);
+  return '<div class="penalty-owner"><h3>'+label+'</h3><div class="table-wrap"><table class="penalty-table"><thead><tr><th>Игрок</th><th class="yellow-cell">ЖК</th><th class="red-cell">КК</th><th>Штраф</th><th></th></tr></thead><tbody>'+
+   (rows.length?rows.map((r,i)=>'<tr><td><input class="player-input" aria-label="Игрок" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="player" value="'+safe(r.player||'')+'" placeholder="Фамилия игрока"></td><td><input class="yellow-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="yellow" value="'+(Number(r.yellow)||0)+'"></td><td><input class="red-cell" type="number" min="0" step="1" data-penalty-owner="'+key+'" data-penalty-index="'+i+'" data-penalty-field="red" value="'+(Number(r.red)||0)+'"></td><td class="fee">'+penaltyFee(r)+' грн</td><td><button class="penalty-delete" data-penalty-delete="'+key+'" data-penalty-index="'+i+'" title="Удалить строку">×</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Карточки пока не внесены</td></tr>')+
+   '</tbody></table></div><div class="penalty-actions"><button class="penalty-add" data-penalty-add="'+key+'">＋ Добавить игрока</button><span class="hint">Итого по '+label+'</span></div><div class="penalty-summary-new"><div class="penalty-total"><b>'+yellow+'</b><span>Жёлтые карточки</span></div><div class="penalty-total"><b>'+red+'</b><span>Красные карточки</span></div><div class="penalty-total"><b>'+fee+' грн</b><span>Общий штраф</span></div></div></div>';
+ }).join('');
+ root.querySelectorAll('[data-penalty-add]').forEach(btn=>btn.addEventListener('click',()=>{db.penalties[btn.dataset.penaltyAdd].push({player:'',yellow:0,red:0});save();}));
+ root.querySelectorAll('[data-penalty-delete]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.penaltyDelete,index=Number(btn.dataset.penaltyIndex);db.penalties[key].splice(index,1);save();}));
+ root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
+}
+\nrenderUCL();renderAll();
 </script>
 </body></html>
