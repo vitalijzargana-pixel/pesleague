@@ -8,6 +8,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -53,7 +54,10 @@ def compact(item, competition, list_type):
         "home_score": item.get("10"),
         "away_team": item.get("15"),
         "away_score": item.get("18"),
-        "source_status": "not_verified",
+        "source_status": "pending_detail_check",
+        "event_status": None,
+        "detail_http_status": None,
+        "detail_error": None,
         "import_eligible": False,
     }
 
@@ -124,6 +128,56 @@ def fetch_list(competition, kind, season_id, cursor, referer, api_token):
         "unique_records": len(records), "page_log": pages,
     }
 
+def verify_event(row, referer, api_token):
+    """Fetch event detail and read authoritative match STATUS (field 11)."""
+    params = [row["event_slug"], "50", "12", "true", "false", "true", "false", "true", "true"]
+    url = urljoin(API_BASE, "soccer/events/page/" + "/".join(params))
+    headers = {
+        "Accept": "application/json, text/plain, */*", "Accept-Language": "ru",
+        "Authorization": api_token, "Timezone-Offset": "-120",
+        "Origin": "https://nb-bet.com", "Referer": referer,
+    }
+    try:
+        response = requests.get(url, headers=headers, timeout=TIMEOUT)
+        row["detail_http_status"] = response.status_code
+        response.raise_for_status()
+        body = response.json()
+        root = body.get("data", {}) if isinstance(body, dict) else {}
+        payload = root.get("data", root) if isinstance(root, dict) else {}
+        match = payload.get("match") if isinstance(payload, dict) else None
+        status = match.get("11") if isinstance(match, dict) else None
+        row["event_status"] = status
+        if status == 3: row["source_status"] = "finished_verified"
+        elif status == 1: row["source_status"] = "scheduled_verified"
+        elif status is not None: row["source_status"] = "non_finished_status_" + str(status)
+        else:
+            row["source_status"] = "detail_status_missing"
+            row["detail_error"] = "match_status_field_11_missing"
+    except Exception as exc:
+        row["source_status"] = "detail_check_failed"
+        row["detail_error"] = type(exc).__name__ + ": " + str(exc)[:240]
+    # Eligibility stays disabled until mapping and manual-protection review.
+    row["import_eligible"] = False
+    return row
+
+def verify_competition_records(competition, referer, api_token):
+    rows = [row for key in ("results", "fixtures") for row in competition.get(key, [])]
+    if not rows:
+        competition["detail_verification"] = {"checked": 0, "finished": 0, "scheduled": 0, "failed": 0}
+        return
+    finished = scheduled = failed = 0
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = [pool.submit(verify_event, row, referer, api_token) for row in rows]
+        for future in as_completed(futures):
+            row = future.result()
+            if row["event_status"] == 3: finished += 1
+            elif row["event_status"] == 1: scheduled += 1
+            if row["detail_error"] or row["detail_http_status"] != 200: failed += 1
+    competition["detail_verification"] = {
+        "checked": len(rows), "finished": finished, "scheduled": scheduled,
+        "failed": failed, "all_checked": failed == 0, "eligibility_enabled": False,
+        "status_field": "event detail match.11",
+    }
 def inspect_competition(name, page_url):
     response = SESSION.get(page_url, timeout=TIMEOUT)
     response.raise_for_status()
@@ -182,6 +236,8 @@ def inspect_competition(name, page_url):
         "fixtures_pagination": all_records.pop("fixtures_pagination"),
         "results": list(all_records["results"].values()),
         "fixtures": list(all_records["fixtures"].values()),
+        "_referer": response.url,
+        "_api_token": api_token,
     }
 
 def main():
@@ -205,6 +261,12 @@ def main():
             report["competitions"].append(inspect_competition(name, url))
         except Exception as exc:
             report["errors"].append({"competition": name, "error": f"{type(exc).__name__}: {exc}"})
+    # Check every event against the detail endpoint. Credentials stay in memory.
+    for competition in report["competitions"]:
+        referer = competition.pop("_referer", "")
+        api_token = competition.pop("_api_token", "")
+        verify_competition_records(competition, referer, api_token)
+
     output = Path("nbbet-import-preview.json")
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     totals = {
@@ -212,6 +274,8 @@ def main():
         "errors": len(report["errors"]),
         "results": sum(len(x["results"]) for x in report["competitions"]),
         "fixtures": sum(len(x["fixtures"]) for x in report["competitions"]),
+        "detail_checked": sum(x.get("detail_verification", {}).get("checked", 0) for x in report["competitions"]),
+        "detail_failed": sum(x.get("detail_verification", {}).get("failed", 0) for x in report["competitions"]),
         "complete_fixture_lists": sum(bool(x["fixtures_pagination"]["complete"]) for x in report["competitions"]),
     }
     print(json.dumps(totals, ensure_ascii=False))
