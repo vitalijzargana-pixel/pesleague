@@ -506,3 +506,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - This conclusively resolves earlier uncertainty: fields `9` and `17` are WebP-logo flags, not match-status flags. Field `3` is the event link/slug, from which the stable event ID is extracted.
 - No explicit status property is present in the compact league match records captured so far. The separate API request types remain authoritative list selectors: `19 = RESULTS` and `20 = FIXTURES`. The score fields alone must not be used to infer completion because fixture responses may include already-scored/live records.
 - No importer or match-data writes. `main` remains untouched.
+
+
+## Run #46 / event-route manifest parser fix (2026-12-12)
+
+- Run #46 (workflow run ID 49030307322) completed successfully; artifact ID 16641115991 was downloaded and inspected.
+- The Next.js build manifest request succeeded, but the event-route list was empty because the diagnostic script's regular expressions were over-escaped. The parser therefore did not add the event-detail route chunks to the JavaScript inspection set.
+- Fixed the manifest route and JavaScript chunk-path regular expressions in tools/nbbet_diagnostic.py (commit c9b9fca0e2c1a0737606b7847e01b4af7592d8fb).
+- This status update triggers the existing read-only diagnostic workflow again on this test branch.
+- No importer execution and no match-data writes. main remains untouched.
