@@ -355,3 +355,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Replaced the ten navigation buttons with ordinary `<a href="#section-id">` links and added CSS `:target` handling. Tab switching now works through native browser fragment navigation and does not depend on application JavaScript. All ten links and matching section IDs were checked; inline JavaScript syntax also compiles.
 - Commit `8d64bfaa60ee71debe5df657b2e006c3397fcd98` on `test/nb-bet-import-2026-27` only. No changes to `main`.
 - Browser-level visual validation remains outstanding; user should hard-refresh the test preview to verify native tab navigation and report any remaining issue.
+
+
+### 2026-12-12 — penalty input workflow and owner color coding
+
+- Removed the visible “Добавить игрока” button from both penalty tables and removed its event handler. Existing penalty records, editable card/player fields, delete controls, calculations (5 UAH per yellow, 20 UAH per red), and LocalStorage data remain intact. New player rows will be added by the project maintainer from user-provided dictation/text/screenshots after clarification.
+- Added existing owner color badges to league standings and match result cards using the current ownership mapping: Nikitin in blue; Zargana in green. Applied only where `owner(league, team)` returns an owner; other clubs remain unchanged. No team ownership mapping or data was altered.
+- Commit `cadae0a72f9fd559a2da473d0931cd011e332267` on `test/nb-bet-import-2026-27`. Inline JavaScript syntax checked. `main` untouched.
