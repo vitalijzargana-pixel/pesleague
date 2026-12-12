@@ -490,3 +490,19 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added per-list value distributions for fields `5`, `9`, `17` and captured raw league-state keys/candidate cursor fields `27`–`34`.
 - Diagnostic script commit: `7817a1fefc091aaf309c2aaa165a9d30c43d42cb`.
 - This status update triggers the existing diagnostic workflow on the test branch. No importer or match-data write; `main` remains untouched.
+
+
+## Run #44 — decoded NB-Bet compact match fields (2026-12-12)
+
+- Run ID: 49029533429; artifact ID: 16640450938; successful.
+- Frontend page chunk imports module `36848` as the match-field constants module. The captured module context exposes enum module `47513` and confirms compact match record field meanings:
+  - `3` = LINK (event URL/slug); `4` = DATE.
+  - `7`/`8`/`9` = TEAM_1_NAME / TEAM_1_LOGO / TEAM_1_IS_WEBP_LOGO.
+  - `10` = TEAM_1_SCORE; `11` = TEAM_1_FIRST_HALF_SCORE; `12` = TEAM_1_EXTRA_SCORE; `13` = TEAM_1_PENALTIES_SCORE; `14` = TEAM_1_RED_CARDS.
+  - `15`/`16`/`17` = TEAM_2_NAME / TEAM_2_LOGO / TEAM_2_IS_WEBP_LOGO.
+  - `18` = TEAM_2_SCORE; `19` = TEAM_2_FIRST_HALF_SCORE; `20` = TEAM_2_EXTRA_SCORE; `21` = TEAM_2_PENALTIES_SCORE; `22` = TEAM_2_RED_CARDS.
+  - `23` = HAS_NOTIFICATIONS; `24` = VIEWS; `25` = LEAGUE_ID.
+  - `46`/`47` = team forecast scores; `48` = MATH_TIP; `49` = USERS_TIP; `50` = FORECAST_SCORE; `51` = IS_BREAK.
+- This conclusively resolves earlier uncertainty: fields `9` and `17` are WebP-logo flags, not match-status flags. Field `3` is the event link/slug, from which the stable event ID is extracted.
+- No explicit status property is present in the compact league match records captured so far. The separate API request types remain authoritative list selectors: `19 = RESULTS` and `20 = FIXTURES`. The score fields alone must not be used to infer completion because fixture responses may include already-scored/live records.
+- No importer or match-data writes. `main` remains untouched.
