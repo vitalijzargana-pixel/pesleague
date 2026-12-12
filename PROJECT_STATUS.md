@@ -195,3 +195,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The existing diagnostic already sent `Authorization: ""` and `Accept-Language: "ru"`, so it matched the anonymous browser header factory. This means the header-helper discovery alone does not explain the empty API result.
 - Next read-only test updated the diagnostic to detect whether the public page's serialized page user contains a token, pass that token only in the request when present, and report only a boolean (never the token value). It also explicitly records the module 33957 header contract. No credentials will be written to artifacts.
 - Run #13 should compare this browser-faithful request against current responses across all five leagues and inspect country/response metadata. No match data is written or changed; `main` remains untouched.
+
+### 2026-12-12 — diagnostic run #13 inspected
+
+- Run #13 completed successfully on test branch (run ID `49002341937`, commit `70fb41d85b98503fda4118d7bccc815d421b9763`). Artifact downloaded and JSON inspected.
+- Browser header helper module `33957` is now fully understood: for an anonymous client request it sends exactly `Authorization: ""` and `Accept-Language: "ru"`; it adds `Timezone-Offset` only when a token exists. The page's serialized user has no token (`authorization_token_present=false`). Thus the current probe reproduces the anonymous browser header contract.
+- Correct API host and path are confirmed. For EPL, results request with cursor `1608106` returns HTTP 200 JSON but zero matches and null next cursor; fixtures request with cursor `1607908` returns HTTP 200 JSON, zero matches, and next cursor `1607809`. A zero cursor returns 404.
+- Response metadata reports `extraData.countryCode = US` on the GitHub Actions runner. The initial tournament HTML itself contains match records (100 results and 100 fixtures in this snapshot), so the source page is usable while the server-side pagination endpoint behaves differently from the embedded initial state.
+- Important correction: do not assume the missing token is the cause; anonymous browser headers are correctly reproduced. Country/IP-dependent behavior is a hypothesis only, not confirmed.
+- Next investigation: inspect the page's exact Redux action and API transport/interceptor around the pagination request, including any required query/body fields and headers beyond the helper; compare the route's server implementation contract with the actual request dispatch. If the endpoint is intentionally region-dependent, test from the user's own browser context rather than inventing client IP headers.
+- No import writes or production changes. Main branch and season data remain untouched.
