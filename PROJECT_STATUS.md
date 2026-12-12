@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (pagination endpoint identified)_
+_Last updated: 2026-12-12 (run #11 inspected; API header investigation ongoing)_
 
 ## Purpose of this file
 
@@ -167,3 +167,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Found a diagnostic parsing defect: the code looked for `body.data.data`, while the actual response is `body.data.matches` and `body.data.lastMatchId`. Corrected it so match counts and cursors are now read from the real response shape.
 - Expanded the report to compare the page-provided cursor with a zero/start cursor for results and fixtures, and to capture the returned country code. Added an explicit empty Authorization header as used by the unauthenticated browser helper.
 - Next: run #11. Compare the two cursor variants and response country codes. If still empty, inspect the exact request construction and regional behavior before considering any import implementation.
+
+### 2026-12-12 — diagnostic run #11: endpoint response and header gap
+
+- Run #11 completed successfully on `test/nb-bet-import-2026-27` (run ID `49001484897`, commit `d90c340d1d717eea95746b0683c278707afa44e7`); artifact downloaded and inspected directly.
+- All five league pages returned HTTP 200 and valid embedded match data. Initial HTML currently contains 100 results per league; fixtures are 100 for EPL, LaLiga, Serie A and Ligue 1, and 36 for Champions League. These are page snapshot values, not guaranteed season totals.
+- Verified season IDs: EPL 9532, LaLiga 9612, Serie A 9466, Ligue 1 9485, Champions League 9503.
+- Pagination endpoint path is now confirmed from the site bundle:
+  `GET /soccer-league-matches/{typeOfMatches}/{seasonId}/{teamId}/{lastMatchId}`, with type 1 results and type 2 fixtures. The tournament UI initializes filters as `{seasonId:0, teamId:0}` and passes `teamId=0` for the unfiltered league view; therefore the diagnostic's teamId=0 is correct.
+- Run #11 API probes to `https://app.nb-bet.com/v1` returned HTTP 200 JSON for cursor-based requests, but `data.matches` was empty for all five leagues. A zero cursor returned HTTP 404. Country code in API responses was US, reflecting the GitHub runner context; geo-based filtering is a possibility but is not proven.
+- Crucial unresolved point: the browser does not send only generic Accept/Origin/Referer headers. The tournament page calls a shared header-builder helper `x.A(null, user, false, lang)` before dispatching pagination. Need identify this helper's webpack module and reproduce its exact headers (and any locale/user context) before concluding the endpoint is empty or geo-restricted.
+- No import/write operation has been implemented; existing season data and main branch remain untouched.
+- Next: inspect the shared header-builder implementation and its dependencies in the app bundle, add a diagnostic that records the generated header names/values safely (redacting any credentials), then retry the same EPL cursor request. Do not add guessed auth tokens or hardcode secrets.
