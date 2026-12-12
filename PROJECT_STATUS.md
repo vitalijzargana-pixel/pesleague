@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #18 embedded-data schema validated; pagination gap identified)_
+_Last updated: 2026-12-12 (page initialization endpoint probe added for run #19)_
 
 ## Purpose of this file
 
@@ -301,3 +301,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - API continuation probes still return empty matches (HTTP 200) when called from GitHub Actions. This confirms a pagination gap, not a problem parsing the initial embedded records.
 - Next investigation: find the page's route/query/filter mechanism for obtaining subsequent embedded windows, or another publicly accessible read-only listing route. Build importer only after complete pagination can be demonstrated. Do not assume ordering of results/fixtures or map fields 46–51 without verification.
 - No changes to match data or main branch. Secret remains outside repository and diagnostic artifacts.
+
+### 2026-12-12 — pagination route investigation / run #19 prepared
+
+- Reviewed the run #18 artifact's exact webpack snippets. The league page module exposes an initialization action `S(headers, params)` calling `/page-soccer-league/{leagueId}/{seasonId}/{teamId}/{tableCountOfMonths}/{refereesSortType}/{totalsMarketType}/{totalsSortType}`. This route is distinct from `/soccer-league-matches/{type}/{season}/{team}/{lastMatchId}`.
+- The initialization route may return a fresh page payload under a different server-side query path. It is a candidate to investigate, not yet proven to provide more than the initial 100/100 records.
+- Added a read-only probe for this route using public tournament ID parsed from the page URL, selected season ID, teamId=0, and default zero-valued filter/sort tuple. The report records only response shape, counts, reported total, and sample match IDs. Existing cursor API probes remain for comparison.
+- Run #19 is ready. If the route returns complete or differently sized arrays, next step will vary only the pagination-relevant parameter after identifying its meaning in the page component. No blind assumption that tableCountOfMonths is a page number.
+- No data writes, no main branch changes, no secrets logged.
