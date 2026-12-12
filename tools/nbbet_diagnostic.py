@@ -200,6 +200,7 @@ def inspect_league(name, url):
                 "json": page_body is not None,
                 "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
                 "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
+                "response_summary": safe_diagnostic_value(page_body) if isinstance(page_body, (dict, list)) else (page_response.text[:1000] if page_response.text else None),
                 "data_keys": list(page_data_root.keys()) if isinstance(page_data_root, dict) else None,
                 "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
                 "results_count": len(page_results) if isinstance(page_results, list) else None,
@@ -256,7 +257,7 @@ def inspect_league(name, url):
                     "match_count": len(matches) if isinstance(matches, list) else None,
                     "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
                     "country_code": body.get("extraData", {}).get("countryCode") if isinstance(body, dict) else None,
-                    "sample": matches[:2] if isinstance(matches, list) else body_text[:1200],
+                    "sample": safe_diagnostic_value(matches[:2]) if isinstance(matches, list) else safe_diagnostic_value(body) if isinstance(body, (dict, list)) else body_text[:1000],
                 })
             except Exception as exc:
                 variant_reports.append({"path": path, "error": f"{type(exc).__name__}: {exc}"})
