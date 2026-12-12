@@ -525,9 +525,10 @@ def inspect_league(name, url):
         event_url = urljoin("https://app.nb-bet.com/v1/", "soccer/events/page/" + "/".join(params))
         try:
             if is_live_probe:
+                live_query = "countOfMatches=50&countOfMonths=12&isInit=true&isCurrentCompetitor=false&isCurrentGameSeason=true&isExcludeFriendlies=true&isSaveHomeAwayStatus=false"
                 live_candidates = [
-                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/page/" + "/".join(params)),
-                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/matches/" + probe["event_slug"]),
+                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/page/" + probe["event_slug"] + "?" + live_query),
+                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/matches/" + probe["event_slug"] + "?" + live_query),
                 ]
                 probe["live_endpoint_candidates"] = []
                 for candidate in live_candidates:
