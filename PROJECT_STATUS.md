@@ -347,3 +347,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added a visible JavaScript error banner for runtime errors to make any remaining initialization failure diagnosable in the browser.
 - Inline JavaScript syntax revalidated. Commit `70069eebb0720c0ebba8a69f034a6be3f08a7694` on `test/nb-bet-import-2026-27` only. `main` untouched.
 - Next verification: hard-refresh the test preview and check tab switching. If the app still has an initialization error, the page should now display its exact JavaScript error in a red banner.
+
+
+### 2026-12-12 — navigation changed to native anchor links
+
+- After the user confirmed the tabs still did not respond, inspected the exact committed HTML. The nav buttons depended on JavaScript event handlers; the application also ran `renderAll()` before registering the original handlers, so a runtime exception during initialization could leave every tab dead.
+- Replaced the ten navigation buttons with ordinary `<a href="#section-id">` links and added CSS `:target` handling. Tab switching now works through native browser fragment navigation and does not depend on application JavaScript. All ten links and matching section IDs were checked; inline JavaScript syntax also compiles.
+- Commit `8d64bfaa60ee71debe5df657b2e006c3397fcd98` on `test/nb-bet-import-2026-27` only. No changes to `main`.
+- Browser-level visual validation remains outstanding; user should hard-refresh the test preview to verify native tab navigation and report any remaining issue.
