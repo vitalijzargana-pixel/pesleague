@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #12 prepared: header helper call-site capture)_
+_Last updated: 2026-12-12 (run #12 inspected; header factory module identified)_
 
 ## Purpose of this file
 
@@ -185,3 +185,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `tools/nbbet_diagnostic.py` on the test branch to capture the NB-Bet browser header-helper call site (including `A(null,...)`), nearby import context, and related locale/user/header clues from every relevant JavaScript chunk.
 - This is a read-only diagnostic change only. It does not call any write endpoints, modify PESLEAGUE match data, or touch `main`.
 - Next: manually dispatch `NB-Bet EPL diagnostic` on `test/nb-bet-import-2026-27`; inspect the new artifact to identify the imported webpack module behind the header helper. Then extract that exact module from the shared app bundle and reproduce only the necessary public request context in a follow-up diagnostic.
+
+### 2026-12-12 — diagnostic run #12 inspected: browser header factory identified
+
+- Run #12 completed successfully on `test/nb-bet-import-2026-27` (run ID `49001923084`); artifact downloaded and inspected.
+- The previous capture successfully exposed the shared webpack module `33957`. Its exact header builder is:
+  `Authorization: user.token || ""` and `Accept-Language: locale`.
+- When invoked with a server request context, it additionally forwards client context headers (Client-Url, Client-IP, Client-User-Agent, Client-Cookie, Client-HTTP-Version, Client-Referer) only when a user and request are present. These server-only forwarding headers should not be fabricated by the GitHub runner.
+- The existing diagnostic already sent `Authorization: ""` and `Accept-Language: "ru"`, so it matched the anonymous browser header factory. This means the header-helper discovery alone does not explain the empty API result.
+- Next read-only test updated the diagnostic to detect whether the public page's serialized page user contains a token, pass that token only in the request when present, and report only a boolean (never the token value). It also explicitly records the module 33957 header contract. No credentials will be written to artifacts.
+- Run #13 should compare this browser-faithful request against current responses across all five leagues and inspect country/response metadata. No match data is written or changed; `main` remains untouched.
