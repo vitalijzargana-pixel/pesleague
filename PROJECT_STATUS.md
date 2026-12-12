@@ -515,3 +515,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Fixed the manifest route and JavaScript chunk-path regular expressions in tools/nbbet_diagnostic.py (commit c9b9fca0e2c1a0737606b7847e01b4af7592d8fb).
 - This status update triggers the existing read-only diagnostic workflow again on this test branch.
 - No importer execution and no match-data writes. main remains untouched.
+
+
+## Runs #54–#58 — event detail endpoint and authoritative match status (2026-12-12)
+
+- Retrieved the actual Next.js route chunk for /Events/[matchUrl]. The route chunk URL must be resolved under /_next/; the diagnostic now does this correctly.
+- Frontend module 47706 defines the event-detail request as GET /soccer/events/page/{matchUrl}/{countMatches}/{countMonths}/{isCurrentTournament}/{isCurrentCompetitor}/{isCurrentGameSeason}/{isSaveHomeAwayStatus}/{isExcludeFriendlies}/{isInit}.
+- The frontend's default initial page parameters are 50 matches, 12 months, true, false, true, false, true, true. The request uses the same Authorization and Accept-Language header factory as league pagination.
+- Event match compact field map: field 11 = STATUS; field 12 = LIVE_STATUS. The shared status enum in module 80667 is confirmed: 1 SCHEDULED, 2 LIVE, 3 FINISHED, 4 MOVED, 5 CANCELED, 6 STOPPED, 7 INTERRUPTED, 8 WALKOVER, 9 FINISHED_RETIRED, 10 AWARDED.
+- The event page uses STATUS > LIVE (2) as its finished-match test for season-based statistics. This is frontend-confirmed behavior; importer policy should still explicitly decide how to handle statuses 4–10 rather than treating every status above 2 as a normal completed result.
+- Run #57: event-detail requests returned HTTP 200 for samples from every competition. Result-list sample events returned STATUS=3; fixture samples included both STATUS=3 and STATUS=1.
+- Run #58 expanded the sample to 3 results + 3 fixtures per competition (30 event-detail requests total); all returned HTTP 200. All 15 sampled result-list events had STATUS=3. Fixture samples showed both finished (3) and scheduled (1): EPL 1 finished + 2 scheduled; LaLiga 2 finished + 1 scheduled; Serie A 0 finished + 3 scheduled; Ligue 1 0 finished + 3 scheduled; Champions League 0 finished + 3 scheduled.
+- This confirms that fixture-list membership and score presence are not reliable completion signals. The event-detail STATUS field is the authoritative status signal discovered so far. Before importer implementation, probe live and exceptional statuses (2, 4–10) and define explicit handling for each.
+- Diagnostic workflow runs #54–#58 succeeded on test branch. No importer execution or match-data writes. main remains untouched.
