@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (browser Authorization identified; Actions secret support prepared)_
+_Last updated: 2026-12-12 (run #15 tested with secret; timezone header added for run #16)_
 
 ## Purpose of this file
 
@@ -241,3 +241,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `.github/workflows/nbbet-diagnostic.yml` to pass GitHub Actions secret `NB_BET_AUTHORIZATION` into the diagnostic process.
 - User action required: add a repository Actions secret named `NB_BET_AUTHORIZATION` containing the fresh Authorization header value exactly as shown in their own browser, without sharing it. Then run the diagnostic workflow on this test branch.
 - All changes remain on `test/nb-bet-import-2026-27`. No token values, cookies, or credentials were added to source, reports, or commit history; no match data was modified.
+
+### 2026-12-12 — run #15 authenticated probe
+
+- Run #15 completed successfully on test branch (run ID `49008050877`, commit `9ccd4962ca0423d61bcd29c4bc375aa64388e91e`). Artifact was downloaded and inspected.
+- The diagnostic report confirms `authorization_token_present=true` and `authorization_token_source=github_actions_secret`. The secret was passed into the process; its value was not recorded in the artifact.
+- Despite authenticated request, EPL results cursor `1608106` still returned HTTP 200 with 0 matches; fixtures cursor `1607908` also returned 0 matches. Therefore Authorization alone does NOT explain the difference.
+- Comparing the user's browser Headers screenshot against the Python request revealed another exact header: browser sends `Timezone-Offset: -120` when Authorization is present. The previous Python probe omitted it.
+- Added `Timezone-Offset: -120` to the diagnostic API request to match the user's browser (Ukraine winter offset shown in their screenshot). This is the only newly introduced request-header difference in this test.
+- Next: run #16 on the test branch. If it still returns empty arrays, investigate remaining browser request context/cookies and compare the exact browser request via Copy as cURL with all credential values redacted before sharing. Do not guess or fabricate client IP headers.
+- Token value remains only in the GitHub Actions secret and is never logged. No match data or main branch changed.
