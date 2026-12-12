@@ -458,7 +458,7 @@ def inspect_league(name, url):
     sample_event_slugs = []
     for source_name, source_items in (("result", results), ("fixture", fixtures)):
         if isinstance(source_items, list):
-            for item in source_items[:1]:
+            for item in source_items[:3]:
                 slug = str(item.get("3", "")) if isinstance(item, dict) else ""
                 if slug and slug not in sample_event_slugs:
                     sample_event_slugs.append(slug)
