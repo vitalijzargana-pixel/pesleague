@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (HTML embedded-data audit added for direct importer path)_
+_Last updated: 2026-12-12 (run #18 embedded-data schema validated; pagination gap identified)_
 
 ## Purpose of this file
 
@@ -286,3 +286,18 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `tools/nbbet_diagnostic.py` to audit embedded results/fixtures: counts, field-key consistency, status counts, and first/last record shapes. Match records are public match data; no credentials are emitted. Existing API probes remain read-only for comparison.
 - Next: user runs the diagnostic on test branch; inspect all five league audit results. If schema is stable, build an HTML-state importer and separately determine whether pagination beyond the initial 100 is available through server-rendered page variants or another public endpoint.
 - Main branch and season data remain untouched. No secret values are written to artifacts.
+
+### 2026-12-12 — run #18 embedded-data audit
+
+- Run #18 completed successfully on test branch (run ID `49009508263`, commit `17f3f1f62a7e2b751a2201096c3b732adb8448f5`). Artifact downloaded and inspected.
+- All five public league pages returned HTTP 200 and contained stable embedded arrays:
+  - EPL season 9532: reported 143 matches; 100 results + 100 fixtures embedded.
+  - LaLiga season 9612: reported 155; 100 + 100.
+  - Serie A season 9466: reported 141; 100 + 100.
+  - Ligue 1 season 9485: reported 118; 100 + 100.
+  - Champions League season 9503: reported 198; 100 results + 36 fixtures.
+- Within each competition and each array, all records had a consistent field-key set. Key mapping confirmed from real samples: `3` event slug containing match ID; `4` Unix timestamp in milliseconds; `7` home team; `10` home score (null for unplayed fixture); `15` away team; `18` away score (null for unplayed fixture). Team logo URLs at `8` and `16`; additional numeric fields `46`–`51` appear to hold match statistics, not yet semantically mapped.
+- Embedded first/last records and timestamps show the arrays are populated with season match data, but embedded count is capped at 100 per list while the page reports larger total counts (118–198). Thus HTML-only extraction is viable for an initial batch, but not yet a complete season importer.
+- API continuation probes still return empty matches (HTTP 200) when called from GitHub Actions. This confirms a pagination gap, not a problem parsing the initial embedded records.
+- Next investigation: find the page's route/query/filter mechanism for obtaining subsequent embedded windows, or another publicly accessible read-only listing route. Build importer only after complete pagination can be demonstrated. Do not assume ordering of results/fixtures or map fields 46–51 without verification.
+- No changes to match data or main branch. Secret remains outside repository and diagnostic artifacts.
