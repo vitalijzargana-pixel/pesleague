@@ -427,3 +427,25 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The run #33 report also shows a discrepancy between current tournament page reported match counts and older handover values: Serie A 144, Ligue 1 123, Champions League 198 in this snapshot. Treat page counts as live snapshots, not fixed season totals.
 - No importer or PESLEAGUE match-data write has been implemented. The work remains read-only in `test/nb-bet-import-2026-27`; `main` remains untouched.
 - Next: reconcile embedded HTML records with API continuation records by stable event ID for every league; inspect why Champions League has no fixture cursor; validate date range, team names, scores and played/unplayed status; only then prepare a normalized read-only import preview.
+
+
+### 2026-12-12 — run #36 stable event-ID reconciliation
+
+- Inspected the successful run #36 artifact (Actions run ID `49027955951`, diagnostic code commit `f94fb7ee4c670e6de8602327fd1af8f1c8212042`). The first reconciliation attempt had omitted API page IDs from the serialized report; this was corrected before run #36.
+- Stable event IDs are extracted from field `3` (event slug) in both embedded HTML records and API continuation records. For every competition, the API continuation starts immediately after the HTML cursor: there are no cross-source ID overlaps, and no duplicate IDs within the fetched API pages.
+- Results reconciliation (HTML initial records + API continuation) produced:
+  - EPL: 100 + 43 = 143 unique results; equals the page's reported match count.
+  - LaLiga: 100 + 55 = 155 unique results; equals the page's reported match count.
+  - Serie A: 100 + 44 = 144 unique results; equals the page's reported match count.
+  - Ligue 1: 100 + 23 = 123 unique results; equals the page's reported match count.
+  - Champions League: 100 + 98 = 198 unique results; equals the page's reported match count.
+- Fixture reconciliation for domestic leagues:
+  - EPL: 100 embedded + 137 API continuation (100 + 37) = 237 unique fixture records.
+  - LaLiga: 100 + 125 API continuation (100 + 25) = 225 unique fixture records.
+  - Serie A: 100 + 136 API continuation (100 + 36) = 236 unique fixture records.
+  - Ligue 1: 100 + 83 API continuation = 183 unique fixture records.
+  - No duplicate IDs were found within the API fixture pages; the embedded and API ID sets are disjoint as expected for cursor-based continuation.
+- Champions League remains a fixture-coverage gap: the page embeds 36 fixture records but exposes no fixture cursor, so the continuation endpoint could not be tested from the page state. Do not assume those 36 records represent the complete future schedule.
+- These findings establish complete result-list pagination for all five competitions in this live snapshot and complete fixture pagination for the four domestic leagues as returned by their cursors. They do not yet validate every record's date, team mapping, score/status semantics, nor prove that the Champions League fixture list is exhaustive.
+- No importer, write operation to match data, or manual-result overwrite was introduced. All work remains on `test/nb-bet-import-2026-27`; `main` remains untouched.
+- Next: add a read-only record-level validation report (date range, home/away names, score completeness, played/unplayed classification, unexpected teams and duplicate IDs), and investigate the missing Champions League fixture cursor before any importer is designed.
