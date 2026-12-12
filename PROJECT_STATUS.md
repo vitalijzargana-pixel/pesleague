@@ -558,3 +558,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important correction: the earlier Run #61 sample was also not a live event; the example described as live was taken from an earlier directory snapshot and its current `is_live` value was false in Run #63. Do not treat it as evidence of a live event.
 - Status 2 and exceptional statuses 4–10 remain unobserved in real event responses. Frontend enum definitions remain confirmed, but actual API behavior for these states is still unverified.
 - No importer implementation or match-data writes. `main` remains untouched.
+
+## NB-Bet live event frontend routes — Run #66
+
+- Run #66 succeeded after expanding the Next.js chunk inspection to include the actual `/LiveEvents/[matchUrl]` route and shared modules.
+- The frontend bundle exposes module `29216` as `pageSoccerLiveEvent` and module `46741` as `pageSoccerLiveMatches`.
+- Confirmed frontend request routes:
+  - Live event page: `GET /soccer/events-live/page/{matchUrl}?countOfMatches=...&countOfMonths=...&isInit=...`
+  - Live event matches: `GET /soccer/events-live/matches/{matchUrl}?countOfMatches=...&countOfMonths=...`
+- The frontend builds these as query-string parameters, not as the guessed slash-separated path arguments used in the earlier diagnostic candidate.
+- The compact live-event field map is exported by module `16460`: `11 = STATUS`, `12 = LIVE_STATUS`; live event state also uses `29 = LIVE_MINUTES` and `30 = LIVE_IS_BREAK`.
+- Updated `tools/nbbet_diagnostic.py` to call the frontend-confirmed route forms only when a live-directory record explicitly has `is_live=true`. Query parameters now follow the frontend's request builder.
+- Important limitation: Run #66's sampled live directory contained no confirmed `is_live=true` event (the earlier Run #63 snapshot likewise had none). Therefore the route construction is confirmed from frontend JavaScript, but live API response shape and actual live status values are not yet validated against an active match.
+- No production `index.html` changes and no importer writes were made.
