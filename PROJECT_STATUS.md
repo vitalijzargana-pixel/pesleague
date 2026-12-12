@@ -548,3 +548,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The live directory also returned non-live popular matches (`is_live=false`); their ordinary event detail responses had STATUS=1, confirming the directory is a mixed popular-match feed and the `is_live` flag must be respected.
 - The dedicated live endpoints were not yet probed in Run #61. Added probes for `/soccer/events-live/page/{slug}/...` and `/soccer/events-live/matches/{slug}` in the diagnostic script (commit `a7fff0eb5092ff030550424879bba25deec88116`). The next workflow run will validate the correct route and status payload.
 - Run #61 and the documentation-triggered Run #62 completed successfully. No importer or match-data writes; `main` remains untouched.
+
+
+## Runs #63–#64 — live endpoint probe outcome (2026-12-12)
+
+- Run #63 (ID 49034416926; artifact 16642870916) and Run #64 (ID 49034430693) completed successfully.
+- The live-directory API returned HTTP 200, but its `popularMatches` collection contained only five records and every record had `is_live=false` at the time of the snapshot. Therefore the conditional dedicated-live endpoint probes were not executed; no live event was available to validate those routes.
+- The ordinary event-detail endpoint returned HTTP 200 for those five non-live records, with `STATUS=1` (SCHEDULED). This does not validate the dedicated live routes or the live status payload.
+- Important correction: the earlier Run #61 sample was also not a live event; the example described as live was taken from an earlier directory snapshot and its current `is_live` value was false in Run #63. Do not treat it as evidence of a live event.
+- Status 2 and exceptional statuses 4–10 remain unobserved in real event responses. Frontend enum definitions remain confirmed, but actual API behavior for these states is still unverified.
+- No importer implementation or match-data writes. `main` remains untouched.
