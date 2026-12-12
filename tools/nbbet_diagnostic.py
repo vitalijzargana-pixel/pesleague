@@ -266,6 +266,7 @@ def inspect_league(name, url):
                         "response_bytes": len(api_response.content),
                         "json": body is not None,
                         "match_count": len(matches) if isinstance(matches, list) else None,
+                        "match_ids": page_ids,
                         "next_last_match_id": next_cursor,
                         "first_match_id": page_ids[0] if page_ids else None,
                         "last_match_id": page_ids[-1] if page_ids else None,
