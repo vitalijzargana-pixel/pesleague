@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #13 inspected; run #14 Axios transport scan prepared)_
+_Last updated: 2026-12-12 (run #14 inspected; actual Axios client identified)_
 
 ## Purpose of this file
 
@@ -217,3 +217,17 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Remaining unknown is the shared network/request module (webpack module `92237`): Axios instance setup, request/response interceptors, default method/headers, URL normalization, and any request transformation. Updated the diagnostic scan to capture module `92237` and nearby strings for interceptors, credentials, transforms, params serialization, and baseURL.
 - Run #14 is ready to execute. It remains read-only and only downloads public page scripts / makes GET requests. No write operations, no changes to PESLEAGUE match data, and no changes to `main`.
 - Next: dispatch diagnostic #14 on this test branch; inspect module `92237` excerpts and compare the browser transport contract against the Python request. If the client config is still not enough to explain empty responses, the next step is a user-browser DevTools Network capture of the actual successful pagination request, rather than inventing headers or spoofing client IP data.
+
+### 2026-12-12 — diagnostic run #14 inspected
+
+- Run #14 completed successfully on the test branch (run ID `49002706649`, commit `9c3b68fdcba10d3f6444d20dfa3a01107ccb7d9b`). Artifact `nbbet-multi-league-diagnostic` downloaded and inspected.
+- Correction to the previous investigation: webpack module `92237` is Immer (state immutability library), not the network client. The search term matched a module ID in the large application bundle but did not identify the Axios transport.
+- The actual configured Axios client is webpack module `78407`. It imports Axios from module `39989`, creates an instance with:
+  - `baseURL = https://app.nb-bet.com/v1`
+  - `responseType = json`
+  - timeout 15 seconds in the browser (or 0 in the server-rendering environment).
+- Module `78407` installs one request interceptor: if `Accept-Language` exists, it resolves the API host for that locale and sets `baseURL` to that host plus `/v1`. No response interceptor is installed in this client module. The action itself uses a plain GET URL; no request body is supplied.
+- This confirms the Python probe already uses the correct API base host and GET semantics. The remaining difference is likely not an omitted JSON body or an obvious client interceptor. It is not yet established whether cookies, session context, IP/region, or a server-side condition affects the API response.
+- Updated the diagnostic scan to target actual module `78407` and Axios implementation module `39989`, replacing the incorrect `92237` target.
+- Next recommended step: capture one real successful pagination request in the user's browser DevTools Network panel while clicking the NB-Bet "show more" control. Compare exact Request URL, method, request headers, cookies (do not share cookie values or authorization secrets), response status, response body, and Initiator. A screenshot with sensitive values hidden or a HAR with cookies/authorization redacted is sufficient. This is now more reliable than further guessing at headers.
+- No importer or match-data writes were performed. All work remains on `test/nb-bet-import-2026-27`; `main` and existing season data are untouched.
