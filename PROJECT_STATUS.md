@@ -394,3 +394,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added sanitized extraData and full response summaries for empty soccer-league-matches responses. This will show why the endpoint returns empty arrays despite HTTP 200.
 - No import code or match data changed. Main branch untouched. Awaiting the push-triggered diagnostic run.
 - Code commit: 44fd015b37a9d471acd4ed67e9dd1dac54f67fa3.
+
+
+### 2026-12-12 — NB-Bet API origin and locale comparison
+
+- Inspected diagnostic run #26 artifact and the live NB-Bet frontend bundle. Confirmed axios base URL is selected by Accept-Language: `ru` maps to `https://app.nb-bet.com/v1`, while `ru-kz` maps to `https://app.nb-bet-kz.com/v1`.
+- Confirmed browser header factory sends the token as the raw `Authorization` value (no `Bearer` prefix), alongside `Accept-Language` and `Timezone-Offset`. The diagnostic already uses the raw token from the configured GitHub Actions secret; token values remain excluded from reports.
+- Updated read-only probes to compare both supported API origin/locale combinations for the page and pagination endpoints across all five competitions. No import logic or match data changed; `main` remains untouched.
+- Diagnostic code commit: `a03a4f1c1789b575ca79450fb36ccb67ea96c59a`. Awaiting the Actions run and its artifact.
