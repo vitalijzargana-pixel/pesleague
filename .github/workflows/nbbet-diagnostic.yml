@@ -2,6 +2,9 @@ name: NB-Bet EPL diagnostic
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test/nb-bet-import-2026-27
 
 permissions:
   contents: read
