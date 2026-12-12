@@ -581,3 +581,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The report explicitly records pagination completeness. Champions League fixtures currently have no initial cursor in the captured page state; that list must remain marked incomplete rather than guessed complete.
 - Manual/verified-result protection is documented as a future merge invariant: records marked `manual` or `verified` must be immutable to automated updates. No merge/write routine is connected yet.
 - Initial validation is pending the GitHub Actions run triggered by the new workflow files. Do not merge this preview into `main`.
+
+
+### 2026-12-13 — preview run #1: data completeness guard correction
+
+- The new read-only preview workflow completed successfully (run ID 49037401712; artifact 16643404001), but artifact inspection exposed an important data-quality issue: the API returned empty match arrays for all continuation requests in that run. The workflow's green status only confirmed script execution, not complete data collection.
+- The first preview correctly kept all records ineligible and did not write to the site, but its initial empty-page logic could incorrectly mark an empty response with a non-null continuation cursor as complete.
+- Corrected tools/nbbet_import.py: added the same Timezone-Offset request header used in the validated diagnostic, made empty pages with a remaining cursor explicitly incomplete, and required the combined results count to match NB-Bet's reported count before marking results complete.
+- The corrected importer must be rerun and its artifact inspected before accepting any collection totals. The first artifact is rejected as an incomplete preview; it is not an import dataset.
