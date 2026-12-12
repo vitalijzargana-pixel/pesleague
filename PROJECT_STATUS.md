@@ -369,3 +369,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - User clarified that owner names must not appear beside clubs. Removed the visible NIKITIN/ZARGANA text badges from league standings and match result cards.
 - Team names are now highlighted directly: Nikitin-owned clubs in blue, Zargana-owned clubs in green. Standings rows also receive a subtle matching tint. Ownership mapping and all match/penalty data remain unchanged.
 - JavaScript syntax validated. Commit `0ba9ae0f71fd391acf7c100a49a26e7fea73fbfc` on `test/nb-bet-import-2026-27`; `main` untouched.
+
+
+### 2026-12-12 — owner labels explicitly disabled
+
+- User again reported visible “Никитин” / “Заргана” labels beside teams. Re-inspected the latest source: team-name color classes were correct, but obsolete owner-badge styling remained. Removed the old badge styles and added an explicit hide rule for owner-label/badge elements. Removed the obsolete standalone .owner styling as well.
+- Ownership is communicated only by the club name color (Nikitin blue, Zargana green) and the subtle standings-row tint. No owner text should appear beside a club.
+- Commits: 72b181f313c62a4412ffd96b09e698bb1b9b0058 (HTML) and follow-up status update. Test branch only; main and season data unchanged.
