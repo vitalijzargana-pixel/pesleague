@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #7 inspected)_
+_Last updated: 2026-12-12 (pagination endpoint identified)_
 
 ## Purpose of this file
 
@@ -128,3 +128,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
   - Fixtures: `w.GZ(..., {typeOfMatches, seasonId, teamId, lastMatchId})`
 - The page bundle obtains the active season ID from the embedded league state and selects the last-match cursor from separate result/fixture cursor state. The actual action implementations and HTTP endpoint are not yet identified; do not treat the function aliases as the endpoint.
 - Next: inspect the webpack chunk/module that implements `w.YC` and `w.GZ` (including Next build manifests and dynamically referenced chunks), extract the exact request URL/method/body/headers and response cursor fields, then make a read-only one-competition pagination test.
+
+### 2026-12-12 — pagination endpoint identified
+
+- Inspected the exact NB-Bet tournament page JavaScript chunk and shared application chunk from diagnostic artifact #7.
+- Confirmed both the results and fixtures "load more" actions call the same GET route:
+  `/soccer-league-matches/{typeOfMatches}/{seasonId}/{teamId}/{lastMatchId}`
+- Confirmed type values from the site's own enum: `1 = RESULTS`, `2 = FIXTURES`.
+- The page passes a headers object into the request action; its exact construction and any API response requirements still need confirmation.
+- Updated `tools/nbbet_diagnostic.py` to:
+  1. probe the route read-only for each league's current result and fixture cursor;
+  2. record response status, JSON shape, match count, and next cursor;
+  3. capture page-bundle import context and shared transport/header implementation clues.
+- Next: run the updated diagnostic workflow (#8), inspect the live probe results, then implement a read-only paginator with cursor-progress and duplicate checks. No PESLEAGUE match data or production branch has been changed.
