@@ -449,3 +449,25 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - These findings establish complete result-list pagination for all five competitions in this live snapshot and complete fixture pagination for the four domestic leagues as returned by their cursors. They do not yet validate every record's date, team mapping, score/status semantics, nor prove that the Champions League fixture list is exhaustive.
 - No importer, write operation to match data, or manual-result overwrite was introduced. All work remains on `test/nb-bet-import-2026-27`; `main` remains untouched.
 - Next: add a read-only record-level validation report (date range, home/away names, score completeness, played/unplayed classification, unexpected teams and duplicate IDs), and investigate the missing Champions League fixture cursor before any importer is designed.
+
+
+### 2026-12-12 — run #39 record-level validation
+
+- Run #39 (Actions run ID `49028392381`) completed successfully with the expanded read-only validation report. The prior run #38 exposed a variable-name typo in the report builder; it was corrected before run #39. No diagnostic data was written into PESLEAGUE match tables.
+- Across all five competitions, every record has a unique event ID within its reconciled result/fixture set, both team names are present, and no partial score pairs were found.
+- Results validation:
+  - EPL: 143 records, all 143 have both scores; 20 distinct team names; date range 2026-08-21 through 2026-12-12 UTC.
+  - LaLiga: 155 records, all 155 have both scores; 20 teams; 2026-08-15 through 2026-12-12 UTC.
+  - Serie A: 144 records, all 144 have both scores; 20 teams; 2026-08-22 through 2026-12-12 UTC.
+  - Ligue 1: 123 records, all 123 have both scores; 18 teams; 2026-08-21 through 2026-12-12 UTC.
+  - Champions League: 198 records, all 198 have both scores; 81 distinct team names across the season's results (including qualifying rounds); 2026-07-07 through 2026-12-09 UTC.
+- Fixture validation:
+  - EPL: 237 unique records, both team names present; 7 records already carry scores and 230 have no scores; date range 2026-12-12 through 2027-05-30 UTC.
+  - LaLiga: 225 unique records; 7 scored and 218 unscored; date range 2026-12-12 through 2027-05-30 UTC.
+  - Serie A: 236 unique records; 6 scored and 230 unscored; date range 2026-12-13 through 2027-05-30 UTC.
+  - Ligue 1: 183 unique records; 3 scored and 180 unscored; date range 2026-12-13 through 2027-05-29 UTC.
+  - Champions League: 36 unique embedded fixture records, all unscored, date range 2027-01-19 through 2027-01-27 UTC. The page exposes no fixture cursor; the report cannot establish that these 36 are the complete remaining UCL schedule.
+- Domestic league team counts match expected competition sizes in this snapshot (20/20/20/18). This is a structural check only; canonical team-name mapping to PESLEAGUE keys and the UCL competition's expected team/fixture coverage still need explicit validation.
+- Conclusion: results are now structurally complete and internally consistent for all five competitions in this live snapshot. Domestic fixture lists are fully traversed according to their available cursors and pass ID/team/score-shape checks. This is not yet authorization to import: team-name normalization, fixture-to-results continuity checks, match status semantics, and UCL fixture coverage must still be validated.
+- No importer, match-data write, or manual-result overwrite has been implemented. Work remains on `test/nb-bet-import-2026-27`; `main` is untouched.
+- Next: compare all returned team names against the canonical club lists used by PESLEAGUE, verify date/status/score transitions between fixtures and results, and investigate whether NB-Bet exposes a separate UCL fixtures route or cursor.
