@@ -119,6 +119,7 @@ def inspect_league(name, url):
             manifest_response = SESSION.get(manifest_url, timeout=35)
             build_manifest["status_code"] = manifest_response.status_code
             manifest_text = manifest_response.text
+            build_manifest["manifest_prefix"] = manifest_text[:60000]
             route_match = re.search(r'"([^"]*(?:soccer|event)[^"]*)":\s*\[([^]]*)\\]', manifest_text, re.I)
             if route_match:
                 route = route_match.group(1)
