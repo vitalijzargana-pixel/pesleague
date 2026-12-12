@@ -315,15 +315,52 @@ def inspect_league(name, url):
             if isinstance(item, dict):
                 status = str(item.get("5", "missing"))
                 statuses[status] = statuses.get(status, 0) + 1
+        ids = []
+        for item in items:
+            if isinstance(item, dict):
+                slug = str(item.get("3", ""))
+                event_id = slug.split("-", 1)[0] if slug else ""
+                if event_id:
+                    ids.append(event_id)
         return {
             "is_list": True,
             "count": len(items),
+            "match_ids": ids,
             "unique_field_key_sets": len({
                 tuple(sorted(x.keys(), key=str)) for x in items if isinstance(x, dict)
             }),
             "status_field_5_counts": statuses,
             "first_record": items[0] if items else None,
             "last_record": items[-1] if items else None,
+        }
+
+    # Reconcile initial HTML IDs against every API continuation page by event ID.
+    reconciliation = {}
+    for label in ("results", "fixtures"):
+        html_audit = html_list_audit(results if label == "results" else fixtures)
+        html_ids = set(html_audit.get("match_ids", []))
+        api_variants = probes.get(label, {}).get("variants", [])
+        variant_audits = []
+        for variant in api_variants:
+            api_ids = set()
+            for page in variant.get("pages", []):
+                api_ids.update(page.get("match_ids", []))
+            variant_audits.append({
+                "origin_variant": variant.get("origin_variant"),
+                "html_count": len(html_ids),
+                "api_count": len(api_ids),
+                "overlap_count": len(html_ids & api_ids),
+                "html_only_count": len(html_ids - api_ids),
+                "api_only_count": len(api_ids - html_ids),
+                "union_unique_count": len(html_ids | api_ids),
+                "html_only_sample": sorted(html_ids - api_ids)[:12],
+                "api_only_sample": sorted(api_ids - html_ids)[:12],
+                "api_duplicate_ids": variant.get("duplicate_match_ids", []),
+            })
+        reconciliation[label] = {
+            "html_count": len(html_ids),
+            "api_variants": variant_audits,
+            "status": "reconciled_by_event_id" if variant_audits else "api_continuation_unavailable",
         }
 
     return {
@@ -344,6 +381,7 @@ def inspect_league(name, url):
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "page_soccer_league_probes": page_route_probes,
         "api_probes": probes,
+        "cross_source_reconciliation": reconciliation,
         "browser_header_factory": {
             "webpack_module": "33957",
             "header_keys_for_client_pagination": ["Authorization", "Accept-Language"],
