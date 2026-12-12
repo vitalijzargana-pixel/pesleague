@@ -1,0 +1,30 @@
+name: NB-Bet EPL diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-nb-bet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Inspect NB-Bet EPL page
+        run: python tools/nbbet_diagnostic.py
+      - name: Upload diagnostic files
+        uses: actions/upload-artifact@v4
+        with:
+          name: nbbet-epl-diagnostic
+          path: |
+            nbbet-diagnostic.json
+            nbbet-page.html
+          retention-days: 7
