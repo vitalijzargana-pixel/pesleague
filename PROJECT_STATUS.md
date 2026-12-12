@@ -528,3 +528,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Run #58 expanded the sample to 3 results + 3 fixtures per competition (30 event-detail requests total); all returned HTTP 200. All 15 sampled result-list events had STATUS=3. Fixture samples showed both finished (3) and scheduled (1): EPL 1 finished + 2 scheduled; LaLiga 2 finished + 1 scheduled; Serie A 0 finished + 3 scheduled; Ligue 1 0 finished + 3 scheduled; Champions League 0 finished + 3 scheduled.
 - This confirms that fixture-list membership and score presence are not reliable completion signals. The event-detail STATUS field is the authoritative status signal discovered so far. Before importer implementation, probe live and exceptional statuses (2, 4–10) and define explicit handling for each.
 - Diagnostic workflow runs #54–#58 succeeded on test branch. No importer execution or match-data writes. main remains untouched.
+
+
+## Run #60 — live league directory and expanded status sample (2026-12-12)
+
+- Run ID: 49033555381; artifact ID: 16641528925; successful.
+- The frontend live-league directory request `GET /page-soccer-leagues/1/100/true/12/4/true/1/true` returned HTTP 200.
+- Its payload contains `leagues`, `areOnlyActive`, `nextPageNumber`, `popularMatches`, and `popularTournaments`. The `popularMatches` records use named fields, including `link` and `is_live`, not the numeric compact keys used by league match records. The first returned popular match was marked `is_live=true`.
+- The first Run #60 implementation incorrectly looked for numeric key `3` in these named live-directory records, so it did not send live event detail probes. This was identified from the artifact and corrected in the diagnostic script (commit `00c0ef3bb3cf4ce122e9552f49fc34c5a7ffa726`); Run #61 will validate actual live event detail status.
+- The extended fixture sample (first 20 additional fixtures per competition) and initial result/fixture samples returned HTTP 200. Observed statuses remained 1 (SCHEDULED) and 3 (FINISHED); no exceptional status 4–10 was observed in this sample.
+- No importer execution or match-data writes. `main` remains untouched.
