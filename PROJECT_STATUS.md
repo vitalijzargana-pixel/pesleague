@@ -149,3 +149,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The shared application bundle shows the API client is configured with `baseURL = s.y0 + "/" + s.XV`; when `Accept-Language` is present, a request interceptor can switch the base host using a locale resolver. The previous diagnostic omitted these base URL constants and therefore did not reproduce the browser request correctly.
 - Updated `tools/nbbet_diagnostic.py` to capture the webpack modules/constants that define `y0`, `XV`, locale routing, and the API base host.
 - Next: run diagnostic #9, identify the exact base URL/prefix, then repeat read-only GET probes for both results and fixtures. Do not implement bulk pagination until a real 200 JSON response and next cursor are verified.
+
+### 2026-12-12 — diagnostic run #9: API base URL confirmed
+
+- Run #9 completed successfully (run ID `48999955043`); artifact inspected.
+- The shared NB-Bet application bundle explicitly defines the Axios base URL as `https://app.nb-bet.com/v1` (module 78407 uses `s.y0 + "/" + s.XV`; module 15952 defines `y0 = https://app.nb-bet.com` and `XV = v1`).
+- Locale resolver confirms Russian requests use `https://app.nb-bet.com`; the previous diagnostic incorrectly joined the route to the public tournament-page origin, explaining the HTML 404.
+- The page's own Redux action confirms the exact route `/soccer-league-matches/{type}/{seasonId}/{teamId}/{lastMatchId}`; page code obtains headers from its header helper and sends `Accept-Language` for the current language.
+- Updated the diagnostic to probe `https://app.nb-bet.com/v1/soccer-league-matches/...` with `Accept-Language: ru`, Origin, and Referer headers. This remains read-only and reports the full request URL/status/JSON shape/cursor.
+- Next: run #10; inspect whether the corrected endpoint returns JSON/200. If it does not, inspect the page's header helper and reproduce its exact headers before implementing pagination.
