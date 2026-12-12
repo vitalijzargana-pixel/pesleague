@@ -57,11 +57,11 @@ def compact(item, competition, list_type):
         "import_eligible": False,
     }
 
-def fetch_json(url, referer):
+def fetch_json(url, referer, api_token):
     headers = {
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "ru",
-        "Authorization": os.environ.get("NB_BET_AUTHORIZATION", "").strip(),
+        "Authorization": api_token,
         "Timezone-Offset": "-120",
         "Origin": "https://nb-bet.com",
         "Referer": referer,
@@ -73,8 +73,8 @@ def fetch_json(url, referer):
         raise RuntimeError(f"Unexpected JSON root at {url}")
     return body
 
-def fetch_list(competition, kind, season_id, cursor, referer):
-    # Frontend's list selector: 1=RESULTS, 2=FIXTURES.
+def fetch_list(competition, kind, season_id, cursor, referer, api_token):
+    # Frontend-confirmed list selectors: 19=RESULTS, 20=FIXTURES.
     if cursor in (None, "", 0, "0"):
         return [], {"complete": False, "reason": "initial_cursor_missing", "pages": 0}
     seen_cursors, seen_ids = set(), set()
@@ -88,7 +88,7 @@ def fetch_list(competition, kind, season_id, cursor, referer):
         seen_cursors.add(current)
         path = f"soccer-league-matches/{kind}/{season_id}/0/{current}"
         url = urljoin(API_BASE, path)
-        body = fetch_json(url, referer)
+        body = fetch_json(url, referer, api_token)
         data = body.get("data") if isinstance(body.get("data"), dict) else {}
         matches = data.get("matches")
         next_cursor = data.get("lastMatchId")
@@ -99,7 +99,7 @@ def fetch_list(competition, kind, season_id, cursor, referer):
         for item in matches:
             if not isinstance(item, dict):
                 continue
-            row = compact(item, competition, "results" if kind == 1 else "fixtures")
+            row = compact(item, competition, "results" if kind == 19 else "fixtures")
             if not row["event_id"]:
                 continue
             page_ids.append(row["event_id"])
@@ -135,21 +135,30 @@ def inspect_competition(name, page_url):
     state = next_data.get("props", {}).get("initialState", {})
     league = state.get("pageSoccerLeague", {}).get("league", {})
     season_id = league.get("26")
+    page_props = next_data.get("props", {}).get("pageProps", {})
+    page_user = page_props.get("user") or state.get("user") or {}
+    page_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
+    if not isinstance(page_token, str):
+        page_token = ""
+    # Match the validated frontend/diagnostic auth flow; never emit the token.
+    api_token = os.environ.get("NB_BET_AUTHORIZATION", "").strip() or page_token
+    if not api_token:
+        raise RuntimeError(f"{name}: NB-Bet authorization token is unavailable")
     if not season_id:
         raise RuntimeError(f"{name}: season ID missing")
     initial_results = league.get("19") if isinstance(league.get("19"), list) else []
     initial_fixtures = league.get("20") if isinstance(league.get("20"), list) else []
     all_records = {"results": {}, "fixtures": {}}
     for list_name, kind, initial, cursor_key in (
-        ("results", 1, initial_results, "27"),
-        ("fixtures", 2, initial_fixtures, "28"),
+        ("results", 19, initial_results, "27"),
+        ("fixtures", 20, initial_fixtures, "28"),
     ):
         for item in initial:
             if isinstance(item, dict):
                 row = compact(item, name, list_name)
                 if row["event_id"]:
                     all_records[list_name][row["event_id"]] = row
-        extra, pagination = fetch_list(name, kind, season_id, league.get(cursor_key), response.url)
+        extra, pagination = fetch_list(name, kind, season_id, league.get(cursor_key), response.url, api_token)
         for row in extra:
             all_records[list_name].setdefault(row["event_id"], row)
         pagination["initial_html_records"] = len(initial)
