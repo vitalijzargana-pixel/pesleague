@@ -152,7 +152,8 @@ def inspect_league(name, url):
             if any(token in js for token in (
                 "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
                 "typeOfMatches", "seasonId", "pageSoccerLeague", "soccer-league-matches",
-                "pageSoccerEvent", "soccer/events/page", "47706:", "47513:"
+                "pageSoccerEvent", "soccer/events/page", "47706:", "47513:",
+                "pageSoccerLiveEvent", "29216:", "LiveEvents", "soccer/events-live"
             )):
                 is_app = "/_app-" in script_url
                 js_chunks.append({
@@ -177,7 +178,9 @@ def inspect_league(name, url):
                          "isHome", "isAway", "isLive", "isFinished", "matchStatus",
                          "statusId", "eventStatus", "teamStatus", "scoreStatus",
                          "pageSoccerEvent", "soccer/events/page", "47706:", "47513:", "80667:",
-                         "STATUS", "LIVE_STATE", "MATCH_STATUS", "EVENT_STATUS"],
+                         "STATUS", "LIVE_STATE", "MATCH_STATUS", "EVENT_STATUS",
+                         "pageSoccerLiveEvent", "29216:", "soccer/events-live",
+                         "LIVE_STATUS", "LiveEvents"],
                         radius=18000 if any(x in js for x in ("36848:", "47706:", "47513:")) else 4200, limit=30
                     ),
                     "transport_contexts": snippets(
