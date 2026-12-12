@@ -329,3 +329,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Replaced the literal token with a real line break in `index.html` on `test/nb-bet-import-2026-27` only. Commit: `53173bb5d857e591535ea222b02f7b895f23c2df`.
 - Re-fetched the committed file and compiled its inline JavaScript successfully. Confirmed the penalties navigation item, section, renderer, persistence, and rendering hook are present.
 - `main` was not modified. Browser rendering on a published test URL still needs a live-page check; the repository branch itself is not automatically a separate GitHub Pages deployment.
+
+
+### 2026-12-12 — full team names and penalties visibility follow-up
+
+- User reported that the penalties block was still not visible in the preview and team abbreviations remained.
+- Re-inspected the current test-branch `index.html`. The penalties nav button, section, container, renderer and render hook are present. The standings and UCL renderers output full team names, but the CSS clipped names with `white-space: nowrap`, `overflow: hidden`, and ellipsis; fallback logo badges also use short labels.
+- Updated only presentation CSS in `index.html`: team names can wrap instead of being truncated in standings, match rows and UCL fixtures; removed the stray literal `\\n` text immediately before the backup section. Kept all stored team keys, match data, penalty data, and fee logic unchanged.
+- New commit: `e44d21d05ca52db5d1f08a4d7defb2ff37f0efbf` on `test/nb-bet-import-2026-27`. Re-fetched the committed file and verified the single inline JavaScript block compiles; penalties navigation/section/render hook and full-name rendering are present.
+- `main` remains unchanged. A live browser rendering check is still needed; GitHub branch source verification alone does not prove that a previously shared preview URL is serving this latest branch commit.
