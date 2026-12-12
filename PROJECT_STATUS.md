@@ -385,3 +385,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Expanded the read-only diagnostic artifact to include sanitized API/page-route response summaries so the next run records the server's actual error response without exposing token, authorization, cookie, password, or session fields.
 - Enabled automatic diagnostic execution only on pushes to `test/nb-bet-import-2026-27` (manual workflow_dispatch remains available). This is limited to diagnostic GET requests; no importer writes, match-data changes, or main-branch changes.
 - Next: inspect the resulting run #24 artifact. Do not implement import until complete pagination and record mapping are demonstrated for all five competitions.
+
+
+### 2026-12-12 — correct page route parameters and expose API empty-response reason
+
+- Inspected diagnostic artifact #24 directly. Confirmed the page-route probe omitted the teamId segment: it requested /page-soccer-league/{leagueId}/{seasonId}/48/1/1/1, while the live Redux action requires {leagueId}/{seasonId}/{teamId}/{tableCountOfMonths}/{refereesSortType}/{totalsMarketType}/{totalsSortType}.
+- Corrected the read-only page probe to /page-soccer-league/{leagueId}/{seasonId}/0/48/1/1/1.
+- Added sanitized extraData and full response summaries for empty soccer-league-matches responses. This will show why the endpoint returns empty arrays despite HTTP 200.
+- No import code or match data changed. Main branch untouched. Awaiting the push-triggered diagnostic run.
+- Code commit: 44fd015b37a9d471acd4ed67e9dd1dac54f67fa3.
