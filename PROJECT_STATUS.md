@@ -376,3 +376,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - User again reported visible “Никитин” / “Заргана” labels beside teams. Re-inspected the latest source: team-name color classes were correct, but obsolete owner-badge styling remained. Removed the old badge styles and added an explicit hide rule for owner-label/badge elements. Removed the obsolete standalone .owner styling as well.
 - Ownership is communicated only by the club name color (Nikitin blue, Zargana green) and the subtle standings-row tint. No owner text should appear beside a club.
 - Commits: 72b181f313c62a4412ffd96b09e698bb1b9b0058 (HTML) and follow-up status update. Test branch only; main and season data unchanged.
+
+
+### 2026-12-12 — release published to main
+
+- User approved publishing the tested branch to production.
+- Merged pull request #1 from `test/nb-bet-import-2026-27` into `main`.
+- Merge commit: `adce1c52f8bfe0e620f85b7d500fad0c5d3f9983`.
+- Updated `.github/workflows/nbbet-diagnostic.yml` on main first to resolve the pre-existing add/add divergence; the tested diagnostic workflow is now included in the merge.
+- Verified the published `main/index.html` matches the tested source (blob SHA `8a3d19f6ad3cf2d047f5de111e4c3c12da775565`). Confirmed the obsolete `ownerBadge()` function and its render calls are absent; owner labels are hidden, while the penalties renderer remains, the add-player button remains removed, and native anchor navigation remains.
+- No manual match-result data was migrated, reset, or overwritten by this code merge. Browser/Pages visual publication is still pending cache/deployment verification.
