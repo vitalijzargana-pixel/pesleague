@@ -395,3 +395,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Removed the visible notice naming the Excel file used for the approved squad/calendar. Fixture data and pairings were not changed.
 - JavaScript syntax validated; all targeted source replacements and post-edit checks passed.
 - Commit: `f05507e786d243386aae962617a147fbedbe07de` on `main`.
+
+
+### 2026-12-12 — add Roma to Nikitin's Champions League ownership
+
+- Updated only the Champions League-specific `uclOwner(team)` mapping: Nikitin's five clubs are Barcelona, Manchester City, Inter, Roma, and Club Brugge (Брюгге).
+- Roma receives the same blue team-name styling and subtle blue row tint in the UCL table, and blue team-name styling in UCL fixture cards.
+- Domestic league ownership mapping was not changed; Roma is not marked as Nikitin's team in Serie A.
+- JavaScript syntax check passed. Commit: `6b28ce35da2e51e596ad2be81e87281e1b1d6c89`.
