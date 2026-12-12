@@ -130,7 +130,7 @@ def inspect_league(name, url):
                         js,
                         ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
                          "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
-                         "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
+                         "40782:", "36848:", "YC:", "GZ:", "w.YC", "w.GZ",
                          "78407:", "interceptors.request.use", "interceptors.response.use",
                          "transformRequest", "transformResponse", "paramsSerializer",
                          "withCredentials", "baseURL", "payload.request",
@@ -141,7 +141,7 @@ def inspect_league(name, url):
                          "homeTeam", "awayTeam", "homeScore", "awayScore",
                          "isHome", "isAway", "isLive", "isFinished", "matchStatus",
                          "statusId", "eventStatus", "teamStatus", "scoreStatus"],
-                        radius=4200, limit=12
+                        radius=14000 if "36848:" in js else 4200, limit=16
                     ),
                     "transport_contexts": snippets(
                         js,
