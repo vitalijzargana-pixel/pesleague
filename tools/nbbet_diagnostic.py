@@ -453,6 +453,39 @@ def inspect_league(name, url):
             "distinct_team_names": teams,
         }
 
+    # Probe the frontend's live-soccer league directory (leagueType=4).
+    live_directory_probe = {"request_url": None, "status_code": None, "top_level_keys": None, "payload_keys": None, "sample": None}
+    live_event_probes = []
+    try:
+        live_headers = {
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "ru",
+            "Authorization": api_token,
+            "Timezone-Offset": "-120",
+            "Origin": "https://nb-bet.com",
+            "Referer": response.url,
+        }
+        live_url = urljoin("https://app.nb-bet.com/v1/", "page-soccer-leagues/1/100/true/12/4/true/1/true")
+        live_response = SESSION.get(live_url, headers=live_headers, timeout=35)
+        live_directory_probe["request_url"] = live_url
+        live_directory_probe["status_code"] = live_response.status_code
+        try:
+            live_body = live_response.json()
+        except Exception:
+            live_body = None
+        live_root = live_body.get("data", {}) if isinstance(live_body, dict) else {}
+        live_payload = live_root.get("data", live_root) if isinstance(live_root, dict) else {}
+        live_directory_probe["top_level_keys"] = list(live_body.keys()) if isinstance(live_body, dict) else None
+        live_directory_probe["payload_keys"] = list(live_payload.keys()) if isinstance(live_payload, dict) else None
+        live_directory_probe["sample"] = safe_diagnostic_value(live_payload) if isinstance(live_payload, dict) else safe_diagnostic_value(live_body)
+        popular = live_payload.get("popularMatches", []) if isinstance(live_payload, dict) else []
+        for item in popular[:10]:
+            slug = str(item.get("3", "")) if isinstance(item, dict) else ""
+            if slug:
+                live_event_probes.append({"source_list": "live_directory", "event_slug": slug})
+    except Exception as exc:
+        live_directory_probe["error"] = f"{type(exc).__name__}: {exc}"
+
     # Event detail route, as built by frontend module 47706.
     event_detail_probes = []
     sample_event_slugs = []
@@ -463,6 +496,16 @@ def inspect_league(name, url):
                 if slug and slug not in sample_event_slugs:
                     sample_event_slugs.append(slug)
                     event_detail_probes.append({"source_list": source_name, "event_slug": slug})
+    # Check a broader fixture sample for exceptional statuses such as moved/canceled.
+    for item in (fixtures if isinstance(fixtures, list) else [])[:20]:
+        slug = str(item.get("3", "")) if isinstance(item, dict) else ""
+        if slug and slug not in sample_event_slugs:
+            sample_event_slugs.append(slug)
+            event_detail_probes.append({"source_list": "fixture_extended", "event_slug": slug})
+    for probe in live_event_probes:
+        if probe["event_slug"] not in sample_event_slugs:
+            sample_event_slugs.append(probe["event_slug"])
+            event_detail_probes.append(probe)
     event_headers = {
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "ru",
@@ -520,6 +563,7 @@ def inspect_league(name, url):
         "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
         "page_soccer_league_probes": page_route_probes,
         "event_detail_probes": event_detail_probes,
+        "live_directory_probe": live_directory_probe,
         "next_build_manifest_event_routes": build_manifest,
         "api_probes": probes,
         "cross_source_reconciliation": reconciliation,
