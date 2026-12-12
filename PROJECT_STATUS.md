@@ -141,3 +141,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
   2. record response status, JSON shape, match count, and next cursor;
   3. capture page-bundle import context and shared transport/header implementation clues.
 - Next: run the updated diagnostic workflow (#8), inspect the live probe results, then implement a read-only paginator with cursor-progress and duplicate checks. No PESLEAGUE match data or production branch has been changed.
+
+### 2026-12-12 — diagnostic run #8: direct route probe
+
+- Run #8 completed successfully on `test/nb-bet-import-2026-27` (run ID `48999626407`, commit `009e631cd22468a0a64bf6a23b01c22c2faa7645`); artifact `nbbet-multi-league-diagnostic` was downloaded and inspected.
+- The five tournament pages still load successfully and expose season IDs/cursors, but the first direct API probes to the *page origin* `https://nb-bet.com` returned HTTP 404 for both match types. This is a wrong-origin/base-path probe, not evidence that the endpoint itself is unavailable.
+- The shared application bundle shows the API client is configured with `baseURL = s.y0 + "/" + s.XV`; when `Accept-Language` is present, a request interceptor can switch the base host using a locale resolver. The previous diagnostic omitted these base URL constants and therefore did not reproduce the browser request correctly.
+- Updated `tools/nbbet_diagnostic.py` to capture the webpack modules/constants that define `y0`, `XV`, locale routing, and the API base host.
+- Next: run diagnostic #9, identify the exact base URL/prefix, then repeat read-only GET probes for both results and fixtures. Do not implement bulk pagination until a real 200 JSON response and next cursor are verified.
