@@ -1,0 +1,342 @@
+import json
+import os
+import re
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+
+LEAGUES = {
+    "EPL": "https://nb-bet.com/Tournaments/5-Angliya-Premer-Liga-statistika-turnira",
+    "LaLiga": "https://nb-bet.com/Tournaments/2-Ispaniya-Primera-statistika-turnira",
+    "Serie A": "https://nb-bet.com/Tournaments/4-Italiya-Seriya-A-statistika-turnira",
+    "Ligue 1": "https://nb-bet.com/Tournaments/10-Frantsiya-Liga-1-statistika-turnira",
+    "Champions League": "https://nb-bet.com/Tournaments/45-Evropa-Liga-Chempionov-statistika-turnira",
+}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; PESLEAGUE-HUB-test/1.0)",
+    "Accept-Language": "ru,en;q=0.8",
+    "Accept": "application/json, text/plain, */*",
+}
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+
+def snippets(text, needles, radius=1800, limit=10):
+    found = []
+    for needle in needles:
+        start = 0
+        count = 0
+        while count < limit:
+            pos = text.find(needle, start)
+            if pos < 0:
+                break
+            item = {"needle": needle, "offset": pos,
+                    "text": text[max(0, pos-radius):min(len(text), pos+radius)]}
+            if item["text"] not in [x["text"] for x in found]:
+                found.append(item)
+            start = pos + len(needle)
+            count += 1
+    return found
+
+def safe_diagnostic_value(value, depth=0):
+    """Keep server diagnostics useful while removing secret-like fields."""
+    if depth > 5:
+        return "<max-depth>"
+    sensitive = ("token", "authorization", "cookie", "secret", "password", "credential", "session")
+    if isinstance(value, dict):
+        safe = {}
+        for key, item in list(value.items())[:40]:
+            key_text = str(key)
+            if any(word in key_text.lower() for word in sensitive):
+                safe[key_text] = "<redacted>"
+            else:
+                safe[key_text] = safe_diagnostic_value(item, depth + 1)
+        return safe
+    if isinstance(value, list):
+        return [safe_diagnostic_value(item, depth + 1) for item in value[:30]]
+    if isinstance(value, str):
+        return value[:1200]
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    return str(value)[:500]
+
+
+def inspect_league(name, url):
+    response = SESSION.get(url, timeout=40)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    next_data_tag = soup.find("script", id="__NEXT_DATA__")
+    if not next_data_tag or not next_data_tag.string:
+        raise RuntimeError(f"{name}: __NEXT_DATA__ not found")
+    next_data = json.loads(next_data_tag.string)
+    page_props = next_data.get("props", {}).get("pageProps", {})
+    state = next_data.get("props", {}).get("initialState", {})
+    # Browser header factory module 33957 reads user.token and Accept-Language.
+    # Record only whether a token exists; never persist the token value.
+    page_user = page_props.get("user") or state.get("user") or {}
+    page_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
+    if not isinstance(page_token, str):
+        page_token = ""
+    # Prefer a freshly rotated token supplied as a GitHub Actions secret.
+    # Never print or persist the token value in the diagnostic artifact.
+    secret_token = os.environ.get("NB_BET_AUTHORIZATION", "").strip()
+    api_token = secret_token or page_token
+    token_source = "github_actions_secret" if secret_token else (
+        "page_state" if page_token else "none"
+    )
+    league = state.get("pageSoccerLeague", {}).get("league", {})
+    results = league.get("19", []) if isinstance(league, dict) else []
+    fixtures = league.get("20", []) if isinstance(league, dict) else []
+
+    all_script_urls = list(dict.fromkeys(
+        urljoin(url, tag.get("src"))
+        for tag in soup.find_all("script")
+        if tag.get("src") and urlparse(urljoin(url, tag.get("src"))).netloc == urlparse(url).netloc
+    ))
+    js_chunks = []
+    for script_url in all_script_urls:
+        try:
+            js_response = SESSION.get(script_url, timeout=35)
+            js_response.raise_for_status()
+            js = js_response.text
+            if not script_url.endswith(".js"):
+                continue
+            if any(token in js for token in (
+                "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
+                "typeOfMatches", "seasonId", "pageSoccerLeague", "soccer-league-matches"
+            )):
+                is_app = "/_app-" in script_url
+                js_chunks.append({
+                    "url": script_url,
+                    "bytes": len(js_response.content),
+                    "page_prefix": js[:10000] if not is_app else None,
+                    "pagination_contexts": snippets(
+                        js,
+                        ["soccer-league-matches", "GET_SOCCER_LEAGUE_MATCHES", "lastMatchId",
+                         "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
+                         "40782:", "YC:", "GZ:", "w.YC", "w.GZ",
+                         "78407:", "interceptors.request.use", "interceptors.response.use",
+                         "transformRequest", "transformResponse", "paramsSerializer",
+                         "withCredentials", "baseURL", "payload.request",
+                         '"Window"', '"Timezone-Offset"', '"Sec-CH-UA"', "window.innerWidth",
+                         "window.outerWidth", "screen.width", "devicePixelRatio"],
+                        radius=4200, limit=12
+                    ),
+                    "transport_contexts": snippets(
+                        js,
+                        ["axios.create", "baseURL", "payload.request", "withCredentials",
+                         "Authorization", "Content-Type", "fetch(", "app.nb-bet.com",
+                         "15952:", "83763:", "y0:", "XV:", "78407:",
+                         "interceptors.request.use", "interceptors.response.use",
+                         "transformRequest", "transformResponse", "paramsSerializer",
+                         "withCredentials", '"Window"', '"Timezone-Offset"', '"Sec-CH-UA"',
+                         "window.innerWidth", "window.outerWidth", "screen.width",
+                         "devicePixelRatio"],
+                        radius=2400, limit=12
+                    ) if is_app else [],
+                    # The page calls a shared header factory before dispatching the
+                    # pagination action. Capture its call site and nearby imports.
+                    "header_helper_contexts": snippets(
+                        js,
+                        ["33957:", "Authorization:s||", "Accept-Language", "countryCode", "getHeaders",
+                         "Authorization", "headers:", "78407:", "interceptors.request.use",
+                         "interceptors.response.use", "withCredentials", "baseURL"],
+                        radius=5200, limit=20
+                    ),
+                })
+        except Exception as exc:
+            js_chunks.append({"url": script_url, "error": f"{type(exc).__name__}: {exc}"})
+
+    # Capture API base URL and locale-prefix constants from the shared webpack bundle.
+    transport_config = []
+    for chunk in js_chunks:
+        if "/_app-" in chunk.get("url", ""):
+            for ctx in chunk.get("transport_contexts", []):
+                if ctx.get("needle") in ("15952:", "83763:", "app.nb-bet.com", "y0:", "XV:"):
+                    transport_config.append(ctx)
+
+    # The page's own Redux action reveals a second read-only route that
+    # initializes league data: /page-soccer-league/{leagueId}/{seasonId}/...
+    # Probe its default filter tuple to determine whether it can supply later
+    # embedded windows without the cursor endpoint.
+    route_match = re.search(r"/Tournaments/(\d+)-", url)
+    page_route_probe = None
+    if route_match and isinstance(league, dict):
+        league_id = route_match.group(1)
+        page_path = (
+            f"/page-soccer-league/{league_id}/{league.get('26')}/"
+            "48/1/1/1"
+        )
+        page_url = urljoin("https://app.nb-bet.com/v1/", page_path.lstrip("/"))
+        try:
+            # Match the live tournament page's actual defaults. The page component
+            # initializes tableCountOfMonths=48, refereesSortType=1,
+            # totalsMarketType=1 and totalsSortType=1. Zeroes here produce HTTP 404.
+            page_response = SESSION.get(
+                page_url,
+                headers={
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "ru",
+                    "Authorization": api_token,
+                    "Timezone-Offset": "-120",
+                    "Referer": response.url,
+                },
+                timeout=35,
+            )
+            try:
+                page_body = page_response.json()
+            except Exception:
+                page_body = None
+            page_data_root = page_body.get("data", {}) if isinstance(page_body, dict) else {}
+            page_data = page_data_root.get("league", {}) if isinstance(page_data_root, dict) else {}
+            page_results = page_data.get("19", []) if isinstance(page_data, dict) else []
+            page_fixtures = page_data.get("20", []) if isinstance(page_data, dict) else []
+            page_route_probe = {
+                "path": page_path,
+                "request_url": page_url,
+                "status_code": page_response.status_code,
+                "response_bytes": len(page_response.content),
+                "json": page_body is not None,
+                "top_level_keys": list(page_body.keys()) if isinstance(page_body, dict) else None,
+                "extra_data": safe_diagnostic_value(page_body.get("extraData")) if isinstance(page_body, dict) and "extraData" in page_body else None,
+                "data_keys": list(page_data_root.keys()) if isinstance(page_data_root, dict) else None,
+                "league_keys": list(page_data.keys()) if isinstance(page_data, dict) else None,
+                "results_count": len(page_results) if isinstance(page_results, list) else None,
+                "fixtures_count": len(page_fixtures) if isinstance(page_fixtures, list) else None,
+                "reported_match_count": page_data.get("4") if isinstance(page_data, dict) else None,
+                "sample_result_ids": [x.get("3") for x in page_results[:3] if isinstance(x, dict)],
+                "sample_fixture_ids": [x.get("3") for x in page_fixtures[:3] if isinstance(x, dict)],
+            }
+        except Exception as exc:
+            page_route_probe = {"path": page_path, "error": f"{type(exc).__name__}: {exc}"}
+
+    probes = {}
+    for match_type, cursor, label in (
+        (1, league.get("27"), "results"),
+        (2, league.get("28"), "fixtures"),
+    ):
+        if cursor is None:
+            probes[label] = {"skipped": "No cursor available in initial state"}
+            continue
+
+        # Compare the initial-state cursor with the API's zero/start cursor.
+        cursor_variants = list(dict.fromkeys([str(cursor), "0"]))
+        variant_reports = []
+        for probe_cursor in cursor_variants:
+            path = f"/soccer-league-matches/{match_type}/{league.get('26')}/0/{probe_cursor}"
+            api_url = urljoin("https://app.nb-bet.com/v1/", path.lstrip("/"))
+            api_headers = {
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": "ru",
+                "Authorization": api_token,
+                "Timezone-Offset": "-120",
+                "Origin": "https://nb-bet.com",
+                "Referer": response.url,
+            }
+            try:
+                api_response = SESSION.get(api_url, headers=api_headers, timeout=35)
+                body_text = api_response.text
+                try:
+                    body = api_response.json()
+                except Exception:
+                    body = None
+                # Actual response shape is {data:{matches,lastMatchId},extraData:{...}}.
+                data = body.get("data") if isinstance(body, dict) else None
+                matches = data.get("matches", []) if isinstance(data, dict) else []
+                variant_reports.append({
+                    "path": path,
+                    "request_url": api_url,
+                    "status_code": api_response.status_code,
+                    "content_type": api_response.headers.get("Content-Type"),
+                    "response_bytes": len(api_response.content),
+                    "json": body is not None,
+                    "top_level_keys": list(body.keys()) if isinstance(body, dict) else None,
+                    "data_keys": list(data.keys()) if isinstance(data, dict) else None,
+                    "match_count": len(matches) if isinstance(matches, list) else None,
+                    "next_last_match_id": data.get("lastMatchId") if isinstance(data, dict) else None,
+                    "country_code": body.get("extraData", {}).get("countryCode") if isinstance(body, dict) else None,
+                    "sample": matches[:2] if isinstance(matches, list) else body_text[:1200],
+                })
+            except Exception as exc:
+                variant_reports.append({"path": path, "error": f"{type(exc).__name__}: {exc}"})
+        probes[label] = {
+            "initial_state_cursor": cursor,
+            "variants": variant_reports,
+        }
+
+    def match_sample(item):
+        return {
+            "event_slug": item.get("3"), "date_unix_ms": item.get("4"),
+            "home_team": item.get("7"), "home_score": item.get("10"),
+            "away_team": item.get("15"), "away_score": item.get("18"),
+            "field_keys": sorted(item.keys(), key=lambda value: int(value) if str(value).isdigit() else str(value)),
+        }
+
+    def html_list_audit(items):
+        if not isinstance(items, list):
+            return {"is_list": False, "count": None}
+        statuses = {}
+        for item in items:
+            if isinstance(item, dict):
+                status = str(item.get("5", "missing"))
+                statuses[status] = statuses.get(status, 0) + 1
+        return {
+            "is_list": True,
+            "count": len(items),
+            "unique_field_key_sets": len({
+                tuple(sorted(x.keys(), key=str)) for x in items if isinstance(x, dict)
+            }),
+            "status_field_5_counts": statuses,
+            "first_record": items[0] if items else None,
+            "last_record": items[-1] if items else None,
+        }
+
+    return {
+        "name": name, "requested_url": url, "final_url": response.url,
+        "status_code": response.status_code, "html_bytes": len(response.content),
+        "league_name": league.get("1") if isinstance(league, dict) else None,
+        "match_count_reported": league.get("4") if isinstance(league, dict) else None,
+        "selected_season_id": league.get("26") if isinstance(league, dict) else None,
+        "results_count_in_initial_html": len(results),
+        "fixtures_count_in_initial_html": len(fixtures),
+        "html_embedded_data_audit": {
+            "results": html_list_audit(results),
+            "fixtures": html_list_audit(fixtures),
+        },
+        "last_result_id": league.get("27") if isinstance(league, dict) else None,
+        "last_fixture_id": league.get("28") if isinstance(league, dict) else None,
+        "results_samples": [match_sample(x) for x in results[:2]],
+        "fixtures_samples": [match_sample(x) for x in fixtures[:2]],
+        "page_soccer_league_probe": page_route_probe,
+        "api_probes": probes,
+        "browser_header_factory": {
+            "webpack_module": "33957",
+            "header_keys_for_client_pagination": ["Authorization", "Accept-Language"],
+            "authorization_token_present": bool(api_token),
+            "authorization_token_source": token_source,
+            "accept_language": "ru",
+            "token_value_recorded": False,
+            "request_headers_match_browser_factory": True,
+        },
+        "transport_config_contexts": transport_config,
+        "pagination_script_chunks": js_chunks,
+    }
+
+reports = []
+for league_name, league_url in LEAGUES.items():
+    try:
+        reports.append(inspect_league(league_name, league_url))
+    except Exception as exc:
+        reports.append({"name": league_name, "requested_url": league_url,
+                        "error": f"{type(exc).__name__}: {exc}"})
+
+report = {
+    "source": "NB-Bet", "season_target": "2026/2027",
+    "purpose": "Read-only investigation of exact soccer pagination endpoint, browser request headers and response cursors.",
+    "leagues": reports,
+}
+Path("nbbet-multi-league-diagnostic.json").write_text(
+    json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+)
+print(json.dumps(report, ensure_ascii=False, indent=2))
