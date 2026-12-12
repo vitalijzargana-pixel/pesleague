@@ -7,6 +7,7 @@ season data, or any remote PESLEAGUE records.
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -138,10 +139,16 @@ def verify_event(row, referer, api_token):
         "Origin": "https://nb-bet.com", "Referer": referer,
     }
     try:
-        response = requests.get(url, headers=headers, timeout=TIMEOUT)
-        row["detail_http_status"] = response.status_code
+        response = None
+        for attempt in range(5):
+            response = requests.get(url, headers=headers, timeout=TIMEOUT)
+            row["detail_http_status"] = response.status_code
+            if response.status_code not in (429, 503) or attempt == 4:
+                break
+            time.sleep(1.5 * (attempt + 1))
         response.raise_for_status()
         body = response.json()
+        time.sleep(0.25)
         root = body.get("data", {}) if isinstance(body, dict) else {}
         payload = root.get("data", root) if isinstance(root, dict) else {}
         match = payload.get("match") if isinstance(payload, dict) else None
@@ -161,12 +168,14 @@ def verify_event(row, referer, api_token):
     return row
 
 def verify_competition_records(competition, referer, api_token):
-    rows = [row for key in ("results", "fixtures") for row in competition.get(key, [])]
+    rows = list(competition.get("results", []))
+    for row in competition.get("fixtures", []):
+        row["source_status"] = "schedule_only_not_checked"
     if not rows:
-        competition["detail_verification"] = {"checked": 0, "finished": 0, "scheduled": 0, "failed": 0}
+        competition["detail_verification"] = {"checked_results": 0, "finished": 0, "scheduled": 0, "failed": 0}
         return
     finished = scheduled = failed = 0
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(verify_event, row, referer, api_token) for row in rows]
         for future in as_completed(futures):
             row = future.result()
@@ -174,7 +183,7 @@ def verify_competition_records(competition, referer, api_token):
             elif row["event_status"] == 1: scheduled += 1
             if row["detail_error"] or row["detail_http_status"] != 200: failed += 1
     competition["detail_verification"] = {
-        "checked": len(rows), "finished": finished, "scheduled": scheduled,
+        "checked_results": len(rows), "finished": finished, "scheduled": scheduled,
         "failed": failed, "all_checked": failed == 0, "eligibility_enabled": False,
         "status_field": "event detail match.11",
     }
@@ -274,7 +283,7 @@ def main():
         "errors": len(report["errors"]),
         "results": sum(len(x["results"]) for x in report["competitions"]),
         "fixtures": sum(len(x["fixtures"]) for x in report["competitions"]),
-        "detail_checked": sum(x.get("detail_verification", {}).get("checked", 0) for x in report["competitions"]),
+        "detail_checked_results": sum(x.get("detail_verification", {}).get("checked_results", 0) for x in report["competitions"]),
         "detail_failed": sum(x.get("detail_verification", {}).get("failed", 0) for x in report["competitions"]),
         "complete_fixture_lists": sum(bool(x["fixtures_pagination"]["complete"]) for x in report["competitions"]),
     }
