@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (continued development)_
+_Last updated: 2026-12-12 (run #7 inspected)_
 
 ## Purpose of this file
 
@@ -111,3 +111,20 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated `tools/nbbet_diagnostic.py` to inspect all same-origin JavaScript chunks referenced by the tournament page and save excerpts around `lastMatchId`, `LAST_MATCH_ID_RESULTS`, `LAST_MATCH_ID_FIXTURES`, `typeOfMatches`, and `seasonId`. This is the next diagnostic run to execute.
 
 - Continued development: inspected the latest successful run #5 and downloaded its JSON artifact; expanded the diagnostic script to inspect all same-origin JavaScript chunks for pagination action implementations. The expanded workflow has not yet been run.
+
+
+### 2026-12-12 — expanded diagnostic run #7
+
+- Run #7 completed successfully on `test/nb-bet-import-2026-27` (run ID `48999039403`, commit `a7ccb6639e87df6766b8d00485f59e4315c5afa9`).
+- All six workflow job steps completed successfully; artifact `nbbet-multi-league-diagnostic` was produced and inspected.
+- All five tournament pages returned HTTP 200. Initial embedded-state snapshot:
+  - EPL: 100 results, 100 fixtures, reported count 143, season ID 9532.
+  - LaLiga: 100 results, 100 fixtures, reported count 155, season ID 9612.
+  - Serie A: 100 results, 100 fixtures, reported count 141, season ID 9466.
+  - Ligue 1: 100 results, 100 fixtures, reported count 118, season ID 9485.
+  - Champions League: 100 results, 36 fixtures, reported count 198, season ID 9503.
+- The expanded scan confirms the tournament page invokes two separate pagination actions:
+  - Results: `w.YC(..., {typeOfMatches, seasonId, teamId, lastMatchId})`
+  - Fixtures: `w.GZ(..., {typeOfMatches, seasonId, teamId, lastMatchId})`
+- The page bundle obtains the active season ID from the embedded league state and selects the last-match cursor from separate result/fixture cursor state. The actual action implementations and HTTP endpoint are not yet identified; do not treat the function aliases as the endpoint.
+- Next: inspect the webpack chunk/module that implements `w.YC` and `w.GZ` (including Next build manifests and dynamically referenced chunks), extract the exact request URL/method/body/headers and response cursor fields, then make a read-only one-competition pagination test.
