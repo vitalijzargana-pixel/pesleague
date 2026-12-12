@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #17 inspected; NB-Bet header helper clarified)_
+_Last updated: 2026-12-12 (HTML embedded-data audit added for direct importer path)_
 
 ## Purpose of this file
 
@@ -277,3 +277,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Therefore do NOT hardcode or try to reproduce the numeric `Window` value: it is not part of the discovered NB-Bet application header helper and may be injected by browser tooling/another layer. The prior hypothesis that Window is the missing app-generated header is unsupported.
 - The authenticated Python requests already match the client header factory's core auth/language/timezone behavior. The outstanding mismatch is likely elsewhere (request environment, IP/region, session binding, backend anti-automation, or the user's screenshot request context); none is proven. GitHub Actions reports countryCode US, while user browser session is in Ukraine; treat regional behavior as a hypothesis only.
 - Next investigation should pivot away from adding browser fingerprint headers: compare the exact browser response metadata and app's pagination action/transport configuration, and test whether API access is tied to origin/session/region. Never log or share Authorization/Cookie; no IP spoofing. No data changed; main branch untouched.
+
+### 2026-12-12 — pivot to HTML embedded match data
+
+- Run #17 artifact review confirms the five public tournament pages each include structured match data in Next.js initial state. EPL initial state contains 100 result records and 100 fixture records; the API continuation endpoint remains empty from Actions.
+- Webpack inspection confirms the client header factory does not generate the custom `Window` header. Stop pursuing Window as an API requirement.
+- Strategic pivot: validate whether the embedded page state can be parsed reliably and used as the primary importer source, avoiding the empty API continuation endpoint where possible.
+- Updated `tools/nbbet_diagnostic.py` to audit embedded results/fixtures: counts, field-key consistency, status counts, and first/last record shapes. Match records are public match data; no credentials are emitted. Existing API probes remain read-only for comparison.
+- Next: user runs the diagnostic on test branch; inspect all five league audit results. If schema is stable, build an HTML-state importer and separately determine whether pagination beyond the initial 100 is available through server-rendered page variants or another public endpoint.
+- Main branch and season data remain untouched. No secret values are written to artifacts.
