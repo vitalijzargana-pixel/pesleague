@@ -518,8 +518,33 @@ def inspect_league(name, url):
     }
     for probe in event_detail_probes:
         params = [probe["event_slug"], "50", "12", "true", "false", "true", "false", "true", "true"]
+        is_live_probe = probe.get("source_list") == "live_directory" and probe.get("directory_is_live") is True
         event_url = urljoin("https://app.nb-bet.com/v1/", "soccer/events/page/" + "/".join(params))
         try:
+            if is_live_probe:
+                live_candidates = [
+                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/page/" + "/".join(params)),
+                    urljoin("https://app.nb-bet.com/v1/", "soccer/events-live/matches/" + probe["event_slug"]),
+                ]
+                probe["live_endpoint_candidates"] = []
+                for candidate in live_candidates:
+                    lr = SESSION.get(candidate, headers=event_headers, timeout=35)
+                    try:
+                        lb = lr.json()
+                    except Exception:
+                        lb = None
+                    lr_data = lb.get("data", {}) if isinstance(lb, dict) else {}
+                    lr_payload = lr_data.get("data", lr_data) if isinstance(lr_data, dict) else {}
+                    lm = lr_payload.get("match") if isinstance(lr_payload, dict) else None
+                    probe["live_endpoint_candidates"].append({
+                        "request_url": candidate, "status_code": lr.status_code,
+                        "top_level_keys": list(lb.keys()) if isinstance(lb, dict) else None,
+                        "payload_keys": list(lr_payload.keys()) if isinstance(lr_payload, dict) else None,
+                        "match_field_keys": sorted(lm.keys(), key=str) if isinstance(lm, dict) else None,
+                        "status_field_11": lm.get("11") if isinstance(lm, dict) else None,
+                        "live_status_field_12": lm.get("12") if isinstance(lm, dict) else None,
+                        "sample": safe_diagnostic_value(lm if isinstance(lm, dict) else lr_payload),
+                    })
             event_response = SESSION.get(event_url, headers=event_headers, timeout=35)
             try:
                 event_body = event_response.json()
