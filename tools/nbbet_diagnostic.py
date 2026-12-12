@@ -395,7 +395,7 @@ def inspect_league(name, url):
         missing_teams = sum(1 for x in records if not x.get("home_team") or not x.get("away_team"))
         complete_scores = sum(1 for x in records if x.get("home_score") is not None and x.get("away_score") is not None)
         partial_scores = sum(1 for x in records if (x.get("home_score") is None) != (x.get("away_score") is None))
-        validation[label] = {
+        record_validation[label] = {
             "record_count": len(records),
             "unique_event_ids": len(set(ids)),
             "duplicate_event_ids": sorted({x for x in ids if ids.count(x) > 1}),
