@@ -320,3 +320,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Verified on the test-branch file that the navigation item, section, four-column table, two owner datasets, persistence initialization, fee calculation, and agreed rule text are present.
 - Changes are limited to index.html and this status file on test/nb-bet-import-2026-27. main, archived 2025/2026 data, and match results were not changed.
 - Next: user visually reviews the penalties block on the test preview. Only after approval resume the NB-Bet pagination request investigation.
+
+
+### 2026-12-12 — penalties section script repair
+
+- Rechecked the test-branch `index.html` after the user requested visual verification of the restored penalties section.
+- Found a literal `\\n` token immediately before the final `renderUCL();renderAll();` call. This caused a JavaScript syntax error and prevented the page initialization script from running, so the penalties tab could not render despite its HTML/CSS/renderer being present.
+- Replaced the literal token with a real line break in `index.html` on `test/nb-bet-import-2026-27` only. Commit: `53173bb5d857e591535ea222b02f7b895f23c2df`.
+- Re-fetched the committed file and compiled its inline JavaScript successfully. Confirmed the penalties navigation item, section, renderer, persistence, and rendering hook are present.
+- `main` was not modified. Browser rendering on a published test URL still needs a live-page check; the repository branch itself is not automatically a separate GitHub Pages deployment.
