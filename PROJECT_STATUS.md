@@ -309,3 +309,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added a read-only probe for this route using public tournament ID parsed from the page URL, selected season ID, teamId=0, and default zero-valued filter/sort tuple. The report records only response shape, counts, reported total, and sample match IDs. Existing cursor API probes remain for comparison.
 - Run #19 is ready. If the route returns complete or differently sized arrays, next step will vary only the pagination-relevant parameter after identifying its meaning in the page component. No blind assumption that tableCountOfMonths is a page number.
 - No data writes, no main branch changes, no secrets logged.
+
+
+### 2026-12-12 — 2026/2027 penalties block restored for review
+
+- Restored a separate Штрафы section in the 2026/2027 test-site index.html; the block was missing from the new-season interface.
+- Layout: Nikitin's table first, Zargana's second. Each table has exactly four agreed columns: Игрок, ЖК, КК, Штраф. Yellow and red card columns are color-coded.
+- Each player has an editable row; rows can be added or removed. Per-player fee is calculated as 5 UAH per yellow card and 20 UAH per red card. Owner totals accumulate card counts and total UAH.
+- No accumulated suspensions or additional punishments are included. New-season penalty records are stored in the existing 2026/2027 local backup object under penalties; the export/import backup therefore carries them with the season data.
+- Verified on the test-branch file that the navigation item, section, four-column table, two owner datasets, persistence initialization, fee calculation, and agreed rule text are present.
+- Changes are limited to index.html and this status file on test/nb-bet-import-2026-27. main, archived 2025/2026 data, and match results were not changed.
+- Next: user visually reviews the penalties block on the test preview. Only after approval resume the NB-Bet pagination request investigation.
