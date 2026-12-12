@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Read-only NB-Bet collector for PESLEAGUE HUB 2026/27.
+
+This script only creates nbbet-import-preview.json. It never edits index.html,
+season data, or any remote PESLEAGUE records.
+"""
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+LEAGUES = {
+    "EPL": "https://nb-bet.com/Tournaments/5-Angliya-Premer-Liga-statistika-turnira",
+    "LaLiga": "https://nb-bet.com/Tournaments/2-Ispaniya-Primera-statistika-turnira",
+    "Serie A": "https://nb-bet.com/Tournaments/4-Italiya-Seriya-A-statistika-turnira",
+    "Ligue 1": "https://nb-bet.com/Tournaments/10-Frantsiya-Liga-1-statistika-turnira",
+    "Champions League": "https://nb-bet.com/Tournaments/45-Evropa-Liga-Chempionov-statistika-turnira",
+}
+API_BASE = "https://app.nb-bet.com/v1/"
+MAX_PAGES = 30
+TIMEOUT = 40
+SESSION = requests.Session()
+SESSION.headers.update({
+    "User-Agent": "Mozilla/5.0 (compatible; PESLEAGUE-HUB-readonly-import/1.0)",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "ru",
+})
+
+def event_id(item):
+    slug = str(item.get("3") or "")
+    match = re.match(r"^(\d+)", slug)
+    return match.group(1) if match else None
+
+def compact(item, competition, list_type):
+    slug = str(item.get("3") or "")
+    stamp = item.get("4")
+    date_utc = None
+    if isinstance(stamp, (int, float)):
+        date_utc = datetime.fromtimestamp(stamp / 1000, tz=timezone.utc).isoformat()
+    return {
+        "event_id": event_id(item),
+        "event_slug": slug,
+        "competition": competition,
+        "source_list": list_type,
+        "date_unix_ms": stamp,
+        "date_utc": date_utc,
+        "home_team": item.get("7"),
+        "home_score": item.get("10"),
+        "away_team": item.get("15"),
+        "away_score": item.get("18"),
+        "source_status": "not_verified",
+        "import_eligible": False,
+    }
+
+def fetch_json(url, referer):
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "ru",
+        "Authorization": os.environ.get("NB_BET_AUTHORIZATION", "").strip(),
+        "Origin": "https://nb-bet.com",
+        "Referer": referer,
+    }
+    response = SESSION.get(url, headers=headers, timeout=TIMEOUT)
+    response.raise_for_status()
+    body = response.json()
+    if not isinstance(body, dict):
+        raise RuntimeError(f"Unexpected JSON root at {url}")
+    return body
+
+def fetch_list(competition, kind, season_id, cursor, referer):
+    # Frontend's list selector: 1=RESULTS, 2=FIXTURES.
+    if cursor in (None, "", 0, "0"):
+        return [], {"complete": False, "reason": "initial_cursor_missing", "pages": 0}
+    seen_cursors, seen_ids = set(), set()
+    records, pages = [], []
+    current = str(cursor)
+    complete, reason = False, "max_pages_reached"
+    for page_no in range(1, MAX_PAGES + 1):
+        if current in seen_cursors:
+            reason = "repeated_cursor"
+            break
+        seen_cursors.add(current)
+        path = f"soccer-league-matches/{kind}/{season_id}/0/{current}"
+        url = urljoin(API_BASE, path)
+        body = fetch_json(url, referer)
+        data = body.get("data") if isinstance(body.get("data"), dict) else {}
+        matches = data.get("matches")
+        next_cursor = data.get("lastMatchId")
+        if not isinstance(matches, list):
+            raise RuntimeError(f"Missing data.matches for {competition} type={kind}")
+        page_ids = []
+        for item in matches:
+            if not isinstance(item, dict):
+                continue
+            row = compact(item, competition, "results" if kind == 1 else "fixtures")
+            if not row["event_id"]:
+                continue
+            page_ids.append(row["event_id"])
+            if row["event_id"] not in seen_ids:
+                seen_ids.add(row["event_id"])
+                records.append(row)
+        pages.append({
+            "page": page_no, "http_status": 200,
+            "record_count": len(matches),
+            "unique_ids_added": len(set(page_ids) - (seen_ids - set(page_ids))),
+            "next_last_match_id": next_cursor,
+        })
+        if not matches:
+            complete, reason = True, "empty_page"
+            break
+        if next_cursor in (None, "", 0, "0"):
+            complete, reason = True, "server_end_of_list"
+            break
+        current = str(next_cursor)
+    return records, {
+        "complete": complete, "reason": reason, "pages": len(pages),
+        "unique_records": len(records), "page_log": pages,
+    }
+
+def inspect_competition(name, page_url):
+    response = SESSION.get(page_url, timeout=TIMEOUT)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    tag = soup.find("script", id="__NEXT_DATA__")
+    if not tag or not tag.string:
+        raise RuntimeError(f"{name}: __NEXT_DATA__ missing")
+    next_data = json.loads(tag.string)
+    state = next_data.get("props", {}).get("initialState", {})
+    league = state.get("pageSoccerLeague", {}).get("league", {})
+    season_id = league.get("26")
+    if not season_id:
+        raise RuntimeError(f"{name}: season ID missing")
+    initial_results = league.get("19") if isinstance(league.get("19"), list) else []
+    initial_fixtures = league.get("20") if isinstance(league.get("20"), list) else []
+    all_records = {"results": {}, "fixtures": {}}
+    for list_name, kind, initial, cursor_key in (
+        ("results", 1, initial_results, "27"),
+        ("fixtures", 2, initial_fixtures, "28"),
+    ):
+        for item in initial:
+            if isinstance(item, dict):
+                row = compact(item, name, list_name)
+                if row["event_id"]:
+                    all_records[list_name][row["event_id"]] = row
+        extra, pagination = fetch_list(name, kind, season_id, league.get(cursor_key), response.url)
+        for row in extra:
+            all_records[list_name].setdefault(row["event_id"], row)
+        pagination["initial_html_records"] = len(initial)
+        pagination["combined_unique_records"] = len(all_records[list_name])
+        pagination["season_id"] = season_id
+        all_records[list_name + "_pagination"] = pagination
+
+    # Do not infer completion from score presence or from list membership.
+    # Event detail STATUS=3 must be checked before a later write integration.
+    return {
+        "competition": name,
+        "season_id": season_id,
+        "page_http_status": response.status_code,
+        "reported_match_count": league.get("4"),
+        "results_pagination": all_records.pop("results_pagination"),
+        "fixtures_pagination": all_records.pop("fixtures_pagination"),
+        "results": list(all_records["results"].values()),
+        "fixtures": list(all_records["fixtures"].values()),
+    }
+
+def main():
+    report = {
+        "source": "NB-Bet",
+        "target_season": "2026/2027",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "mode": "READ_ONLY_PREVIEW",
+        "safety": {
+            "writes_to_pesleague": False,
+            "manual_results_overwritten": False,
+            "automatic_import_enabled": False,
+            "completion_rule": "Do not import until event-detail STATUS=3 is verified.",
+            "manual_protection_rule": "Any existing record marked manual or verified is immutable to automated updates.",
+        },
+        "competitions": [],
+        "errors": [],
+    }
+    for name, url in LEAGUES.items():
+        try:
+            report["competitions"].append(inspect_competition(name, url))
+        except Exception as exc:
+            report["errors"].append({"competition": name, "error": f"{type(exc).__name__}: {exc}"})
+    output = Path("nbbet-import-preview.json")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    totals = {
+        "competitions_ok": len(report["competitions"]),
+        "errors": len(report["errors"]),
+        "results": sum(len(x["results"]) for x in report["competitions"]),
+        "fixtures": sum(len(x["fixtures"]) for x in report["competitions"]),
+        "complete_fixture_lists": sum(bool(x["fixtures_pagination"]["complete"]) for x in report["competitions"]),
+    }
+    print(json.dumps(totals, ensure_ascii=False))
+    if report["errors"] or len(report["competitions"]) != len(LEAGUES):
+        raise SystemExit("Preview is partial; inspect errors in artifact before proceeding.")
+
+if __name__ == "__main__":
+    main()
