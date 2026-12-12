@@ -471,3 +471,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Conclusion: results are now structurally complete and internally consistent for all five competitions in this live snapshot. Domestic fixture lists are fully traversed according to their available cursors and pass ID/team/score-shape checks. This is not yet authorization to import: team-name normalization, fixture-to-results continuity checks, match status semantics, and UCL fixture coverage must still be validated.
 - No importer, match-data write, or manual-result overwrite has been implemented. Work remains on `test/nb-bet-import-2026-27`; `main` is untouched.
 - Next: compare all returned team names against the canonical club lists used by PESLEAGUE, verify date/status/score transitions between fixtures and results, and investigate whether NB-Bet exposes a separate UCL fixtures route or cursor.
+
+
+### 2026-12-12 — canonical team-name mapping and fixture/result separation
+
+- Compared the NB-Bet result team names against the canonical 2026/27 club keys in the current PESLEAGUE `index.html`.
+- All 20 EPL, 20 LaLiga, 20 Serie A and 18 Ligue 1 team names map one-to-one to the existing canonical keys. No unknown names or ambiguous aliases were found in those four domestic competitions. This is a verified alias mapping only; it does not change the site's team keys or owner assignments.
+- Compared stable event IDs between the complete result and fixture sets: zero intersections in EPL, LaLiga, Serie A, Ligue 1 and Champions League. This is consistent with NB-Bet exposing separate result and fixture lists, but does not itself prove match status transitions.
+- Important data interpretation: fields `10` and `18` are score values, while the boolean fields `9` and `17` in the sample records are not yet semantically identified. A non-null score pair in the fixture endpoint must not automatically be treated as a completed result. The importer must classify records using verified status semantics and/or corroborated event IDs, not merely score presence.
+- The compact validation confirms the domestic team-name mapping is complete and all returned event IDs are unique, but UCL team names include qualifying participants beyond the hub's selected 26-team competition list. UCL filtering/mapping must therefore be explicit and must not import every historical qualifier as a league-phase participant.
+- The current report's UCL fixture list remains 36 embedded records with no continuation cursor. No completeness claim is made for the UCL future schedule.
+- No importer or match-data write has been created. All work remains on `test/nb-bet-import-2026-27`; `main` remains untouched.
+- Next: inspect the raw UCL league state and frontend action/route for a fixture cursor or separate fixture source; identify the meaning of boolean fields `9`/`17` and the match status representation before defining import eligibility.
