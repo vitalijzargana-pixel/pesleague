@@ -1,6 +1,6 @@
 # PESLEAGUE HUB — PROJECT STATUS
 
-_Last updated: 2026-12-12 (run #15 tested with secret; timezone header added for run #16)_
+_Last updated: 2026-12-12 (run #16 inspected; auth and timezone ruled out as sole cause)_
 
 ## Purpose of this file
 
@@ -251,3 +251,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added `Timezone-Offset: -120` to the diagnostic API request to match the user's browser (Ukraine winter offset shown in their screenshot). This is the only newly introduced request-header difference in this test.
 - Next: run #16 on the test branch. If it still returns empty arrays, investigate remaining browser request context/cookies and compare the exact browser request via Copy as cURL with all credential values redacted before sharing. Do not guess or fabricate client IP headers.
 - Token value remains only in the GitHub Actions secret and is never logged. No match data or main branch changed.
+
+### 2026-12-12 — run #16 inspected
+
+- Run #16 completed successfully on test branch (run ID `49008349756`, commit `71b8c341a19ebd4064c799af5250fb24a6e1db27`). Artifact downloaded and inspected.
+- The report confirms `authorization_token_present=true` and `authorization_token_source=github_actions_secret`; token value was not recorded.
+- The Python API request now includes `Timezone-Offset: -120`, verified directly in the committed script. Results and fixtures still return HTTP 200 with empty `data.matches`. Thus Authorization plus timezone header are still insufficient to reproduce the browser response.
+- Browser Headers screenshot also visibly included a `Window` request header (a numeric value) in addition to Authorization, Accept-Language, Referer, User-Agent, and Timezone-Offset. The browser request screenshot showed 10 request headers total; only visible non-secret header names/values should be captured for further comparison. Do not ask user to share Authorization, Cookie, or other secret values.
+- Next: inspect the exact browser request's remaining non-secret headers (especially `Window`) and whether a cookie is present; use DevTools "Copy as cURL" only locally to compare, with all credentials removed before any sharing. Also investigate whether the backend ties the token to a browser/session/window context. Do not spoof IP or fabricate credentials.
+- No match data changed; all work remains on the test branch; secret remains outside source and artifacts.
