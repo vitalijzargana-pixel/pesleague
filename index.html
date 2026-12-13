@@ -123,8 +123,8 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 <section class="view" id="ucl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20Logo%20Wordmark.svg" alt="Логотип Лиги чемпионов"><h2>Лига чемпионов — 2026/2027</h2></div>
 <div class="cards"><div class="metric"><b>26</b><span>Команд</span></div><div class="metric"><b>5</b><span>Туров</span></div><div class="metric"><b>5</b><span>Матчей на команду</span></div><div class="metric"><b>—</b><span>Календарь</span></div></div>
 
-<h3 style="margin-top:16px">Турнирная таблица</h3><div id="uclTable"></div>
-<h3 style="margin-top:16px">Пять туров · 65 матчей</h3><div id="uclRounds"></div></div></section>
+<div id="uclTable"></div>
+<div id="uclRounds"></div></div></section>
 
 <section class="view" id="results"><div class="panel"><h2>⚽ Все результаты сезона</h2><div class="toolbar"><select id="filterLeague"><option value="all">Все чемпионаты</option><option value="EPL">АПЛ</option><option value="La Liga">Ла Лига</option><option value="Serie A">Серия А</option><option value="Ligue 1">Лига 1</option></select><select id="filterSource"><option value="all">Все источники</option><option value="manual">Ручные</option><option value="auto">Автоматические</option></select></div><div id="allResults"></div></div></section>
 
@@ -264,16 +264,36 @@ const UCL_FIXTURES=[
 [['Арсенал','Бетис'],['Астон Вилла','Брюгге'],['Атлетико Мадрид','ПСВ Эйндховен'],['Барселона','Комо'],['Боруссия Дортмунд','Вильярреал'],['Галатасарай','Лилль'],['Интер','Фейеноорд'],['Ланс','Спортинг'],['Ливерпуль','Фенербахче'],['Манчестер Сити','ПСЖ'],['Манчестер Юнайтед','Рома'],['Марсель','Реал'],['Наполи','Порту']],
 [['Арсенал','Лилль'],['Астон Вилла','Галатасарай'],['Атлетико Мадрид','Фенербахче'],['Барселона','Спортинг'],['Бетис','Ливерпуль'],['Боруссия Дортмунд','Интер'],['Брюгге','ПСЖ'],['Вильярреал','Наполи'],['Комо','Манчестер Юнайтед'],['Ланс','Манчестер Сити'],['Марсель','Рома'],['ПСВ Эйндховен','Реал'],['Порту','Фейеноорд']]
 ];
-function uclStats(){
+let selectedUCLRound = null;
+function uclResultFor(round,home,away){
+ return (db.ucl.matches||[]).find(m=>m.round===round&&((m.home===home&&m.away===away)||(m.home===away&&m.away===home))&&Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&m.homeGoals>=0&&m.awayGoals>=0);
+}
+function uclRoundIsComplete(round){
+ const fixtures=UCL_FIXTURES[round-1]||[];
+ return fixtures.length===13&&fixtures.every(([home,away])=>!!uclResultFor(round,home,away));
+}
+function latestCompletedUCLRound(){
+ let latest=0;
+ for(let round=1;round<=UCL_FIXTURES.length;round++){
+  if(!uclRoundIsComplete(round))break;
+  latest=round;
+ }
+ return latest||1;
+}
+function uclStats(maxRound=selectedUCLRound||1){
  const rows=new Map(UCL_TEAMS.map(t=>[t,{team:t,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}]));
- (db.ucl.matches||[]).forEach(m=>{const h=rows.get(m.home),a=rows.get(m.away);if(!h||!a||!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))return;h.p++;a.p++;h.gf+=m.homeGoals;h.ga+=m.awayGoals;a.gf+=m.awayGoals;a.ga+=m.homeGoals;if(m.homeGoals>m.awayGoals){h.w++;h.pts+=3;a.l++;}else if(m.homeGoals<m.awayGoals){a.w++;a.pts+=3;h.l++;}else{h.d++;a.d++;h.pts++;a.pts++;}});
+ (db.ucl.matches||[]).filter(m=>Number.isInteger(m.round)&&m.round>=1&&m.round<=maxRound).forEach(m=>{const h=rows.get(m.home),a=rows.get(m.away);if(!h||!a||!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals)||m.homeGoals<0||m.awayGoals<0)return;h.p++;a.p++;h.gf+=m.homeGoals;h.ga+=m.awayGoals;a.gf+=m.awayGoals;a.ga+=m.homeGoals;if(m.homeGoals>m.awayGoals){h.w++;h.pts+=3;a.l++;}else if(m.homeGoals<m.awayGoals){a.w++;a.pts+=3;h.l++;}else{h.d++;a.d++;h.pts++;a.pts++;}});
  return [...rows.values()].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.team.localeCompare(b.team));
 }
-function uclOwner(team){if(['Барселона','Манчестер Сити','Интер','Рома'].includes(team))return 'nikitin';if(['Реал','Ливерпуль','ПСЖ'].includes(team))return 'zargana';return '';}
+function uclOwner(team){if(['Барселона','Манчестер Сити','Интер','Рома'].includes(team))return 'nikitin';if(['Реал','Ливерпуль','ПСЖ'].includes(team))return 'zargana';return ''}
 function renderUCL(){
- const rows=uclStats();
- document.getElementById('uclTable').innerHTML=`<div class="hint">Статистика по сыгранным матчам. Пока результаты не внесены, все команды начинают с нуля.</div><div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>И</th><th>Г</th><th>РМ</th><th>О</th><th>В</th><th>Н</th><th>П</th></tr></thead><tbody>${rows.map((r,i)=>{const o=uclOwner(r.team);return `<tr class="owner-row-${o}"><td>${i+1}</td><td class="team"><div class="teamcell">${teamMark(r.team)}<span class="teamname ${ownerClass(o)}" title="${safe(r.team)}">${safe(r.team)}</span></div></td><td>${r.p}</td><td title="Забитые : пропущенные">${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td></tr>`}).join('')}</tbody></table></div>`;
- document.getElementById('uclRounds').innerHTML=UCL_FIXTURES.map((round,i)=>`<div class="panel" style="margin-top:10px"><h3>Тур ${i+1} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${round.map(([a,b])=>{const result=(db.ucl.matches||[]).find(m=>m.round===i+1&&((m.home===a&&m.away===b)||(m.home===b&&m.away===a)));let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b class="teamname ${ownerClass(uclOwner(a))}">${safe(a)}</b></span><span class="ucl-vs" title="${result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':''}">${score}${result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':''}</span><span class="ucl-club right"><b class="teamname ${ownerClass(uclOwner(b))}">${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`).join('');
+ if(selectedUCLRound===null)selectedUCLRound=latestCompletedUCLRound();
+ const selected=selectedUCLRound;
+ const rows=uclStats(selected);
+ const closed=uclRoundIsComplete(selected);
+ document.getElementById('uclTable').innerHTML=\`<h3 style="margin-top:16px">Турнирная таблица</h3><div class="standings-toolbar"><label for="uclRoundFilter">Показать статистику по туру:</label><select id="uclRoundFilter">\${UCL_FIXTURES.map((round,i)=>\`<option value="\${i+1}" \${i+1===selected?'selected':''}>\${i+1} тур</option>\`).join('')}</select><span class="hint">Всего 5 туров</span></div><div class="round-status" id="uclRoundStatus">\${closed?'Тур '+selected+' закрыт полностью.':'Тур '+selected+' ещё не закрыт полностью — учитываются только уже внесённые результаты до этого тура.'}</div><div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>И</th><th>Г</th><th>РМ</th><th>О</th><th>В</th><th>Н</th><th>П</th></tr></thead><tbody>\${rows.map((r,i)=>{const o=uclOwner(r.team);return \`<tr class="owner-row-\${o}"><td>\${i+1}</td><td class="team"><div class="teamcell">\${teamMark(r.team)}<span class="teamname \${ownerClass(o)}" title="\${safe(r.team)}">\${safe(r.team)}</span></div></td><td>\${r.p}</td><td title="Забитые : пропущенные">\${r.gf}:\${r.ga}</td><td>\${r.gf-r.ga}</td><td><b>\${r.pts}</b></td><td>\${r.w}</td><td>\${r.d}</td><td>\${r.l}</td></tr>\`}).join('')}</tbody></table></div>\`;
+ document.getElementById('uclRounds').innerHTML=\`<div class="panel" style="margin-top:10px"><h3>Матчи выбранного тура — \${selected} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">\${(UCL_FIXTURES[selected-1]||[]).map(([a,b])=>{const result=uclResultFor(selected,a,b);let score='—';if(result)score=result.home===a?\`\${result.homeGoals}:\${result.awayGoals}\`:\`\${result.awayGoals}:\${result.homeGoals}\`;return \`<div class="ucl-fixture"><span class="ucl-club">\${teamMark(a)}<b class="teamname \${ownerClass(uclOwner(a))}">\${safe(a)}</b></span><span class="ucl-vs" title="\${result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':''}">\${score}\${result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':''}</span><span class="ucl-club right"><b class="teamname \${ownerClass(uclOwner(b))}">\${safe(b)}</b>\${teamMark(b)}</span></div>\`}).join('')}</div></div>\`;
+ document.getElementById('uclRoundFilter').addEventListener('change',e=>{selectedUCLRound=Math.max(1,Math.min(5,Number(e.target.value)||1));renderUCL();});
 }
 
 const PENALTY_OWNERS=[['nikitin','Никитин'],['zargana','Заргана']];
