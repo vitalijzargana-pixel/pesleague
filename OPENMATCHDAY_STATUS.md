@@ -283,3 +283,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The homepage hero CSS now references this real four-player banner instead of the temporary SVG illustration.
 - Only the homepage banner asset reference was changed. League navigation, competition tiles, tables, match results, standings, UCL calendar/results, disciplinary records, backups, Open-Matchday logic and 2025/2026 archive were not modified.
 - Main branch was not touched. Preview/mobile visual verification remains pending user review.
+
+
+## 2026-12-14 — hero display and optional DOM error hardening
+
+- User visual review showed the temporary illustrated hero was still displayed and the page surfaced a JavaScript null `textContent` error.
+- Updated the hero to use the uploaded four-player JPG with a cache-busting asset query and adjusted the banner aspect ratio to match the wide artwork.
+- Removed the extra HTML brand overlay so the artwork's own PESLEAGUE HUB title is not duplicated.
+- Added a guarded text setter for optional home/status counters and backup import status writes to prevent null-node exceptions.
+- No competition data, standings, results, UCL records, penalties, backup data, or Open-Matchday logic was intentionally changed. Main branch untouched; visual verification is pending.
