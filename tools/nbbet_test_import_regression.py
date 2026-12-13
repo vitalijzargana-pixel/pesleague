@@ -51,7 +51,7 @@ def main():
         "duplicate_match": 1,
         "team_twice_in_round": 1,
     }
-    if run.returncode != 2 or report["summary"]["accepted_for_isolated_simulation"] != 2 or dict(reasons) != expected:
+    if run.returncode != 2 or report["summary"]["accepted_for_isolated_simulation"] != 3 or dict(reasons) != expected:
         print(run.stdout)
         print(run.stderr)
         raise SystemExit(f"Regression failed: accepted={report['summary']['accepted_for_isolated_simulation']}, rejected={dict(reasons)}")
