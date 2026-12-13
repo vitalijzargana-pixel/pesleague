@@ -23,7 +23,7 @@ The only active source for automatic domestic-league results is **Open-Matchday*
 
 - Active integration branch: `test/open-matchday-integration-2026-27`
 - Current feed: `data/openmatchday-results-2026-27.json`
-- Current feed size: 442 importable matches across EPL, La Liga, Serie A, Ligue 1 (EPL 113, La Liga 122, Serie A 114, Ligue 1 93).
+- Latest verified feed: 454 importable matches across EPL, La Liga, Serie A, Ligue 1 (EPL 115, La Liga 125, Serie A 117, Ligue 1 97).
 - Only owner-club matches are excluded for manual entry. In Ligue 1 these are Lyon (Nikitin) and PSG (Zargana); Marseille remains automatic (12 Ligue 1 matches in the current feed). Marseille is manual only in the custom Champions League.
 - The custom PESLEAGUE Champions League and penalties are not part of the import.
 - The test-site client fetches the feed on page open and has a manual refresh button.
@@ -442,3 +442,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Roma receives the same blue team-name styling and subtle blue row tint in the UCL table, and blue team-name styling in UCL fixture cards.
 - Domestic league ownership mapping was not changed; Roma is not marked as Nikitin's team in Serie A.
 - JavaScript syntax check passed. Commit: `6b28ce35da2e51e596ad2be81e87281e1b1d6c89`.
+
+
+## Release preparation — 2026-12-13
+
+- Updated `.github/workflows/openmatchday-feed.yml` to run on pushes to both `main` and the integration test branch.
+- Workflow checkout now follows the triggering ref (`${{ github.ref }}`) rather than hard-coding the test branch. After promotion, the scheduled run will operate on the default branch; test pushes continue to test on the test branch.
+- Removed isolated `validation.html` from the release branch so its synthetic UCL scores and test penalty data cannot be published as part of the production release.
+- The production entry point remains `index.html`; no production match records or penalty data were edited in this step.
+- These changes are committed to `test/open-matchday-integration-2026-27` only. PR #2 must be rechecked and the workflow rerun before merge. `main` is still unchanged.
+- Workflow update commit: `7ee7b2229f5e0b9d4c9cf498327f24f895c1f3d4`.
+- Validation page removal commit: `74b59d531aef640eacee4d87a7f684a0776b743b`.
