@@ -1,3 +1,11 @@
+## Regression finding and correction — 2026-12-13
+
+- The round-standings regression test caught a real integration issue: an old duplicate `renderTable()` declaration later in `index.html` shadowed the new round-aware renderer.
+- Removed the obsolete function only. The new round selector, selected-round statistics and calendar binding remain in place.
+- Fix commit: `aeae1f84e846e2670cb289b39108b038e3ad5194`.
+- The earlier CI runs failed at the new standings test for this reason; feed generation and the existing Open-Matchday import-safety test both passed.
+- A fresh verification run is pending. No Open-Matchday source/feed/importer logic or stored season data was changed.
+
 ## Follow-up journal — round standings regression coverage (2026-12-13)
 
 - Added automated regression test `tools/round-standings-regression.js` and added a CI step to run it after the existing Open-Matchday importer-safety test.
