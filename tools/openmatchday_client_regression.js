@@ -27,7 +27,7 @@ function makeHarness(suppliedFeed, initialDb) {
     'EPL': new Set(['Liverpool', 'Manchester City']),
     'La Liga': new Set(['Barcelona', 'Real Madrid']),
     'Serie A': new Set(['Inter', 'Milan']),
-    'Ligue 1': new Set(['Lyon', 'Paris Saint-Germain', 'Marseille'])
+    'Ligue 1': new Set(['Lyon', 'Paris Saint-Germain'])
   };
   const api = {
     getDb: () => db,
