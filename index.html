@@ -126,45 +126,65 @@ body:has(#home.active)>nav{background:rgba(3,11,31,.88);border-bottom:1px solid 
 @media(max-width:760px){#home .home-hero{min-height:330px;padding:22px}#home .hero-legends{top:14px;left:14px;right:14px;gap:6px}#home .legend-card{padding:7px;min-height:100px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#home .home-tile:last-child{grid-column:1/-1;min-height:125px}#home .home-tile{min-height:125px}}
 @media(max-width:390px){#home .home-hero{min-height:295px}#home .legend-card{min-height:82px}#home .legend-card b{font-size:10px}#home .home-tile{min-height:112px}}
 
+
+/* Match the approved eFootball menu reference. Home-only visual layer. */
+body:has(#home.active){background:#03143b}
+body:has(#home.active)>header{display:none}
+body:has(#home.active)>#nav{display:none}
+#home{max-width:1500px;margin:0 auto;padding:0 14px 36px}
+#home .home-hero{position:relative;overflow:hidden;width:100%;aspect-ratio:16/6.05;min-height:210px;border-radius:0 0 14px 14px;background:radial-gradient(ellipse at 50% 10%,#0878ff 0,#062b83 48%,#020e35 100%);border:1px solid rgba(55,151,255,.35);box-shadow:0 14px 38px rgba(0,0,0,.4)}
+#home .home-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 38px,rgba(65,153,255,.15) 39px 41px,transparent 42px 80px),radial-gradient(ellipse at 50% 85%,rgba(0,0,0,.72),transparent 60%)}
+#home .hero-brand{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:100%;text-align:center;color:#fff;text-shadow:0 3px 20px #00123e}
+#home .hero-brand strong{display:block;font-size:clamp(24px,5.3vw,68px);font-weight:1000;font-style:italic;letter-spacing:-.04em}
+#home .hero-brand strong em{font-style:italic;color:#ffe500}
+#home .hero-brand small{display:block;margin-top:5px;font-size:clamp(10px,1.6vw,18px);font-weight:900;letter-spacing:.42em}
+#home .home-section-title{display:none}
+#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 0}
+#home .home-tile{position:relative;min-height:165px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 8px;border:2px solid rgba(80,177,255,.65);border-radius:22px;color:#fff;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.35);transition:transform .18s,filter .18s}
+#home .home-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 40%,rgba(0,0,0,.2));pointer-events:none}
+#home .home-tile:hover{transform:translateY(-4px);filter:brightness(1.15)}
+#home .home-tile .tile-symbol{font-size:clamp(30px,4vw,52px);font-weight:1000;line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+#home .home-tile strong{font-size:clamp(13px,1.7vw,21px);font-weight:1000;text-transform:uppercase;line-height:1.12}
+#home .home-tile small{font-size:clamp(9px,1vw,13px);color:#e6efff}
+#home .home-tile.epl{background:linear-gradient(145deg,#6315c7,#23005f)}
+#home .home-tile.laliga{background:linear-gradient(145deg,#f51b4c,#78001f)}
+#home .home-tile.seriea{background:linear-gradient(145deg,#087ff1,#062e88)}
+#home .home-tile.ligue1{background:linear-gradient(145deg,#eaff00,#7c9000);color:#091536}
+#home .home-tile.ligue1 small{color:#172443}
+#home .home-tile.ucl{background:linear-gradient(145deg,#0578eb,#061a62)}
+#home .home-tile.additional{background:linear-gradient(145deg,#182d55,#08132d);border-color:#ffe500}
+#home .additional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#home .additional-grid[hidden]{display:none}
+#home .additional-grid .home-tile{min-height:90px;border-radius:14px;background:linear-gradient(145deg,#142b58,#07142e)}
+#home .home-tile.active-tile{outline:3px solid #ffe500;outline-offset:2px}
+#nav{position:sticky;top:0;z-index:20;background:#06183e}
+#nav .nav-tab{display:inline-flex}
+@media(max-width:760px){#home{padding:0 10px 26px}#home .home-hero{aspect-ratio:16/8.7;min-height:195px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile.ucl{grid-column:1/-1;min-height:116px}#home .home-tile.additional{grid-column:1/-1;min-height:92px}#home .additional-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header><div class="trophy">🏆</div><h1>PESLEAGUE HUB</h1><div class="sub">СЕЗОН 2026 / 2027 · НОВЫЙ СЕЗОН С НУЛЯ · TEST BUILD 13.12.2026</div></header>
 <nav id="nav">
 <a class="nav-tab active" href="#home" data-view="home">Главная</a>
-<a class="nav-tab" href="#epl" data-view="epl">АПЛ</a><a class="nav-tab" href="#laliga" data-view="laliga">Ла Лига</a>
-<a class="nav-tab" href="#seriea" data-view="seriea">Серия А</a><a class="nav-tab" href="#ligue1" data-view="ligue1">Лига 1</a>
-<a class="nav-tab" href="#ucl" data-view="ucl">Лига чемпионов</a><a class="nav-tab" href="#results" data-view="results">Результаты</a>
-<a class="nav-tab" href="#bigwins" data-view="bigwins">Крупные победы</a><a class="nav-tab" href="#penalties" data-view="penalties">Штрафы</a><a class="nav-tab" href="#backup" data-view="backup">Резервная копия</a>
 </nav>
 <main>
 <section class="view active" id="home">
-<div class="home-hero">
- <div class="hero-legends">
-  <div class="legend-card"><b>Roberto Baggio</b></div>
-  <div class="legend-card"><b>Ronaldinho</b></div>
-  <div class="legend-card"><b>Lionel Messi</b></div>
-  <div class="legend-card"><b>Zinedine Zidane</b></div>
- </div>
- <div class="hero-kicker">Football legends · Competitive season</div>
- <div class="hero-title">PESLEAGUE <em>HUB</em></div>
- <div class="hero-season">SEASON 2026 / 2027</div>
-</div>
-<div class="home-section-title">Выбери турнир</div>
+<div class="home-hero" role="img" aria-label="PESLEAGUE HUB, сезон 2026/2027, четыре футбольные легенды"></div>
+<div class="hero-brand"><strong>PESLEAGUE <em>HUB</em></strong><small>SEASON 2026 / 2027</small></div>
 <div class="home-tiles">
- <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League · 20 клубов</small></div>
- <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>Ла Лига</strong><small>LaLiga · 20 клубов</small></div>
- <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>Серия А</strong><small>Serie A · 20 клубов</small></div>
- <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>Лига 1</strong><small>Ligue 1 · 18 клубов</small></div>
- <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>Лига чемпионов</strong><small>UEFA Champions League · 26 команд</small></div>
+ <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League</small></div>
+ <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>Ла Лига</strong><small>LaLiga</small></div>
+ <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>Серия А</strong><small>Serie A</small></div>
+ <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>Лига 1</strong><small>Ligue 1</small></div>
+ <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>Лига чемпионов</strong><small>UEFA Champions League</small></div>
+ <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>Дополнительно</strong><small>Дополнительные разделы</small></div>
 </div>
-<div class="home-stats">
- <div class="metric"><b>2026/27</b><span>Активный сезон</span></div>
- <div class="metric"><b>4</b><span>Национальных чемпионата</span></div>
- <div class="metric"><b id="matchCount">0</b><span>Внесено результатов</span></div>
- <div class="metric"><b id="bigCount">0</b><span>Крупных побед</span></div>
+<div class="additional-grid" id="additionalGrid" hidden>
+ <div class="home-tile" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>Крупные победы</strong></div>
+ <div class="home-tile" data-open="penalties"><span class="tile-symbol">🟨</span><strong>Штрафы</strong></div>
+ <div class="home-tile" data-open="backup"><span class="tile-symbol">💾</span><strong>Резервная копия</strong></div>
 </div>
-<div class="panel home-rules"><h3>Защита данных сезона</h3><div class="notice success">Ручные результаты имеют приоритет. Автоматическое обновление не перезаписывает ручные матчи, штрафы или данные Лиги чемпионов.</div><p class="hint">Архив сезона 2025/2026 остаётся без изменений.</p></div>
 </section>
 
 <section class="view" id="epl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ"><h2>Английская Премьер-лига</h2></div><div id="table-epl"></div><div id="round-epl"></div></div></section>
@@ -193,6 +213,20 @@ body:has(#home.active)>nav{background:rgba(3,11,31,.88);border-bottom:1px solid 
 
 <script>
 /* Navigation is attached first so a later module error cannot disable every tab. */
+document.addEventListener('click',function(event){
+ const toggle=event.target.closest('#additionalToggle');
+ if(toggle){
+  const grid=document.getElementById('additionalGrid');
+  const open=grid.hasAttribute('hidden');
+  if(open)grid.removeAttribute('hidden');else grid.setAttribute('hidden','');
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.classList.toggle('active-tile',open);
+  return;
+ }
+},true);
+document.addEventListener('keydown',function(event){
+ if((event.key==='Enter'||event.key===' ')&&event.target.id==='additionalToggle'){event.preventDefault();event.target.click();}
+});
 document.addEventListener('click',function(event){
  const button=event.target.closest('#nav a[data-view]');
  const card=event.target.closest('[data-open]');
