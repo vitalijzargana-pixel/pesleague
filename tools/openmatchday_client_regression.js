@@ -100,6 +100,18 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(owner.saves, 0, 'manual-only owner match must be rejected');
   assert.equal(JSON.stringify(owner.db), JSON.stringify(sentinel), 'owner match rejection must be atomic');
 
+  const marseilleBase = feed.matches.find(m => m.league === 'Ligue 1' &&
+    !['Lyon', 'Paris Saint-Germain'].includes(m.home) &&
+    !['Lyon', 'Paris Saint-Germain'].includes(m.away));
+  assert.ok(marseilleBase, 'need a non-owner Ligue 1 opponent for Marseille test');
+  const marseilleRow = { ...clone(marseilleBase), id: 'TEST-MARSEILLE-LIGUE1', home: 'Marseille' };
+  const marseilleFeed = { ...clone(feed), matches: [marseilleRow], count: 1 };
+  const marseille = makeHarness(marseilleFeed, { season: '2026/2027', matches: [], penalties: clone(penalties), ucl: clone(ucl) });
+  await new Promise(resolve => setTimeout(resolve, 40));
+  assert.equal(marseille.saves, 1, 'Marseille Ligue 1 match must be imported');
+  assert.ok(marseille.db.matches.some(m => m.id === 'TEST-MARSEILLE-LIGUE1'),
+    'Marseille Ligue 1 result must be present after import');
+
   console.log(JSON.stringify({
     status: 'PASS',
     realFeedRows: feed.count,
@@ -110,6 +122,7 @@ function makeHarness(suppliedFeed, initialDb) {
     penaltiesPreserved: true,
     UCLPreserved: true,
     invalidFeedRejectedAtomically: true,
-    ownerMatchRejectedAtomically: true
+    ownerMatchRejectedAtomically: true,
+    marseilleLigue1MatchImported: true
   }, null, 2));
 })().catch(error => { console.error(error); process.exitCode = 1; });
