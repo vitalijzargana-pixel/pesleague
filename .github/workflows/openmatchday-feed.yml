@@ -1,0 +1,51 @@
+name: Open-Matchday results feed
+
+on:
+  push:
+    branches:
+      - main
+      - test/open-matchday-integration-2026-27
+    paths:
+      - "tools/openmatchday_build_feed.py"
+      - "tools/openmatchday_client_regression.js"
+      - "openmatchday-feed-client.js"
+      - "index.html"
+      - ".github/workflows/openmatchday-feed.yml"
+  schedule:
+    - cron: "25 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the branch that triggered this workflow
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build normalized feed from public CSVs
+        run: python tools/openmatchday_build_feed.py
+      - name: Test browser import safety
+        run: node tools/openmatchday_client_regression.js
+      - name: Commit feed if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/openmatchday-results-2026-27.json
+          if git diff --cached --quiet; then
+            echo "Feed is unchanged; no commit needed."
+          else
+            git commit -m "Update Open-Matchday 2026/27 results feed"
+            git push
+          fi

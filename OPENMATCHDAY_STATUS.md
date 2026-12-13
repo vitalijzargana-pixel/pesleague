@@ -1,0 +1,112 @@
+# PESLEAGUE HUB — Open-Matchday integration status
+
+_Last updated: 2026-12-13 — storage migration and browser verification completed_
+
+## Active source
+
+- Sole source for automatic domestic-league results: **Open-Matchday**.
+- Public CSV files from https://github.com/oladeeayo/open-matchday
+- No account, registration, API key, subscription, or paid plan is required.
+- Do not reintroduce NB-Bet into this workstream.
+- Current season: 2026/2027.
+- Competitions: EPL, La Liga, Serie A, Ligue 1.
+- The user's custom Champions League remains manual and is not imported.
+
+## Test branch
+
+- Branch: `test/open-matchday-integration-2026-27`
+- Main/production branch has not been changed by this integration.
+- The test branch contains the normalized feed, browser importer, regression test, and Actions workflow.
+
+## Current feed build
+
+File: `data/openmatchday-results-2026-27.json`
+
+- Total importable matches: **442**.
+- EPL: 113 importable; 27 excluded for manual entry.
+- La Liga: 122 importable; 31 excluded for manual entry.
+- Serie A: 114 importable; 27 excluded for manual entry.
+- Ligue 1: 93 importable; 25 excluded for manual entry.
+- Source CSV rows: 552 total.
+- All 552 rows were mapped to the club names already used by PESLEAGUE.
+- No unfinished rows were included.
+- Current source-provider field in the upstream CSVs is `fixturedl` for all four leagues in this build.
+- Team aliases are explicit; unknown team names fail the build instead of being guessed.
+- Round number is taken from the upstream `gw` column; invalid rounds and duplicate team appearances within a round fail the build.
+- Manual-only exclusions:
+  - EPL: Liverpool, Manchester City.
+  - La Liga: Barcelona, Real Madrid.
+  - Serie A: Inter, Milan.
+  - Ligue 1: Lyon and Paris Saint-Germain only. Marseille remains included in automatic Ligue 1 import (12 matches in the current feed). Marseille is manual only in the custom Champions League.
+
+## Browser import behavior
+
+- On page open, the test site fetches the latest JSON feed from this test branch.
+- There is also a manual “Обновить результаты Open-Matchday” button in the backup section.
+- The importer validates the entire feed before changing localStorage.
+- It adds new Open-Matchday rows and updates only existing Open-Matchday rows.
+- Manual records are never overwritten.
+- Records belonging to any other source are not overwritten.
+- It does not delete rows absent from a later feed.
+- It does not write to the UCL data or penalties.
+- Invalid feeds and feeds containing owner-team matches are rejected before any database mutation. Marseille Ligue 1 matches are valid automatic-import rows.
+- The automatic-source filter displays Open-Matchday results.
+
+## Latest verified workflow
+
+- Workflow: `Open-Matchday results feed`
+- Run ID: `49060119918`
+- Result: **SUCCESS**
+- The feed builder completed successfully.
+- The browser-import regression test completed successfully.
+- Regression checks confirmed:
+  - manual result protected;
+  - existing Open-Matchday record updated;
+  - other-source record protected;
+  - repeat import is idempotent;
+  - penalties unchanged;
+  - UCL data unchanged;
+  - invalid feed rejected atomically;
+  - owner-team match rejected atomically.
+- Inline JavaScript and external client syntax were also checked successfully.
+
+Run URL: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060119918
+
+## Important scheduling limitation
+
+GitHub scheduled workflows run only when the workflow file exists on the repository's default branch. The daily schedule in this test-branch workflow will not become active until the workflow is deliberately promoted to the default branch. Do not modify or merge into `main` without the user's explicit approval.
+
+The push-triggered test workflow is working now. A future release step must decide whether to promote the workflow to `main` so the daily feed refresh can run automatically. The test-site code and data remain isolated for now.
+
+## Next steps
+
+1. Finish any remaining browser-client checks on the test branch.
+2. Provide a safe way to preview the branch without deploying over the production Pages site.
+3. Have the user review the test-site behavior.
+4. Only after approval, plan a controlled release. Do not merge or deploy automatically.
+
+
+## Latest milestone — 2026-12-13: storage migration safety and browser verification
+
+- Restored the production localStorage key `pesleague_2026_2027_v1` in the test branch.
+- Added copy-only fallback migration from `pesleague_2026_2027_bigwins_test_v2` when the production key is absent. The legacy key is retained as a backup; startup no longer filters or deletes match, custom UCL, or penalty records.
+- Fixed the regression-test parser so it extracts the league configuration before `FULL_FIXTURES`.
+- Workflow run #32 failed at the browser regression test because its parser regex crossed into the fixtures object; feed generation itself passed. This was diagnosed and corrected.
+- Workflow run #33 completed successfully: feed build and browser import-safety regression both passed.
+- Run #33 generated 454 importable results: EPL 115, La Liga 125, Serie A 117, Ligue 1 97. Owner-team matches remain excluded for manual entry.
+- User opened the test preview and confirmed that the site behaves correctly after the storage-key change. The user confirmed the calendar/results, manual entry, and penalty block are working.
+- Changes remain on `test/open-matchday-integration-2026-27`. `main` has not been modified or deployed. Release PR #2 remains a separate release step; do not merge without explicit user approval.
+- Storage migration commit: `5472c45f77b17964917d17e88d8a3d4e51e4ddfc`.
+- Regression parser fix commit: `5d3e37978ea6a766a8bae2d21ebb844d354539fc`.
+- Latest successful workflow: [run #33](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49129001529).
+
+
+## Release preparation — 2026-12-13
+
+- Reconfigured the Open-Matchday workflow to support both `main` and `test/open-matchday-integration-2026-27` on pushes.
+- Changed checkout to the triggering Git ref. This prevents scheduled/manual runs on the default branch from checking out the test branch by mistake.
+- Kept the daily schedule; it becomes active on the default branch after the workflow is merged there.
+- Deleted the isolated `validation.html` test page from the release branch. It contained synthetic test scores and test penalty rows and was not intended for production.
+- No merge or deployment has been performed. Test branch only; PR #2 requires fresh verification.
+- Workflow commit: `7ee7b2229f5e0b9d4c9cf498327f24f895c1f3d4`.
+- Validation page removal commit: `74b59d531aef640eacee4d87a7f684a0776b743b`.
