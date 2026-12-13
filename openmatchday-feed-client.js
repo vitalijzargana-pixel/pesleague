@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const FEED_URL = 'https://raw.githubusercontent.com/vitalijzargana-pixel/pesleague/test/open-matchday-integration-2026-27/data/openmatchday-results-2026-27.json';
+  const FEED_URL = 'https://raw.githubusercontent.com/vitalijzargana-pixel/pesleague/93b8f5e4eb0031c3dada541a50b5b86d7f9f129c/data/openmatchday-results-2026-27.json';
   const EXPECTED_SCHEMA = 'pesleague-open-matchday-feed-v1';
   const EXPECTED_SEASON = '2026/2027';
   const EXPECTED_SOURCE = 'Open-Matchday';
