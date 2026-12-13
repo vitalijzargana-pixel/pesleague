@@ -9,7 +9,6 @@
     'only_finished_matches',
     'official_round_number_required',
     'owner_matches_excluded',
-    'marseille_matches_excluded',
     'ucl_excluded',
     'manual_site_records_must_never_be_overwritten',
     'unknown_teams_rejected',
