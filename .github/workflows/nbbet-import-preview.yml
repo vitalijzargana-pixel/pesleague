@@ -1,4 +1,4 @@
-name: NB-Bet read-only import preview
+name: NB-Bet read-only import preview # round-map enabled
 
 on:
   workflow_dispatch:
