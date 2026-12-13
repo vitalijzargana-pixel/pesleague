@@ -210,3 +210,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - No match results, standings, UCL fixtures, penalty records, import/feed behavior, localStorage keys, or 2025/2026 archive were modified.
 - The four uploaded player portraits/generated composite banner are not yet included as repository assets; the first implementation uses stylized name panels until the artwork asset can be attached.
 - Work branch only; no merge/deployment to `main`.
+
+
+## 2026-12-13 — Home menu structure aligned to supplied reference
+
+- Replaced the previous text-card home concept with a wide banner container and a five-tournament tile row/grid beneath it.
+- Removed duplicate top navigation links for EPL, La Liga, Serie A, Ligue 1, UCL, Results, Big Wins, Penalties, and Backup. The single Home tab remains available when inside a section.
+- Added expandable "Дополнительно" tile with links to Big Wins, Penalties, and Backup.
+- Removed Results from navigation only; existing results data/view code is retained for safety and has not been destructively deleted.
+- No edits to standings, match results, fixtures, penalty data, Open-Matchday feeds, import rules, or archived season records.
+- Actual four-player artwork is not yet embedded in this revision; the banner region is a placeholder pending asset insertion.
+- Work branch only; no merge/deployment to main.
