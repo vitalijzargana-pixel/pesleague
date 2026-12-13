@@ -453,3 +453,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - These changes are committed to `test/open-matchday-integration-2026-27` only. PR #2 must be rechecked and the workflow rerun before merge. `main` is still unchanged.
 - Workflow update commit: `7ee7b2229f5e0b9d4c9cf498327f24f895c1f3d4`.
 - Validation page removal commit: `74b59d531aef640eacee4d87a7f684a0776b743b`.
+
+
+## Production release completed — 2026-12-13
+
+- Pull Request #2 was merged into `main`: https://github.com/vitalijzargana-pixel/pesleague/pull/2
+- Merge commit: `633a67ca7e0fc02e0293d17b33acc96d6ff67cf3`.
+- Before merge, the Open-Matchday workflow was changed to run on pushes to both `main` and the integration test branch, and to check out the triggering ref (`${{ github.ref }}`). The daily schedule now resides on the default branch and can run against `main`.
+- Removed isolated `validation.html` from the release contents; its synthetic UCL results and test penalty rows are not part of production.
+- Confirmed `main` contains the updated `index.html`, workflow and normalized feed. Feed contains 454 importable results (EPL 115, La Liga 125, Serie A 117, Ligue 1 97).
+- Post-merge workflow run #35 completed successfully: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49130407825
+- Main branch is now the released source. The test branch remains available for further development.
+- GitHub Actions verification passed after merge. Actual browser/Pages visual check remains a separate final check; do not claim it was completed based solely on the workflow.
