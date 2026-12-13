@@ -145,7 +145,7 @@ window.addEventListener('error',function(event){
  if(!box){box=document.createElement('div');box.id='pesleague-js-error';box.style.cssText='position:fixed;bottom:8px;left:8px;right:8px;z-index:99999;background:#7f1d1d;color:white;padding:10px;border-radius:8px;font:12px sans-serif';document.body.appendChild(box);}
  box.textContent='Ошибка JavaScript: '+(event.message||'неизвестная ошибка')+' ('+(event.filename||'')+':'+(event.lineno||'')+')';
 });
-const KEY='pesleague_2026_2027_validation_v1';
+const KEY='pesleague_2026_2027_validation_v2';
 const LEAGUES={
 'EPL':{id:'epl',name:'АПЛ',rounds:38,teams:[
 'Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry City','Crystal Palace','Everton','Fulham','Hull City','Ipswich Town','Leeds United','Liverpool','Manchester City','Manchester United','Newcastle United','Nottingham Forest','Sunderland','Tottenham Hotspur']},
@@ -224,34 +224,48 @@ const UCL_FIXTURES=[
 [['Арсенал','Лилль'],['Астон Вилла','Галатасарай'],['Атлетико Мадрид','Фенербахче'],['Барселона','Спортинг'],['Бетис','Ливерпуль'],['Боруссия Дортмунд','Интер'],['Брюгге','ПСЖ'],['Вильярреал','Наполи'],['Комо','Манчестер Юнайтед'],['Ланс','Манчестер Сити'],['Марсель','Рома'],['ПСВ Эйндховен','Реал'],['Порту','Фейеноорд']]
 ];
 // Изолированный тестовый набор. Используется только в validation.html и не попадает в обычную базу.
-const VALIDATION_UCL_MATCHES=[
-{round:1,home:'Арсенал',away:'Наполи',homeGoals:1,awayGoals:0,source:'UEFA-test'},
-{round:1,home:'Интер',away:'Реал',homeGoals:1,awayGoals:2,source:'UEFA-test'},
-{round:1,home:'Манчестер Сити',away:'Порту',homeGoals:2,awayGoals:0,source:'UEFA-test'},
-{round:1,home:'Рома',away:'Фенербахче',homeGoals:1,awayGoals:1,source:'UEFA-test'},
-{round:1,home:'Атлетико Мадрид',away:'Ливерпуль',homeGoals:1,awayGoals:2,source:'UEFA-test'},
-{round:1,home:'Бетис',away:'Лилль',homeGoals:3,awayGoals:2,source:'UEFA-test'},
-{round:2,home:'Арсенал',away:'Лилль',homeGoals:3,awayGoals:0,source:'UEFA-test'},
-{round:2,home:'Астон Вилла',away:'Фенербахче',homeGoals:6,awayGoals:0,source:'UEFA-test'},
-{round:2,home:'Атлетико Мадрид',away:'Рома',homeGoals:2,awayGoals:0,source:'UEFA-test'},
-{round:2,home:'Барселона',away:'Галатасарай',homeGoals:4,awayGoals:1,source:'UEFA-test'},
-{round:2,home:'ПСВ Эйндховен',away:'Порту',homeGoals:1,awayGoals:0,source:'UEFA-test'},
-{round:3,home:'Комо',away:'Фейеноорд',homeGoals:2,awayGoals:3,source:'UEFA-test'},
-{round:3,home:'Манчестер Сити',away:'Наполи',homeGoals:2,awayGoals:2,source:'UEFA-test'},
-{round:4,home:'Интер',away:'Фейеноорд',homeGoals:3,awayGoals:0,source:'UEFA-test'},
-{round:4,home:'Манчестер Сити',away:'ПСЖ',homeGoals:2,awayGoals:4,source:'UEFA-test'},
-{round:4,home:'Манчестер Юнайтед',away:'Рома',homeGoals:3,awayGoals:2,source:'UEFA-test'},
-{round:4,home:'Наполи',away:'Порту',homeGoals:1,awayGoals:4,source:'UEFA-test'},
-{round:5,home:'Боруссия Дортмунд',away:'Интер',homeGoals:2,awayGoals:1,source:'UEFA-test'},
-{round:5,home:'ПСВ Эйндховен',away:'Реал',homeGoals:1,awayGoals:5,source:'UEFA-test'}
-];
-const VALIDATION_MANUAL_UCL=[
-{round:3,home:'Арсенал',away:'Барселона',homeGoals:1,awayGoals:2,source:'manual-test'},
-{round:3,home:'Ливерпуль',away:'Марсель',homeGoals:3,awayGoals:1,source:'manual-test'},
-{round:4,home:'Марсель',away:'Реал',homeGoals:0,awayGoals:2,source:'manual-test'},
-{round:5,home:'Бетис',away:'Ливерпуль',homeGoals:2,awayGoals:2,source:'manual-test'}
-];
-function seedValidationData(){if(db.ucl.matches.length||db.penalties.nikitin.length||db.penalties.zargana.length)return;db.ucl.matches=[...VALIDATION_UCL_MATCHES,...VALIDATION_MANUAL_UCL];db.penalties.nikitin=[{player:'Тестовый игрок Никитина А',yellow:2,red:0},{player:'Тестовый игрок Никитина Б',yellow:1,red:1}];db.penalties.zargana=[{player:'Тестовый игрок Зарганы А',yellow:1,red:0},{player:'Тестовый игрок Зарганы Б',yellow:0,red:1}];save();}
+// Полный тестовый набор: реальные результаты UEFA используются только для точных пар без команд владельцев.
+// Все остальные счёты вымышлены для проверки таблицы и явно помечены как ТЕСТ.
+const UEFA_NON_OWNER_RESULTS={
+ 'Арсенал|Наполи':[1,0],
+ 'Бетис|Лилль':[3,2],
+ 'Астон Вилла|Фенербахче':[6,0],
+ 'ПСВ Эйндховен|Порту':[1,0],
+ 'Галатасарай|Спортинг':[1,3],
+ 'Астон Вилла|Брюгге':[3,2],
+ 'Боруссия Дортмунд|Вильярреал':[3,2],
+ 'Атлетико Мадрид|ПСВ Эйндховен':[1,1],
+ 'Арсенал|Лилль':[3,0],
+ 'Комо|Фейеноорд':[2,3],
+ 'Наполи|Порту':[1,4]
+};
+const UCL_OWNER_TEAMS=new Set(['Барселона','Манчестер Сити','Интер','Рома','Брюгге','Реал','Ливерпуль','ПСЖ']);
+function buildValidationUCL(){
+ const out=[];
+ UCL_FIXTURES.forEach((round,ri)=>round.forEach(([home,away],mi)=>{
+  const key=home+'|'+away, reverse=away+'|'+home;
+  const exact=UEFA_NON_OWNER_RESULTS[key]||UEFA_NON_OWNER_RESULTS[reverse];
+  if(exact&&!UCL_OWNER_TEAMS.has(home)&&!UCL_OWNER_TEAMS.has(away)){
+   const scores=UEFA_NON_OWNER_RESULTS[key]?exact:[exact[1],exact[0]];
+   out.push({round:ri+1,home,away,homeGoals:scores[0],awayGoals:scores[1],source:'UEFA-test'});
+  }else{
+   // Стабильный счёт: не меняется при перезагрузке страницы.
+   const homeGoals=(ri*7+mi*3+2)%5;
+   const awayGoals=(ri*5+mi*2+1)%4;
+   const ownerMatch=UCL_OWNER_TEAMS.has(home)||UCL_OWNER_TEAMS.has(away);
+   out.push({round:ri+1,home,away,homeGoals,awayGoals,source:ownerMatch?'manual-test':'fictional-test'});
+  }
+ }));
+ return out;
+}
+function seedValidationData(){
+ if(db.validationDatasetVersion===2)return;
+ db.ucl.matches=buildValidationUCL();
+ db.penalties.nikitin=[{player:'Тестовый игрок Никитина А',yellow:2,red:0},{player:'Тестовый игрок Никитина Б',yellow:1,red:1}];
+ db.penalties.zargana=[{player:'Тестовый игрок Зарганы А',yellow:1,red:0},{player:'Тестовый игрок Зарганы Б',yellow:0,red:1}];
+ db.validationDatasetVersion=2;
+ save();
+}
 function uclStats(){
  const rows=new Map(UCL_TEAMS.map(t=>[t,{team:t,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}]));
  (db.ucl.matches||[]).forEach(m=>{const h=rows.get(m.home),a=rows.get(m.away);if(!h||!a||!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))return;h.p++;a.p++;h.gf+=m.homeGoals;h.ga+=m.awayGoals;a.gf+=m.awayGoals;a.ga+=m.homeGoals;if(m.homeGoals>m.awayGoals){h.w++;h.pts+=3;a.l++;}else if(m.homeGoals<m.awayGoals){a.w++;a.pts+=3;h.l++;}else{h.d++;a.d++;h.pts++;a.pts++;}});
@@ -261,7 +275,7 @@ function uclOwner(team){if(['Барселона','Манчестер Сити','
 function renderUCL(){
  const rows=uclStats();
  document.getElementById('uclTable').innerHTML=`<div class="hint">Статистика по сыгранным матчам. Пока результаты не внесены, все команды начинают с нуля.</div><div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>И</th><th>Г</th><th>РМ</th><th>О</th><th>В</th><th>Н</th><th>П</th></tr></thead><tbody>${rows.map((r,i)=>{const o=uclOwner(r.team);return `<tr class="owner-row-${o}"><td>${i+1}</td><td class="team"><div class="teamcell">${teamMark(r.team)}<span class="teamname ${ownerClass(o)}" title="${safe(r.team)}">${safe(r.team)}</span></div></td><td>${r.p}</td><td title="Забитые : пропущенные">${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td></tr>`}).join('')}</tbody></table></div>`;
- document.getElementById('uclRounds').innerHTML=UCL_FIXTURES.map((round,i)=>`<div class="panel" style="margin-top:10px"><h3>Тур ${i+1} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${round.map(([a,b])=>{const result=(db.ucl.matches||[]).find(m=>m.round===i+1&&((m.home===a&&m.away===b)||(m.home===b&&m.away===a)));let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b class="teamname ${ownerClass(uclOwner(a))}">${safe(a)}</b></span><span class="ucl-vs" title="${result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':''}">${score}${result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':''}</span><span class="ucl-club right"><b class="teamname ${ownerClass(uclOwner(b))}">${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`).join('');
+ document.getElementById('uclRounds').innerHTML=UCL_FIXTURES.map((round,i)=>`<div class="panel" style="margin-top:10px"><h3>Тур ${i+1} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${round.map(([a,b])=>{const result=(db.ucl.matches||[]).find(m=>m.round===i+1&&((m.home===a&&m.away===b)||(m.home===b&&m.away===a)));let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b class="teamname ${ownerClass(uclOwner(a))}">${safe(a)}</b></span><span class="ucl-vs" title="${result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':result?.source==='fictional-test'?'ТЕСТ · условный счёт':'ТЕСТ · матч владельца'}">${score}${result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':result?'<small style="display:block;font-size:8px">ТЕСТ</small>':''}</span><span class="ucl-club right"><b class="teamname ${ownerClass(uclOwner(b))}">${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`).join('');
 }
 
 const PENALTY_OWNERS=[['nikitin','Никитин'],['zargana','Заргана']];
