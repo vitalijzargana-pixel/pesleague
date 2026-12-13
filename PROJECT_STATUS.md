@@ -575,3 +575,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Existing match records, tables, calculations, penalty storage, import logic, and archive data were not intentionally changed.
 - Important asset limitation: the supplied banner artwork is not yet committed as a repository binary asset in this branch; the hero currently has a designed stadium-style fallback background and brand overlay. The final player artwork must be added as a repository image asset before this visual can be considered complete.
 - Changes remain isolated to `feature/efootball-home-menu-2026-12-13`; no production merge or deployment.
+
+
+## 2026-12-13 — navigation startup bug fix
+
+- Root cause found: removing the standalone Results screen also removed its filter inputs, but two unguarded JavaScript listeners still attempted to bind to those missing inputs. This threw during initialization before `renderUCL()` and `renderAll()`, so league tables and match content never rendered.
+- Removed the stale listeners. The common render sequence remains active, and the competition/UCL containers and data-rendering functions remain in place.
+- No match, standings, fixture, disciplinary, or archive data was changed.
+- The banner CSS now points to `assets/pesleague-efootball-banner.jpg`; the binary asset still needs to be committed and is not yet available in the branch.
