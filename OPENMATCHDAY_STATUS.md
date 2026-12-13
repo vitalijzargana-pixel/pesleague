@@ -292,3 +292,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Removed the extra HTML brand overlay so the artwork's own PESLEAGUE HUB title is not duplicated.
 - Added a guarded text setter for optional home/status counters and backup import status writes to prevent null-node exceptions.
 - No competition data, standings, results, UCL records, penalties, backup data, or Open-Matchday logic was intentionally changed. Main branch untouched; visual verification is pending.
+
+
+## 2026-12-14 — competition tile logos and browser back navigation
+
+- Replaced placeholder text glyphs on the five home competition tiles with the same competition logo assets already used in each competition section: Premier League, LaLiga, Serie A, Ligue 1, and UEFA Champions League.
+- Added image sizing/shadow rules for desktop and mobile tiles while preserving each tile's existing league-specific color treatment and click target.
+- Added history-aware view navigation: opening a competition tile creates a browser history entry; browser Back returns to the home screen and Forward reopens the selected competition. Direct hash links initialize the matching view.
+- No league tables, fixtures, scores, UCL schedule/results, penalties, backups, or Open-Matchday data logic changed. Main branch untouched. Visual and mobile browser testing still requires user review.
