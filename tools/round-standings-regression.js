@@ -68,7 +68,7 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
     oneRoundAppearances, league + ': round 1 snapshot must exclude later rounds');
 
   context.renderTable(league);
-  assert.equal(context.selectedRounds[league], 2, league + ': default selector must use latest consecutive completed round');
+  assert.equal(vm.runInContext('selectedRounds[' + JSON.stringify(league) + ']', context), 2, league + ': default selector must use latest consecutive completed round');
   assert.match(nodes['roundStatus-' + meta.id].textContent, /по итогам тура 2/,
     league + ': standings status must show selected round 2');
 
@@ -76,7 +76,7 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
   const selector = nodes['roundFilter-' + meta.id];
   selector.value = '8';
   selector.handlers.change();
-  assert.equal(context.selectedRounds[league], 8, league + ': selecting round 8 must update the standings snapshot');
+  assert.equal(vm.runInContext('selectedRounds[' + JSON.stringify(league) + ']', context), 8, league + ': selecting round 8 must update the standings snapshot');
   assert.match(nodes['roundStatus-' + meta.id].textContent, /по итогам тура 8/,
     league + ': selected round 8 must be reflected in standings');
   assert.match(nodes['roundStatus-' + meta.id].textContent, /ещё не закрыт полностью/,
