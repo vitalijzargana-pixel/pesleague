@@ -42,7 +42,7 @@ def main():
                 rejected.append({"competition":key,"event_id":eid,"reason":reason}); continue
             match_keys.add((app,m["round"],m["home"],m["away"]))
             round_slots.update({(app,m["round"],m["home"]),(app,m["round"],m["away"])})
-            accepted.append({"id":"NB-"+eid,"league":app,"round":m["round"],"home":m["home"],"away":m["away"],"homeGoals":m["home_goals"],"awayGoals":m["away_goals"],"source":"SofaScore","sourceEventId":eid})
+            accepted.append({"id":"NB-"+eid,"league":app,"round":m["round"],"home":m["home"],"away":m["away"],"homeGoals":m["home_goals"],"awayGoals":m["away_goals"],"source":"NB-Bet","sourceEventId":eid})
     standings={}
     for source_key,(app,rounds,teams,owners) in LEAGUES.items():
         rows={t:{"team":t,"p":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0} for t in teams}
@@ -56,7 +56,7 @@ def main():
         standings[app]={"matches_in_test_db":sum(x["p"] for x in rows.values())//2,"teams":sorted(rows.values(),key=lambda r:(-r["pts"],-(r["gf"]-r["ga"]),-r["gf"],r["team"]))}
     counts=Counter(x["league"] for x in accepted)
     report={"mode":"ISOLATED_TEST_IMPORT_SIMULATION","source_mode":src["mode"],
-      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False,"existing_backup_compared":False,"manual_existing_records_overwritten":False},
+      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False,"existing_backup_compared":False,"manual_existing_records_overwritten":False,"source_verified_against_sofascore":False},
       "summary":{"accepted_for_isolated_simulation":len(accepted),"rejected":len(rejected),"by_league":dict(counts),"existing_backup_compared":False},
       "rejections":rejected,"test_backup_shape":{"season":"2026/2027","matches":accepted},"simulated_standings":standings}
     Path(args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
