@@ -554,3 +554,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Preserved the existing match-count and big-win counter element IDs used by the existing scripts.
 - The first implementation is a CSS-led structural preview. The generated composite artwork is not yet embedded as a repository asset; the four player panels currently use names rather than the uploaded portraits. This is a known visual follow-up, not a data/functionality change.
 - Not merged to `main` and not deployed to production. User review required.
+
+
+## 2026-12-13 — Home navigation revised to match user's visual reference
+
+- Reworked the home screen structure to match the supplied reference: wide banner area, five tournament tiles beneath it, and a separate "Дополнительно" tile.
+- Removed the duplicate tournament navigation tabs and the Results, Big Wins, Penalties, and Backup tabs from the top navigation. Kept a single "Главная" return tab for inner views.
+- Moved Big Wins, Penalties, and Backup entry points into the expandable "Дополнительно" area.
+- Removed the Results entry point from navigation; the underlying results view/data has not been deleted in this pass, to avoid destructive changes to match records or dependencies.
+- Existing league/UCL views and all data logic remain outside the home-view rewrite.
+- Important visual limitation: the actual illustrated four-player banner asset still needs to be embedded. This commit currently establishes the correct banner container and menu structure; it does not claim the portrait artwork is complete.
+- Work branch only; no merge or production deployment.
