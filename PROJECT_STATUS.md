@@ -626,3 +626,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Import eligibility remains disabled for every record. No result or calendar data has been written to the website.
 - Reconciliation constraint: the deployed HTML stores the actual season database in browser `localStorage` under key `pesleague_2026_2027_v1`; GitHub's `index.html` does not contain the user's current results. The existing Export button downloads `PESLEAGUE_2026-2027_backup.json`. A true duplicate/conflict/manual-result comparison requires that browser export; no assumptions will be made from an empty repository-side database.
 - Main branch and current live site remain untouched. All code and diagnostics are on `test/nb-bet-import-2026-27`.
+
+
+## Round mapping development — 2026-12-13
+
+- Added `tools/nbbet_round_map.py` and wired it into `.github/workflows/nbbet-import-preview.yml` after the read-only collector.
+- The script consumes the complete NB-Bet result + fixture snapshot, normalizes source team names to PESLEAGUE team keys, and orders each team's matches by source timestamp. A match receives a round only when both clubs independently produce the same match sequence number. Dates are used internally only for ordering; no dates are emitted as site display data.
+- The script requires complete league schedules: EPL 20 teams × 38 matches; LaLiga 20 × 38; Serie A 20 × 38; Ligue 1 18 × 34. It fails closed if teams, counts, timestamps, or aliases do not validate.
+- Test against run #5 snapshot: EPL 380/380 mapped (10 matches in each of 38 rounds); Serie A 380/380 mapped (10 per round); Ligue 1 306/306 mapped (9 per round).
+- LaLiga: 326/380 mapped; 54 events held because the two clubs' chronological sequence numbers disagree. The held matches are not guessed or assigned. A constraint-solver attempt to force 10 matches per round from those two sequence candidates was infeasible, so do not use a speculative repair.
+- On the test snapshot, candidate verified non-owner results after round mapping: EPL 115, LaLiga 98, Serie A 117, Ligue 1 85. Owner-team matches remain manual. All rows keep `import_eligible=false`; this is still a read-only preview, not a live import.
+- Champions League remains excluded because the NB-Bet feed does not match the custom 26-team / 5-round schedule.
+- Workflow now uploads both `nbbet-import-preview.json` and `nbbet-round-map-preview.json` in one artifact. The new step runs only on the test branch; no live HTML or season data was changed.
