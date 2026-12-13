@@ -1,295 +1,131 @@
 #!/usr/bin/env python3
-"""Read-only NB-Bet collector for PESLEAGUE HUB 2026/27.
+"""Build a conservative, read-only PESLEAGUE round map from NB-Bet full-season lists.
 
-This script only creates nbbet-import-preview.json. It never edits index.html,
-season data, or any remote PESLEAGUE records.
+Round is assigned from each club's chronological match sequence, not copied from
+NB-Bet (which exposes no explicit round field). A match is mapped only when both
+clubs independently identify the same sequence number. Any disagreement is held.
+No site files or live season data are modified.
 """
-import json
-import os
-import re
-import time
+from __future__ import annotations
+import argparse, json
+from collections import defaultdict, Counter
 from datetime import datetime, timezone
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from urllib.parse import urljoin
 
-import requests
-from bs4 import BeautifulSoup
-
-LEAGUES = {
-    "EPL": "https://nb-bet.com/Tournaments/5-Angliya-Premer-Liga-statistika-turnira",
-    "LaLiga": "https://nb-bet.com/Tournaments/2-Ispaniya-Primera-statistika-turnira",
-    "Serie A": "https://nb-bet.com/Tournaments/4-Italiya-Seriya-A-statistika-turnira",
-    "Ligue 1": "https://nb-bet.com/Tournaments/10-Frantsiya-Liga-1-statistika-turnira",
-    "Champions League": "https://nb-bet.com/Tournaments/45-Evropa-Liga-Chempionov-statistika-turnira",
+ALIASES = {
+    "EPL": {
+        "Арсенал":"Arsenal", "Астон Вилла":"Aston Villa", "Борнмут":"Bournemouth", "Брайтон":"Brighton", "Брентфорд":"Brentford",
+        "Ипсвич Таун":"Ipswich Town", "Ковентри Сити":"Coventry City", "Кристал Пэлас":"Crystal Palace", "Ливерпуль":"Liverpool",
+        "Лидс Юнайтед":"Leeds United", "Манчестер Сити":"Manchester City", "Манчестер Юнайтед":"Manchester United",
+        "Ноттингем Форест":"Nottingham Forest", "Ньюкасл Юнайтед":"Newcastle United", "Сандерленд":"Sunderland",
+        "Тоттенхэм Хотспур":"Tottenham Hotspur", "Фулхэм":"Fulham", "Халл Сити":"Hull City", "Челси":"Chelsea", "Эвертон":"Everton",
+    },
+    "LaLiga": {
+        "Алавес":"Deportivo Alavés", "Атлетик Бильбао":"Athletic Club", "Атлетико Мадрид":"Atlético Madrid", "Барселона":"Barcelona",
+        "Бетис":"Real Betis", "Валенсия":"Valencia", "Вильярреал":"Villarreal", "Депортиво":"Deportivo La Coruña",
+        "Леванте":"Levante", "Малага":"Málaga", "Осасуна":"Osasuna", "Райо Вальекано":"Rayo Vallecano", "Расинг":"Racing Santander",
+        "Реал Мадрид":"Real Madrid", "Реал Сосьедад":"Real Sociedad", "Севилья":"Sevilla", "Сельта":"Celta Vigo",
+        "Хетафе":"Getafe", "Эльче":"Elche", "Эспаньол":"Espanyol",
+    },
+    "Serie A": {
+        "Аталанта":"Atalanta", "Болонья":"Bologna", "Венеция":"Venezia", "Дженоа":"Genoa", "Интер Милан":"Inter",
+        "Кальяри":"Cagliari", "Комо":"Como", "Лацио":"Lazio", "Лечче":"Lecce", "Милан":"Milan", "Монца":"Monza",
+        "Наполи":"Napoli", "Парма":"Parma", "Рома":"Roma", "Сассуоло":"Sassuolo", "Торино":"Torino", "Удинезе":"Udinese",
+        "Фиорентина":"Fiorentina", "Фрозиноне":"Frosinone", "Ювентус":"Juventus",
+    },
+    "Ligue 1": {
+        "Анже":"Angers", "Брест":"Brest", "Гавр":"Le Havre", "Ланс":"Lens", "Ле-Ман":"Le Mans", "Лилль":"Lille",
+        "Лион":"Lyon", "Лорьян":"Lorient", "Марсель":"Marseille", "Монако":"Monaco", "Ницца":"Nice", "Осер":"Auxerre",
+        "ПСЖ":"Paris Saint-Germain", "Париж":"Paris FC", "Ренн":"Rennes", "Страсбург":"Strasbourg", "Труа":"Troyes", "Тулуза":"Toulouse",
+    },
 }
-API_BASE = "https://app.nb-bet.com/v1/"
-MAX_PAGES = 30
-TIMEOUT = 40
-SESSION = requests.Session()
-SESSION.headers.update({
-    "User-Agent": "Mozilla/5.0 (compatible; PESLEAGUE-HUB-readonly-import/1.0)",
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "ru",
-})
-
-def event_id(item):
-    slug = str(item.get("3") or "")
-    match = re.match(r"^(\d+)", slug)
-    return match.group(1) if match else None
-
-def compact(item, competition, list_type):
-    slug = str(item.get("3") or "")
-    stamp = item.get("4")
-    date_utc = None
-    if isinstance(stamp, (int, float)):
-        date_utc = datetime.fromtimestamp(stamp / 1000, tz=timezone.utc).isoformat()
-    return {
-        "event_id": event_id(item),
-        "event_slug": slug,
-        "competition": competition,
-        "source_list": list_type,
-        "date_unix_ms": stamp,
-        "date_utc": date_utc,
-        "home_team": item.get("7"),
-        "home_score": item.get("10"),
-        "away_team": item.get("15"),
-        "away_score": item.get("18"),
-        "source_status": "pending_detail_check",
-        "event_status": None,
-        "detail_http_status": None,
-        "detail_error": None,
-        "import_eligible": False,
-    }
-
-def fetch_json(url, referer, api_token):
-    headers = {
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "ru",
-        "Authorization": api_token,
-        "Timezone-Offset": "-120",
-        "Origin": "https://nb-bet.com",
-        "Referer": referer,
-    }
-    response = SESSION.get(url, headers=headers, timeout=TIMEOUT)
-    response.raise_for_status()
-    body = response.json()
-    if not isinstance(body, dict):
-        raise RuntimeError(f"Unexpected JSON root at {url}")
-    return body
-
-def fetch_list(competition, kind, season_id, cursor, referer, api_token):
-    # Frontend-confirmed list selectors: 19=RESULTS, 20=FIXTURES.
-    if cursor in (None, "", 0, "0"):
-        return [], {"complete": False, "reason": "initial_cursor_missing", "pages": 0}
-    seen_cursors, seen_ids = set(), set()
-    records, pages = [], []
-    current = str(cursor)
-    complete, reason = False, "max_pages_reached"
-    for page_no in range(1, MAX_PAGES + 1):
-        if current in seen_cursors:
-            reason = "repeated_cursor"
-            break
-        seen_cursors.add(current)
-        path = f"soccer-league-matches/{kind}/{season_id}/0/{current}"
-        url = urljoin(API_BASE, path)
-        body = fetch_json(url, referer, api_token)
-        data = body.get("data") if isinstance(body.get("data"), dict) else {}
-        matches = data.get("matches")
-        next_cursor = data.get("lastMatchId")
-        if not isinstance(matches, list):
-            raise RuntimeError(f"Missing data.matches for {competition} type={kind}")
-        page_ids = []
-        before_count = len(seen_ids)
-        for item in matches:
-            if not isinstance(item, dict):
-                continue
-            row = compact(item, competition, "results" if kind == 19 else "fixtures")
-            if not row["event_id"]:
-                continue
-            page_ids.append(row["event_id"])
-            if row["event_id"] not in seen_ids:
-                seen_ids.add(row["event_id"])
-                records.append(row)
-        pages.append({
-            "page": page_no, "http_status": 200,
-            "record_count": len(matches),
-            "unique_ids_added": len(seen_ids) - before_count,
-            "next_last_match_id": next_cursor,
-        })
-        if next_cursor in (None, "", 0, "0"):
-            complete, reason = True, "server_end_of_list"
-            break
-        if not matches:
-            complete, reason = False, "empty_page_with_cursor"
-            break
-        current = str(next_cursor)
-    return records, {
-        "complete": complete, "reason": reason, "pages": len(pages),
-        "unique_records": len(records), "page_log": pages,
-    }
-
-def verify_event(row, referer, api_token):
-    """Fetch event detail and read authoritative match STATUS (field 11)."""
-    params = [row["event_slug"], "50", "12", "true", "false", "true", "false", "true", "true"]
-    url = urljoin(API_BASE, "soccer/events/page/" + "/".join(params))
-    headers = {
-        "Accept": "application/json, text/plain, */*", "Accept-Language": "ru",
-        "Authorization": api_token, "Timezone-Offset": "-120",
-        "Origin": "https://nb-bet.com", "Referer": referer,
-    }
-    try:
-        response = None
-        for attempt in range(5):
-            response = requests.get(url, headers=headers, timeout=TIMEOUT)
-            row["detail_http_status"] = response.status_code
-            if response.status_code not in (429, 503) or attempt == 4:
-                break
-            time.sleep(1.5 * (attempt + 1))
-        response.raise_for_status()
-        body = response.json()
-        time.sleep(0.25)
-        root = body.get("data", {}) if isinstance(body, dict) else {}
-        payload = root.get("data", root) if isinstance(root, dict) else {}
-        match = payload.get("match") if isinstance(payload, dict) else None
-        status = match.get("11") if isinstance(match, dict) else None
-        row["event_status"] = status
-        if status == 3: row["source_status"] = "finished_verified"
-        elif status == 1: row["source_status"] = "scheduled_verified"
-        elif status is not None: row["source_status"] = "non_finished_status_" + str(status)
-        else:
-            row["source_status"] = "detail_status_missing"
-            row["detail_error"] = "match_status_field_11_missing"
-    except Exception as exc:
-        row["source_status"] = "detail_check_failed"
-        row["detail_error"] = type(exc).__name__ + ": " + str(exc)[:240]
-    # Eligibility stays disabled until mapping and manual-protection review.
-    row["import_eligible"] = False
-    return row
-
-def verify_competition_records(competition, referer, api_token):
-    rows = list(competition.get("results", []))
-    for row in competition.get("fixtures", []):
-        row["source_status"] = "schedule_only_not_checked"
-    if not rows:
-        competition["detail_verification"] = {"checked_results": 0, "finished": 0, "scheduled": 0, "failed": 0}
-        return
-    finished = scheduled = failed = 0
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = [pool.submit(verify_event, row, referer, api_token) for row in rows]
-        for future in as_completed(futures):
-            row = future.result()
-            if row["event_status"] == 3: finished += 1
-            elif row["event_status"] == 1: scheduled += 1
-            if row["detail_error"] or row["detail_http_status"] != 200: failed += 1
-    competition["detail_verification"] = {
-        "checked_results": len(rows), "finished": finished, "scheduled": scheduled,
-        "failed": failed, "all_checked": failed == 0, "eligibility_enabled": False,
-        "status_field": "event detail match.11",
-    }
-def inspect_competition(name, page_url):
-    response = SESSION.get(page_url, timeout=TIMEOUT)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    tag = soup.find("script", id="__NEXT_DATA__")
-    if not tag or not tag.string:
-        raise RuntimeError(f"{name}: __NEXT_DATA__ missing")
-    next_data = json.loads(tag.string)
-    state = next_data.get("props", {}).get("initialState", {})
-    league = state.get("pageSoccerLeague", {}).get("league", {})
-    season_id = league.get("26")
-    page_props = next_data.get("props", {}).get("pageProps", {})
-    page_user = page_props.get("user") or state.get("user") or {}
-    page_token = page_user.get("token", "") if isinstance(page_user, dict) else ""
-    if not isinstance(page_token, str):
-        page_token = ""
-    # Match the validated frontend/diagnostic auth flow; never emit the token.
-    api_token = os.environ.get("NB_BET_AUTHORIZATION", "").strip() or page_token
-    if not api_token:
-        raise RuntimeError(f"{name}: NB-Bet authorization token is unavailable")
-    if not season_id:
-        raise RuntimeError(f"{name}: season ID missing")
-    initial_results = league.get("19") if isinstance(league.get("19"), list) else []
-    initial_fixtures = league.get("20") if isinstance(league.get("20"), list) else []
-    all_records = {"results": {}, "fixtures": {}}
-    for list_name, kind, initial, cursor_key in (
-        ("results", 19, initial_results, "27"),
-        ("fixtures", 20, initial_fixtures, "28"),
-    ):
-        for item in initial:
-            if isinstance(item, dict):
-                row = compact(item, name, list_name)
-                if row["event_id"]:
-                    all_records[list_name][row["event_id"]] = row
-        extra, pagination = fetch_list(name, kind, season_id, league.get(cursor_key), response.url, api_token)
-        for row in extra:
-            all_records[list_name].setdefault(row["event_id"], row)
-        pagination["initial_html_records"] = len(initial)
-        pagination["combined_unique_records"] = len(all_records[list_name])
-        pagination["season_id"] = season_id
-        if list_name == "results" and isinstance(league.get("4"), int):
-            pagination["reported_match_count"] = league.get("4")
-            if len(all_records[list_name]) != league.get("4"):
-                pagination["complete"] = False
-                pagination["reason"] = "reported_count_mismatch"
-        all_records[list_name + "_pagination"] = pagination
-
-    # Do not infer completion from score presence or from list membership.
-    # Event detail STATUS=3 must be checked before a later write integration.
-    return {
-        "competition": name,
-        "season_id": season_id,
-        "page_http_status": response.status_code,
-        "reported_match_count": league.get("4"),
-        "results_pagination": all_records.pop("results_pagination"),
-        "fixtures_pagination": all_records.pop("fixtures_pagination"),
-        "results": list(all_records["results"].values()),
-        "fixtures": list(all_records["fixtures"].values()),
-        "_referer": response.url,
-        "_api_token": api_token,
-    }
+EXPECTED = {"EPL": (20, 38), "LaLiga": (20, 38), "Serie A": (20, 38), "Ligue 1": (18, 34)}
+OWNER_TEAMS = {
+    "EPL": {"Manchester City", "Liverpool"},
+    "LaLiga": {"Barcelona", "Real Madrid"},
+    "Serie A": {"Inter", "Milan"},
+    "Ligue 1": {"Lyon", "Paris Saint-Germain", "Marseille"},
+}
 
 def main():
-    report = {
-        "source": "NB-Bet",
-        "target_season": "2026/2027",
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input", default="nbbet-import-preview.json")
+    ap.add_argument("--output", default="nbbet-round-map-preview.json")
+    args = ap.parse_args()
+    source = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    output = {
+        "source": "NB-Bet results + fixtures; chronological per-team sequence cross-check",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "mode": "READ_ONLY_PREVIEW",
-        "safety": {
-            "writes_to_pesleague": False,
-            "manual_results_overwritten": False,
-            "automatic_import_enabled": False,
-            "completion_rule": "Do not import until event-detail STATUS=3 is verified.",
-            "manual_protection_rule": "Any existing record marked manual or verified is immutable to automated updates.",
-        },
+        "mode": "READ_ONLY_ROUND_MAP_PREVIEW",
+        "safety": {"writes_to_pesleague": False, "automatic_import_enabled": False,
+                    "manual_owner_matches_protected": True, "dates_displayed_on_site": False},
+        "method": "For each club, sort all season matches by source timestamp. A match gets a round only if home and away team sequence numbers agree. Dates are used internally only to order a club's matches; they are not emitted as site display data.",
         "competitions": [],
-        "errors": [],
     }
-    for name, url in LEAGUES.items():
-        try:
-            report["competitions"].append(inspect_competition(name, url))
-        except Exception as exc:
-            report["errors"].append({"competition": name, "error": f"{type(exc).__name__}: {exc}"})
-    # Check every event against the detail endpoint. Credentials stay in memory.
-    for competition in report["competitions"]:
-        referer = competition.pop("_referer", "")
-        api_token = competition.pop("_api_token", "")
-        verify_competition_records(competition, referer, api_token)
-
-    output = Path("nbbet-import-preview.json")
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    totals = {
-        "competitions_ok": len(report["competitions"]),
-        "errors": len(report["errors"]),
-        "results": sum(len(x["results"]) for x in report["competitions"]),
-        "fixtures": sum(len(x["fixtures"]) for x in report["competitions"]),
-        "detail_checked_results": sum(x.get("detail_verification", {}).get("checked_results", 0) for x in report["competitions"]),
-        "detail_failed": sum(x.get("detail_verification", {}).get("failed", 0) for x in report["competitions"]),
-        "complete_fixture_lists": sum(bool(x["fixtures_pagination"]["complete"]) for x in report["competitions"]),
-    }
-    print(json.dumps(totals, ensure_ascii=False))
-    if report["errors"] or len(report["competitions"]) != len(LEAGUES):
-        raise SystemExit("Preview is partial; inspect errors in artifact before proceeding.")
+    for comp in source.get("competitions", []):
+        name = comp.get("competition")
+        if name not in EXPECTED:
+            continue
+        aliases = ALIASES[name]
+        raw = comp.get("results", []) + comp.get("fixtures", [])
+        unique = {}
+        for m in raw:
+            eid = str(m.get("event_id") or "")
+            if not eid:
+                continue
+            if eid not in unique or m.get("source_list") == "results":
+                unique[eid] = m
+        matches = list(unique.values())
+        unknown = sorted({t for m in matches for t in (m.get("home_team"), m.get("away_team")) if t not in aliases})
+        if unknown:
+            raise SystemExit(f"{name}: unmapped source team names: {unknown}")
+        by_team = defaultdict(list)
+        for m in matches:
+            h, a = aliases[m["home_team"]], aliases[m["away_team"]]
+            stamp = m.get("date_unix_ms")
+            if not isinstance(stamp, (int, float)):
+                raise SystemExit(f"{name}: missing source timestamp for event {m['event_id']}")
+            by_team[h].append((stamp, str(m["event_id"]), m))
+            by_team[a].append((stamp, str(m["event_id"]), m))
+        expected_teams, expected_games = EXPECTED[name]
+        counts = {team: len(rows) for team, rows in by_team.items()}
+        if len(counts) != expected_teams or any(v != expected_games for v in counts.values()):
+            raise SystemExit(f"{name}: season completeness check failed; teams={len(counts)}, games_per_team={dict(Counter(counts.values()))}")
+        sequence = {}
+        for team, rows in by_team.items():
+            rows.sort(key=lambda x: (x[0], x[1]))
+            for ordinal, (_, eid, _) in enumerate(rows, 1):
+                sequence[(eid, team)] = ordinal
+        mapped, held = [], []
+        round_counts = Counter()
+        for m in sorted(matches, key=lambda x: (x.get("date_unix_ms", 0), str(x.get("event_id")))):
+            eid = str(m["event_id"])
+            home, away = aliases[m["home_team"]], aliases[m["away_team"]]
+            hr, ar = sequence[(eid, home)], sequence[(eid, away)]
+            item = {
+                "event_id": eid, "competition": name, "home": home, "away": away,
+                "source_list": m.get("source_list"), "source_status": m.get("source_status"),
+                "home_goals": m.get("home_score"), "away_goals": m.get("away_score"),
+                "round": hr if hr == ar else None,
+                "team_sequence_home": hr, "team_sequence_away": ar,
+                "manual_only": bool({home, away} & OWNER_TEAMS[name]),
+                "round_mapping_valid": hr == ar,
+                "candidate_after_round_mapping": bool(hr == ar and m.get("source_list") == "results" and m.get("source_status") == "finished_verified" and not ({home, away} & OWNER_TEAMS[name])),
+                "import_eligible": False,
+                "hold_reason": "team_sequence_disagreement" if hr != ar else ("manual_owner_match" if {home, away} & OWNER_TEAMS[name] else (None if m.get("source_list") == "results" and m.get("source_status") == "finished_verified" else "fixture_not_verified_result")),
+            }
+            if hr == ar:
+                mapped.append(item); round_counts[hr] += 1
+            else:
+                held.append(item)
+        output["competitions"].append({
+            "competition": name, "source_events": len(matches), "teams": len(counts),
+            "expected_matches_per_team": expected_games, "mapped_events": len(mapped), "held_events": len(held),
+            "round_match_counts": {str(k): round_counts[k] for k in sorted(round_counts)},
+            "team_match_counts": dict(sorted(counts.items())), "mapped": mapped, "held": held,
+        })
+    Path(args.output).write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({c['competition']: {k:c[k] for k in ('source_events','mapped_events','held_events','round_match_counts')} for c in output['competitions']}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()
