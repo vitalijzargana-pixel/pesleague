@@ -232,3 +232,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - No changes to stored match results, standings logic, disciplinary records, Open-Matchday import data, UCL fixtures, or 2025/2026 archive were intended.
 - Supplied composite hero art has not yet been committed as a binary repository asset; the hero uses the CSS fallback until the image file is added.
 - Work remains in the feature branch only; not merged to `main`.
+
+
+## 2026-12-13 — startup regression repair
+
+- Fixed the JavaScript startup exception caused by stale listeners for the removed Results filters (`filterLeague`, `filterSource`). Those elements no longer exist; the stale bindings prevented the main rendering sequence from executing.
+- Confirmed in source that the domestic league table/round containers, UCL containers, additional sections, and final `renderUCL();renderAll();` call remain present.
+- The standalone Results view remains removed. Results are still rendered within their respective competition sections.
+- No Open-Matchday feed data or manual records were changed.
+- Hero artwork URL is referenced by CSS, but its repository binary asset is still pending.
