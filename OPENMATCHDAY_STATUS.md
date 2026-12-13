@@ -110,3 +110,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - No merge or deployment has been performed. Test branch only; PR #2 requires fresh verification.
 - Workflow commit: `7ee7b2229f5e0b9d4c9cf498327f24f895c1f3d4`.
 - Validation page removal commit: `74b59d531aef640eacee4d87a7f684a0776b743b`.
+
+
+## Production release — 2026-12-13
+
+- PR #2 merged successfully into `main` (merge commit `633a67ca7e0fc02e0293d17b33acc96d6ff67cf3`).
+- Open-Matchday automation now listens for relevant pushes on `main` and the test branch. Checkout follows `${{ github.ref }}`, so the scheduled workflow on the default branch operates on production code/feed.
+- Removed the isolated validation page from release contents.
+- Post-merge GitHub Actions run #35 succeeded: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49130407825
+- Main contains the production site entry point, automation workflow and normalized feed (454 importable match results).
+- Workflow verification is complete. A separate live Pages/browser visual check is still outstanding.
