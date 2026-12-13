@@ -57,7 +57,7 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(feed.source, 'Open-Matchday');
   assert.ok(feed.matches.length > 0);
 
-  const sample = clone(feed.matches.slice(0, 3));
+  const sample = clone(feed.matches.slice(0, 4));
   const manual = { ...sample[0], id: 'USER-MANUAL-KEEP', homeGoals: 8, awayGoals: 7, source: 'manual' };
   const oldAuto = { ...sample[1], homeGoals: 0, awayGoals: 0, source: 'Open-Matchday' };
   const legacy = { ...sample[2], homeGoals: 4, awayGoals: 4, source: 'legacy-import' };
