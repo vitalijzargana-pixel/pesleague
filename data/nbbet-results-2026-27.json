@@ -2,7 +2,7 @@
   "schema": "pesleague-nbbet-feed-v1",
   "season": "2026/2027",
   "source": "NB-Bet",
-  "generated_at": "2026-12-13T02:10:38.120549+00:00",
+  "generated_at": "2026-12-13T03:02:27.523761+00:00",
   "mode": "AUTOMATED_FEED_PENDING_BROWSER_MERGE",
   "safety": {
     "only_finished_status_3": true,
