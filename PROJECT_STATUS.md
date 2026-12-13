@@ -1,6 +1,21 @@
+
+
+## Latest milestone — 2026-12-13: storage migration safety and browser verification
+
+- Restored the production localStorage key `pesleague_2026_2027_v1` in the test branch.
+- Added copy-only fallback migration from `pesleague_2026_2027_bigwins_test_v2` when the production key is absent. The legacy key is retained as a backup; startup no longer filters or deletes match, custom UCL, or penalty records.
+- Fixed the regression-test parser so it extracts the league configuration before `FULL_FIXTURES`.
+- Workflow run #32 failed at the browser regression test because its parser regex crossed into the fixtures object; feed generation itself passed. This was diagnosed and corrected.
+- Workflow run #33 completed successfully: feed build and browser import-safety regression both passed.
+- Run #33 generated 454 importable results: EPL 115, La Liga 125, Serie A 117, Ligue 1 97. Owner-team matches remain excluded for manual entry.
+- User opened the test preview and confirmed that the site behaves correctly after the storage-key change. The user confirmed the calendar/results, manual entry, and penalty block are working.
+- Changes remain on `test/open-matchday-integration-2026-27`. `main` has not been modified or deployed. Release PR #2 remains a separate release step; do not merge without explicit user approval.
+- Storage migration commit: `5472c45f77b17964917d17e88d8a3d4e51e4ddfc`.
+- Regression parser fix commit: `5d3e37978ea6a766a8bae2d21ebb844d354539fc`.
+- Latest successful workflow: [run #33](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49129001529).
 # CURRENT PROJECT STATE — READ THIS FIRST
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-13 — storage migration and browser verification completed_
 
 ## Active results-import source
 
