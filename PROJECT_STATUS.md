@@ -660,3 +660,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Local execution against the current simulator passed: 3 accepted synthetic rows and exactly 1 rejection for each of the five expected safety conditions.
 - The latest workflow changes also run the full read-only collector, round mapper, isolated simulator, and synthetic regression script, then upload the three JSON preview/report files.
 - Actions runs #9–#11 were triggered by successive test-branch commits while the workflow was being wired. They are currently running concurrently; avoid treating any one as final until its result and artifact are inspected. No production writes are part of these runs.
+
+
+## 2026-12-13 — Actions #11 verified; source provenance correction
+
+- Latest completed preview workflow run #11 (49051840698) succeeded on the test branch. The three-file artifact was downloaded and inspected.
+- Collector results: EPL 143 results / 237 fixtures; LaLiga 155 / 225; Serie A 144 / 236; Ligue 1 123 / 183; Champions League 198 results / 36 fixtures. The four national-league result lists and fixture lists report complete pagination; Champions League fixture pagination is incomplete and the custom PESLEAGUE 26-team / 5-round calendar remains authoritative.
+- Every collected result event passed the NB-Bet event-detail check (STATUS=3): EPL 143/143, LaLiga 155/155, Serie A 144/144, Ligue 1 123/123, Champions League 198/198. This proves NB-Bet status only; it does not validate scores against SofaScore.
+- Round map: EPL 380/380; Serie A 380/380; Ligue 1 306/306. LaLiga 326/380; 54 remain held because the two clubs' chronological match sequence numbers disagree. No rounds were guessed for those 54.
+- Isolated simulation: 415 candidate rows (EPL 115, LaLiga 98, Serie A 117, Ligue 1 85), zero simulator rejections. Synthetic regression step passed in run #11. The earlier run #10 failed the regression step while its expected accepted-count assertion was being corrected; run #11 is the corrected successful run.
+- Critical provenance audit: the source collector reads NB-Bet, while the project rule requires SofaScore as the match-results source. The simulator had incorrectly labeled NB-Bet-derived rows as SofaScore. Corrected in commits 25146a08be935dfdbc8a768c24c056f23f219942 and 55c46a57c5015dadfff318334727f1771bc20292: dry-run rows now say NB-Bet, and the report explicitly says SofaScore verification has not happened. This prevents false provenance and blocks treating these candidates as ready site data.
+- The two provenance commits triggered a fresh workflow run; inspect its result and artifact next.
+- Next engineering tasks: (1) add independent SofaScore match/score verification before any row can be considered import-ready; (2) diagnose the 54 LaLiga round disagreements without guessing; (3) build a merge test against an actual exported PESLEAGUE backup before any site integration. The real backup is still not available in this repo; no existing browser localStorage data has been compared.
+- No changes to main, GitHub Pages, index.html, or browser localStorage. Automatic import remains disabled.
