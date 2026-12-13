@@ -79,7 +79,7 @@ function makeHarness(initialDb, suppliedFeed) {
   const ucl = { matches: [{ id: 'KEEP-UCL-ROW' }] };
   const h = makeHarness({ season: '2026/2027', matches: [manual, oldAuto], penalties, ucl }, feed);
   const result = await h.context.window.nbBetSyncReady;
-  assert.ok(result, 'valid feed should import');
+  assert.ok(result, 'valid feed should import: ' + h.el('backupStatus').textContent);
   assert.equal(result.added, feed.matches.length - 2);
   assert.equal(result.updated, 1);
   assert.equal(result.protectedManual, 1);
