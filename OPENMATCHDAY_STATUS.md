@@ -1,3 +1,10 @@
+## Accuracy refinement — selected round closure status (2026-12-13)
+
+- Standings status now checks completion of the selected round itself, separately from the consecutive completed-round counter used for the automatic default.
+- Updated the regression case so the selected later round has one unplayed fixture and must remain unclosed/view-only.
+- Commits: `3f477ff267ed84ddacdf72db5b3c7ada6b866b1f` (`index.html`), `4fb236ba9efed3abcb3e557555421a170ae674e7` (test).
+- Fresh CI verification pending. Open-Matchday feed/importer logic and all stored match data remain untouched.
+
 ## Verification update — round standings regression passed (2026-12-13)
 
 - New round-standings regression suite passed for all four national leagues: EPL, La Liga, Serie A and Ligue 1.
