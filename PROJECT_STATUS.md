@@ -1,3 +1,13 @@
+## Final verification — 2026-12-13
+
+- Latest CI workflow run #40, attempt 2: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49157884973
+- All steps passed: feed generation, existing Open-Matchday importer-safety regression, new round-aware standings regression, and feed commit.
+- Round-aware standings regression passed for all four domestic competitions.
+- Test-branch Open-Matchday feed refreshed to 461 importable results: EPL 118, La Liga 127, Serie A 118, Ligue 1 98. The generated feed remains automatic-source data only; no user-entered match result, UCL result, penalty row, or archive data was edited.
+- Latest feed commit: `b236de0a879ff0a016b0168ee59c06973bd039c7`.
+- Latest test branch head after feed refresh: `b236de0a879ff0a016b0168ee59c06973bd039c7`.
+- Main/production remains unchanged. Visual/browser review by the user is still required before a PR or release.
+
 ## Final round-selection regression result (2026-12-13)
 
 - The updated regression suite on commit `4fb236ba9efed3abcb3e557555421a170ae674e7` passed for all four domestic leagues.
