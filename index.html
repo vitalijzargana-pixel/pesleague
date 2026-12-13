@@ -239,22 +239,9 @@ document.addEventListener('change',function(event){
 document.addEventListener('keydown',function(event){
  if((event.key==='Enter'||event.key===' ')&&event.target.id==='additionalToggle'){event.preventDefault();event.target.click();}
 });
-document.addEventListener('click',function(event){
- const button=event.target.closest('#nav a[data-view]');
- const card=event.target.closest('[data-open]');
- const target=button||card;
- if(!target)return;
- if(button)event.preventDefault();
- const view=target.dataset.view||target.dataset.open;
- if(!view)return;
- const section=document.getElementById(view);
- if(!section)return;
- if(target.matches('[data-open]')){
-  event.preventDefault();
-  if(view!==currentView)history.pushState({view:view},'', '#'+view);
- }
- showView(view);
-},true);
+/* League tiles use native anchor/hash navigation. hashchange/popstate above
+   is the single route handler; do not intercept clicks or push history manually. */
+
 window.addEventListener('error',function(event){
  let box=document.getElementById('pesleague-js-error');
  if(!box){box=document.createElement('div');box.id='pesleague-js-error';box.style.cssText='position:fixed;bottom:8px;left:8px;right:8px;z-index:99999;background:#7f1d1d;color:white;padding:10px;border-radius:8px;font:12px sans-serif';document.body.appendChild(box);}
