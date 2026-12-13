@@ -1,3 +1,15 @@
+## Champions League round selector — implementation and verification (2026-12-13)
+
+- Added a 5-round selector to the Champions League page, using the same visual toolbar style as the domestic competition pages.
+- The selector controls both the UCL standings snapshot and the fixtures panel; the fixtures panel shows only the selected round.
+- UCL standings are cumulative from round 1 through the selected round and include only saved results with valid integer scores. Viewing a later/incomplete round does not create results or mark the round closed.
+- On initial load, the selector defaults to the latest consecutive fully completed round, based on all 13 fixtures in each round; if no round is complete, it defaults to round 1.
+- Existing 26-team list, all 65 approved fixtures/pairings, team ownership, result source labels, database schema and manual-result handling remain unchanged.
+- Added `tools/ucl-round-standings-regression.js` and a CI step. The test verifies 13 fixtures per round, default-round detection, cumulative stats through selected round, incomplete-round status, and synchronized switching of standings and fixtures.
+- CI workflow run #43: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49159581090. Feed generation, importer-safety, domestic standings regression and UCL standings regression all passed.
+- Production `index.html` on `main` is byte-for-byte unchanged from its pre-task version. A test file was briefly created on `main` by an omitted branch argument and immediately deleted in the next commit; the file is absent from `main`. The resulting Pages build succeeded but the deploy step returned GitHub's transient "Deployment failed, try again later" response. No production site code was changed by that event.
+- Test branch only for the UCL selector. No match results, UCL pairings, penalties, or archive records were modified.
+
 ## Final verification — 2026-12-13
 
 - Latest CI workflow run #40, attempt 2: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49157884973
