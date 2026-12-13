@@ -85,119 +85,56 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 .penalty-delete{border:1px solid #75404a;background:#39202a;color:#ffd9de;border-radius:6px;padding:5px 7px;cursor:pointer}
 @media(max-width:520px){.penalty-owner{padding:9px}.penalty-table th,.penalty-table td{padding:6px 2px;font-size:10px}.penalty-table th:first-child,.penalty-table td:first-child{width:42%}.penalty-table th:nth-child(2),.penalty-table td:nth-child(2),.penalty-table th:nth-child(3),.penalty-table td:nth-child(3){width:15%}.penalty-table th:last-child,.penalty-table td:last-child{width:28%}.penalty-table input{font-size:11px;padding:7px 2px}.penalty-summary-new{gap:5px}.penalty-total b{font-size:14px}.penalty-total span{font-size:9px}}
 
-/* eFootball-inspired PESLEAGUE HUB start screen — home view only */
-body:has(#home.active){background:radial-gradient(ellipse at 50% -15%,#1556a0 0,#071a3d 42%,#030b20 100%);background-attachment:fixed}
+/* PESLEAGUE HUB — unified eFootball-inspired home screen. Home-only styles. */
+body:has(#home.active){background:radial-gradient(ellipse at 50% -18%,#145bb8 0,#061a4a 43%,#02091f 100%);background-attachment:fixed}
 body:has(#home.active)>header{display:none}
-body:has(#home.active)>nav{background:rgba(3,11,31,.88);border-bottom:1px solid rgba(60,153,255,.35);backdrop-filter:blur(12px)}
-#home{max-width:1440px;margin:0 auto;padding:18px 14px 40px}
-#home .home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(300px,44vw,510px);border:1px solid rgba(81,173,255,.5);border-radius:22px;background:linear-gradient(115deg,rgba(2,15,50,.96),rgba(6,45,112,.78) 48%,rgba(2,14,43,.96)),radial-gradient(circle at 50% 0,#2475e6,transparent 62%);box-shadow:0 24px 65px rgba(0,0,0,.48);padding:clamp(24px,5vw,58px);display:flex;flex-direction:column;justify-content:flex-end}
-#home .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(128deg,transparent 0 34px,rgba(64,160,255,.09) 35px 37px,transparent 38px 70px),radial-gradient(ellipse at 50% 20%,rgba(0,130,255,.35),transparent 55%)}
-#home .home-hero:after{content:"";position:absolute;z-index:-1;inset:auto -6% -40% -6%;height:58%;background:linear-gradient(180deg,transparent,rgba(0,6,28,.95));transform:skewY(-5deg)}
-#home .hero-kicker{font-size:11px;font-weight:900;letter-spacing:.34em;color:#9bd7ff;text-transform:uppercase}
-#home .hero-title{margin:9px 0 0;font-size:clamp(38px,8vw,88px);line-height:.92;font-weight:1000;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 7px 25px #00102d}
-#home .hero-title em{font-style:normal;color:#ffe500}
-#home .hero-season{margin-top:15px;font-size:clamp(12px,2vw,17px);font-weight:900;letter-spacing:.42em;color:#d9ebff}
-#home .hero-legends{position:absolute;top:22px;left:22px;right:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-#home .legend-card{min-height:clamp(104px,18vw,190px);display:flex;align-items:flex-end;padding:12px;border:1px solid rgba(180,220,255,.32);border-radius:14px;background:linear-gradient(160deg,rgba(50,135,255,.26),rgba(3,15,47,.75));box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.2)}
-#home .legend-card:nth-child(2){background:linear-gradient(160deg,rgba(255,205,55,.28),rgba(3,15,47,.78))}
-#home .legend-card:nth-child(3){background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(3,15,47,.78))}
-#home .legend-card:nth-child(4){background:linear-gradient(160deg,rgba(235,65,75,.25),rgba(3,15,47,.78))}
-#home .legend-card b{font-size:clamp(11px,2vw,18px);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 9px #001}
-#home .home-section-title{display:flex;align-items:center;gap:12px;margin:25px 4px 13px;font-size:clamp(17px,3vw,23px);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-#home .home-section-title:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#ffe500,transparent)}
-#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-#home .home-tile{position:relative;min-height:158px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 9px;border:1px solid rgba(130,190,255,.48);border-radius:17px;color:#fff;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(145deg,#153e9c,#071b52 75%);box-shadow:0 12px 24px rgba(0,0,0,.28);transition:transform .18s,border-color .18s,filter .18s}
-#home .home-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.18),transparent 38%,rgba(0,0,0,.2));pointer-events:none}
-#home .home-tile:hover{transform:translateY(-5px);border-color:#ffe500;filter:brightness(1.14)}
-#home .home-tile .tile-symbol{font-size:35px;font-weight:1000;line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.5)}
-#home .home-tile strong{font-size:clamp(13px,1.5vw,18px);font-weight:1000;text-transform:uppercase;line-height:1.1}
-#home .home-tile small{font-size:10px;color:#c6dcff}
-#home .home-tile.epl{background:linear-gradient(145deg,#5623a9,#1d0752)}
-#home .home-tile.laliga{background:linear-gradient(145deg,#df1745,#650b30)}
-#home .home-tile.seriea{background:linear-gradient(145deg,#0876e8,#06275e)}
-#home .home-tile.ligue1{background:linear-gradient(145deg,#d6ec00,#586500);color:#07152a}
-#home .home-tile.ucl{background:linear-gradient(145deg,#0754c5,#061d58)}
-#home .home-tile.ligue1 small{color:#14233b}
-#home .home-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-#home .home-stats .metric{flex:1 1 120px;background:rgba(5,20,51,.78);border-color:rgba(81,150,230,.3);backdrop-filter:blur(8px)}
-#home .home-stats .metric b{font-size:20px}
-#home .home-stats .metric span{color:#a9c8ef}
-#home .home-rules{margin-top:15px;background:rgba(5,20,51,.72);border-color:rgba(81,150,230,.25)}
-@media(max-width:760px){#home .home-hero{min-height:330px;padding:22px}#home .hero-legends{top:14px;left:14px;right:14px;gap:6px}#home .legend-card{padding:7px;min-height:100px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#home .home-tile:last-child{grid-column:1/-1;min-height:125px}#home .home-tile{min-height:125px}}
-@media(max-width:390px){#home .home-hero{min-height:295px}#home .legend-card{min-height:82px}#home .legend-card b{font-size:10px}#home .home-tile{min-height:112px}}
-
-
-/* Match the approved eFootball menu reference. Home-only visual layer. */
-body:has(#home.active){background:#03143b}
-body:has(#home.active)>header{display:none}
-body:has(#home.active)>#nav{display:none}
-#home{max-width:1500px;margin:0 auto;padding:0 14px 36px}
-#home .home-hero{position:relative;overflow:hidden;width:100%;aspect-ratio:16/6.05;min-height:210px;border-radius:0 0 14px 14px;background:radial-gradient(ellipse at 50% 10%,#0878ff 0,#062b83 48%,#020e35 100%);border:1px solid rgba(55,151,255,.35);box-shadow:0 14px 38px rgba(0,0,0,.4)}
-#home .home-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 38px,rgba(65,153,255,.15) 39px 41px,transparent 42px 80px),radial-gradient(ellipse at 50% 85%,rgba(0,0,0,.72),transparent 60%)}
-#home .hero-brand{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:100%;text-align:center;color:#fff;text-shadow:0 3px 20px #00123e}
-#home .hero-brand strong{display:block;font-size:clamp(24px,5.3vw,68px);font-weight:1000;font-style:italic;letter-spacing:-.04em}
-#home .hero-brand strong em{font-style:italic;color:#ffe500}
-#home .hero-brand small{display:block;margin-top:5px;font-size:clamp(10px,1.6vw,18px);font-weight:900;letter-spacing:.42em}
-#home .home-section-title{display:none}
-#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 0}
-#home .home-tile{position:relative;min-height:165px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 8px;border:2px solid rgba(80,177,255,.65);border-radius:22px;color:#fff;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.35);transition:transform .18s,filter .18s}
-#home .home-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 40%,rgba(0,0,0,.2));pointer-events:none}
-#home .home-tile:hover{transform:translateY(-4px);filter:brightness(1.15)}
-#home .home-tile .tile-symbol{font-size:clamp(30px,4vw,52px);font-weight:1000;line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.45)}
-#home .home-tile strong{font-size:clamp(13px,1.7vw,21px);font-weight:1000;text-transform:uppercase;line-height:1.12}
-#home .home-tile small{font-size:clamp(9px,1vw,13px);color:#e6efff}
-#home .home-tile.epl{background:linear-gradient(145deg,#6315c7,#23005f)}
-#home .home-tile.laliga{background:linear-gradient(145deg,#f51b4c,#78001f)}
-#home .home-tile.seriea{background:linear-gradient(145deg,#087ff1,#062e88)}
-#home .home-tile.ligue1{background:linear-gradient(145deg,#eaff00,#7c9000);color:#091536}
-#home .home-tile.ligue1 small{color:#172443}
-#home .home-tile.ucl{background:linear-gradient(145deg,#0578eb,#061a62)}
-#home .home-tile.additional{background:linear-gradient(145deg,#182d55,#08132d);border-color:#ffe500}
-#home .additional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-#home .additional-grid[hidden]{display:none}
-#home .additional-grid .home-tile{min-height:90px;border-radius:14px;background:linear-gradient(145deg,#142b58,#07142e)}
-#home .home-tile.active-tile{outline:3px solid #ffe500;outline-offset:2px}
-#nav{position:sticky;top:0;z-index:20;background:#06183e}
-#nav .nav-tab{display:inline-flex}
-@media(max-width:760px){#home{padding:0 10px 26px}#home .home-hero{aspect-ratio:16/8.7;min-height:195px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile.ucl{grid-column:1/-1;min-height:116px}#home .home-tile.additional{grid-column:1/-1;min-height:92px}#home .additional-grid{grid-template-columns:1fr}}
-
-
-/* Final home layout aligned to supplied PESLEAGUE reference */
-body:has(#home.active){background:#03164f!important;background-image:radial-gradient(ellipse at 50% 0,#0a54c7 0,transparent 54%),linear-gradient(135deg,#03164f,#061d68 60%,#001044)!important}
-body:has(#home.active)>header,body:has(#home.active)>#nav{display:none!important}
-#home{max-width:1600px;margin:0 auto;padding:0 0 34px!important}
-#home .home-hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/6;min-height:0!important;height:auto;border:0;border-radius:0;background:linear-gradient(180deg,rgba(0,12,52,.03),rgba(0,10,48,.12)),radial-gradient(ellipse at 50% 15%,#1264d6,#03164f 75%);box-shadow:none;padding:0!important;display:block!important;overflow:hidden}
-#home .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 54px,rgba(36,127,255,.13) 55px 58px,transparent 59px 108px),linear-gradient(90deg,rgba(0,15,65,.2),transparent 50%,rgba(0,15,65,.2))}
-#home .home-hero:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(0deg,rgba(0,10,48,.42),transparent)}
-#home .hero-brand{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:80%;text-align:center;text-shadow:0 3px 15px #00113e}
-#home .hero-brand strong{font-size:clamp(22px,5.1vw,68px);font-weight:1000;font-style:italic;letter-spacing:-.035em;color:#fff}
-#home .hero-brand em{font-style:italic;color:#ffed00}
-#home .hero-brand small{font-size:clamp(9px,1.8vw,22px);font-weight:900;letter-spacing:.38em;color:#fff}
-#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0 clamp(12px,3vw,48px);margin:-1px auto 0}
-#home .home-tile{min-width:0;min-height:clamp(112px,15vw,220px);padding:12px 8px;border-radius:22px;border:2px solid rgba(100,188,255,.75);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.25);transform:skewX(-3deg)}
-#home .home-tile>*{transform:skewX(3deg)}
-#home .home-tile .tile-symbol{font-size:clamp(26px,4.2vw,56px);font-weight:1000;line-height:1}
-#home .home-tile strong{font-size:clamp(12px,1.75vw,24px);font-weight:1000;line-height:1.08;text-transform:uppercase}
-#home .home-tile small{font-size:clamp(9px,1.25vw,16px);color:#fff}
-#home .home-tile.epl{background:linear-gradient(145deg,#7022d5,#25005e);border-color:#d6a4ff}
-#home .home-tile.laliga{background:linear-gradient(145deg,#ff174a,#79001e);border-color:#ff7e9c}
-#home .home-tile.seriea{background:linear-gradient(145deg,#087ff5,#001f89);border-color:#4ac8ff}
-#home .home-tile.ligue1{background:linear-gradient(145deg,#dfff00,#668000);border-color:#f0ff58;color:#07142b}
-#home .home-tile.ligue1 small{color:#172443}
-#home .home-tile.ucl{background:linear-gradient(145deg,#0877ee,#00145e);border-color:#45c9ff}
-#home .additional-launch{display:flex;justify-content:center;padding:16px clamp(12px,3vw,48px) 0}
-#home .home-tile.additional{width:min(340px,100%);min-height:76px;background:linear-gradient(145deg,#132d68,#06173d);border:2px solid #ffed00;cursor:pointer}
+body:has(#home.active)>nav{display:none}
+#home{max-width:1500px;margin:0 auto;padding:0 0 42px}
+#home .home-hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/5.55;min-height:0;overflow:hidden;border:0;border-radius:0 0 18px 18px;background-color:#061b59;background-image:linear-gradient(180deg,rgba(0,12,55,.02),rgba(0,10,48,.12)),url('assets/pesleague-efootball-banner.jpg');background-position:center center;background-size:cover;background-repeat:no-repeat;box-shadow:0 18px 48px rgba(0,0,0,.42)}
+#home .home-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,8,38,.08),transparent 22%,transparent 78%,rgba(0,8,38,.08))}
+#home .home-hero:after{content:"";position:absolute;inset:auto 0 0;height:12%;pointer-events:none;background:linear-gradient(0deg,rgba(2,12,48,.3),transparent)}
+#home .hero-brand{display:none!important}
+#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.1vw,16px);padding:0 clamp(12px,3vw,48px);margin:clamp(12px,1.5vw,22px) auto 0}
+#home .home-tile{position:relative;isolation:isolate;min-width:0;min-height:clamp(145px,15vw,225px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1vw,12px);padding:14px 8px;border:2px solid rgba(108,190,255,.85);border-radius:clamp(16px,1.8vw,26px);color:#fff;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -12px 22px rgba(0,0,0,.18);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#home .home-tile:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(132deg,rgba(255,255,255,.32),transparent 34%,rgba(255,255,255,.04) 53%,rgba(0,0,0,.22) 100%);clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+#home .home-tile:after{content:"";position:absolute;z-index:-1;inset:auto -12% -42% -12%;height:65%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(-12deg)}
+#home .home-tile:hover{transform:translateY(-5px) scale(1.015);filter:brightness(1.12);box-shadow:0 0 0 2px rgba(255,238,0,.65),0 14px 32px rgba(0,0,0,.48),0 0 22px rgba(0,145,255,.28)}
+#home .home-tile .tile-symbol{display:flex;align-items:center;justify-content:center;min-height:clamp(42px,5vw,68px);font-size:clamp(34px,4.4vw,60px);font-weight:1000;line-height:1;text-shadow:0 3px 14px rgba(0,0,0,.52)}
+#home .home-tile strong{font-size:clamp(13px,1.55vw,22px);font-weight:1000;text-transform:uppercase;line-height:1.08;text-shadow:0 2px 8px rgba(0,0,0,.42)}
+#home .home-tile small{font-size:clamp(9px,1.05vw,14px);color:#f0f5ff;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+#home .home-tile.epl{background:linear-gradient(145deg,#8124df 0%,#46108f 58%,#200452 100%);border-color:#d4a0ff;box-shadow:0 0 0 1px rgba(210,154,255,.3),0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(159,74,255,.25)}
+#home .home-tile.laliga{background:linear-gradient(145deg,#ff3159 0%,#cf0738 55%,#71001e 100%);border-color:#ff8aa4;box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(255,38,89,.2)}
+#home .home-tile.seriea{background:linear-gradient(145deg,#169aff 0%,#0753d7 54%,#061c78 100%);border-color:#50d5ff;box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(0,153,255,.22)}
+#home .home-tile.ligue1{background:linear-gradient(145deg,#efff18 0%,#b6d900 52%,#5e7900 100%);border-color:#f5ff69;color:#07132b;box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(221,255,0,.2)}
+#home .home-tile.ligue1 small{color:#17223a;text-shadow:none}
+#home .home-tile.ucl{background:linear-gradient(145deg,#087ef1 0%,#0648bd 52%,#04185e 100%);border-color:#50d5ff;box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(0,153,255,.24)}
+#home .home-tile.epl:focus-visible{outline:3px solid #ffed00;outline-offset:3px}
+#home .additional-launch{display:flex;justify-content:center;padding:0 clamp(12px,3vw,48px);margin-top:18px}
+#home .home-tile.additional{width:min(350px,100%);min-height:76px;flex-direction:row;gap:12px;background:linear-gradient(145deg,#173f86,#061943);border:2px solid #ffed00;cursor:pointer;box-shadow:0 0 16px rgba(255,237,0,.16),0 10px 22px rgba(0,0,0,.34)}
+#home .home-tile.additional .tile-symbol{min-height:0;font-size:32px}
+#home .home-tile.additional small{display:none}
 #home .additional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px clamp(12px,3vw,48px) 0}
 #home .additional-grid[hidden]{display:none}
-#home .additional-grid .home-tile{min-height:86px;background:linear-gradient(145deg,#142e68,#06173d);border-color:rgba(110,175,255,.65)}
-#home .home-tile.active-tile{outline:3px solid #ffed00;outline-offset:2px}
-@media(max-width:760px){#home .home-hero{aspect-ratio:16/7.4}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile:last-child{grid-column:1/-1;min-height:116px}#home .home-tile strong{font-size:15px}#home .home-tile small{font-size:11px}#home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0}#home .additional-grid .home-tile{min-height:70px}}
-
-
-#home .home-hero{background-image:linear-gradient(180deg,rgba(0,10,45,.02),rgba(0,10,45,.18)),url('assets/pesleague-efootball-banner.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
-#home .home-hero:before{background:linear-gradient(90deg,rgba(0,12,48,.06),transparent 45%,rgba(0,12,48,.05)),repeating-linear-gradient(125deg,transparent 0 54px,rgba(36,127,255,.04) 55px 58px,transparent 59px 108px)!important}
-#home .hero-brand{display:none!important}
-
+#home .additional-grid .home-tile{min-height:88px;flex-direction:row;background:linear-gradient(145deg,#163b7b,#07183e);border-color:rgba(110,190,255,.72);border-radius:15px}
+#home .additional-grid .home-tile .tile-symbol{min-height:0;font-size:30px}
+#home .home-tile.active-tile{outline:3px solid #ffed00;outline-offset:3px}
+@media(max-width:760px){
+ #home .home-hero{aspect-ratio:16/8.1;min-height:0;border-radius:0 0 12px 12px}
+ #home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px;margin-top:12px}
+ #home .home-tile{min-height:132px;border-radius:18px}
+ #home .home-tile.ucl{grid-column:1/-1;min-height:116px}
+ #home .home-tile .tile-symbol{font-size:42px;min-height:42px}
+ #home .home-tile strong{font-size:15px}
+ #home .home-tile small{font-size:11px}
+ #home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0;gap:8px}
+ #home .additional-grid .home-tile{min-height:70px}
+}
+@media(max-width:390px){
+ #home .home-hero{aspect-ratio:16/9.1}
+ #home .home-tile{min-height:118px;padding:11px 6px}
+ #home .home-tile.ucl{min-height:105px}
+ #home .home-tile strong{font-size:13px}
+}
 </style>
 </head>
 <body>
