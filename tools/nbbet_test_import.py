@@ -17,7 +17,7 @@ def main():
     args=ap.parse_args()
     src=json.loads(Path(args.input).read_text(encoding="utf-8"))
     if src.get("mode")!="READ_ONLY_ROUND_MAP_PREVIEW": raise SystemExit("Unexpected source mode")
-    accepted=[]; rejected=[]; ids=set(); match_keys=set(); round_slots=set()
+    accepted=[]; rejected=[]; seen_ids=set(); match_keys=set(); round_slots=set()
     for comp in src.get("competitions",[]):
         key=comp.get("competition")
         if key not in LEAGUES: continue
@@ -25,8 +25,12 @@ def main():
         for m in comp.get("mapped",[]):
             if not m.get("candidate_after_round_mapping"): continue
             eid=str(m.get("event_id") or ""); reason=None
-            if not eid or eid in ids: reason="missing_or_duplicate_event_id"
-            elif m.get("import_eligible") is not False: reason="source_import_flag_not_disabled"
+            if not eid: reason="missing_event_id"
+            elif eid in seen_ids: reason="duplicate_event_id"
+            else: seen_ids.add(eid)
+            if reason:
+                rejected.append({"competition":key,"event_id":eid,"reason":reason}); continue
+            if m.get("import_eligible") is not False: reason="source_import_flag_not_disabled"
             elif not m.get("round_mapping_valid") or not isinstance(m.get("round"),int) or not 1<=m["round"]<=rounds: reason="invalid_round"
             elif m.get("source_list")!="results" or m.get("source_status")!="finished_verified": reason="unverified_result"
             elif not isinstance(m.get("home_goals"),int) or not isinstance(m.get("away_goals"),int) or min(m["home_goals"],m["away_goals"])<0: reason="invalid_score"
@@ -36,9 +40,9 @@ def main():
             elif any((app,m["round"],t) in round_slots for t in (m["home"],m["away"])): reason="team_twice_in_round"
             if reason:
                 rejected.append({"competition":key,"event_id":eid,"reason":reason}); continue
-            ids.add(eid); match_keys.add((app,m["round"],m["home"],m["away"]))
+            match_keys.add((app,m["round"],m["home"],m["away"]))
             round_slots.update({(app,m["round"],m["home"]),(app,m["round"],m["away"])})
-            accepted.append({"id":"NB-"+eid,"league":app,"round":m["round"],"home":m["home"],"away":m["away"],"homeGoals":m["home_goals"],"awayGoals":m["away_goals"],"source":"SofaScore / импорт","sourceEventId":eid})
+            accepted.append({"id":"NB-"+eid,"league":app,"round":m["round"],"home":m["home"],"away":m["away"],"homeGoals":m["home_goals"],"awayGoals":m["away_goals"],"source":"SofaScore","sourceEventId":eid})
     standings={}
     for source_key,(app,rounds,teams,owners) in LEAGUES.items():
         rows={t:{"team":t,"p":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0} for t in teams}
@@ -52,8 +56,8 @@ def main():
         standings[app]={"matches_in_test_db":sum(x["p"] for x in rows.values())//2,"teams":sorted(rows.values(),key=lambda r:(-r["pts"],-(r["gf"]-r["ga"]),-r["gf"],r["team"]))}
     counts=Counter(x["league"] for x in accepted)
     report={"mode":"ISOLATED_TEST_IMPORT_SIMULATION","source_mode":src["mode"],
-      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False},
-      "summary":{"accepted_for_isolated_simulation":len(accepted),"rejected":len(rejected),"by_league":dict(counts)},
+      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False,"existing_backup_compared":False,"manual_existing_records_overwritten":False},
+      "summary":{"accepted_for_isolated_simulation":len(accepted),"rejected":len(rejected),"by_league":dict(counts),"existing_backup_compared":False},
       "rejections":rejected,"test_backup_shape":{"season":"2026/2027","matches":accepted},"simulated_standings":standings}
     Path(args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"accepted":len(accepted),"rejected":len(rejected),"by_league":dict(counts),"safety":report["safety"]},ensure_ascii=False,indent=2))
