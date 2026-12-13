@@ -1,3 +1,11 @@
+## Final round-selection regression result (2026-12-13)
+
+- The updated regression suite on commit `4fb236ba9efed3abcb3e557555421a170ae674e7` passed for all four domestic leagues.
+- It verifies that an incomplete selected later round is not reported as closed, while the latest consecutive completed round remains the automatic default.
+- Run #40's feed build and both regression suites passed. The workflow failed only during the final push of the newly rebuilt feed because additional commits landed on the branch while the run was active.
+- All project-documentation updates for this milestone are now committed. A final workflow rerun can proceed without concurrent project edits.
+- Production `main` remains untouched; this is still a test-only candidate awaiting visual review and user approval.
+
 ## Accuracy refinement — selected-round closure status (2026-12-13)
 
 - Refined the standings status message to test whether the currently selected round itself is complete, separately from the latest consecutive completed round used for automatic default selection.
