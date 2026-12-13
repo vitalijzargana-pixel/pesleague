@@ -1,3 +1,11 @@
+## Accuracy refinement — selected-round closure status (2026-12-13)
+
+- Refined the standings status message to test whether the currently selected round itself is complete, separately from the latest consecutive completed round used for automatic default selection.
+- This avoids incorrectly describing a later selected round as open merely because an earlier round is still incomplete.
+- Updated regression fixtures so the selected future round deliberately has one missing match; the test verifies that it remains view-only and is not marked closed.
+- Commits: `3f477ff267ed84ddacdf72db5b3c7ada6b866b1f` (`index.html`), `4fb236ba9efed3abcb3e557555421a170ae674e7` (regression test).
+- Fresh verification run pending. Production `main` remains unchanged.
+
 ## Verification update — round standings regression passed (2026-12-13)
 
 - The corrected round-standings regression suite completed successfully for EPL, La Liga, Serie A and Ligue 1.
