@@ -99,7 +99,7 @@ body:has(#home.active)>nav{display:none}
 #home .home-tile:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(132deg,rgba(255,255,255,.32),transparent 34%,rgba(255,255,255,.04) 53%,rgba(0,0,0,.22) 100%);clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
 #home .home-tile:after{content:"";position:absolute;z-index:-1;inset:auto -12% -42% -12%;height:65%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(-12deg)}
 #home .home-tile:hover{transform:translateY(-5px) scale(1.015);filter:brightness(1.12);box-shadow:0 0 0 2px rgba(255,238,0,.65),0 14px 32px rgba(0,0,0,.48),0 0 22px rgba(0,145,255,.28)}
-#home .home-tile .tile-symbol{display:flex;align-items:center;justify-content:center;min-height:clamp(42px,5vw,68px);font-size:clamp(34px,4.4vw,60px);font-weight:1000;line-height:1;text-shadow:0 3px 14px rgba(0,0,0,.52)}
+#home .home-tile .tile-symbol{display:flex;align-items:center;justify-content:center;min-height:clamp(48px,5.4vw,76px);width:100%;font-size:clamp(34px,4.4vw,60px);font-weight:1000;line-height:1;text-shadow:0 3px 14px rgba(0,0,0,.52)}\n#home .home-tile .tile-symbol img{display:block;width:auto;height:clamp(48px,5.2vw,76px);max-width:78%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.28))}\n#home .home-tile.ligue1 .tile-symbol img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.16))}
 #home .home-tile strong{font-size:clamp(13px,1.55vw,22px);font-weight:1000;text-transform:uppercase;line-height:1.08;text-shadow:0 2px 8px rgba(0,0,0,.42)}
 #home .home-tile small{font-size:clamp(9px,1.05vw,14px);color:#f0f5ff;text-shadow:0 1px 5px rgba(0,0,0,.45)}
 #home .home-tile.epl{background:linear-gradient(145deg,#8124df 0%,#46108f 58%,#200452 100%);border-color:#d4a0ff;box-shadow:0 0 0 1px rgba(210,154,255,.3),0 10px 24px rgba(0,0,0,.42),0 0 17px rgba(159,74,255,.25)}
@@ -111,19 +111,19 @@ body:has(#home.active)>nav{display:none}
 #home .home-tile.epl:focus-visible{outline:3px solid #ffed00;outline-offset:3px}
 #home .additional-launch{display:flex;justify-content:center;padding:0 clamp(12px,3vw,48px);margin-top:18px}
 #home .home-tile.additional{width:min(350px,100%);min-height:76px;flex-direction:row;gap:12px;background:linear-gradient(145deg,#173f86,#061943);border:2px solid #ffed00;cursor:pointer;box-shadow:0 0 16px rgba(255,237,0,.16),0 10px 22px rgba(0,0,0,.34)}
-#home .home-tile.additional .tile-symbol{min-height:0;font-size:32px}
+#home .home-tile.additional .tile-symbol{min-height:0;width:auto;font-size:32px}
 #home .home-tile.additional small{display:none}
 #home .additional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px clamp(12px,3vw,48px) 0}
 #home .additional-grid[hidden]{display:none}
 #home .additional-grid .home-tile{min-height:88px;flex-direction:row;background:linear-gradient(145deg,#163b7b,#07183e);border-color:rgba(110,190,255,.72);border-radius:15px}
-#home .additional-grid .home-tile .tile-symbol{min-height:0;font-size:30px}
+#home .additional-grid .home-tile .tile-symbol{min-height:0;width:auto;font-size:30px}
 #home .home-tile.active-tile{outline:3px solid #ffed00;outline-offset:3px}
 @media(max-width:760px){
  #home .home-hero{aspect-ratio:16/8.1;min-height:0;border-radius:0 0 12px 12px}
  #home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px;margin-top:12px}
  #home .home-tile{min-height:132px;border-radius:18px}
  #home .home-tile.ucl{grid-column:1/-1;min-height:116px}
- #home .home-tile .tile-symbol{font-size:42px;min-height:42px}
+ #home .home-tile .tile-symbol{font-size:42px;min-height:48px}\n  #home .home-tile .tile-symbol img{height:52px;max-width:74%}
  #home .home-tile strong{font-size:15px}
  #home .home-tile small{font-size:11px}
  #home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0;gap:8px}
@@ -145,11 +145,11 @@ body:has(#home.active)>nav{display:none}
  <div class="home-hero" role="img" aria-label="PESLEAGUE HUB 2026/2027: Roberto Baggio, Ronaldinho, Lionel Messi and Zinedine Zidane">
   </div>
  <div class="home-tiles">
-  <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League</small></div>
-  <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>ЛА ЛИГА</strong><small>LaLiga</small></div>
-  <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>СЕРИЯ А</strong><small>Serie A</small></div>
-  <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>ЛИГА 1</strong><small>Ligue 1</small></div>
-  <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>ЛИГА ЧЕМПИОНОВ</strong><small>UEFA Champions League</small></div>
+  <div class="home-tile epl" data-open="epl"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Premier League"></span><strong>АПЛ</strong><small>Premier League</small></div>
+  <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="LaLiga"></span><strong>ЛА ЛИГА</strong><small>LaLiga</small></div>
+  <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Serie A"></span><strong>СЕРИЯ А</strong><small>Serie A</small></div>
+  <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Ligue 1"></span><strong>ЛИГА 1</strong><small>Ligue 1</small></div>
+  <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20Logo%20Wordmark.svg" alt="UEFA Champions League"></span><strong>ЛИГА ЧЕМПИОНОВ</strong><small>UEFA Champions League</small></div>
  </div>
  <div class="additional-launch">
   <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>ДОПОЛНИТЕЛЬНО</strong><small>Сервисные разделы</small></div>
@@ -184,6 +184,17 @@ body:has(#home.active)>nav{display:none}
 <footer>PESLEAGUE HUB · 2026/2027 · независимое хранилище сезона · Данные: <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener noreferrer">Open-Matchday</a></footer>
 
 <script>
+/* Browser history-aware single-page navigation. */
+let currentView=location.hash&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):'home';
+function showView(view){
+ const section=document.getElementById(view);if(!section)return;
+ currentView=view;
+ document.querySelectorAll('#nav a[data-view]').forEach(item=>item.classList.toggle('active',item.dataset.view===view));
+ document.querySelectorAll('main .view').forEach(item=>item.classList.toggle('active',item.id===view));
+ window.scrollTo({top:0,behavior:'instant'});
+}
+history.replaceState({view:currentView},'',currentView==='home'?location.pathname+location.search:'#'+currentView);
+window.addEventListener('popstate',event=>{const view=event.state&&event.state.view?event.state.view:(location.hash.slice(1)||'home');showView(view);});
 /* Navigation is attached first so a later module error cannot disable every tab. */
 document.addEventListener('click',function(event){
  const toggle=event.target.closest('#additionalToggle');
@@ -227,8 +238,8 @@ document.addEventListener('click',function(event){
  if(!view)return;
  const section=document.getElementById(view);
  if(!section)return;
- document.querySelectorAll('#nav a[data-view]').forEach(function(item){item.classList.toggle('active',item.dataset.view===view);});
- document.querySelectorAll('main .view').forEach(function(item){item.classList.toggle('active',item.id===view);});
+ if(target.matches('[data-open]') && view!==currentView){history.pushState({view:view},'', '#'+view);}
+ showView(view);
 },true);
 window.addEventListener('error',function(event){
  let box=document.getElementById('pesleague-js-error');
