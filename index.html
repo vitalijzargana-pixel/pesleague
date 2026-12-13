@@ -208,6 +208,18 @@ window.addEventListener('hashchange',syncViewFromUrl);
 showView(currentView); // Apply the initial URL route; active CSS classes control visibility.
 /* Navigation is attached first so a later module error cannot disable every tab. */
 document.addEventListener('click',function(event){
+ const tile=event.target.closest('a.home-tile[data-open]');
+ if(tile){
+  const destination=tile.getAttribute('data-open');
+  if(destination&&document.getElementById(destination)){
+   event.preventDefault();
+   if(currentView!==destination){
+    history.pushState({view:destination},'',location.pathname+location.search+'#'+destination);
+   }
+   showView(destination);
+   return;
+  }
+ }
  const toggle=event.target.closest('#additionalToggle');
  if(toggle){
   const grid=document.getElementById('additionalGrid');
