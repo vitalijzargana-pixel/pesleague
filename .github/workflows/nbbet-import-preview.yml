@@ -11,6 +11,8 @@ on:
       - "tools/nbbet_test_import.py"
       - "tools/nbbet_test_import_regression.py"
       - "tools/nbbet_build_site_feed.py"
+      - "index.html"
+      - "nbbet-feed-client.js"
       - ".github/workflows/nbbet-import-preview.yml"
 
 permissions:
