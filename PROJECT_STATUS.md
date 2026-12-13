@@ -638,3 +638,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - On the test snapshot, candidate verified non-owner results after round mapping: EPL 115, LaLiga 98, Serie A 117, Ligue 1 85. Owner-team matches remain manual. All rows keep `import_eligible=false`; this is still a read-only preview, not a live import.
 - Champions League remains excluded because the NB-Bet feed does not match the custom 26-team / 5-round schedule.
 - Workflow now uploads both `nbbet-import-preview.json` and `nbbet-round-map-preview.json` in one artifact. The new step runs only on the test branch; no live HTML or season data was changed.
+
+
+## 2026-12-13 — isolated import simulator audit and workflow integration
+
+- Audited commit `7e0b313642a8143ddf52c739c836e67644267e7a` and inspected `tools/nbbet_test_import.py`.
+- Executed the simulator locally against the successful read-only Run #8 round-map artifact (no GitHub Pages, browser localStorage, or site writes).
+- Baseline simulation accepted 415 candidates: EPL 115, LaLiga 98, Serie A 117, Ligue 1 85. No candidate was rejected by the simulator's existing checks. Champions League is deliberately excluded because the current NB-Bet list is not the custom 26-team / 5-round PESLEAGUE schedule.
+- Tightened duplicate event-ID handling so an ID is reserved as soon as first seen, preventing a repeated ID from being accepted after an earlier row was rejected. Changed imported record source label to `SofaScore`, matching the site's source filter and the project's match-result source rule.
+- Added explicit report flags stating that no existing browser backup was compared and no existing manual record was overwritten. This is important: the simulation is not yet proof of preservation against the user's actual localStorage data.
+- Updated `.github/workflows/nbbet-import-preview.yml` to run the isolated simulator after collection and round mapping, and upload `nbbet-test-import-report.json` alongside the two preview files. The push trigger now includes `tools/nbbet_test_import.py`.
+- Commits: simulator hardening `9e7f4c3dab38af8e314f07980005416878eaef57`; workflow integration `e420907f7c289b5f4fb12521af0c55f6697e5063`.
+- Safety boundary remains unchanged: simulator output is a test artifact only; automatic import remains disabled; no index.html or season database is written; `main` is untouched.
+- Next validation: inspect the new Actions run and its three-file artifact. Then add synthetic regression tests for duplicate IDs, invalid scores, duplicate team/round slots, owner-team and Marseille manual protection, and preservation precedence in the eventual backup merge. A real manual-result preservation comparison still requires a current export of the user's season backup, because that data is held in browser localStorage and is not present in GitHub.
