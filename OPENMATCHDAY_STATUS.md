@@ -221,3 +221,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - No edits to standings, match results, fixtures, penalty data, Open-Matchday feeds, import rules, or archived season records.
 - Actual four-player artwork is not yet embedded in this revision; the banner region is a placeholder pending asset insertion.
 - Work branch only; no merge/deployment to main.
+
+
+## 2026-12-13 — home navigation/layout revision
+
+- Replaced the home view composition with a wide hero region, five tournament entry tiles, and a separate expandable "Дополнительно" tile.
+- Removed top navigation buttons and removed the standalone results view from the page markup. Existing league and Champions League views still contain their match results.
+- Additional section links retain the existing view IDs: `bigwins`, `penalties`, and `backup`.
+- The all-results renderer is now a safe no-op because its former standalone screen has been removed; underlying match records are retained and still render in their competition sections.
+- No changes to stored match results, standings logic, disciplinary records, Open-Matchday import data, UCL fixtures, or 2025/2026 archive were intended.
+- Supplied composite hero art has not yet been committed as a binary repository asset; the hero uses the CSS fallback until the image file is added.
+- Work remains in the feature branch only; not merged to `main`.
