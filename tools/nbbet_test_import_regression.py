@@ -55,7 +55,7 @@ def main():
         print(run.stdout)
         print(run.stderr)
         raise SystemExit(f"Regression failed: accepted={report['summary']['accepted_for_isolated_simulation']}, rejected={dict(reasons)}")
-    print(json.dumps({"regression": "PASS", "accepted": 2, "rejections": dict(reasons)}, ensure_ascii=False))
+    print(json.dumps({"regression": "PASS", "accepted": 3, "rejections": dict(reasons)}, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
