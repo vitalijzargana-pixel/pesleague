@@ -1,3 +1,11 @@
+## Verification update — round standings regression passed (2026-12-13)
+
+- The corrected round-standings regression suite completed successfully for EPL, La Liga, Serie A and Ligue 1.
+- Confirmed: a missing fixture keeps a round open; completing all fixtures advances the latest consecutive closed round; round-1 and round-8 snapshots are cumulative and round-limited; an incomplete/future round remains view-only.
+- Workflow run #38: feed generation succeeded with 461 current importable rows; existing Open-Matchday importer-safety regression passed; new round-standings regression passed.
+- The overall job then failed only at the workflow's final attempt to push its regenerated feed because GitHub rejected the push while the project passport/journal were being updated concurrently. This was a branch-update race, not a test failure or data corruption. Rerun after documentation updates is planned.
+- No production `main` changes. The site remains unmerged and unpublished pending user review.
+
 ## Regression fix — legacy standings renderer override (2026-12-13)
 
 - The new regression test exposed that the legacy `renderTable()` declaration remained later in the script and overrode the new round-aware renderer.
