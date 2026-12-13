@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 575">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0757c9"/><stop offset=".48" stop-color="#08266f"/><stop offset="1" stop-color="#020c39"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#36a6ff" stop-opacity=".85"/><stop offset="1" stop-color="#06317e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#168bff"/><stop offset="1" stop-color="#061c63"/></linearGradient>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8c5ed"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffed00"/><stop offset="1" stop-color="#f6a900"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1672" height="575" fill="url(#bg)"/><ellipse cx="840" cy="35" rx="800" ry="300" fill="url(#glow)"/>
+<g opacity=".7" stroke="#a9dcff" stroke-width="4"><path d="M80 20L1590 20M140 55L1530 55M220 90L1450 90"/></g>
+<g fill="#d8efff" opacity=".9"><path d="M90 20l20 0-10 26zM180 20l20 0-10 26zM270 20l20 0-10 26zM360 20l20 0-10 26zM450 20l20 0-10 26zM1220 20l20 0-10 26zM1310 20l20 0-10 26zM1400 20l20 0-10 26zM1490 20l20 0-10 26z"/></g>
+<path d="M0 0h190L0 170zM0 90L112 0H190L0 215zM1672 0h-190l190 170zM1672 90L1560 0h-78l190 215z" fill="#ffed00"/>
+<path d="M0 0h72L0 110zM1672 0h-72l72 110z" fill="#0637bc"/>
+<!-- four stylized football legends, deliberately illustrative -->
+<g transform="translate(95 34)">
+ <ellipse cx="150" cy="510" rx="160" ry="30" fill="#00123d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M40 505Q10 360 55 225Q78 145 135 135Q215 140 252 220Q285 330 278 505z" fill="url(#blue)" stroke="#57b8ff" stroke-width="5"/>
+ <path d="M95 165Q82 112 117 78Q158 36 207 74Q238 106 218 170L195 208H116z" fill="#d88b50"/>
+ <path d="M92 112Q82 43 152 35Q220 32 233 105Q210 70 174 77Q130 80 92 112" fill="#281b19"/>
+ <path d="M127 131q22 18 48 0" stroke="#301919" stroke-width="8" fill="none"/>
+ <path d="M95 235l-65 130 48 28 90-118M220 230l80 110-35 38-87-90" fill="url(#blue)" stroke="#4baeff" stroke-width="7"/>
+ <text x="160" y="355" font-size="72" font-weight="900" fill="white" text-anchor="middle">10</text>
+</g>
+<g transform="translate(420 24)">
+ <ellipse cx="150" cy="520" rx="155" ry="26" fill="#00123d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M35 520Q15 345 55 220Q80 155 145 150Q230 155 260 230Q290 360 275 520z" fill="#e5c900" stroke="#fff05a" stroke-width="5"/>
+ <path d="M102 165Q78 105 112 70Q156 30 209 72Q246 110 220 175L192 210H120z" fill="#875331"/>
+ <path d="M90 100Q70 20 151 24Q235 30 247 104L228 125Q200 75 157 79Q125 82 90 100" fill="#16131b"/>
+ <path d="M100 82Q70 130 45 150M220 78Q275 125 290 153" stroke="#17131d" stroke-width="13" fill="none" stroke-linecap="round"/>
+ <path d="M127 132q24 17 50 0" stroke="#301919" stroke-width="8" fill="none"/>
+ <text x="160" y="365" font-size="72" font-weight="900" fill="#087a43" text-anchor="middle">10</text>
+</g>
+<g transform="translate(1060 25)">
+ <ellipse cx="150" cy="515" rx="155" ry="26" fill="#00123d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M35 515Q15 350 55 220Q80 150 145 150Q230 155 260 230Q290 360 275 515z" fill="url(#white)" stroke="#c5e2ff" stroke-width="5"/>
+ <path d="M102 165Q78 105 112 70Q156 30 209 72Q246 110 220 175L192 210H120z" fill="#d7a47b"/>
+ <path d="M95 96Q98 32 165 30Q228 32 235 95Q206 70 165 78Q130 83 95 96" fill="#31231f"/>
+ <path d="M127 132q24 17 50 0" stroke="#301919" stroke-width="8" fill="none"/>
+ <path d="M70 230l90 35 90-35" stroke="#2b7bd5" stroke-width="12" fill="none"/>
+ <text x="160" y="365" font-size="72" font-weight="900" fill="#163b80" text-anchor="middle">10</text>
+</g>
+<g transform="translate(1385 34)">
+ <ellipse cx="130" cy="510" rx="145" ry="28" fill="#00123d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M18 505Q0 360 38 225Q62 145 125 135Q205 140 240 220Q270 350 258 505z" fill="url(#white)" stroke="#d5e8ff" stroke-width="5"/>
+ <path d="M83 165Q70 105 104 70Q145 30 195 72Q230 110 207 175L180 210H102z" fill="#d6a27d"/>
+ <path d="M80 90Q95 20 160 28Q218 34 225 96Q192 72 160 78Q120 84 80 90" fill="#b7b5ae"/>
+ <path d="M110 132q22 17 48 0" stroke="#301919" stroke-width="8" fill="none"/>
+ <path d="M30 238l100 35 90-35" stroke="#d52e44" stroke-width="12" fill="none"/>
+ <text x="130" y="365" font-size="72" font-weight="900" fill="#17488b" text-anchor="middle">10</text>
+</g>
+<!-- central wordmark panel -->
+<path d="M360 310Q836 255 1310 310L1280 548Q836 585 392 548z" fill="#03154f" opacity=".86"/>
+<g transform="translate(836 330)" text-anchor="middle">
+ <circle cy="-72" r="43" fill="#ffed00"/><path d="M-30 -79h60M-30 -62h60" stroke="#06184b" stroke-width="12"/>
+ <text y="20" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" font-style="italic" fill="#fff">PESLEAGUE <tspan fill="#ffed00">HUB</tspan></text>
+ <text y="72" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="13" fill="#fff">SEASON 2026 / 2027</text>
+</g>
+<path d="M0 540L270 480 215 575H0zM1672 540l-270-60 55 95h215z" fill="#ffed00"/>
+</svg>

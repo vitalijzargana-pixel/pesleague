@@ -1,3 +1,82 @@
+## Champions League selector journal entry (2026-12-13)
+
+- Added a 5-round selector to the UCL page. The selector is shared by the standings snapshot and selected-round fixtures list.
+- Standings now calculate cumulatively through the selected round; only saved, valid score records count. Incomplete selected rounds remain visibly open and are view-only.
+- Default selection is the latest consecutive fully completed UCL round; with no complete round, the selector opens on round 1.
+- All existing UCL teams, pairings, 13-match-per-round structure, manual result storage and ownership markings are preserved.
+- Added UCL round regression test and CI step. Workflow run #43 passed all checks: feed build, importer-safety, domestic round standings, and UCL round standings.
+- Test workflow: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49159581090
+- A temporary test-file creation on `main` was immediately undone with a delete commit; the file is absent and production `index.html` SHA matches the pre-task `main` version. The Pages build succeeded, while the deploy action returned a transient deployment error. No production site source code or data was changed.
+- Test branch: `test/open-matchday-integration-2026-27`. Do not merge/deploy without the user's review and approval.
+
+## Latest verified CI and feed snapshot — 2026-12-13
+
+- Workflow run #40, attempt 2: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49157884973
+- Passed steps: Open-Matchday feed generation, existing importer-safety regression, new round-aware standings regression, and feed commit.
+- Latest test-branch feed: 461 importable matches.
+  - EPL: 118 importable; 29 excluded for manual entry.
+  - La Liga: 127 importable; 32 excluded for manual entry.
+  - Serie A: 118 importable; 28 excluded for manual entry.
+  - Ligue 1: 98 importable; 26 excluded for manual entry.
+- Feed commit: `b236de0a879ff0a016b0168ee59c06973bd039c7`.
+- This workflow refreshed only the generated Open-Matchday feed file on the test branch. It did not change user-entered results, UCL data, penalties, or the 2025/2026 archive.
+- The working website changes remain test-only; do not merge into `main` without explicit user approval.
+
+## Final round-selection regression result (2026-12-13)
+
+- Regression run for commit `4fb236ba9efed3abcb3e557555421a170ae674e7` passed across EPL, La Liga, Serie A and Ligue 1.
+- Verified incomplete selected later rounds remain unclosed/view-only and the automatic selector follows the latest consecutive completed round.
+- Run #40 passed feed generation, importer-safety regression and round-standings regression. Its only failure was the final push of the refreshed feed, rejected due to concurrent branch updates during development.
+- Project passport and journal are now up to date; a final rerun is planned after all documentation commits.
+- No production `main` or user match/penalty/archive data was changed.
+
+## Accuracy refinement — selected round closure status (2026-12-13)
+
+- Standings status now checks completion of the selected round itself, separately from the consecutive completed-round counter used for the automatic default.
+- Updated the regression case so the selected later round has one unplayed fixture and must remain unclosed/view-only.
+- Commits: `3f477ff267ed84ddacdf72db5b3c7ada6b866b1f` (`index.html`), `4fb236ba9efed3abcb3e557555421a170ae674e7` (test).
+- Fresh CI verification pending. Open-Matchday feed/importer logic and all stored match data remain untouched.
+
+## Verification update — round standings regression passed (2026-12-13)
+
+- New round-standings regression suite passed for all four national leagues: EPL, La Liga, Serie A and Ligue 1.
+- Verified missing-fixture protection, consecutive fully closed round detection, cumulative statistics through selected round, and view-only handling of an incomplete later round.
+- Workflow run #38 rebuilt the feed successfully (461 importable rows); existing Open-Matchday importer-safety test and new round-standings test both passed.
+- The workflow's final feed commit push was rejected because the branch was updated concurrently while the run was active (passport/journal updates). This is a Git push race after all tests passed, not a test/data failure. Rerun is planned after documentation writes are complete.
+- No changes to production `main`, manual results, UCL scores, penalties or archive data.
+
+## Regression finding and correction — 2026-12-13
+
+- The round-standings regression test caught a real integration issue: an old duplicate `renderTable()` declaration later in `index.html` shadowed the new round-aware renderer.
+- Removed the obsolete function only. The new round selector, selected-round statistics and calendar binding remain in place.
+- Fix commit: `aeae1f84e846e2670cb289b39108b038e3ad5194`.
+- The earlier CI runs failed at the new standings test for this reason; feed generation and the existing Open-Matchday import-safety test both passed.
+- A fresh verification run is pending. No Open-Matchday source/feed/importer logic or stored season data was changed.
+
+## Follow-up journal — round standings regression coverage (2026-12-13)
+
+- Added automated regression test `tools/round-standings-regression.js` and added a CI step to run it after the existing Open-Matchday importer-safety test.
+- Test covers EPL, La Liga, Serie A and Ligue 1, including incomplete-round detection, consecutive completion, cumulative snapshots for selected rounds, and view-only future rounds.
+- Initial run #37 started on the first harness revision; a small harness correction was committed immediately afterwards. A second workflow run is queued for the corrected test.
+- Importer/feed behavior, source CSV configuration, match records and all production data remain unchanged.
+- Test branch only; no merge or deployment to `main`.
+
+# Latest journal entry — 2026-12-13: visual refresh and round-aware standings
+
+- Work branch: `test/open-matchday-integration-2026-27`.
+- `index.html` updated in commit `25fd5b728a7fea30cc128ae409be42d961d6d67a`; production `main` was not modified.
+- Added league competition logos to the home page and each matching domestic competition page; added the custom Champions League logo to its page and a Champions League card to the home page.
+- Added responsive visual styling for competition identity cards, page headings, and round-selection controls.
+- Reworked the domestic standings display so the round selector is shared with the calendar/results panel. Standings are cumulative through the selected round.
+- Automatic default uses the latest consecutive fully completed round, based on all expected fixtures in the existing full calendar and a saved integer score for each fixture. A single unplayed fixture keeps that round open.
+- Selecting a future/incomplete round is a view-only operation: it includes available saved results through that round but does not create results or mark the round complete.
+- No changes were made to Open-Matchday source configuration, feed JSON, importer code, automatic/manual ownership exclusions, import protections, or scheduled workflow logic in this milestone.
+- No match records, localStorage values, UCL results, penalty records, or 2025/2026 archive data were edited.
+- Competition logo sources used via Wikimedia Commons Special:FilePath: [Premier League logo](https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg), [LaLiga logo](https://commons.wikimedia.org/wiki/Category:Logos_of_La_Liga), [Serie A logo](https://commons.wikimedia.org/wiki/Category:SVG_logos_of_association_football_competitions), [Ligue 1 logo](https://commons.wikimedia.org/wiki/Category:SVG_logos_of_association_football_competitions), [UEFA Champions League wordmark](https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_Logo_Wordmark.svg).
+- Verification pending: automated regression workflow and user browser review. Do not merge to `main` without explicit user approval.
+
+---
+
 # PESLEAGUE HUB — Open-Matchday integration status
 
 _Last updated: 2026-12-13 — storage migration and browser verification completed_
@@ -120,3 +199,145 @@ The push-triggered test workflow is working now. A future release step must deci
 - Post-merge GitHub Actions run #35 succeeded: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49130407825
 - Main contains the production site entry point, automation workflow and normalized feed (454 importable match results).
 - Workflow verification is complete. A separate live Pages/browser visual check is still outstanding.
+
+
+## 2026-12-13 — eFootball-inspired home screen (work branch)
+
+- Work branch: `feature/efootball-home-menu-2026-12-13`, created from the reviewed preview branch.
+- Updated only the `#home` section in `index.html` and added CSS scoped to `#home` for a responsive game-menu layout.
+- Added five interactive tournament tiles using the existing `data-open` navigation mechanism. Existing tournament sections and their logic remain unchanged.
+- Preserved the existing home statistics element IDs and the rules/data-protection notice.
+- No match results, standings, UCL fixtures, penalty records, import/feed behavior, localStorage keys, or 2025/2026 archive were modified.
+- The four uploaded player portraits/generated composite banner are not yet included as repository assets; the first implementation uses stylized name panels until the artwork asset can be attached.
+- Work branch only; no merge/deployment to `main`.
+
+
+## 2026-12-13 — Home menu structure aligned to supplied reference
+
+- Replaced the previous text-card home concept with a wide banner container and a five-tournament tile row/grid beneath it.
+- Removed duplicate top navigation links for EPL, La Liga, Serie A, Ligue 1, UCL, Results, Big Wins, Penalties, and Backup. The single Home tab remains available when inside a section.
+- Added expandable "Дополнительно" tile with links to Big Wins, Penalties, and Backup.
+- Removed Results from navigation only; existing results data/view code is retained for safety and has not been destructively deleted.
+- No edits to standings, match results, fixtures, penalty data, Open-Matchday feeds, import rules, or archived season records.
+- Actual four-player artwork is not yet embedded in this revision; the banner region is a placeholder pending asset insertion.
+- Work branch only; no merge/deployment to main.
+
+
+## 2026-12-13 — home navigation/layout revision
+
+- Replaced the home view composition with a wide hero region, five tournament entry tiles, and a separate expandable "Дополнительно" tile.
+- Removed top navigation buttons and removed the standalone results view from the page markup. Existing league and Champions League views still contain their match results.
+- Additional section links retain the existing view IDs: `bigwins`, `penalties`, and `backup`.
+- The all-results renderer is now a safe no-op because its former standalone screen has been removed; underlying match records are retained and still render in their competition sections.
+- No changes to stored match results, standings logic, disciplinary records, Open-Matchday import data, UCL fixtures, or 2025/2026 archive were intended.
+- Supplied composite hero art has not yet been committed as a binary repository asset; the hero uses the CSS fallback until the image file is added.
+- Work remains in the feature branch only; not merged to `main`.
+
+
+## 2026-12-13 — startup regression repair
+
+- Fixed the JavaScript startup exception caused by stale listeners for the removed Results filters (`filterLeague`, `filterSource`). Those elements no longer exist; the stale bindings prevented the main rendering sequence from executing.
+- Confirmed in source that the domestic league table/round containers, UCL containers, additional sections, and final `renderUCL();renderAll();` call remain present.
+- The standalone Results view remains removed. Results are still rendered within their respective competition sections.
+- No Open-Matchday feed data or manual records were changed.
+- Hero artwork URL is referenced by CSS, but its repository binary asset is still pending.
+
+
+## 2026-12-13 — follow-up JavaScript null-guard
+
+- User supplied a live mobile screenshot showing the startup TypeError `Cannot read properties of null (reading 'addEventListener')`; therefore the previous claim that the startup issue was fixed was premature.
+- Added null guards to optional `exportBtn`, `importFile`, and dynamically generated `uclRoundFilter` event targets. This prevents a missing optional control from aborting script initialization.
+- The actual runtime on the user's mobile browser still needs verification using a cache-busted preview URL. Do not mark the page as fully validated until the user confirms it loads and all navigation targets display content.
+- No competition results, fixtures, standings, penalties, or archived data were changed.
+
+
+## 2026-12-13 — delegated selector event handling
+
+- The user's latest report confirmed the prior null-guard patch did not resolve the runtime error. Re-inspection identified direct `addEventListener('change', ...)` bindings on dynamically generated domestic round selectors, plus a dynamic UCL selector.
+- Removed direct bindings from replaceable selector nodes and moved change handling to one document-level delegated listener. Domestic selection updates the selected round, standings and match list; UCL selection updates its table and fixtures.
+- This removes the identified class of null-node binding failures for the round selectors. Runtime verification in the user's browser remains outstanding; do not claim the page is fully fixed until the cache-busted commit preview is checked.
+- No match data, fixtures, standings records, penalty records, or archived season data were changed.
+
+
+## 2026-12-13 — eFootball home visual rebuild
+
+- Replaced the stacked/conflicting home-only CSS overrides with one unified responsive style block. The five competition tiles now use distinct competition palettes, beveled/highlighted surfaces, brighter borders, depth/shadows and hover/focus states; mobile layout is two columns with Champions League spanning the row.
+- Added an original SVG stadium hero banner at `assets/pesleague-efootball-banner.svg`, with four stylized footballer illustrations, PESLEAGUE HUB wordmark and 2026/2027 season label. This is an illustrative graphic, not a photorealistic collage.
+- Main competition tile targets (`epl`, `laliga`, `seriea`, `ligue1`, `ucl`) and Additional targets (`bigwins`, `penalties`, `backup`) remain unchanged. Header/nav is hidden on the home view; internal section navigation remains via tile actions.
+- Confirmed the HTML references the committed SVG path, all eight tile targets remain present, and the shared `renderUCL();renderAll();` initialization call remains present. No match data, fixtures, standings, manual results, penalties, Open-Matchday feed data, or 2025/2026 archive was edited.
+- This change is isolated to branch `feature/efootball-visual-match-2026-12-13`; it has not been merged into `main`. Visual browser confirmation on desktop/mobile remains pending.
+
+
+## 2026-12-13 — runtime null-reference fix after mobile preview
+
+- User-provided screenshot showed `Cannot set properties of null (setting 'textContent')` at `renderBig()` around line 324.
+- Root cause: the old standalone dashboard counter element `bigCount` and home counter `matchCount` were removed from the UI, but `renderBig()` and `renderHome()` still attempted to update them during the shared `renderAll()` pass.
+- Updated both render functions to treat those removed counters as optional while continuing to render the existing `bigResults` content when that container exists. This prevents the null `textContent` exception and leaves match records untouched.
+- This is a narrow runtime fix only. The user correctly rejected the cartoon SVG hero as not matching the agreed reference; do not present that banner as an acceptable final design. The intended real-player composite reference is available from the conversation's supplied image; replace the temporary illustrative SVG with the actual banner asset before asking the user to review the visual design again.
+- No league data, results, fixtures, standings, disciplinary records, backup data, Open-Matchday feed, or 2025/2026 archive was changed. Main remains untouched.
+
+
+## 2026-12-14 — real eFootball hero image uploaded
+
+- User uploaded `assets/pesleague-efootball-banner-final.jpg` to this feature branch (416,684 bytes; Git blob `8a3351de97b0ab1e5df25a8199f705f99435590e`).
+- The homepage hero CSS now references this real four-player banner instead of the temporary SVG illustration.
+- Only the homepage banner asset reference was changed. League navigation, competition tiles, tables, match results, standings, UCL calendar/results, disciplinary records, backups, Open-Matchday logic and 2025/2026 archive were not modified.
+- Main branch was not touched. Preview/mobile visual verification remains pending user review.
+
+
+## 2026-12-14 — hero display and optional DOM error hardening
+
+- User visual review showed the temporary illustrated hero was still displayed and the page surfaced a JavaScript null `textContent` error.
+- Updated the hero to use the uploaded four-player JPG with a cache-busting asset query and adjusted the banner aspect ratio to match the wide artwork.
+- Removed the extra HTML brand overlay so the artwork's own PESLEAGUE HUB title is not duplicated.
+- Added a guarded text setter for optional home/status counters and backup import status writes to prevent null-node exceptions.
+- No competition data, standings, results, UCL records, penalties, backup data, or Open-Matchday logic was intentionally changed. Main branch untouched; visual verification is pending.
+
+
+## 2026-12-14 — competition tile logos and browser back navigation
+
+- Replaced placeholder text glyphs on the five home competition tiles with the same competition logo assets already used in each competition section: Premier League, LaLiga, Serie A, Ligue 1, and UEFA Champions League.
+- Added image sizing/shadow rules for desktop and mobile tiles while preserving each tile's existing league-specific color treatment and click target.
+- Added history-aware view navigation: opening a competition tile creates a browser history entry; browser Back returns to the home screen and Forward reopens the selected competition. Direct hash links initialize the matching view.
+- No league tables, fixtures, scores, UCL schedule/results, penalties, backups, or Open-Matchday data logic changed. Main branch untouched. Visual and mobile browser testing still requires user review.
+
+
+## 2026-12-14 — follow-up fix: native competition links and browser Back
+
+- Rebuilt the five competition tiles as real hash links (`#epl`, `#laliga`, `#seriea`, `#ligue1`, `#ucl`) so browser navigation has a native URL/history fallback, not only delegated JavaScript click handling.
+- Added `popstate` and `hashchange` URL synchronization and a CSS home fallback when the URL has no competition hash. Browser Back should restore the home view without a refresh, including when a later script fails.
+- Corrected malformed literal newline characters in the tile-logo CSS rules that prevented the logo image sizing rules from being parsed as intended.
+- Corrected the Premier League logo source to its official SVG asset and the Champions League tile to the verified starball-only Wikimedia Commons asset; the other competition logo URLs remain the verified Commons file paths.
+- Competition data, standings, fixtures, scores, discipline, backups, and Open-Matchday logic remain untouched. Main branch not changed. Requires visual verification in the new preview URL.
+
+
+## 2026-12-14 — fix competition sections appearing below home tiles
+
+- Root cause: tile navigation was changing the URL hash, but section visibility still depended on JavaScript-managed `.active` classes. The CSS `:target` fallback could reveal a competition section without reliably hiding the home view.
+- Made hash-based visibility authoritative: all `.view` sections are hidden by default, the hash-targeted section is shown, and the home view is shown when no competition section is targeted. This makes the five home tiles navigate correctly even if delegated JavaScript does not run.
+- Browser Back clears/restores the hash and therefore returns to the home view without refresh. No league data, results, fixtures, discipline, backups, or import logic changed. Main remains untouched; visual verification still required.
+
+
+## 2026-12-14 — restore working view switching
+
+- Root cause of the previous regression: a CSS override with `!important` hid every `.view` regardless of the `.active` class toggled by `showView()`. Also, `history.pushState()` does not reliably trigger CSS `:target` updates.
+- Removed the conflicting hash-target CSS override and restored the existing `.view` / `.view.active` visibility model. The click handler continues to update history and `showView()` switches the active section. Added an initial `showView(currentView)` call so direct links and refreshes open the correct section. Back/Forward remain synchronized through `popstate` and `hashchange`.
+- No competition data, match results, standings, disciplinary records, backup logic, or Open-Matchday feed logic changed. Main remains untouched; browser verification required.
+
+
+## 2026-12-14 — remove remaining :target CSS navigation conflict
+
+- Screenshot review showed the home screen remained visible while tile links were being activated. Inspection found three leftover CSS `:target` rules competing with the JavaScript `.view.active` state. The click handler uses `preventDefault()` and `history.pushState()`, so CSS `:target` was not a reliable source of truth and could suppress the newly active view.
+- Removed the remaining `:target` visibility selectors. `.view.active` is now the sole authority for showing the selected page; `showView()` updates it and Back/Forward are synchronized by the existing history listeners. No data or tournament logic changed. Main remains untouched.
+
+
+## 2026-12-14 — replace intercepted tile clicks with native hash navigation
+
+- Further review of the active branch showed the tile click handler was still intercepting native anchor navigation, calling `pushState()` itself, and relying on a custom click path. Removed that interception. Tournament tiles now use their existing native `href="#epl"` / `href="#laliga"` / etc. links; the existing `hashchange` and `popstate` handlers resolve the destination and toggle `.view.active`.
+- This removes the competing click/history path and restores normal browser hash navigation and Back/Forward behavior. Tournament content and stored data were not changed. Main remains untouched. Needs user browser verification.
+
+
+## 2026-12-14 — explicit home-tile route activation
+
+- User verification showed tournament tiles still appeared inert. Replaced reliance on native `hashchange` alone with an explicit delegated capture-phase handler for `a.home-tile[data-open]`: validate the destination section, prevent the default anchor action, push the matching hash into browser history, and call `showView(destination)` synchronously. Existing `popstate`/`hashchange` route sync remains for Back/Forward and direct links.
+- Only the five tournament anchors are routed by this handler; the Additional toggle retains its separate behavior. No league data, results, discipline records, import code, or archived season changed. Test branch only; requires browser verification.
