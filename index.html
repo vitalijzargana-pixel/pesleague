@@ -143,12 +143,6 @@ main:not(:has(.view:target)) #home{display:block}
 #home .home-tile{display:flex}
 #home a.home-tile{color:#fff}
 
-/* Hash-driven view visibility is authoritative for league tiles.
-   This prevents a target section from being appended below the home menu
-   when delegated JavaScript navigation does not run. */
-main .view{display:none!important}
-main .view:target{display:block!important}
-main:not(:has(.view:target)) #home{display:block!important}
 </style>
 </head>
 <body>
@@ -211,6 +205,7 @@ history.replaceState({view:currentView},'',currentView==='home'?location.pathnam
 function syncViewFromUrl(){const view=(location.hash.slice(1)||'home');showView(document.getElementById(view)?view:'home');}
 window.addEventListener('popstate',syncViewFromUrl);
 window.addEventListener('hashchange',syncViewFromUrl);
+showView(currentView); // Apply the initial URL route; active CSS classes control visibility.
 /* Navigation is attached first so a later module error cannot disable every tab. */
 document.addEventListener('click',function(event){
  const toggle=event.target.closest('#additionalToggle');
