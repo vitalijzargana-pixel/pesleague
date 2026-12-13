@@ -1,3 +1,19 @@
+# Latest journal entry — 2026-12-13: visual refresh and round-aware standings
+
+- Work branch: `test/open-matchday-integration-2026-27`.
+- `index.html` updated in commit `25fd5b728a7fea30cc128ae409be42d961d6d67a`; production `main` was not modified.
+- Added league competition logos to the home page and each matching domestic competition page; added the custom Champions League logo to its page and a Champions League card to the home page.
+- Added responsive visual styling for competition identity cards, page headings, and round-selection controls.
+- Reworked the domestic standings display so the round selector is shared with the calendar/results panel. Standings are cumulative through the selected round.
+- Automatic default uses the latest consecutive fully completed round, based on all expected fixtures in the existing full calendar and a saved integer score for each fixture. A single unplayed fixture keeps that round open.
+- Selecting a future/incomplete round is a view-only operation: it includes available saved results through that round but does not create results or mark the round complete.
+- No changes were made to Open-Matchday source configuration, feed JSON, importer code, automatic/manual ownership exclusions, import protections, or scheduled workflow logic in this milestone.
+- No match records, localStorage values, UCL results, penalty records, or 2025/2026 archive data were edited.
+- Competition logo sources used via Wikimedia Commons Special:FilePath: [Premier League logo](https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg), [LaLiga logo](https://commons.wikimedia.org/wiki/Category:Logos_of_La_Liga), [Serie A logo](https://commons.wikimedia.org/wiki/Category:SVG_logos_of_association_football_competitions), [Ligue 1 logo](https://commons.wikimedia.org/wiki/Category:SVG_logos_of_association_football_competitions), [UEFA Champions League wordmark](https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_Logo_Wordmark.svg).
+- Verification pending: automated regression workflow and user browser review. Do not merge to `main` without explicit user approval.
+
+---
+
 # PESLEAGUE HUB — Open-Matchday integration status
 
 _Last updated: 2026-12-13 — storage migration and browser verification completed_
