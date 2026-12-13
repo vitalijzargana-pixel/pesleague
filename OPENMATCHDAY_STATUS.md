@@ -1,3 +1,11 @@
+## Follow-up journal — round standings regression coverage (2026-12-13)
+
+- Added automated regression test `tools/round-standings-regression.js` and added a CI step to run it after the existing Open-Matchday importer-safety test.
+- Test covers EPL, La Liga, Serie A and Ligue 1, including incomplete-round detection, consecutive completion, cumulative snapshots for selected rounds, and view-only future rounds.
+- Initial run #37 started on the first harness revision; a small harness correction was committed immediately afterwards. A second workflow run is queued for the corrected test.
+- Importer/feed behavior, source CSV configuration, match records and all production data remain unchanged.
+- Test branch only; no merge or deployment to `main`.
+
 # Latest journal entry — 2026-12-13: visual refresh and round-aware standings
 
 - Work branch: `test/open-matchday-integration-2026-27`.
