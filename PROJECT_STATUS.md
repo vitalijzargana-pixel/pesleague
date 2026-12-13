@@ -1,3 +1,27 @@
+# CURRENT PROJECT STATE — READ THIS FIRST
+
+_Last updated: 2026-12-13_
+
+## Active results-import source
+
+The only active source for automatic domestic-league results is **Open-Matchday** (public CSV files; no registration, API key, subscription, or paid tariff).
+
+- Active integration branch: `test/open-matchday-integration-2026-27`
+- Current feed: `data/openmatchday-results-2026-27.json`
+- Current feed size: 430 importable matches across EPL, La Liga, Serie A, Ligue 1.
+- Matches involving owner clubs are excluded for manual entry. Marseille is also excluded.
+- The custom PESLEAGUE Champions League and penalties are not part of the import.
+- The test-site client fetches the feed on page open and has a manual refresh button.
+- Import updates only Open-Matchday records. Manual records and records from any other source are protected.
+- Regression tests verify atomic rejection of invalid/unsafe feeds and preservation of synthetic manual/UCL/penalty test data.
+- Latest verified run: [Open-Matchday results feed #49060054166](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060054166) — SUCCESS.
+- Do not resume the archived NB-Bet investigation or run NB-Bet comparisons. That workstream is closed.
+- Do not merge or deploy to `main` without the user's explicit approval.
+
+The detailed current notes are in `OPENMATCHDAY_STATUS.md`. The historical NB-Bet entries below are retained only as an archive and are not current instructions.
+
+---
+
 # PESLEAGUE HUB — PROJECT STATUS
 
 _Last updated: 2026-12-12 (page initialization endpoint probe added for run #19)_
