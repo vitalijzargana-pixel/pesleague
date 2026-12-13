@@ -161,31 +161,63 @@ body:has(#home.active)>#nav{display:none}
 #nav .nav-tab{display:inline-flex}
 @media(max-width:760px){#home{padding:0 10px 26px}#home .home-hero{aspect-ratio:16/8.7;min-height:195px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile.ucl{grid-column:1/-1;min-height:116px}#home .home-tile.additional{grid-column:1/-1;min-height:92px}#home .additional-grid{grid-template-columns:1fr}}
 
+
+/* Final home layout aligned to supplied PESLEAGUE reference */
+body:has(#home.active){background:#03164f!important;background-image:radial-gradient(ellipse at 50% 0,#0a54c7 0,transparent 54%),linear-gradient(135deg,#03164f,#061d68 60%,#001044)!important}
+body:has(#home.active)>header,body:has(#home.active)>#nav{display:none!important}
+#home{max-width:1600px;margin:0 auto;padding:0 0 34px!important}
+#home .home-hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/6;min-height:0!important;height:auto;border:0;border-radius:0;background:linear-gradient(180deg,rgba(0,12,52,.03),rgba(0,10,48,.12)),radial-gradient(ellipse at 50% 15%,#1264d6,#03164f 75%);box-shadow:none;padding:0!important;display:block!important;overflow:hidden}
+#home .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 54px,rgba(36,127,255,.13) 55px 58px,transparent 59px 108px),linear-gradient(90deg,rgba(0,15,65,.2),transparent 50%,rgba(0,15,65,.2))}
+#home .home-hero:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(0deg,rgba(0,10,48,.42),transparent)}
+#home .hero-brand{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:80%;text-align:center;text-shadow:0 3px 15px #00113e}
+#home .hero-brand strong{font-size:clamp(22px,5.1vw,68px);font-weight:1000;font-style:italic;letter-spacing:-.035em;color:#fff}
+#home .hero-brand em{font-style:italic;color:#ffed00}
+#home .hero-brand small{font-size:clamp(9px,1.8vw,22px);font-weight:900;letter-spacing:.38em;color:#fff}
+#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0 clamp(12px,3vw,48px);margin:-1px auto 0}
+#home .home-tile{min-width:0;min-height:clamp(112px,15vw,220px);padding:12px 8px;border-radius:22px;border:2px solid rgba(100,188,255,.75);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.25);transform:skewX(-3deg)}
+#home .home-tile>*{transform:skewX(3deg)}
+#home .home-tile .tile-symbol{font-size:clamp(26px,4.2vw,56px);font-weight:1000;line-height:1}
+#home .home-tile strong{font-size:clamp(12px,1.75vw,24px);font-weight:1000;line-height:1.08;text-transform:uppercase}
+#home .home-tile small{font-size:clamp(9px,1.25vw,16px);color:#fff}
+#home .home-tile.epl{background:linear-gradient(145deg,#7022d5,#25005e);border-color:#d6a4ff}
+#home .home-tile.laliga{background:linear-gradient(145deg,#ff174a,#79001e);border-color:#ff7e9c}
+#home .home-tile.seriea{background:linear-gradient(145deg,#087ff5,#001f89);border-color:#4ac8ff}
+#home .home-tile.ligue1{background:linear-gradient(145deg,#dfff00,#668000);border-color:#f0ff58;color:#07142b}
+#home .home-tile.ligue1 small{color:#172443}
+#home .home-tile.ucl{background:linear-gradient(145deg,#0877ee,#00145e);border-color:#45c9ff}
+#home .additional-launch{display:flex;justify-content:center;padding:16px clamp(12px,3vw,48px) 0}
+#home .home-tile.additional{width:min(340px,100%);min-height:76px;background:linear-gradient(145deg,#132d68,#06173d);border:2px solid #ffed00;cursor:pointer}
+#home .additional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px clamp(12px,3vw,48px) 0}
+#home .additional-grid[hidden]{display:none}
+#home .additional-grid .home-tile{min-height:86px;background:linear-gradient(145deg,#142e68,#06173d);border-color:rgba(110,175,255,.65)}
+#home .home-tile.active-tile{outline:3px solid #ffed00;outline-offset:2px}
+@media(max-width:760px){#home .home-hero{aspect-ratio:16/7.4}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile:last-child{grid-column:1/-1;min-height:116px}#home .home-tile strong{font-size:15px}#home .home-tile small{font-size:11px}#home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0}#home .additional-grid .home-tile{min-height:70px}}
+
 </style>
 </head>
 <body>
-<header><div class="trophy">🏆</div><h1>PESLEAGUE HUB</h1><div class="sub">СЕЗОН 2026 / 2027 · НОВЫЙ СЕЗОН С НУЛЯ · TEST BUILD 13.12.2026</div></header>
-<nav id="nav">
-<a class="nav-tab active" href="#home" data-view="home">Главная</a>
-</nav>
+<header hidden></header>
+<nav id="nav" aria-label="Основная навигация" hidden></nav>
 <main>
 <section class="view active" id="home">
-<div class="home-hero" role="img" aria-label="Баннер PESLEAGUE HUB, сезон 2026/2027">
- <div class="hero-brand"><strong>PESLEAGUE <em>HUB</em></strong><small>SEASON 2026 / 2027</small></div>
-</div>
-<div class="home-tiles">
- <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League</small></div>
- <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>Ла Лига</strong><small>LaLiga</small></div>
- <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>Серия А</strong><small>Serie A</small></div>
- <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>Лига 1</strong><small>Ligue 1</small></div>
- <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>Лига чемпионов</strong><small>UEFA Champions League</small></div>
- <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>Дополнительно</strong><small>Дополнительные разделы</small></div>
-</div>
-<div class="additional-grid" id="additionalGrid" hidden>
- <div class="home-tile" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>Крупные победы</strong></div>
- <div class="home-tile" data-open="penalties"><span class="tile-symbol">🟨</span><strong>Штрафы</strong></div>
- <div class="home-tile" data-open="backup"><span class="tile-symbol">💾</span><strong>Резервная копия</strong></div>
-</div>
+ <div class="home-hero" role="img" aria-label="PESLEAGUE HUB 2026/2027: Roberto Baggio, Ronaldinho, Lionel Messi and Zinedine Zidane">
+  <div class="hero-brand"><strong>PESLEAGUE <em>HUB</em></strong><small>SEASON 2026 / 2027</small></div>
+ </div>
+ <div class="home-tiles">
+  <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League</small></div>
+  <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>ЛА ЛИГА</strong><small>LaLiga</small></div>
+  <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>СЕРИЯ А</strong><small>Serie A</small></div>
+  <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>ЛИГА 1</strong><small>Ligue 1</small></div>
+  <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>ЛИГА ЧЕМПИОНОВ</strong><small>UEFA Champions League</small></div>
+ </div>
+ <div class="additional-launch">
+  <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>ДОПОЛНИТЕЛЬНО</strong><small>Сервисные разделы</small></div>
+ </div>
+ <div class="additional-grid" id="additionalGrid" hidden>
+  <div class="home-tile" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>КРУПНЫЕ ПОБЕДЫ</strong></div>
+  <div class="home-tile" data-open="penalties"><span class="tile-symbol">🟨</span><strong>ШТРАФЫ</strong></div>
+  <div class="home-tile" data-open="backup"><span class="tile-symbol">💾</span><strong>РЕЗЕРВНАЯ КОПИЯ</strong></div>
+ </div>
 </section>
 
 <section class="view" id="epl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ"><h2>Английская Премьер-лига</h2></div><div id="table-epl"></div><div id="round-epl"></div></div></section>
@@ -198,8 +230,6 @@ body:has(#home.active)>#nav{display:none}
 
 <div id="uclTable"></div>
 <div id="uclRounds"></div></div></section>
-
-<section class="view" id="results"><div class="panel"><h2>⚽ Все результаты сезона</h2><div class="toolbar"><select id="filterLeague"><option value="all">Все чемпионаты</option><option value="EPL">АПЛ</option><option value="La Liga">Ла Лига</option><option value="Serie A">Серия А</option><option value="Ligue 1">Лига 1</option></select><select id="filterSource"><option value="all">Все источники</option><option value="manual">Ручные</option><option value="auto">Автоматические</option></select></div><div id="allResults"></div></div></section>
 
 <section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Автоматически отображаются победы команд Никитина или Зарганы с разницей не менее четырёх мячей. Матчи остаются также в обычных результатах.</p><div id="bigResults"></div></div></section>
 
@@ -329,7 +359,7 @@ function renderStandings(league){const L=LEAGUES[league],selected=selectedRounds
 function renderTable(league){const L=LEAGUES[league],closed=latestCompletedRound(league);if(!roundSelectionManual[league])selectedRounds[league]=closed||1;const selected=selectedRounds[league];document.getElementById('table-'+L.id).innerHTML=`<div class="standings-toolbar"><label for="roundFilter-${L.id}">Турнирная таблица после тура</label><select id="roundFilter-${L.id}">${Array.from({length:L.rounds},(_,i)=>`<option value="${i+1}" ${i+1===selected?'selected':''}>Тур ${i+1}</option>`).join('')}</select></div><div class="round-status" id="roundStatus-${L.id}"></div><div id="standings-${L.id}"></div>`;renderStandings(league);}
 function renderRound(league){const L=LEAGUES[league],played=db.matches.filter(m=>m.league===league).slice().sort((a,b)=>a.round-b.round||a.home.localeCompare(b.home)),scheduled=(FULL_FIXTURES[league]||[]).slice().sort((a,b)=>a.round-b.round||a.home.localeCompare(b.home));const id='round-'+L.id;document.getElementById(id).innerHTML=`<h3 style="margin-top:16px">Календарь и результаты выбранного тура</h3><div id="roundMatches-${L.id}"></div>`;const sel=document.getElementById('roundFilter-'+L.id);const draw=()=>{const n=selectedRounds[league]||1,completed=played.filter(m=>m.round===n),pending=scheduled.filter(f=>f.round===n&&(owner(league,f.home)||owner(league,f.away))&&!fixtureResult(league,f)),cards=[...completed.map(renderMatch),...pending.map(f=>{const o1=owner(league,f.home),o2=owner(league,f.away);return `<div class="match"><div class="club">${teamMark(f.home)}<span class="teamname ${ownerClass(o1)}" title="${safe(f.home)}">${safe(f.home)}</span></div><div class="score">— : —</div><div class="club right"><span class="teamname ${ownerClass(o2)}" title="${safe(f.away)}">${safe(f.away)}</span>${teamMark(f.away)}</div><small style="grid-column:1/-1;text-align:center">Тур ${f.round} · Ожидает результат владельца</small></div>`;})];document.getElementById('roundMatches-'+L.id).innerHTML=cards.length?cards.join(''):'<div class="empty">В этом туре пока нет внесённых результатов или ожидающих матчей команд владельцев.</div>';};sel.addEventListener('change',()=>{selectedRounds[league]=Number(sel.value);roundSelectionManual[league]=true;renderStandings(league);draw();});draw();}
 function renderMatch(m){const o1=owner(m.league,m.home),o2=owner(m.league,m.away);const sourceLabel=m.source==='manual-test'?'ТЕСТ · ручной результат':(m.source==='manual'?'Ручной ввод':(m.source==='Open-Matchday'?'Open-Matchday · автоматический импорт':'Импорт'));return `<div class="match ${m.homeGoals-m.awayGoals>=4&&o1?'bigwin':''} ${m.awayGoals-m.homeGoals>=4&&o2?'bigwin':''}"><div class="club">${teamMark(m.home)}<span class="teamname ${ownerClass(o1)}" title="${safe(m.home)}">${safe(m.home)}</span></div><div class="score">${m.homeGoals} : ${m.awayGoals}</div><div class="club right"><span class="teamname ${ownerClass(o2)}" title="${safe(m.away)}">${safe(m.away)}</span>${teamMark(m.away)}</div><small style="grid-column:1/-1;text-align:center">Тур ${m.round} · ${sourceLabel} · ${safe(m.id)}</small></div>`;}
-function renderAllResults(){const league=document.getElementById('filterLeague').value,source=document.getElementById('filterSource').value;let ms=db.matches.filter(m=>(league==='all'||m.league===league)&&(source==='all'||(source==='auto'?m.source!=='manual':m.source===source))).sort((a,b)=>a.league.localeCompare(b.league)||a.round-b.round);document.getElementById('allResults').innerHTML=ms.length?ms.map(renderMatch).join(''):'<div class="empty">Пока нет результатов.</div>'; }
+function renderAllResults(){ /* The standalone all-results screen was intentionally removed; match data remains in league views. */ }
 function bigWins(){return db.matches.filter(m=>{const diff=m.homeGoals-m.awayGoals;return(diff>=4&&owner(m.league,m.home))||(diff<=-4&&owner(m.league,m.away));});}
 function renderBig(){const national=bigWins();const ucl=(db.ucl.matches||[]).filter(m=>Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&Math.abs(m.homeGoals-m.awayGoals)>=4&&(uclOwner(m.home)||uclOwner(m.away))).map(m=>({ucl:true,...m}));const rows=national.map(renderMatch).concat(ucl.map(m=>`<div class="match bigwin"><div class="club">${teamMark(m.home)}<span class="teamname ${ownerClass(uclOwner(m.home))}">${safe(m.home)}</span></div><div class="score">${m.homeGoals} : ${m.awayGoals}</div><div class="club right"><span class="teamname ${ownerClass(uclOwner(m.away))}">${safe(m.away)}</span>${teamMark(m.away)}</div><small style="grid-column:1/-1;text-align:center">Лига чемпионов · Тур ${m.round} · ТЕСТ</small></div>`));document.getElementById('bigResults').innerHTML=rows.length?rows.join(''):'<div class="empty">Крупных побед пока нет.</div>';document.getElementById('bigCount').textContent=rows.length;}
 function renderHome(){document.getElementById('matchCount').textContent=db.matches.length;}
