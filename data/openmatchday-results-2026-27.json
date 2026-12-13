@@ -2,13 +2,12 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-13T03:10:18.365384+00:00",
+  "generated_at": "2026-12-13T03:16:33.911576+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
     "official_round_number_required": true,
     "owner_matches_excluded": true,
-    "marseille_matches_excluded": true,
     "ucl_excluded": true,
     "manual_site_records_must_never_be_overwritten": true,
     "unknown_teams_rejected": true,
@@ -48,15 +47,15 @@
     "Ligue 1": {
       "source_rows": 118,
       "mapped_completed_matches": 118,
-      "importable_matches": 81,
-      "excluded_for_manual_entry": 37,
+      "importable_matches": 93,
+      "excluded_for_manual_entry": 25,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
         "fixturedl": 118
       }
     }
   },
-  "count": 430,
+  "count": 442,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -2879,6 +2878,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-08-21-marseille-strasbourg",
+      "league": "Ligue 1",
+      "round": 1,
+      "date": "2026-08-21",
+      "home": "Marseille",
+      "away": "Strasbourg",
+      "homeGoals": 4,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-08-22-le-mans-brest",
       "league": "Ligue 1",
       "round": 1,
@@ -2999,6 +3010,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-08-30-monaco-marseille",
+      "league": "Ligue 1",
+      "round": 2,
+      "date": "2026-08-30",
+      "home": "Monaco",
+      "away": "Marseille",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-08-30-paris-fc-nice",
       "league": "Ligue 1",
       "round": 2,
@@ -3083,6 +3106,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-09-06-marseille-paris-fc",
+      "league": "Ligue 1",
+      "round": 3,
+      "date": "2026-09-06",
+      "home": "Marseille",
+      "away": "Paris FC",
+      "homeGoals": 2,
+      "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-09-06-troyes-strasbourg",
       "league": "Ligue 1",
       "round": 3,
@@ -3091,6 +3126,18 @@
       "away": "Strasbourg",
       "homeGoals": 2,
       "awayGoals": 6,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-09-11-rennes-marseille",
+      "league": "Ligue 1",
+      "round": 4,
+      "date": "2026-09-11",
+      "home": "Rennes",
+      "away": "Marseille",
+      "homeGoals": 1,
+      "awayGoals": 0,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -3323,6 +3370,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-10-11-troyes-marseille",
+      "league": "Ligue 1",
+      "round": 6,
+      "date": "2026-10-11",
+      "home": "Troyes",
+      "away": "Marseille",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-10-16-le-mans-toulouse",
       "league": "Ligue 1",
       "round": 7,
@@ -3355,6 +3414,18 @@
       "away": "Lens",
       "homeGoals": 1,
       "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-10-18-angers-marseille",
+      "league": "Ligue 1",
+      "round": 7,
+      "date": "2026-10-18",
+      "home": "Angers",
+      "away": "Marseille",
+      "homeGoals": 2,
+      "awayGoals": 5,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -3443,6 +3514,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-10-25-marseille-le-havre",
+      "league": "Ligue 1",
+      "round": 8,
+      "date": "2026-10-25",
+      "home": "Marseille",
+      "away": "Le Havre",
+      "homeGoals": 4,
+      "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-10-25-monaco-lille",
       "league": "Ligue 1",
       "round": 8,
@@ -3509,6 +3592,18 @@
       "date": "2026-10-31",
       "home": "Troyes",
       "away": "Le Mans",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-11-01-marseille-toulouse",
+      "league": "Ligue 1",
+      "round": 9,
+      "date": "2026-11-01",
+      "home": "Marseille",
+      "away": "Toulouse",
       "homeGoals": 2,
       "awayGoals": 0,
       "source": "Open-Matchday",
@@ -3611,6 +3706,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-11-08-lens-marseille",
+      "league": "Ligue 1",
+      "round": 10,
+      "date": "2026-11-08",
+      "home": "Lens",
+      "away": "Marseille",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-11-08-rennes-lille",
       "league": "Ligue 1",
       "round": 10,
@@ -3679,6 +3786,18 @@
       "away": "Rennes",
       "homeGoals": 1,
       "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-11-22-marseille-le-mans",
+      "league": "Ligue 1",
+      "round": 11,
+      "date": "2026-11-22",
+      "home": "Marseille",
+      "away": "Le Mans",
+      "homeGoals": 2,
+      "awayGoals": 3,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -3755,6 +3874,18 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-ligue-1-2026-11-29-auxerre-marseille",
+      "league": "Ligue 1",
+      "round": 12,
+      "date": "2026-11-29",
+      "home": "Auxerre",
+      "away": "Marseille",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-11-29-toulouse-rennes",
       "league": "Ligue 1",
       "round": 12,
@@ -3823,6 +3954,18 @@
       "away": "Lorient",
       "homeGoals": 0,
       "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-12-06-marseille-nice",
+      "league": "Ligue 1",
+      "round": 13,
+      "date": "2026-12-06",
+      "home": "Marseille",
+      "away": "Nice",
+      "homeGoals": 1,
+      "awayGoals": 0,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
