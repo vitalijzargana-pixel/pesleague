@@ -3,6 +3,7 @@ name: Open-Matchday results feed
 on:
   push:
     branches:
+      - main
       - test/open-matchday-integration-2026-27
     paths:
       - "tools/openmatchday_build_feed.py"
@@ -21,10 +22,10 @@ jobs:
   build-feed:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Open-Matchday integration branch
+      - name: Check out the branch that triggered this workflow
         uses: actions/checkout@v4
         with:
-          ref: test/open-matchday-integration-2026-27
+          ref: ${{ github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
