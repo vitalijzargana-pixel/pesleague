@@ -60,16 +60,16 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(feed.source, 'Open-Matchday');
   assert.ok(feed.matches.length > 0);
 
-  const sample = clone(feed.matches.slice(0, 4));
+  const sample = clone(feed.matches.slice(0, 5));
   const manual = { ...sample[0], id: 'USER-MANUAL-KEEP', homeGoals: 8, awayGoals: 7, source: 'manual' };
   const oldAuto = { ...sample[1], homeGoals: 0, awayGoals: 0, source: 'Open-Matchday' };
   const legacy = { ...sample[2], homeGoals: 4, awayGoals: 4, source: 'legacy-import' };
   const penalties = { nikitin: [{ player: 'Test', yellow: 2, red: 0 }], zargana: [] };
   const ucl = { matches: [{ id: 'KEEP-UCL-ROW' }] };
-  const absentFromFeed = { ...sample[3], id: 'KEEP-OLD-ROW', source: 'manual', homeGoals: 6, awayGoals: 5 };
+  const absentFromFeed = { ...sample[4], id: 'KEEP-OLD-ROW', source: 'manual', homeGoals: 6, awayGoals: 5 };
   const initial = { season: '2026/2027', matches: [manual, oldAuto, legacy, absentFromFeed],
     penalties: clone(penalties), ucl: clone(ucl) };
-  const miniFeed = { ...clone(feed), matches: sample, count: sample.length };
+  const miniFeed = { ...clone(feed), matches: sample.slice(0, 4), count: 4 };
   const h = makeHarness(miniFeed, initial);
 
   await new Promise(resolve => setTimeout(resolve, 40));
