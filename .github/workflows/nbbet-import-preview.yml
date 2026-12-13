@@ -11,6 +11,7 @@ on:
       - "tools/nbbet_test_import.py"
       - "tools/nbbet_test_import_regression.py"
       - "tools/nbbet_build_site_feed.py"
+      - "tools/nbbet_feed_regression.py"
       - "index.html"
       - "nbbet-feed-client.js"
       - ".github/workflows/nbbet-import-preview.yml"
@@ -42,6 +43,8 @@ jobs:
         run: python tools/nbbet_test_import_regression.py
       - name: Build NB-Bet site feed (still isolated from browser data)
         run: python tools/nbbet_build_site_feed.py --input nbbet-test-import-report.json --output data/nbbet-results-2026-27.json
+      - name: Validate generated NB-Bet feed
+        run: python tools/nbbet_feed_regression.py
       - name: Publish feed to test branch only
         run: |
           git config user.name "github-actions[bot]"
