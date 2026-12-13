@@ -62,7 +62,7 @@ function makeHarness(suppliedFeed, initialDb) {
 
   const sample = clone(feed.matches.slice(0, 5));
   const manual = { ...sample[0], id: 'USER-MANUAL-KEEP', homeGoals: 8, awayGoals: 7, source: 'manual' };
-  const oldAuto = { ...sample[1], homeGoals: 0, awayGoals: 0, source: 'Open-Matchday' };
+  const oldAuto = { ...sample[1], id: 'OLD-AUTO-ID', date: '2026-01-01', homeGoals: 0, awayGoals: 0, source: 'Open-Matchday', sourceProvider: 'old-provider' };
   const legacy = { ...sample[2], homeGoals: 4, awayGoals: 4, source: 'legacy-import' };
   const penalties = { nikitin: [{ player: 'Test', yellow: 2, red: 0 }], zargana: [] };
   const ucl = { matches: [{ id: 'KEEP-UCL-ROW' }] };
@@ -76,7 +76,13 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(h.db.matches.find(m => m.id === 'USER-MANUAL-KEEP').homeGoals, 8,
     'manual result must never be overwritten');
   const refreshed = h.db.matches.find(m => key(m) === key(sample[1]));
-  assert.equal(refreshed.homeGoals, sample[1].homeGoals, 'Open-Matchday row must refresh');
+  assert.equal(refreshed.homeGoals, sample[1].homeGoals, 'Open-Matchday score must refresh');
+  assert.equal(refreshed.awayGoals, sample[1].awayGoals, 'Open-Matchday away score must refresh');
+  assert.equal(refreshed.id, sample[1].id, 'Open-Matchday source ID must refresh');
+  assert.equal(refreshed.date, sample[1].date, 'Open-Matchday date must refresh');
+  assert.equal(refreshed.sourceProvider, sample[1].sourceProvider, 'Open-Matchday provider must refresh');
+  assert.equal(h.db.matches.filter(m => key(m) === key(sample[1])).length, 1,
+    'refresh must update the existing row, not create a duplicate');
   assert.equal(h.db.matches.find(m => key(m) === key(sample[2])).homeGoals, 4,
     'records from other sources must not be overwritten');
   assert.equal(JSON.stringify(h.db.penalties), JSON.stringify(penalties), 'penalties must be preserved');
@@ -88,9 +94,13 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(h.saves, 1, 'one save after first successful import');
   assert.match(h.status.textContent, /добавлено 1, обновлено 1/);
   assert.match(h.status.textContent, /Других источников не затронуто: 1/);
+  assert.match(h.status.textContent, /Других источников не затронуто: 1/);
 
   await h.handlers.click();
   assert.equal(h.saves, 1, 'identical second import must not write again');
+  assert.match(h.status.textContent, /добавлено 0, обновлено 0/);
+  assert.equal(h.db.matches.filter(m => key(m) === key(sample[1])).length, 1,
+    'repeat import must remain duplicate-free');
 
   const sentinel = { season: '2026/2027', matches: [manual], penalties: clone(penalties), ucl: clone(ucl) };
   const badFeed = clone(miniFeed);
@@ -152,6 +162,10 @@ function makeHarness(suppliedFeed, initialDb) {
     realFeedRows: feed.count,
     manualResultPreserved: true,
     OpenMatchdayRecordUpdated: true,
+    updatedCounterEqualsOneForChangedExistingRecord: true,
+    updatedIdDateScoreAndProviderVerified: true,
+    changedRecordNotDuplicated: true,
+    secondImportReportsZeroChanges: true,
     otherSourceProtected: true,
     duplicateImportIdempotent: true,
     penaltiesPreserved: true,
