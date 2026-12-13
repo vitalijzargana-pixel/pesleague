@@ -199,3 +199,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - Post-merge GitHub Actions run #35 succeeded: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49130407825
 - Main contains the production site entry point, automation workflow and normalized feed (454 importable match results).
 - Workflow verification is complete. A separate live Pages/browser visual check is still outstanding.
+
+
+## 2026-12-13 — eFootball-inspired home screen (work branch)
+
+- Work branch: `feature/efootball-home-menu-2026-12-13`, created from the reviewed preview branch.
+- Updated only the `#home` section in `index.html` and added CSS scoped to `#home` for a responsive game-menu layout.
+- Added five interactive tournament tiles using the existing `data-open` navigation mechanism. Existing tournament sections and their logic remain unchanged.
+- Preserved the existing home statistics element IDs and the rules/data-protection notice.
+- No match results, standings, UCL fixtures, penalty records, import/feed behavior, localStorage keys, or 2025/2026 archive were modified.
+- The four uploaded player portraits/generated composite banner are not yet included as repository assets; the first implementation uses stylized name panels until the artwork asset can be attached.
+- Work branch only; no merge/deployment to `main`.
