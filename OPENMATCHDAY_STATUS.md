@@ -22,11 +22,11 @@ _Last updated: 2026-12-13_
 
 File: `data/openmatchday-results-2026-27.json`
 
-- Total importable matches: **430**.
+- Total importable matches: **442**.
 - EPL: 113 importable; 27 excluded for manual entry.
 - La Liga: 122 importable; 31 excluded for manual entry.
 - Serie A: 114 importable; 27 excluded for manual entry.
-- Ligue 1: 81 importable; 37 excluded for manual entry.
+- Ligue 1: 93 importable; 25 excluded for manual entry.
 - Source CSV rows: 552 total.
 - All 552 rows were mapped to the club names already used by PESLEAGUE.
 - No unfinished rows were included.
@@ -37,7 +37,7 @@ File: `data/openmatchday-results-2026-27.json`
   - EPL: Liverpool, Manchester City.
   - La Liga: Barcelona, Real Madrid.
   - Serie A: Inter, Milan.
-  - Ligue 1: Lyon, Paris Saint-Germain, Marseille.
+  - Ligue 1: Lyon and Paris Saint-Germain only. Marseille remains included in automatic Ligue 1 import (12 matches in the current feed). Marseille is manual only in the custom Champions League.
 
 ## Browser import behavior
 
@@ -49,7 +49,7 @@ File: `data/openmatchday-results-2026-27.json`
 - Records belonging to any other source are not overwritten.
 - It does not delete rows absent from a later feed.
 - It does not write to the UCL data or penalties.
-- Invalid feeds and feeds containing owner-team/Marseille matches are rejected before any database mutation.
+- Invalid feeds and feeds containing owner-team matches are rejected before any database mutation. Marseille Ligue 1 matches are valid automatic-import rows.
 - The automatic-source filter displays Open-Matchday results.
 
 ## Latest verified workflow
