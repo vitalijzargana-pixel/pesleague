@@ -1,4 +1,4 @@
-name: NB-Bet read-only import preview # round-map enabled
+name: NB-Bet read-only import preview # round-map enabled; trigger fresh end-to-end verification
 
 on:
   workflow_dispatch:
