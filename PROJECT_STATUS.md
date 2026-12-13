@@ -651,3 +651,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Commits: simulator hardening `9e7f4c3dab38af8e314f07980005416878eaef57`; workflow integration `e420907f7c289b5f4fb12521af0c55f6697e5063`.
 - Safety boundary remains unchanged: simulator output is a test artifact only; automatic import remains disabled; no index.html or season database is written; `main` is untouched.
 - Next validation: inspect the new Actions run and its three-file artifact. Then add synthetic regression tests for duplicate IDs, invalid scores, duplicate team/round slots, owner-team and Marseille manual protection, and preservation precedence in the eventual backup merge. A real manual-result preservation comparison still requires a current export of the user's season backup, because that data is held in browser localStorage and is not present in GitHub.
+
+
+### Simulator regression coverage added
+
+- Added `tools/nbbet_test_import_regression.py` and wired it into the preview workflow.
+- Synthetic regression cases cover duplicate NB-Bet event IDs, owner-team manual protection, negative scores, duplicate match identity, and a team appearing twice in the same round.
+- Local execution against the current simulator passed: 3 accepted synthetic rows and exactly 1 rejection for each of the five expected safety conditions.
+- The latest workflow changes also run the full read-only collector, round mapper, isolated simulator, and synthetic regression script, then upload the three JSON preview/report files.
+- Actions runs #9–#11 were triggered by successive test-branch commits while the workflow was being wired. They are currently running concurrently; avoid treating any one as final until its result and artifact are inspected. No production writes are part of these runs.
