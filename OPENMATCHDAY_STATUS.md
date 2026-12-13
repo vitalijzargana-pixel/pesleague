@@ -55,7 +55,7 @@ File: `data/openmatchday-results-2026-27.json`
 ## Latest verified workflow
 
 - Workflow: `Open-Matchday results feed`
-- Run ID: `49060054166`
+- Run ID: `49060119918`
 - Result: **SUCCESS**
 - The feed builder completed successfully.
 - The browser-import regression test completed successfully.
@@ -70,7 +70,7 @@ File: `data/openmatchday-results-2026-27.json`
   - owner-team match rejected atomically.
 - Inline JavaScript and external client syntax were also checked successfully.
 
-Run URL: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060054166
+Run URL: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060119918
 
 ## Important scheduling limitation
 
