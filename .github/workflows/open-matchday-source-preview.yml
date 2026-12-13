@@ -1,0 +1,26 @@
+name: Open-Matchday source preview
+
+on:
+  push:
+    branches:
+      - test/open-matchday-source-2026-27
+    paths:
+      - "tools/open_matchday_source_preview.py"
+      - ".github/workflows/open-matchday-source-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source-test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate public 2026/27 CSV feeds (read-only)
+        run: python tools/open_matchday_source_preview.py
