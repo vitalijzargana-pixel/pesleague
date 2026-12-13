@@ -84,6 +84,48 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 .penalty-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:9px}
 .penalty-delete{border:1px solid #75404a;background:#39202a;color:#ffd9de;border-radius:6px;padding:5px 7px;cursor:pointer}
 @media(max-width:520px){.penalty-owner{padding:9px}.penalty-table th,.penalty-table td{padding:6px 2px;font-size:10px}.penalty-table th:first-child,.penalty-table td:first-child{width:42%}.penalty-table th:nth-child(2),.penalty-table td:nth-child(2),.penalty-table th:nth-child(3),.penalty-table td:nth-child(3){width:15%}.penalty-table th:last-child,.penalty-table td:last-child{width:28%}.penalty-table input{font-size:11px;padding:7px 2px}.penalty-summary-new{gap:5px}.penalty-total b{font-size:14px}.penalty-total span{font-size:9px}}
+
+/* eFootball-inspired PESLEAGUE HUB start screen — home view only */
+body:has(#home.active){background:radial-gradient(ellipse at 50% -15%,#1556a0 0,#071a3d 42%,#030b20 100%);background-attachment:fixed}
+body:has(#home.active)>header{display:none}
+body:has(#home.active)>nav{background:rgba(3,11,31,.88);border-bottom:1px solid rgba(60,153,255,.35);backdrop-filter:blur(12px)}
+#home{max-width:1440px;margin:0 auto;padding:18px 14px 40px}
+#home .home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(300px,44vw,510px);border:1px solid rgba(81,173,255,.5);border-radius:22px;background:linear-gradient(115deg,rgba(2,15,50,.96),rgba(6,45,112,.78) 48%,rgba(2,14,43,.96)),radial-gradient(circle at 50% 0,#2475e6,transparent 62%);box-shadow:0 24px 65px rgba(0,0,0,.48);padding:clamp(24px,5vw,58px);display:flex;flex-direction:column;justify-content:flex-end}
+#home .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(128deg,transparent 0 34px,rgba(64,160,255,.09) 35px 37px,transparent 38px 70px),radial-gradient(ellipse at 50% 20%,rgba(0,130,255,.35),transparent 55%)}
+#home .home-hero:after{content:"";position:absolute;z-index:-1;inset:auto -6% -40% -6%;height:58%;background:linear-gradient(180deg,transparent,rgba(0,6,28,.95));transform:skewY(-5deg)}
+#home .hero-kicker{font-size:11px;font-weight:900;letter-spacing:.34em;color:#9bd7ff;text-transform:uppercase}
+#home .hero-title{margin:9px 0 0;font-size:clamp(38px,8vw,88px);line-height:.92;font-weight:1000;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 7px 25px #00102d}
+#home .hero-title em{font-style:normal;color:#ffe500}
+#home .hero-season{margin-top:15px;font-size:clamp(12px,2vw,17px);font-weight:900;letter-spacing:.42em;color:#d9ebff}
+#home .hero-legends{position:absolute;top:22px;left:22px;right:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#home .legend-card{min-height:clamp(104px,18vw,190px);display:flex;align-items:flex-end;padding:12px;border:1px solid rgba(180,220,255,.32);border-radius:14px;background:linear-gradient(160deg,rgba(50,135,255,.26),rgba(3,15,47,.75));box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.2)}
+#home .legend-card:nth-child(2){background:linear-gradient(160deg,rgba(255,205,55,.28),rgba(3,15,47,.78))}
+#home .legend-card:nth-child(3){background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(3,15,47,.78))}
+#home .legend-card:nth-child(4){background:linear-gradient(160deg,rgba(235,65,75,.25),rgba(3,15,47,.78))}
+#home .legend-card b{font-size:clamp(11px,2vw,18px);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 9px #001}
+#home .home-section-title{display:flex;align-items:center;gap:12px;margin:25px 4px 13px;font-size:clamp(17px,3vw,23px);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+#home .home-section-title:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#ffe500,transparent)}
+#home .home-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#home .home-tile{position:relative;min-height:158px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 9px;border:1px solid rgba(130,190,255,.48);border-radius:17px;color:#fff;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(145deg,#153e9c,#071b52 75%);box-shadow:0 12px 24px rgba(0,0,0,.28);transition:transform .18s,border-color .18s,filter .18s}
+#home .home-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.18),transparent 38%,rgba(0,0,0,.2));pointer-events:none}
+#home .home-tile:hover{transform:translateY(-5px);border-color:#ffe500;filter:brightness(1.14)}
+#home .home-tile .tile-symbol{font-size:35px;font-weight:1000;line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+#home .home-tile strong{font-size:clamp(13px,1.5vw,18px);font-weight:1000;text-transform:uppercase;line-height:1.1}
+#home .home-tile small{font-size:10px;color:#c6dcff}
+#home .home-tile.epl{background:linear-gradient(145deg,#5623a9,#1d0752)}
+#home .home-tile.laliga{background:linear-gradient(145deg,#df1745,#650b30)}
+#home .home-tile.seriea{background:linear-gradient(145deg,#0876e8,#06275e)}
+#home .home-tile.ligue1{background:linear-gradient(145deg,#d6ec00,#586500);color:#07152a}
+#home .home-tile.ucl{background:linear-gradient(145deg,#0754c5,#061d58)}
+#home .home-tile.ligue1 small{color:#14233b}
+#home .home-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#home .home-stats .metric{flex:1 1 120px;background:rgba(5,20,51,.78);border-color:rgba(81,150,230,.3);backdrop-filter:blur(8px)}
+#home .home-stats .metric b{font-size:20px}
+#home .home-stats .metric span{color:#a9c8ef}
+#home .home-rules{margin-top:15px;background:rgba(5,20,51,.72);border-color:rgba(81,150,230,.25)}
+@media(max-width:760px){#home .home-hero{min-height:330px;padding:22px}#home .hero-legends{top:14px;left:14px;right:14px;gap:6px}#home .legend-card{padding:7px;min-height:100px}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#home .home-tile:last-child{grid-column:1/-1;min-height:125px}#home .home-tile{min-height:125px}}
+@media(max-width:390px){#home .home-hero{min-height:295px}#home .legend-card{min-height:82px}#home .legend-card b{font-size:10px}#home .home-tile{min-height:112px}}
+
 </style>
 </head>
 <body>
@@ -97,22 +139,32 @@ footer{text-align:center;color:#71859f;font-size:11px;padding:20px}
 </nav>
 <main>
 <section class="view active" id="home">
-<div class="cards">
-<div class="metric"><b>2026/27</b><span>Активный сезон</span></div>
-<div class="metric"><b>4</b><span>Национальных чемпионата</span></div>
-<div class="metric"><b id="matchCount">0</b><span>Внесено результатов</span></div>
-<div class="metric"><b id="bigCount">0</b><span>Крупных побед</span></div>
+<div class="home-hero">
+ <div class="hero-legends">
+  <div class="legend-card"><b>Roberto Baggio</b></div>
+  <div class="legend-card"><b>Ronaldinho</b></div>
+  <div class="legend-card"><b>Lionel Messi</b></div>
+  <div class="legend-card"><b>Zinedine Zidane</b></div>
+ </div>
+ <div class="hero-kicker">Football legends · Competitive season</div>
+ <div class="hero-title">PESLEAGUE <em>HUB</em></div>
+ <div class="hero-season">SEASON 2026 / 2027</div>
 </div>
-<div class="panel"><h2>Национальные чемпионаты</h2><div class="league-grid">
-<div class="league-card" data-open="epl"><img class="league-card-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ" loading="lazy"><div><strong>АПЛ</strong><small>20 клубов · 38 туров</small></div></div>
-<div class="league-card" data-open="laliga"><img class="league-card-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="Логотип Ла Лиги" loading="lazy"><div><strong>Ла Лига</strong><small>20 клубов · 38 туров</small></div></div>
-<div class="league-card" data-open="seriea"><img class="league-card-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Логотип Серии А" loading="lazy"><div><strong>Серия А</strong><small>20 клубов · 38 туров</small></div></div>
-<div class="league-card" data-open="ligue1"><img class="league-card-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Логотип Лиги 1" loading="lazy"><div><strong>Лига 1</strong><small>18 клубов · 34 тура</small></div></div>
-</div></div>
-
-<div class="panel"><h2>Европейские турниры</h2><div class="league-grid"><div class="league-card" data-open="ucl"><img class="league-card-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20Logo%20Wordmark.svg" alt="Логотип Лиги чемпионов" loading="lazy"><div><strong>Лига чемпионов</strong><small>26 команд · 5 туров · 5 матчей на команду</small></div></div></div></div>
-
-<div class="panel"><h2>Правила защиты данных</h2><div class="notice success">Ручные результаты имеют приоритет. Импорт нейтральных матчей обновляет только записи, отмеченные как автоматические, и никогда не перезаписывает ручные результаты.</div><p class="hint">Результаты сезона 2026/2027 хранятся отдельно. Архив 2025/2026 этим файлом не изменяется.</p></div>
+<div class="home-section-title">Выбери турнир</div>
+<div class="home-tiles">
+ <div class="home-tile epl" data-open="epl"><span class="tile-symbol">♛</span><strong>АПЛ</strong><small>Premier League · 20 клубов</small></div>
+ <div class="home-tile laliga" data-open="laliga"><span class="tile-symbol">✦</span><strong>Ла Лига</strong><small>LaLiga · 20 клубов</small></div>
+ <div class="home-tile seriea" data-open="seriea"><span class="tile-symbol">A</span><strong>Серия А</strong><small>Serie A · 20 клубов</small></div>
+ <div class="home-tile ligue1" data-open="ligue1"><span class="tile-symbol">L1</span><strong>Лига 1</strong><small>Ligue 1 · 18 клубов</small></div>
+ <div class="home-tile ucl" data-open="ucl"><span class="tile-symbol">✧</span><strong>Лига чемпионов</strong><small>UEFA Champions League · 26 команд</small></div>
+</div>
+<div class="home-stats">
+ <div class="metric"><b>2026/27</b><span>Активный сезон</span></div>
+ <div class="metric"><b>4</b><span>Национальных чемпионата</span></div>
+ <div class="metric"><b id="matchCount">0</b><span>Внесено результатов</span></div>
+ <div class="metric"><b id="bigCount">0</b><span>Крупных побед</span></div>
+</div>
+<div class="panel home-rules"><h3>Защита данных сезона</h3><div class="notice success">Ручные результаты имеют приоритет. Автоматическое обновление не перезаписывает ручные матчи, штрафы или данные Лиги чемпионов.</div><p class="hint">Архив сезона 2025/2026 остаётся без изменений.</p></div>
 </section>
 
 <section class="view" id="epl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ"><h2>Английская Премьер-лига</h2></div><div id="table-epl"></div><div id="round-epl"></div></div></section>
