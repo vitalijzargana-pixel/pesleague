@@ -73,8 +73,10 @@ function makeHarness(suppliedFeed, initialDb) {
   const h = makeHarness(miniFeed, initial);
 
   await new Promise(resolve => setTimeout(resolve, 40));
-  assert.equal(h.db.matches.find(m => m.id === 'USER-MANUAL-KEEP').homeGoals, 8,
-    'manual result must never be overwritten');
+  assert.deepEqual(h.db.matches.find(m => m.id === 'USER-MANUAL-KEEP'), manual,
+    'manual result must remain byte-for-byte unchanged');
+  assert.match(h.status.textContent, /Защищено ручных записей: 1/,
+    'manual protection counter must report one protected record');
   const refreshed = h.db.matches.find(m => key(m) === key(sample[1]));
   assert.equal(refreshed.homeGoals, sample[1].homeGoals, 'Open-Matchday score must refresh');
   assert.equal(refreshed.awayGoals, sample[1].awayGoals, 'Open-Matchday away score must refresh');
