@@ -145,7 +145,8 @@ window.addEventListener('error',function(event){
  if(!box){box=document.createElement('div');box.id='pesleague-js-error';box.style.cssText='position:fixed;bottom:8px;left:8px;right:8px;z-index:99999;background:#7f1d1d;color:white;padding:10px;border-radius:8px;font:12px sans-serif';document.body.appendChild(box);}
  box.textContent='Ошибка JavaScript: '+(event.message||'неизвестная ошибка')+' ('+(event.filename||'')+':'+(event.lineno||'')+')';
 });
-const KEY='pesleague_2026_2027_bigwins_test_v2';
+const KEY='pesleague_2026_2027_v1';
+const LEGACY_KEYS=['pesleague_2026_2027_bigwins_test_v2'];
 const LEAGUES={
 'EPL':{id:'epl',name:'АПЛ',rounds:38,teams:[
 'Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry City','Crystal Palace','Everton','Fulham','Hull City','Ipswich Town','Leeds United','Liverpool','Manchester City','Manchester United','Newcastle United','Nottingham Forest','Sunderland','Tottenham Hotspur']},
@@ -189,7 +190,27 @@ const LOGO_OVERRIDES={
 function teamMark(team){const url=LOGO_OVERRIDES[team]||TEAM_LOGOS[team],abbr=SHORT_NAMES[team]||String(team).replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return url?`<img class="teamlogo" src="${url}" alt="${safe(team)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'teamfallback',textContent:'${safe(abbr)}'}))">`:`<span class="teamfallback">${safe(abbr)}</span>`;}
 function teamDisplay(team){return `<span class="teamcell">${teamMark(team)}<span class="teamname" title="${safe(team)}">${safe(team)}</span></span>`;}
 let db=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.season==='2026/2027'&&Array.isArray(x.matches)){x.ucl=x.ucl||{};x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];x.penalties=x.penalties||{nikitin:[],zargana:[]};x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];const before=x.matches.length;x.matches=x.matches.filter(m=>m.source!=='manual-test'&&!String(m.id||'').startsWith('TEST-BIG-'));const uclBefore=x.ucl.matches.length;x.ucl.matches=x.ucl.matches.filter(m=>m.source!=='manual-test');if(before!==x.matches.length||uclBefore!==x.ucl.matches.length)localStorage.setItem(KEY,JSON.stringify(x));return x;}}catch(e){}return {season:'2026/2027',matches:[],ucl:{matches:[]},penalties:{nikitin:[],zargana:[]}};}
+function load(){
+ const keys=[KEY,...LEGACY_KEYS];
+ for(const key of keys){
+  try{
+   const raw=localStorage.getItem(key);
+   if(!raw)continue;
+   const x=JSON.parse(raw);
+   if(!x||x.season!=='2026/2027'||!Array.isArray(x.matches))continue;
+   x.ucl=x.ucl||{};
+   x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];
+   x.penalties=x.penalties||{nikitin:[],zargana:[]};
+   x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];
+   x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];
+   // Migration is copy-only: keep the source key as a recoverable backup.
+   // Never filter or delete match, UCL, or penalty records during startup.
+   if(key!==KEY&&!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(x));
+   return x;
+  }catch(e){console.warn('Не удалось прочитать хранилище PESLEAGUE:',key,e);}
+ }
+ return {season:'2026/2027',matches:[],ucl:{matches:[]},penalties:{nikitin:[],zargana:[]}};
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();}
 function owner(league,team){return OWNERS[league]?.[team]||'';}
 function ownerClass(o){return o?'owner-'+o:'';}
