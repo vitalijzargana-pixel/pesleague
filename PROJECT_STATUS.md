@@ -544,3 +544,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Post-merge workflow run #35 completed successfully: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49130407825
 - Main branch is now the released source. The test branch remains available for further development.
 - GitHub Actions verification passed after merge. Actual browser/Pages visual check remains a separate final check; do not claim it was completed based solely on the workflow.
+
+
+## 2026-12-13 — eFootball-inspired home screen (work branch)
+
+- Created isolated work branch `feature/efootball-home-menu-2026-12-13` from the reviewed preview branch.
+- Replaced only the home view markup and added home-view-scoped responsive styling for a game-style start screen, four legend name panels, season branding, and five clickable competition tiles (EPL, La Liga, Serie A, Ligue 1, Champions League).
+- Kept existing competition views, match tables, result rendering, standings logic, penalties, local storage, import code, and archive behavior outside the home view unchanged.
+- Preserved the existing match-count and big-win counter element IDs used by the existing scripts.
+- The first implementation is a CSS-led structural preview. The generated composite artwork is not yet embedded as a repository asset; the four player panels currently use names rather than the uploaded portraits. This is a known visual follow-up, not a data/functionality change.
+- Not merged to `main` and not deployed to production. User review required.
