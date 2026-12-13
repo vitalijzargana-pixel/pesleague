@@ -7,6 +7,7 @@ on:
       - test/nb-bet-import-2026-27
     paths:
       - "tools/nbbet_import.py"
+      - "tools/nbbet_round_map.py"
       - ".github/workflows/nbbet-import-preview.yml"
 
 permissions:
@@ -28,9 +29,13 @@ jobs:
         env:
           NB_BET_AUTHORIZATION: ${{ secrets.NB_BET_AUTHORIZATION }}
         run: python tools/nbbet_import.py
+      - name: Build conservative round map preview
+        run: python tools/nbbet_round_map.py --input nbbet-import-preview.json --output nbbet-round-map-preview.json
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
         with:
           name: nbbet-import-preview
-          path: nbbet-import-preview.json
+          path: |
+            nbbet-import-preview.json
+            nbbet-round-map-preview.json
           retention-days: 14
