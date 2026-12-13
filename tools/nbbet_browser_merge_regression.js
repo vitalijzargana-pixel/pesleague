@@ -43,9 +43,8 @@ function makeHarness(initialDb, suppliedFeed) {
   let saveCount = 0;
   let fetchCount = 0;
   const db = clone(initialDb);
-  const window = {};
   const context = {
-    window, document, db,
+    document, db,
     fetch: async () => { fetchCount++; return { ok: true, json: async () => clone(suppliedFeed) }; },
     Date, Set, String, Number, Array, Object, Error,
     owner: () => '',
@@ -65,6 +64,8 @@ function makeHarness(initialDb, suppliedFeed) {
     renderAll() { window.renderAllResults(); },
     console
   };
+  // In a browser, window properties are also global identifiers; mirror that in the VM.
+  context.window = context;
   vm.runInNewContext(clientSource, context, { filename: 'nbbet-feed-client.js' });
   return { context, db, el, get saveCount() { return saveCount; }, get fetchCount() { return fetchCount; } };
 }
