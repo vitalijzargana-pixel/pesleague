@@ -41,18 +41,42 @@
           feed.safety?.only_finished_status_3 !== true ||
           feed.safety?.round_mapping_required !== true ||
           feed.safety?.owner_matches_excluded !== true ||
-          feed.safety?.marseille_matches_excluded !== true) {
+          feed.safety?.marseille_matches_excluded !== true ||
+          feed.safety?.ucl_excluded_until_custom_schedule_mapping !== true ||
+          feed.safety?.manual_site_records_must_never_be_overwritten !== true) {
         throw new Error('Проверка структуры и правил безопасности NB-Bet не пройдена');
       }
 
-      let added = 0, updated = 0, protectedManual = 0, unchanged = 0;
+      // Validate the entire feed before touching the in-memory season database.
+      // A malformed later row must never leave a partially applied import.
+      const candidates = [];
       const seen = new Set();
+      const identities = new Set();
+      const roundSlots = new Set();
       for (const incoming of feed.matches) {
-        if (!incoming || incoming.source !== SOURCE || !incoming.sourceEventId ||
-            seen.has(String(incoming.sourceEventId))) continue;
-        seen.add(String(incoming.sourceEventId));
+        if (!incoming || incoming.source !== SOURCE || !incoming.sourceEventId) {
+          throw new Error('В фиде обнаружена запись без корректного источника или ID');
+        }
+        const eventId = String(incoming.sourceEventId);
+        if (seen.has(eventId)) throw new Error('Повторяющийся ID события NB-Bet: ' + eventId);
+        seen.add(eventId);
         validate(incoming);
-        if (matchIsManualRequired(incoming)) continue;
+        if (matchIsManualRequired(incoming)) {
+          throw new Error('Фид содержит матч, который должен вноситься вручную');
+        }
+        const identity = [incoming.league, incoming.round, incoming.home, incoming.away].join('|');
+        if (identities.has(identity)) throw new Error('Повторяющийся матч в фиде: ' + identity);
+        identities.add(identity);
+        for (const team of [incoming.home, incoming.away]) {
+          const slot = [incoming.league, incoming.round, team].join('|');
+          if (roundSlots.has(slot)) throw new Error('Команда указана дважды в одном туре: ' + slot);
+          roundSlots.add(slot);
+        }
+        candidates.push(incoming);
+      }
+
+      let added = 0, updated = 0, protectedManual = 0, unchanged = 0;
+      for (const incoming of candidates) {
         const old = db.matches.find(x => x.league === incoming.league &&
           x.round === incoming.round && x.home === incoming.home && x.away === incoming.away);
         if (!old) {
@@ -92,5 +116,5 @@
     button.addEventListener('click', syncNBBetFeed);
     toolbar.appendChild(button);
   }
-  syncNBBetFeed();
+  window.nbBetSyncReady = syncNBBetFeed();
 })();
