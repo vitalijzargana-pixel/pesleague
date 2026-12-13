@@ -92,7 +92,7 @@ MANUAL_TEAMS = {
     "EPL": {"Liverpool", "Manchester City"},
     "La Liga": {"Barcelona", "Real Madrid"},
     "Serie A": {"Inter", "Milan"},
-    "Ligue 1": {"Lyon", "Paris Saint-Germain", "Marseille"},
+    "Ligue 1": {"Lyon", "Paris Saint-Germain"},
 }
 
 REQUIRED = {"gw", "date", "home", "away", "ft_home", "ft_away", "source"}
@@ -220,7 +220,6 @@ def main() -> None:
             "only_finished_matches": True,
             "official_round_number_required": True,
             "owner_matches_excluded": True,
-            "marseille_matches_excluded": True,
             "ucl_excluded": True,
             "manual_site_records_must_never_be_overwritten": True,
             "unknown_teams_rejected": True,
