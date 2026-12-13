@@ -193,6 +193,11 @@ body:has(#home.active)>header,body:has(#home.active)>#nav{display:none!important
 #home .home-tile.active-tile{outline:3px solid #ffed00;outline-offset:2px}
 @media(max-width:760px){#home .home-hero{aspect-ratio:16/7.4}#home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}#home .home-tile{min-height:128px;border-radius:17px}#home .home-tile:last-child{grid-column:1/-1;min-height:116px}#home .home-tile strong{font-size:15px}#home .home-tile small{font-size:11px}#home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0}#home .additional-grid .home-tile{min-height:70px}}
 
+
+#home .home-hero{background-image:linear-gradient(180deg,rgba(0,10,45,.02),rgba(0,10,45,.18)),url('assets/pesleague-efootball-banner.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#home .home-hero:before{background:linear-gradient(90deg,rgba(0,12,48,.06),transparent 45%,rgba(0,12,48,.05)),repeating-linear-gradient(125deg,transparent 0 54px,rgba(36,127,255,.04) 55px 58px,transparent 59px 108px)!important}
+#home .hero-brand{display:none!important}
+
 </style>
 </head>
 <body>
@@ -365,7 +370,7 @@ function renderBig(){const national=bigWins();const ucl=(db.ucl.matches||[]).fil
 function renderHome(){document.getElementById('matchCount').textContent=db.matches.length;}
 function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();renderPenalties();}
 // Навигация и карточки обрабатываются единым capture-обработчиком выше.
-document.getElementById('filterLeague').addEventListener('change',renderAllResults);document.getElementById('filterSource').addEventListener('change',renderAllResults);
+// Standalone all-results filters were removed with the duplicate Results screen.
 document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PESLEAGUE_2026-2027_backup.json';a.click();URL.revokeObjectURL(a.href);});
 document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(incoming.season!=='2026/2027'||!Array.isArray(incoming.matches))throw Error('Файл не является резервной копией сезона 2026/2027.');let added=0,updated=0,skipped=0,uclAdded=0,uclUpdated=0,penaltyRows=0;
 for(const m of incoming.matches){validate(m);const old=db.matches.find(x=>x.league===m.league&&x.round===m.round&&x.home===m.home&&x.away===m.away);if(!old){db.matches.push(m);added++;}else if(old.source==='manual'){skipped++;}else{Object.assign(old,m);updated++;}}
