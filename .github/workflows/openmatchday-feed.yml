@@ -8,6 +8,7 @@ on:
     paths:
       - "tools/openmatchday_build_feed.py"
       - "tools/openmatchday_client_regression.js"
+      - "tools/round-standings-regression.js"
       - "openmatchday-feed-client.js"
       - "index.html"
       - ".github/workflows/openmatchday-feed.yml"
@@ -38,6 +39,8 @@ jobs:
         run: python tools/openmatchday_build_feed.py
       - name: Test browser import safety
         run: node tools/openmatchday_client_regression.js
+      - name: Test round-aware standings
+        run: node tools/round-standings-regression.js
       - name: Commit feed if changed
         run: |
           git config user.name "github-actions[bot]"
