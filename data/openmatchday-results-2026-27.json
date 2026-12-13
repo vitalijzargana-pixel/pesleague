@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-13T03:08:29.717923+00:00",
+  "generated_at": "2026-12-13T03:09:26.760663+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
