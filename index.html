@@ -152,12 +152,11 @@ main:not(:has(.view:target)) #home{display:block}
  <div class="home-hero" role="img" aria-label="PESLEAGUE HUB 2026/2027: Roberto Baggio, Ronaldinho, Lionel Messi and Zinedine Zidane">
   </div>
  <div class="home-tiles">
-  <a class="home-tile epl" href="#epl" data-open="epl"><span class="tile-symbol"><img src="https://www.premierleague.com/resources/v1.37.7/i/svg-files/elements/pl-logo-light.svg" alt="Premier League"></span><strong>АПЛ</strong><small>Premier League</small></div>
-  <a class="home-tile laliga" href="#laliga" data-open="laliga"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="LaLiga"></span><strong>ЛА ЛИГА</strong><small>LaLiga</small></div>
-  <a class="home-tile seriea" href="#seriea" data-open="seriea"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Serie A"></span><strong>СЕРИЯ А</strong><small>Serie A</small></div>
-  <a class="home-tile ligue1" href="#ligue1" data-open="ligue1"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Ligue 1"></span><strong>ЛИГА 1</strong><small>Ligue 1</small></div>
-  <a class="home-tile ucl" href="#ucl" data-open="ucl"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20logo%20no%20text.svg" alt="UEFA Champions League"></span><strong>ЛИГА ЧЕМПИОНОВ</strong><small>UEFA Champions League</small></div>
- </a>
+  <a class="home-tile epl" href="#epl" data-open="epl"><span class="tile-symbol"><img src="https://www.premierleague.com/resources/v1.37.7/i/svg-files/elements/pl-logo-light.svg" alt="Premier League"></span><strong>АПЛ</strong><small>Premier League</small></a>
+  <a class="home-tile laliga" href="#laliga" data-open="laliga"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="LaLiga"></span><strong>ЛА ЛИГА</strong><small>LaLiga</small></a>
+  <a class="home-tile seriea" href="#seriea" data-open="seriea"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Serie A"></span><strong>СЕРИЯ А</strong><small>Serie A</small></a>
+  <a class="home-tile ligue1" href="#ligue1" data-open="ligue1"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Ligue 1"></span><strong>ЛИГА 1</strong><small>Ligue 1</small></a>
+  <a class="home-tile ucl" href="#ucl" data-open="ucl"><span class="tile-symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20logo%20no%20text.svg" alt="UEFA Champions League"></span><strong>ЛИГА ЧЕМПИОНОВ</strong><small>UEFA Champions League</small></a>
  </div>
  <div class="additional-launch">
   <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>ДОПОЛНИТЕЛЬНО</strong><small>Сервисные разделы</small></div>
@@ -202,7 +201,9 @@ function showView(view){
  window.scrollTo({top:0,behavior:'instant'});
 }
 history.replaceState({view:currentView},'',currentView==='home'?location.pathname+location.search:'#'+currentView);
-function syncViewFromUrl(){const view=(location.hash.slice(1)||'home');showView(document.getElementById(view)?view:'home');}\nwindow.addEventListener('popstate',syncViewFromUrl);\nwindow.addEventListener('hashchange',syncViewFromUrl);
+function syncViewFromUrl(){const view=(location.hash.slice(1)||'home');showView(document.getElementById(view)?view:'home');}
+window.addEventListener('popstate',syncViewFromUrl);
+window.addEventListener('hashchange',syncViewFromUrl);
 /* Navigation is attached first so a later module error cannot disable every tab. */
 document.addEventListener('click',function(event){
  const toggle=event.target.closest('#additionalToggle');
