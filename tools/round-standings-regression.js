@@ -34,6 +34,8 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
   const db = { matches: makeDbRows(league, [1, 2, 8]) };
   const missingRoundTwo = db.matches.findIndex(m => m.round === 2);
   const missingRow = db.matches.splice(missingRoundTwo, 1)[0];
+  const missingRoundEight = db.matches.findIndex(m => m.round === 8);
+  db.matches.splice(missingRoundEight, 1);
   const nodes = {};
   const context = {
     db, LEAGUES: config.LEAGUES, OWNERS: config.OWNERS, FULL_FIXTURES: fixtures,
@@ -59,7 +61,7 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
   assert.equal(vm.runInContext('latestCompletedRound(' + JSON.stringify(league) + ')', context), 2,
     league + ': fully completed first two rounds must auto-select round 2');
 
-  const expectedAppearances = (roundOne.length + roundTwo.length + roundEight.length) * 2;
+  const expectedAppearances = (roundOne.length + roundTwo.length + roundEight.length - 1) * 2;
   assert.equal(vm.runInContext('stats(' + JSON.stringify(league) + ', 8).reduce((sum, row) => sum + row.p, 0)', context),
     expectedAppearances, league + ': round 8 view must include saved results from rounds 1, 2 and 8 only');
 
