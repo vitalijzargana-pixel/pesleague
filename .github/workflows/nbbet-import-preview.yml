@@ -10,6 +10,7 @@ on:
       - "tools/nbbet_round_map.py"
       - "tools/nbbet_test_import.py"
       - "tools/nbbet_test_import_regression.py"
+      - "tools/nbbet_build_site_feed.py"
       - ".github/workflows/nbbet-import-preview.yml"
 
 permissions:
