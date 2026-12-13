@@ -1,3 +1,14 @@
+## Champions League selector journal entry (2026-12-13)
+
+- Added a 5-round selector to the UCL page. The selector is shared by the standings snapshot and selected-round fixtures list.
+- Standings now calculate cumulatively through the selected round; only saved, valid score records count. Incomplete selected rounds remain visibly open and are view-only.
+- Default selection is the latest consecutive fully completed UCL round; with no complete round, the selector opens on round 1.
+- All existing UCL teams, pairings, 13-match-per-round structure, manual result storage and ownership markings are preserved.
+- Added UCL round regression test and CI step. Workflow run #43 passed all checks: feed build, importer-safety, domestic round standings, and UCL round standings.
+- Test workflow: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49159581090
+- A temporary test-file creation on `main` was immediately undone with a delete commit; the file is absent and production `index.html` SHA matches the pre-task `main` version. The Pages build succeeded, while the deploy action returned a transient deployment error. No production site source code or data was changed.
+- Test branch: `test/open-matchday-integration-2026-27`. Do not merge/deploy without the user's review and approval.
+
 ## Latest verified CI and feed snapshot — 2026-12-13
 
 - Workflow run #40, attempt 2: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49157884973
