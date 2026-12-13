@@ -1,3 +1,20 @@
+# Latest milestone — 2026-12-13: visual refresh and round-aware domestic standings
+
+- Active production remains `main`; all work in this milestone is isolated to `test/open-matchday-integration-2026-27`.
+- The test branch was fast-forwarded from its previous ancestor to the current released `main` commit before development; no production branch files or data were changed.
+- Updated `index.html` on the test branch (commit `25fd5b728a7fea30cc128ae409be42d961d6d67a`).
+- Added competition identity logos to the home page and the matching domestic-league / Champions League pages. Added a European competitions card on the home page for the custom Champions League.
+- Added responsive visual styling for competition cards, competition headings, logos and standings round controls. Existing club crest logic and team ownership colours remain in place.
+- Domestic standings now have a round selector. The same selector controls the calendar/results panel and the standings snapshot.
+- Round completion is calculated against every fixture in the existing `FULL_FIXTURES` calendar: EPL 10 fixtures per round, La Liga 10, Serie A 10, Ligue 1 9. A fixture counts only when a matching saved result exists (either home/away orientation) with integer scores.
+- The automatically selected round is the latest consecutive fully completed round, defaulting to round 1 when no round is fully closed. When the user selects any round manually, standings show cumulative results from rounds 1 through the selected round, including only results actually saved; an incomplete selected round is not falsely marked complete.
+- Automatic/manual result records, localStorage schema/key, team lists, fixture pairings, points rules, Open-Matchday client, UCL match data and penalties calculations were not intentionally changed.
+- The user's explicit test-branch review is still required. Do not merge or deploy to `main` until the user approves.
+- Verification still pending at the time of this note: GitHub Actions regression run and live browser review, including mobile layout and logo loading.
+- Next: inspect the Actions result; add/fix regression coverage if needed; ask the user to review the test preview. After any further site change, update both `PROJECT_STATUS.md` and `OPENMATCHDAY_STATUS.md`.
+
+---
+
 
 
 ## Latest milestone — 2026-12-13: storage migration safety and browser verification
