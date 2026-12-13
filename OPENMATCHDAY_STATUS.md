@@ -241,3 +241,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - The standalone Results view remains removed. Results are still rendered within their respective competition sections.
 - No Open-Matchday feed data or manual records were changed.
 - Hero artwork URL is referenced by CSS, but its repository binary asset is still pending.
+
+
+## 2026-12-13 — follow-up JavaScript null-guard
+
+- User supplied a live mobile screenshot showing the startup TypeError `Cannot read properties of null (reading 'addEventListener')`; therefore the previous claim that the startup issue was fixed was premature.
+- Added null guards to optional `exportBtn`, `importFile`, and dynamically generated `uclRoundFilter` event targets. This prevents a missing optional control from aborting script initialization.
+- The actual runtime on the user's mobile browser still needs verification using a cache-busted preview URL. Do not mark the page as fully validated until the user confirms it loads and all navigation targets display content.
+- No competition results, fixtures, standings, penalties, or archived data were changed.
