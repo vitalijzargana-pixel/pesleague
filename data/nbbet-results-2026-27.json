@@ -2,7 +2,7 @@
   "schema": "pesleague-nbbet-feed-v1",
   "season": "2026/2027",
   "source": "NB-Bet",
-  "generated_at": "2026-12-13T03:02:27.523761+00:00",
+  "generated_at": "2026-12-13T06:33:00.694914+00:00",
   "mode": "AUTOMATED_FEED_PENDING_BROWSER_MERGE",
   "safety": {
     "only_finished_status_3": true,
@@ -12,7 +12,7 @@
     "ucl_excluded_until_custom_schedule_mapping": true,
     "manual_site_records_must_never_be_overwritten": true
   },
-  "count": 415,
+  "count": 416,
   "matches": [
     {
       "id": "NB-1608149",
@@ -2352,10 +2352,21 @@
       "round": 16,
       "home": "Villarreal",
       "away": "Rayo Vallecano",
-      "homeGoals": 0,
+      "homeGoals": 2,
       "awayGoals": 0,
       "source": "NB-Bet",
       "sourceEventId": "1620895"
+    },
+    {
+      "id": "NB-1620894",
+      "league": "La Liga",
+      "round": 16,
+      "home": "Real Betis",
+      "away": "Racing Santander",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "NB-Bet",
+      "sourceEventId": "1620894"
     },
     {
       "id": "NB-1600534",
