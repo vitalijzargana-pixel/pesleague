@@ -13,7 +13,7 @@ on:
       - ".github/workflows/nbbet-import-preview.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-preview:
@@ -37,6 +37,19 @@ jobs:
         run: python tools/nbbet_test_import.py --input nbbet-round-map-preview.json --output nbbet-test-import-report.json
       - name: Run synthetic import safety regression tests
         run: python tools/nbbet_test_import_regression.py
+      - name: Build NB-Bet site feed (still isolated from browser data)
+        run: python tools/nbbet_build_site_feed.py --input nbbet-test-import-report.json --output data/nbbet-results-2026-27.json
+      - name: Publish feed to test branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nbbet-results-2026-27.json
+          if git diff --cached --quiet; then
+            echo "NB-Bet feed unchanged"
+          else
+            git commit -m "Update NB-Bet results feed"
+            git push origin HEAD:test/nb-bet-import-2026-27
+          fi
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
         with:
@@ -45,4 +58,5 @@ jobs:
             nbbet-import-preview.json
             nbbet-round-map-preview.json
             nbbet-test-import-report.json
+            data/nbbet-results-2026-27.json
           retention-days: 14
