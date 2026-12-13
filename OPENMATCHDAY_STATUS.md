@@ -99,3 +99,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - Storage migration commit: `5472c45f77b17964917d17e88d8a3d4e51e4ddfc`.
 - Regression parser fix commit: `5d3e37978ea6a766a8bae2d21ebb844d354539fc`.
 - Latest successful workflow: [run #33](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49129001529).
+
+
+## Release preparation — 2026-12-13
+
+- Reconfigured the Open-Matchday workflow to support both `main` and `test/open-matchday-integration-2026-27` on pushes.
+- Changed checkout to the triggering Git ref. This prevents scheduled/manual runs on the default branch from checking out the test branch by mistake.
+- Kept the daily schedule; it becomes active on the default branch after the workflow is merged there.
+- Deleted the isolated `validation.html` test page from the release branch. It contained synthetic test scores and test penalty rows and was not intended for production.
+- No merge or deployment has been performed. Test branch only; PR #2 requires fresh verification.
+- Workflow commit: `7ee7b2229f5e0b9d4c9cf498327f24f895c1f3d4`.
+- Validation page removal commit: `74b59d531aef640eacee4d87a7f684a0776b743b`.
