@@ -8,13 +8,13 @@ The only active source for automatic domestic-league results is **Open-Matchday*
 
 - Active integration branch: `test/open-matchday-integration-2026-27`
 - Current feed: `data/openmatchday-results-2026-27.json`
-- Current feed size: 430 importable matches across EPL, La Liga, Serie A, Ligue 1.
-- Matches involving owner clubs are excluded for manual entry. Marseille is also excluded.
+- Current feed size: 442 importable matches across EPL, La Liga, Serie A, Ligue 1 (EPL 113, La Liga 122, Serie A 114, Ligue 1 93).
+- Only owner-club matches are excluded for manual entry. In Ligue 1 these are Lyon (Nikitin) and PSG (Zargana); Marseille remains automatic (12 Ligue 1 matches in the current feed). Marseille is manual only in the custom Champions League.
 - The custom PESLEAGUE Champions League and penalties are not part of the import.
 - The test-site client fetches the feed on page open and has a manual refresh button.
 - Import updates only Open-Matchday records. Manual records and records from any other source are protected.
 - Regression tests verify atomic rejection of invalid/unsafe feeds and preservation of synthetic manual/UCL/penalty test data.
-- Latest verified run: [Open-Matchday results feed #49060054166](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060054166) — SUCCESS.
+- Latest verified run: [Open-Matchday results feed #49060119918](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49060119918) — SUCCESS.
 - Do not resume the archived NB-Bet investigation or run NB-Bet comparisons. That workstream is closed.
 - Do not merge or deploy to `main` without the user's explicit approval.
 
