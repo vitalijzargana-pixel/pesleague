@@ -59,6 +59,10 @@ function makeHarness(suppliedFeed, initialDb) {
   assert.equal(feed.schema, 'pesleague-open-matchday-feed-v1');
   assert.equal(feed.source, 'Open-Matchday');
   assert.ok(feed.matches.length > 0);
+  assert.ok(clientSource.includes("https://raw.githubusercontent.com/vitalijzargana-pixel/pesleague/test/open-matchday-integration-2026-27/data/openmatchday-results-2026-27.json"),
+    'browser client must read the moving test-branch feed, not an immutable historical snapshot');
+  assert.ok(clientSource.includes("'?v=' + Date.now()") && clientSource.includes("cache: 'no-store'"),
+    'feed request must bypass browser cache so scheduled feed commits become visible');
 
   const sample = clone(feed.matches.slice(0, 5));
   const manual = { ...sample[0], id: 'USER-MANUAL-KEEP', homeGoals: 8, awayGoals: 7, source: 'manual' };
