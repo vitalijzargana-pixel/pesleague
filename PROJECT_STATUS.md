@@ -565,3 +565,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Existing league/UCL views and all data logic remain outside the home-view rewrite.
 - Important visual limitation: the actual illustrated four-player banner asset still needs to be embedded. This commit currently establishes the correct banner container and menu structure; it does not claim the portrait artwork is complete.
 - Work branch only; no merge or production deployment.
+
+
+## 2026-12-13 — home screen revision from user's visual reference
+
+- Reworked the home layout to follow the supplied wide 16:6 reference composition: full-width top banner area, five competition tiles directly below, and a separate "Дополнительно" tile below the competitions.
+- Removed the redundant top navigation strip and the standalone "Все результаты" view. Existing league/UCL sections remain the destination for match results.
+- Moved access to "Крупные победы", "Штрафы", and "Резервная копия" under the expandable "Дополнительно" tile.
+- Existing match records, tables, calculations, penalty storage, import logic, and archive data were not intentionally changed.
+- Important asset limitation: the supplied banner artwork is not yet committed as a repository binary asset in this branch; the hero currently has a designed stadium-style fallback background and brand overlay. The final player artwork must be added as a repository image asset before this visual can be considered complete.
+- Changes remain isolated to `feature/efootball-home-menu-2026-12-13`; no production merge or deployment.
