@@ -142,6 +142,13 @@ body:has(#home.active)>nav{display:none}
 main:not(:has(.view:target)) #home{display:block}
 #home .home-tile{display:flex}
 #home a.home-tile{color:#fff}
+
+/* Hash-driven view visibility is authoritative for league tiles.
+   This prevents a target section from being appended below the home menu
+   when delegated JavaScript navigation does not run. */
+main .view{display:none!important}
+main .view:target{display:block!important}
+main:not(:has(.view:target)) #home{display:block!important}
 </style>
 </head>
 <body>
