@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const feed = JSON.parse(fs.readFileSync('data/openmatchday-results-2026-27.json', 'utf8'));
 const clientSource = fs.readFileSync('openmatchday-feed-client.js', 'utf8');
 const indexSource = fs.readFileSync('index.html', 'utf8');
-const leagueMatch = indexSource.match(/const LEAGUES=(\{[\s\S]*?\});\s*const OWNERS=/);
+const leagueMatch = indexSource.match(/const LEAGUES=(\{[\s\S]*?\});\s*const FULL_FIXTURES=/);
 const ownerMatch = indexSource.match(/const OWNERS=(\{[\s\S]*?\});\s*\/\/ Короткие/);
 assert.ok(leagueMatch && ownerMatch, 'site league/owner configuration must be readable');
 const siteConfig = vm.runInNewContext('({LEAGUES:' + leagueMatch[1] + ',OWNERS:' + ownerMatch[1] + '})');
