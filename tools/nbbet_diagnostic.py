@@ -77,6 +77,37 @@ def compact_match_record(item):
     }
 
 
+def find_round_metadata(value, path="$", depth=0, found=None):
+    """Collect round/tour/stage-like fields without storing unrelated event payloads."""
+    if found is None:
+        found = []
+    if depth > 7 or len(found) >= 80:
+        return found
+    key_pattern = re.compile(
+        r"(round|tour|game.?week|match.?day|stage|phase|leg|group|season.?part|"
+        r"competition.?part|play.?off|qualif|round.?number|number.?of.?round)", re.I
+    )
+    if isinstance(value, dict):
+        for key, item in value.items():
+            key_text = str(key)
+            child_path = f"{path}.{key_text}"
+            if key_pattern.search(key_text):
+                found.append({
+                    "path": child_path,
+                    "value": safe_diagnostic_value(item),
+                    "value_type": type(item).__name__,
+                })
+                if len(found) >= 80:
+                    break
+            if isinstance(item, (dict, list)):
+                find_round_metadata(item, child_path, depth + 1, found)
+    elif isinstance(value, list):
+        for index, item in enumerate(value[:100]):
+            if isinstance(item, (dict, list)):
+                find_round_metadata(item, f"{path}[{index}]", depth + 1, found)
+    return found
+
+
 def inspect_league(name, url):
     response = SESSION.get(url, timeout=40)
     response.raise_for_status()
@@ -153,7 +184,9 @@ def inspect_league(name, url):
                 "lastMatchId", "LAST_MATCH_ID_RESULTS", "LAST_MATCH_ID_FIXTURES",
                 "typeOfMatches", "seasonId", "pageSoccerLeague", "soccer-league-matches",
                 "pageSoccerEvent", "soccer/events/page", "47706:", "47513:",
-                "pageSoccerLiveEvent", "29216:", "LiveEvents", "soccer/events-live"
+                "pageSoccerLiveEvent", "29216:", "LiveEvents", "soccer/events-live",
+                "roundNumber", "round_number", "gameweek", "gameWeek", "matchday",
+                "matchDay", "tournamentRound", "stageName", "phaseName", "currentRound"
             )):
                 is_app = "/_app-" in script_url
                 js_chunks.append({
@@ -567,6 +600,11 @@ def inspect_league(name, url):
                 "match_status_field_11": match.get("11") if isinstance(match, dict) else None,
                 "match_live_status_field_12": match.get("12") if isinstance(match, dict) else None,
                 "match_sample": safe_diagnostic_value(match) if isinstance(match, dict) else None,
+                "round_metadata_candidates": find_round_metadata({
+                    "match": match,
+                    "payload": payload,
+                    "root": root,
+                }),
                 "response_sample": safe_diagnostic_value(event_body) if not isinstance(match, dict) else None,
             })
         except Exception as exc:
@@ -579,6 +617,7 @@ def inspect_league(name, url):
         "match_count_reported": league.get("4") if isinstance(league, dict) else None,
         "selected_season_id": league.get("26") if isinstance(league, dict) else None,
         "league_state_keys": sorted(league.keys(), key=str) if isinstance(league, dict) else [],
+        "league_round_metadata_candidates": find_round_metadata(league),
         "league_state_cursor_fields": {
             key: league.get(key) for key in ("27", "28", "29", "30", "31", "32", "33", "34")
         } if isinstance(league, dict) else {},
@@ -622,7 +661,13 @@ for league_name, league_url in LEAGUES.items():
 
 report = {
     "source": "NB-Bet", "season_target": "2026/2027",
-    "purpose": "Read-only investigation of exact soccer pagination endpoint, browser request headers and response cursors.",
+    "purpose": "Read-only investigation of NB-Bet pagination, event-detail fields and round/tour/stage metadata. No writes to PESLEAGUE.",
+    "round_metadata_probe": {
+        "searches": ["round", "tour", "gameweek", "matchday", "stage", "phase", "leg", "group"],
+        "source_objects": ["league initial state", "event detail match", "event detail payload", "frontend JavaScript chunks"],
+        "round_assignment_enabled": False,
+        "dates_used_for_round_assignment": False,
+    },
     "leagues": reports,
 }
 Path("nbbet-multi-league-diagnostic.json").write_text(
