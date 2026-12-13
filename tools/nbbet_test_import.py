@@ -56,7 +56,7 @@ def main():
         standings[app]={"matches_in_test_db":sum(x["p"] for x in rows.values())//2,"teams":sorted(rows.values(),key=lambda r:(-r["pts"],-(r["gf"]-r["ga"]),-r["gf"],r["team"]))}
     counts=Counter(x["league"] for x in accepted)
     report={"mode":"ISOLATED_TEST_IMPORT_SIMULATION","source_mode":src["mode"],
-      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False,"existing_backup_compared":False,"manual_existing_records_overwritten":False,"source_verified_against_sofascore":False},
+      "safety":{"writes_to_live_site":False,"writes_to_github_pages":False,"writes_to_browser_localstorage":False,"main_branch_modified":False,"owner_matches_imported":False,"import_enabled":False,"existing_backup_compared":False,"manual_existing_records_overwritten":False,"finished_status_checked_by_nb_bet":True},
       "summary":{"accepted_for_isolated_simulation":len(accepted),"rejected":len(rejected),"by_league":dict(counts),"existing_backup_compared":False},
       "rejections":rejected,"test_backup_shape":{"season":"2026/2027","matches":accepted},"simulated_standings":standings}
     Path(args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
