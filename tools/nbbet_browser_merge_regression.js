@@ -60,8 +60,8 @@ function makeHarness(initialDb, suppliedFeed) {
       if (m.home === m.away) throw new Error('same team');
       if (isManual(m) && m.source !== 'manual') throw new Error('manual-only match');
     },
-    save() { saveCount++; window.renderAllResults(); },
-    renderAll() { window.renderAllResults(); },
+    save() { saveCount++; context.renderAllResults(); },
+    renderAll() { context.renderAllResults(); },
     console
   };
   // In a browser, window properties are also global identifiers; mirror that in the VM.
