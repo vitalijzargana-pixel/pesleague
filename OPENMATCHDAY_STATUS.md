@@ -1,3 +1,11 @@
+## Final round-selection regression result (2026-12-13)
+
+- Regression run for commit `4fb236ba9efed3abcb3e557555421a170ae674e7` passed across EPL, La Liga, Serie A and Ligue 1.
+- Verified incomplete selected later rounds remain unclosed/view-only and the automatic selector follows the latest consecutive completed round.
+- Run #40 passed feed generation, importer-safety regression and round-standings regression. Its only failure was the final push of the refreshed feed, rejected due to concurrent branch updates during development.
+- Project passport and journal are now up to date; a final rerun is planned after all documentation commits.
+- No production `main` or user match/penalty/archive data was changed.
+
 ## Accuracy refinement — selected round closure status (2026-12-13)
 
 - Standings status now checks completion of the selected round itself, separately from the consecutive completed-round counter used for the automatic default.
