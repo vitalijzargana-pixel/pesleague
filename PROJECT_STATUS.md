@@ -1,3 +1,11 @@
+## Regression fix — legacy standings renderer override (2026-12-13)
+
+- The new regression test exposed that the legacy `renderTable()` declaration remained later in the script and overrode the new round-aware renderer.
+- Removed only that obsolete duplicate renderer from `index.html`; the new selector/standings renderer remains the sole `renderTable()` implementation.
+- Fix commit: `aeae1f84e846e2670cb289b39108b038e3ad5194`.
+- Earlier failed CI runs were test-driven findings, not production failures: Open-Matchday feed generation and importer-safety regression passed in those runs; the new standings test correctly stopped the workflow when it found the override.
+- A fresh CI run for the fix is pending. No manual/automatic match data, UCL data, penalty records, or archive data were modified.
+
 ## Follow-up — round standings regression coverage (2026-12-13)
 
 - Added `tools/round-standings-regression.js` and wired it into `.github/workflows/openmatchday-feed.yml`.
