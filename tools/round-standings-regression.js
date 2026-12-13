@@ -43,6 +43,7 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
     ownerClass: value => value ? 'owner-' + value : '',
     safe: value => String(value),
     teamMark: () => '',
+    renderMatch: () => '<div class="match"></div>',
     document: { getElementById(id) {
       if (!nodes[id]) nodes[id] = { innerHTML: '', textContent: '', value: '', handlers: {}, addEventListener(type, fn) { this.handlers[type] = fn; } };
       if (id.startsWith('roundFilter-') && !nodes[id].value) nodes[id].value = String(context.selectedRounds[league] || 1);
