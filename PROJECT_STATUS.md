@@ -1,3 +1,11 @@
+## Follow-up — round standings regression coverage (2026-12-13)
+
+- Added `tools/round-standings-regression.js` and wired it into `.github/workflows/openmatchday-feed.yml`.
+- Regression coverage exercises all four national competitions using their actual `LEAGUES`, `OWNERS`, and `FULL_FIXTURES` configuration.
+- Checks include: one missing fixture keeps a round open; completing every fixture advances the latest consecutive completed round; a selected round-1 snapshot excludes later matches; a round-8 snapshot includes only saved results through round 8; and viewing a future/incomplete round does not mark it closed.
+- Workflow run #37 was triggered for the first test-harness revision; a corrected harness commit followed and a fresh run is queued. Final test result must be recorded after completion.
+- Production `main` remains untouched. No season results or stored data were changed.
+
 # Latest milestone — 2026-12-13: visual refresh and round-aware domestic standings
 
 - Active production remains `main`; all work in this milestone is isolated to `test/open-matchday-integration-2026-27`.
