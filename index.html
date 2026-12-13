@@ -187,19 +187,7 @@ const LOGO_OVERRIDES={
 function teamMark(team){const url=LOGO_OVERRIDES[team]||TEAM_LOGOS[team],abbr=SHORT_NAMES[team]||String(team).replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return url?`<img class="teamlogo" src="${url}" alt="${safe(team)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'teamfallback',textContent:'${safe(abbr)}'}))">`:`<span class="teamfallback">${safe(abbr)}</span>`;}
 function teamDisplay(team){return `<span class="teamcell">${teamMark(team)}<span class="teamname" title="${safe(team)}">${safe(team)}</span></span>`;}
 let db=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.season==='2026/2027'&&Array.isArray(x.matches)){x.ucl=x.ucl||{};x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];x.penalties=x.penalties||{nikitin:[],zargana:[]};x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];return x;}}catch(e){}return {season:'2026/2027',matches:[
-{id:'TEST-BIG-EPL-1',league:'EPL',round:11,home:'Liverpool',away:'Manchester United',homeGoals:4,awayGoals:0,source:'manual-test'},
-{id:'TEST-BIG-EPL-2',league:'EPL',round:1,home:'Manchester City',away:'Bournemouth',homeGoals:5,awayGoals:0,source:'manual-test'},
-{id:'TEST-BIG-LALIGA-1',league:'La Liga',round:2,home:'Elche',away:'Barcelona',homeGoals:0,awayGoals:5,source:'manual-test'},
-{id:'TEST-BIG-LALIGA-2',league:'La Liga',round:3,home:'Real Madrid',away:'Málaga',homeGoals:4,awayGoals:0,source:'manual-test'},
-{id:'TEST-BIG-SERIEA-1',league:'Serie A',round:12,home:'Milan',away:'Frosinone',homeGoals:5,awayGoals:1,source:'manual-test'},
-{id:'TEST-BIG-SERIEA-2',league:'Serie A',round:13,home:'Inter',away:'Genoa',homeGoals:4,awayGoals:0,source:'manual-test'},
-{id:'TEST-BIG-LIGUE1-1',league:'Ligue 1',round:5,home:'Lyon',away:'Rennes',homeGoals:4,awayGoals:0,source:'manual-test'},
-{id:'TEST-BIG-LIGUE1-2',league:'Ligue 1',round:9,home:'Le Havre',away:'Paris Saint-Germain',homeGoals:1,awayGoals:5,source:'manual-test'}
-],ucl:{matches:[
-{round:1,home:'Барселона',away:'Марсель',homeGoals:5,awayGoals:0,source:'manual-test'},
-{round:1,home:'Вильярреал',away:'ПСЖ',homeGoals:0,awayGoals:4,source:'manual-test'}
-]},penalties:{nikitin:[],zargana:[]}};}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.season==='2026/2027'&&Array.isArray(x.matches)){x.ucl=x.ucl||{};x.ucl.matches=Array.isArray(x.ucl.matches)?x.ucl.matches:[];x.penalties=x.penalties||{nikitin:[],zargana:[]};x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];const before=x.matches.length;x.matches=x.matches.filter(m=>m.source!=='manual-test'&&!String(m.id||'').startsWith('TEST-BIG-'));const uclBefore=x.ucl.matches.length;x.ucl.matches=x.ucl.matches.filter(m=>m.source!=='manual-test');if(before!==x.matches.length||uclBefore!==x.ucl.matches.length)localStorage.setItem(KEY,JSON.stringify(x));return x;}}catch(e){}return {season:'2026/2027',matches:[],ucl:{matches:[]},penalties:{nikitin:[],zargana:[]}};}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();}
 function owner(league,team){return OWNERS[league]?.[team]||'';}
 function ownerClass(o){return o?'owner-'+o:'';}
