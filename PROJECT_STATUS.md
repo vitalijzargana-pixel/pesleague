@@ -827,3 +827,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added `tests/scorers-v2-runtime-helpers.test.js` and branch-scoped Node 22 GitHub Actions workflow `.github/workflows/scorer-v2-runtime-helper-tests.yml`.
 - The helper is not imported by `index.html`; no UI, runtime site behavior, localStorage, backup importer/exporter, match data, standings, Open-Matchday, discipline, UCL data, or archive was changed.
 - No production integration, merge, `main` update, or deployment. CI verification is pending; helper behavior must be treated as unverified until the workflow passes.
+
+
+## 2026-12-15 — Scorer V2 runtime helper tests passed
+
+- GitHub Actions run #6 (`49416045437`) completed **SUCCESS** on `test/scorer-v2-runtime-helpers`: `node tests/scorers-v2-runtime-helpers.test.js` passed under Node 22.
+- The first CI attempts exposed and corrected a test fixture syntax error, a whitespace-normalization bug in deterministic keys, and an incomplete own-goal fixture. The final passing run includes the corrections.
+- Verified helper contract: deterministic fixture/team IDs; copy-only/idempotent migration; preservation of legacy, UCL, penalty and unrelated data; verified/full-match and completed-score gates; selected-round cutoff; controlled-club screenshot requirement; score reconciliation with own goals; rejection of score mismatch, malformed/unknown-team rows, incorrect fixture keys and duplicate fixtures; provisional legacy review; and zero-goal row suppression.
+- Branch diff against `test/scorer-schema-v2-migration` contains only the new standalone helper, its test, its scoped workflow, and the two required project documents. `index.html` is not changed and the helper is not imported by the site.
+- No UI/runtime integration, localStorage or backup importer/exporter changes, match/results/standings/Open-Matchday/discipline/UCL/archive changes, `main` update, merge, or deployment.
+- This verifies the isolated helper contract only. Next step, if approved, is to test the helpers against a copied sample database and real fixture records before any interface wiring.
