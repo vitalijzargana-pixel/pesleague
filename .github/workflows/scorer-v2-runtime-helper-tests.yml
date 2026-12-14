@@ -8,6 +8,9 @@ on:
       - 'scorers-v2.js'
       - 'tests/scorers-v2-runtime-helpers.test.js'
       - 'tests/scorers-v2-real-neutral-sample.test.js'
+      - 'scorers-v2-preview-adapter.js'
+      - 'tests/scorers-v2-preview-adapter.test.js'
+      - 'docs/SCORERS_V2_PREVIEW_INTEGRATION_PROPOSAL.md'
       - 'tests/fixtures/neutral-domestic-scorers-2026-27.json.gz.b64'
       - '.github/workflows/scorer-v2-runtime-helper-tests.yml'
   workflow_dispatch:
@@ -27,3 +30,5 @@ jobs:
         run: node tests/scorers-v2-runtime-helpers.test.js
       - name: Validate against real neutral match sample
         run: node tests/scorers-v2-real-neutral-sample.test.js
+      - name: Test isolated preview adapter
+        run: node tests/scorers-v2-preview-adapter.test.js
