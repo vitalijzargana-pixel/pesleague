@@ -40,6 +40,7 @@ jobs:
       - name: Probe match results and player statistics
         run: python tools/diagnose_flashscore_match_stats.py
       - name: Upload read-only diagnostic payload
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: flashscore-match-statistics-diagnostic
