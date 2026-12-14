@@ -1,3 +1,10 @@
+## Top scorers — UCL qualifying matches excluded from scorer baseline (2026-12-14)
+
+- Run #20 showed the earliest ten UCL result rows were qualifying `1/8-finals` games (2026-07-07) without player statistics. Empty-statistics handling now skips these safely, but the ten-attempt bound was insufficient to reach League phase data.
+- The collector now scopes UCL scorer data to the agreed League phase rounds only; qualifying and knockout rounds are not part of the custom PESLEAGUE 26-team/five-round phase. Domestic league selection is unchanged.
+- Regression test added for qualification exclusion and league-phase collection. Commits: collector `f3222aabe1e8e7038120ecb318855e5d3a3611bb`; test `ff4f90c34c41d5ae4bf27900898a3ee9dd1df053`.
+- Fresh CI/live smoke pending. No raw data committed and no site/Open-Matchday/result/standings/discipline/UCL fixture/archive data changed.
+
 ## Top scorers — empty player-statistics response handling (2026-12-14)
 
 - Run #18 artifact showed successful one-match validation for EPL, La Liga, Serie A and Ligue 1. UCL's first candidate had no player-statistics rows, which was incorrectly treated as a quarantined bad record.
