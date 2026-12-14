@@ -24,6 +24,8 @@ def _stat_value(player_row: dict[str, Any], stat_id: str) -> int:
     stats = player_row.get("statistics")
     if not isinstance(stats, list):
         raise MatchValidationError("player statistics are missing or malformed")
+    if any(not isinstance(item, dict) or not item.get("id") for item in stats):
+        raise MatchValidationError("statistic row has a missing or invalid ID")
     found = [item for item in stats if item.get("id") == stat_id]
     if len(found) > 1:
         raise MatchValidationError(f"duplicate statistic {stat_id} for one player")
@@ -69,9 +71,12 @@ def normalize_match(
         player_id, team_id = player.get("id"), team.get("id")
         if not player_id or team_id not in (home_id, away_id):
             raise MatchValidationError("player/team identity is missing or outside the match")
-        previous_team = seen_player_team.setdefault(player_id, team_id)
-        if previous_team != team_id:
-            raise MatchValidationError(f"player {player_id} appears for multiple teams")
+        if player_id in seen_player_team:
+            previous_team = seen_player_team[player_id]
+            if previous_team != team_id:
+                raise MatchValidationError(f"player {player_id} appears for multiple teams")
+            raise MatchValidationError(f"duplicate player row for {player_id}")
+        seen_player_team[player_id] = team_id
 
         goals = _stat_value(row, "GOALS")
         own_goals = _stat_value(row, "GOALS_OWN")
