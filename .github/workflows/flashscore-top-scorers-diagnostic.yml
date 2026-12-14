@@ -2,6 +2,9 @@ name: Flashscore top scorers diagnostic
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test/flashscore-top-scorers-2026-27
 
 permissions:
   contents: read
