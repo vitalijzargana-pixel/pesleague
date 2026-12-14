@@ -142,7 +142,10 @@ def relevant_commentary(payload):
     rows = []
     for comment in payload.get("comments", []) or []:
         body = str(comment.get("text", "")).casefold()
-        if "penalt" in body or "spot kick" in body or "spot-kick" in body:
+        icon = str(comment.get("icon", "")).casefold()
+        if ("penalt" in body or "spot kick" in body or "spot-kick" in body
+                or icon == "soccer-ball" or comment.get("is_key_moment")
+                or comment.get("home_score") is not None or comment.get("away_score") is not None):
             rows.append(comment)
     return rows
 
@@ -206,6 +209,14 @@ def main():
             players = summarize_players(lineups)
             player_stats_payload = get("/matches/player-statistics", match=mid)
             player_stats = summarize_player_statistics(player_stats_payload)
+            substitution_out_counts = {
+                side: sum(1 for event in substitutions if event.get("team") == side)
+                for side in ("home", "away")
+            }
+            appearance_counts_match_substitutions = all(
+                player_stats[side]["appearance_candidates"] == 11 + substitution_out_counts[side]
+                for side in ("home", "away")
+            )
             commentary_penalties = []
             if not player_stats["score_reconciles"] or len(goals) != ((match.get("home_score") or 0) + (match.get("away_score") or 0)):
                 commentary_penalties = relevant_commentary(get("/matches/commentary", match=mid))
@@ -240,6 +251,8 @@ def main():
                 "lineup_keys": list(lineups.keys()),
                 "summary_keys": list(summary.keys()),
                 "player_statistics": player_stats,
+                "substitution_out_counts": substitution_out_counts,
+                "appearance_counts_match_substitutions": appearance_counts_match_substitutions,
                 "commentary_penalty_mentions": commentary_penalties,
             }
             report.setdefault("matches", []).append(item)
@@ -275,6 +288,8 @@ def main():
         x.get("player_statistics", {}).get("score_reconciles") for x in samples)
     report["checks"]["player_statistics_minutes_field_present_all"] = bool(samples) and all(
         x.get("player_statistics", {}).get("minutes_fields_found", 0) > 0 for x in samples)
+    report["checks"]["appearance_candidates_match_substitution_counts_all"] = bool(samples) and all(
+        x.get("appearance_counts_match_substitutions") for x in samples)
     # Keep the old event-completeness gate fail-closed; this experiment does not
     # approve Flashscore for automatic ingestion even if player stats reconcile.
     report["production_ready"] = all(report["checks"].values())
