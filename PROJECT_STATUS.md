@@ -796,3 +796,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Code committed to `test/flashscore-top-scorers-2026-27` as `7233d5c6a9487be5ab22cd9603267707484ffbd3`. Push-triggered Actions run and artifact are pending inspection; no results are claimed yet.
 - The workflow remains read-only. Controlled-team match contributions must still be replaced by complete screenshot records for both teams. No site UI, production scorer feed, league results, standings, discipline, Open-Matchday records, custom UCL fixtures/results, or 2025/2026 archive changed; `main` is untouched.
 - Next: inspect the run artifact for the actual competition mix and own-goal evidence; if a required team/competition is unavailable or no own-goal sample appears, document that limitation and use a deliberately selected historical own-goal fixture rather than relaxing reconciliation.
+
+
+## 2026-12-14 — Expanded diagnostic run #19: own-goal row initialization fix
+
+- The expanded 14-match diagnostic reached all five competitions and produced match-level output for Liverpool, Real Madrid, Arsenal, Osasuna, Napoli, Marseille and Bayern Munich. It then stopped on an implementation error: the new `own_goal_rows` collection had been initialized for home players but not away players. No diagnostic artifact was written, so no final aggregate conclusion is drawn from this run.
+- The console output already showed multiple matches where player-statistics score reconciliation depended on the own-goal component (for example, 2:2 / 1:1 and 3:1 / 1:1 cases). This makes the dedicated own-goal validation especially important; the exact scorer attribution will be checked from the corrected report.
+- Fixed the missing away-side initializer in commit `52018815d3cf025ab43ff4b49ab464dd6b1d1633`. A new Actions run is pending. The diagnostic remains read-only and capped at two matches per target team. No production/site/league/discipline/Open-Matchday/UCL-calendar/archive data changed.
