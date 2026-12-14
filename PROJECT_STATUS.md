@@ -881,3 +881,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Adapter is data-only, not imported by index.html, and does not mutate localStorage or match records. Current live renderer remains unchanged.
 - Integration proposal is documented in docs/SCORERS_V2_PREVIEW_INTEGRATION_PROPOSAL.md. Next milestone would be a separate test-only dual-panel browser preview, preserving the current table. No production cutover is authorized or performed.
 - No main, merge, deployment, localStorage, backup, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive changes.
+
+## 2026-12-15 — Standalone read-only V2 browser preview
+
+- Added scorers-v2-preview.html as a separate test page. It reads only the existing localStorage key pesleague_2026_2027_v1 and displays two panels: verified V2 official totals and legacy review rows. It offers competition/round selectors, including a separate UCL namespace.
+- The page does not write localStorage, migrate records, call save(), or modify the existing index.html renderer. It is not linked from the live site and is not deployed.
+- Added a static safety smoke test to assert the preview page has no localStorage write/clear/remove or migration calls. Browser rendering against the user's actual browser storage remains unverified until the page is hosted/opened in the same origin; no production deployment is authorized.
+- CI result pending. No main, merge, deployment, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive changes.
