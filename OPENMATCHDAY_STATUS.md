@@ -460,3 +460,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added isolated assertions for legacy review visibility, preserving goal rows, suppressing unverified appearance counts, excluding legacy rows from official v2 totals, and enabling v2 inclusion only after verified/full-match status. These tests do not alter the live scorer renderer.
 - No production UI/runtime, localStorage, match results, standings, Open-Matchday, discipline, UCL data, or archive changed. No merge, main update, or deployment.
 - Next: if approved, prepare a separate implementation plan for a provisional legacy panel plus verified v2 leaderboard, including fixture deduplication before totals are combined.
+
+
+## 2026-12-15 — Legacy scorer visibility tests passed
+
+- GitHub Actions run #2 (49411284488) completed SUCCESS; the executable Node contract suite passed after adding the legacy visibility policy assertions.
+- Policy review result: preserve legacy scorer rows for audit/review, but do not treat their appearances as validated or include them in official v2 totals until the complete fixture has verified status and full-match coverage. The current v1 renderer remains unchanged and still reads v1 fields only.
+- The proposed review panel and v2 official leaderboard are not implemented. No runtime, UI, localStorage, season data, main branch, or deployment changes.
