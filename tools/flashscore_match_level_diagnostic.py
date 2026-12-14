@@ -219,7 +219,23 @@ def main():
             for match in chosen:
                 selected_matches.append((team_name, match))
 
-        for owner_team, match in selected_matches:
+        # A fixture may be selected from both clubs' team-result lists.
+        # Query and count each unique match only once while retaining all selectors.
+        unique_matches = {}
+        for selected_for_team, selected_match in selected_matches:
+            selected_id = selected_match.get("id")
+            if selected_id not in unique_matches:
+                unique_matches[selected_id] = {
+                    "match": selected_match,
+                    "owner_team_samples": [selected_for_team],
+                }
+            elif selected_for_team not in unique_matches[selected_id]["owner_team_samples"]:
+                unique_matches[selected_id]["owner_team_samples"].append(selected_for_team)
+
+        for selection in unique_matches.values():
+            match = selection["match"]
+            owner_team_samples = selection["owner_team_samples"]
+            owner_team = owner_team_samples[0]
             mid = match.get("id")
             detail = get("/matches/details", match=mid)
             lineups = get("/matches/lineups", match=mid)
@@ -244,6 +260,7 @@ def main():
             score_goal_count = (match.get("home_score") or 0) + (match.get("away_score") or 0)
             item = {
                 "owner_team_sample": owner_team,
+                "owner_team_samples": owner_team_samples,
                 "match_id": mid,
                 "match_url": match.get("link"),
                 "date": match.get("date"),
@@ -291,7 +308,8 @@ def main():
     samples = report.get("matches", [])
     report["checks"] = {
         "at_least_one_match_per_target_team": all(
-            any(x["owner_team_sample"] == t for x in samples) for t in TARGET_TEAMS),
+            any(t in x.get("owner_team_samples", [x["owner_team_sample"]]) for x in samples)
+            for t in TARGET_TEAMS),
         "all_five_competitions_sampled": all(
             any(expected in str(x.get("competition", "")).casefold() for x in samples)
             for expected in ("premier league", "laliga", "serie a", "ligue 1", "champions league")),
@@ -306,7 +324,8 @@ def main():
         "eleven_starters_each_side_all": bool(samples) and all(x["eleven_starters_each_side"] for x in samples),
         "goal_events_match_score_all": bool(samples) and all(x["goal_count_matches_score"] for x in samples),
         "substitution_events_observed": any(x["substitutions"] for x in samples),
-        "neutral_team_sample_present": any(x["owner_team_sample"] == "Arsenal" for x in samples),
+        "neutral_team_sample_present": any(
+            "Arsenal" in x.get("owner_team_samples", [x["owner_team_sample"]]) for x in samples),
         "raw_incidents_saved_all": all("raw_incidents" in x for x in samples),
         "goal_scorer_ids_observed": any(
             any(g.get("player_id") for g in x["goals"]) for x in samples),
@@ -319,8 +338,19 @@ def main():
         x.get("player_statistics", {}).get("minutes_fields_found", 0) > 0 for x in samples)
     report["checks"]["appearance_candidates_match_substitution_counts_all"] = bool(samples) and all(
         x.get("appearance_counts_match_substitutions") for x in samples)
-    # Keep the old event-completeness gate fail-closed; this experiment does not
-    # approve Flashscore for automatic ingestion even if player stats reconcile.
+    report["player_statistics_candidate_ready"] = all(
+        report["checks"].get(key, False) for key in (
+            "all_five_competitions_sampled",
+            "ucl_sample_present",
+            "own_goal_case_observed",
+            "player_statistics_available_all",
+            "player_statistics_score_reconciles_all",
+            "player_statistics_minutes_field_present_all",
+            "appearance_candidates_match_substitution_counts_all",
+        )
+    )
+    # Keep the old event-completeness gate fail-closed; candidate validation
+    # is not approval for unattended production ingestion.
     report["production_ready"] = all(report["checks"].values())
     out = ROOT / "artifacts" / "flashscore-match-level-diagnostic.json"
     out.parent.mkdir(parents=True, exist_ok=True)
