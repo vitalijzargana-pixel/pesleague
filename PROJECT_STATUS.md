@@ -691,3 +691,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Converted those three tiles to hash links targeting the existing `bigwins`, `penalties`, and `backup` sections and broadened the delegated handler to `.home-tile[data-open]`. The same synchronous `showView()` and browser-history path now handles both competition and service tiles.
 - Existing Big Wins rendering, penalty records/editing, backup export/import controls, localStorage keys, match data, Open-Matchday behavior, and the 2025/2026 archive were not intentionally changed.
 - Branch-only fix pending preview/browser verification.
+
+
+## 2026-12-14 — Flashscore top-scorers source evaluation (test only)
+
+- Created test branch `test/flashscore-top-scorers-2026-27`; production `main` and GitHub Pages are unchanged.
+- Added a manual GitHub Actions diagnostic that runs the open-source MIT-licensed `omkarcloud/flashscore-scraper` locally, without an account, API key, paid hosted service, or proxy.
+- The diagnostic probes competition top-scorers for Premier League, LaLiga, Serie A, Ligue 1, and UEFA Champions League, and uploads a JSON artifact. It is read-only and does not modify match data or site UI.
+- English player/competition names are a requirement. Season 2026/2027 selection and actual English-name output must be verified from the diagnostic response before production integration; no scorer table has been added yet.
+- This is an experimental candidate source only. Open-Matchday remains the sole automatic domestic match-results source. No NB-Bet integration is reintroduced.
