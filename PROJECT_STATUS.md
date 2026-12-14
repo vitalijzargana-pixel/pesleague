@@ -888,3 +888,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The page does not write localStorage, migrate records, call save(), or modify the existing index.html renderer. It is not linked from the live site and is not deployed.
 - Added a static safety smoke test to assert the preview page has no localStorage write/clear/remove or migration calls. Browser rendering against the user's actual browser storage remains unverified until the page is hosted/opened in the same origin; no production deployment is authorized.
 - CI result pending. No main, merge, deployment, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive changes.
+
+## 2026-12-15 — Read-only scorer V2 preview safety checks passed
+
+- GitHub Actions run #13 (49418742797) completed SUCCESS. All four checks passed: V2 helper contracts, real neutral sample, preview adapter behavior, and read-only preview-page smoke test.
+- The standalone page reads localStorage key pesleague_2026_2027_v1 and renders separate official/review panels with competition and round selectors. Static test confirms no localStorage setItem/removeItem/clear or migration call exists.
+- Browser rendering against actual user storage has not yet been verified because this page is isolated on a non-deployed branch and must be served from the same origin as the site's localStorage to read those records. No deployment was attempted.
+- Existing index.html and live scorer table remain unchanged. No main, merge, deployment, data, results, standings, Open-Matchday, penalties, UCL or archive changes.
