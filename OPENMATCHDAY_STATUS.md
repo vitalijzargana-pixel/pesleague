@@ -534,3 +534,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - This expanded sample is sufficient to proceed with the guarded Games implementation in the scorer data model, but it does not guarantee full-season source coverage. Preserve unknown states and quarantine incomplete matches.
 - Raw goal-total discrepancies also appeared in the artifact, several involving own-goal rows. They must be assessed through side-aware `GOALS` / `GOALS_OWN` reconciliation; own goals must not become personal scorer goals. This is separate from the minutes validation.
 - Read-only run: no production `main`, site, results, standings, Open-Matchday, discipline, UCL fixtures, or 2025/2026 archive changed. Next step is the bounded raw per-match snapshot collector and derived round snapshots, on the feature branch only. Both status documents must continue to be updated for each project change.
+
+
+## 2026-12-14 — First bounded snapshot collector implementation journal
+
+- Added branch-local `tools/top_scorers_snapshot_collector.py` and its unit tests. It fetches a capped paginated results index, processes at most ten new completed matches per competition per invocation by default, and stores raw responses in content-hash-named revision files with a separate index manifest.
+- The normalizer must reconcile both team scores, including opponent own goals, before a match is marked validated. Incomplete/mismatched records are quarantined rather than represented as zero-goal matches.
+- Per-player appearance status is recorded as yes for positive `MATCH_MINUTES_PLAYED`, no for valid zero, and unknown for absent/malformed minutes. The exact raw player-statistics payload is retained.
+- Workflow path filters now include the collector and tests. This is implementation only: no live collection was run, no scheduled workflow was enabled, and no site/UI/data integration has occurred.
+- Follow-up: run the unit suite in GitHub Actions; then verify source result-status shape and perform a bounded live smoke test into a disposable directory. Do not commit live raw data until inspected. Canonical club/player mapping, screenshot replacement, and round aggregation remain future steps.
+- No production or Open-Matchday files/data were changed.
