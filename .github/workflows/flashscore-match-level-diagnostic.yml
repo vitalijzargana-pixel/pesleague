@@ -1,0 +1,33 @@
+name: Flashscore match-level diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/flashscore-top-scorers-2026-27
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install diagnostic dependency
+        run: python -m pip install requests
+      - name: Test match lineups, goals and substitutions
+        run: python tools/flashscore_match_level_diagnostic.py
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flashscore-match-level-diagnostic
+          path: artifacts/flashscore-match-level-diagnostic.json
+          if-no-files-found: warn
