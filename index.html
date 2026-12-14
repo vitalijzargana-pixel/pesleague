@@ -163,9 +163,9 @@ body:has(#home.active)>nav{display:none}
   <div class="home-tile additional" id="additionalToggle" role="button" tabindex="0" aria-expanded="false"><span class="tile-symbol">⋯</span><strong>ДОПОЛНИТЕЛЬНО</strong><small>Сервисные разделы</small></div>
  </div>
  <div class="additional-grid" id="additionalGrid" hidden>
-  <div class="home-tile" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>КРУПНЫЕ ПОБЕДЫ</strong></div>
-  <div class="home-tile" data-open="penalties"><span class="tile-symbol">🟨</span><strong>ШТРАФЫ</strong></div>
-  <div class="home-tile" data-open="backup"><span class="tile-symbol">💾</span><strong>РЕЗЕРВНАЯ КОПИЯ</strong></div>
+  <a class="home-tile" href="#bigwins" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>КРУПНЫЕ ПОБЕДЫ</strong></a>
+  <a class="home-tile" href="#penalties" data-open="penalties"><span class="tile-symbol">🟨</span><strong>ШТРАФЫ</strong></a>
+  <a class="home-tile" href="#backup" data-open="backup"><span class="tile-symbol">💾</span><strong>РЕЗЕРВНАЯ КОПИЯ</strong></a>
  </div>
 </section>
 
@@ -208,7 +208,7 @@ window.addEventListener('hashchange',syncViewFromUrl);
 showView(currentView); // Apply the initial URL route; active CSS classes control visibility.
 /* Navigation is attached first so a later module error cannot disable every tab. */
 document.addEventListener('click',function(event){
- const tile=event.target.closest('a.home-tile[data-open]');
+ const tile=event.target.closest('.home-tile[data-open]');
  if(tile){
   const destination=tile.getAttribute('data-open');
   if(destination&&document.getElementById(destination)){
