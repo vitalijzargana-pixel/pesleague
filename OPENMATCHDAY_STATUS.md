@@ -1,3 +1,10 @@
+## Scorer round builder — CI result and latest hardening (2026-12-14)
+
+- Run #25 **SUCCESS** (`49392928813`): 34/34 scorer tests passed; read-only diagnostic passed; bounded disposable smoke validated one match per each of the five competitions with zero quarantines.
+- Following that run, screenshot-row validation was hardened and a ninth round-builder test added (commits `0a33af2fa861e2198bfeb953df6076bbed194d48`, `9a99b2283d53c77f6a83550e419ce4b466d243e7`). CI for these final refinements is not yet confirmed.
+- Round builder remains isolated from production. No raw dataset/round output committed, no historical backfill, player/team mapping, screenshot workflow, or UI integration yet.
+- Open-Matchday, results, standings, discipline, custom UCL fixtures/results, archive and production/main were not changed.
+
 ## Top scorers — cumulative round builder added (2026-12-14)
 
 - Added a separate pure round builder and eight regression tests. It creates cumulative scorer snapshots through a selected round from validated immutable raw match revisions only.
