@@ -813,3 +813,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The architecture explicitly requires incremental fetching (new/missing/changed match IDs only), bounded batches, retry/backoff and resumable checkpoints; it prohibits an unbounded daily refetch of every historical match.
 - No production code or scorer feed was changed in this step. No match/result, Open-Matchday, standings, discipline, UCL fixture or 2025/2026 archive data was modified. Work remains feature-branch only.
 - Next implementation: add a small pure normalizer/validator with fixture tests for normal goals, own-goal score reconciliation, invalid/missing stats, stable IDs, and screenshot replacement on both sides. Do not yet enable the scorer UI or broad ingestion.
+
+
+## 2026-12-14 — Pure per-match scorer normalizer and regression tests added
+
+- Added `tools/top_scorers_normalizer.py`: a pure, no-I/O normalizer keyed by Flashscore player/team IDs. It reads statistic IDs `GOALS` and `GOALS_OWN`, keeps own goals out of personal scorer totals, and reconciles each side's score using the opposing side's own goals.
+- Added `tools/test_top_scorers_normalizer.py` with five unit tests: ordinary goal reconciliation, own-goal reconciliation and exclusion from scorer totals, score mismatch quarantine, complete screenshot replacement for both teams, and ignoring unverified screenshot records.
+- Local test result: **5/5 passed** using Python unittest. The test module is also wired into the existing manually dispatchable diagnostic workflow before the read-only Flashscore probe.
+- Workflow push path filters now include the normalizer and its test. No data ingestion or website integration was added; this is isolated normalization logic only.
+- Important boundary: this module does not fetch or persist raw snapshots, map Flashscore team IDs to site canonical keys, infer Games, or update the UI. Those remain later tasks.
+- No production/main changes or deployment. No match results, standings, Open-Matchday, discipline, UCL fixtures, or 2025/2026 archive data changed.
+- Next: run the updated workflow to validate the tests in GitHub Actions, then extend fixtures with missing/duplicate statistic IDs and test round-key normalization separately before building the incremental snapshot collector.
