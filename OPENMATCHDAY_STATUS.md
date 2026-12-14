@@ -506,3 +506,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - No site runtime/UI, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, or deployment changes. CI is pending.
 
 - Initial CI run #7 (49417400436) passed the existing V2 helper suite; the new sample test stopped on a label mismatch in its expected value (“LaLiga” vs the fixture's actual “La Liga”). Corrected the test expectation; no source data or runtime code was changed by the failed run.
+
+## 2026-12-15 — Real neutral-sample V2 validation passed
+
+- GitHub Actions run #8 (49417512692) completed SUCCESS. Both the scorer V2 helper regression suite and the real neutral-sample validation step passed.
+- Validated 5 neutral domestic fixtures and all 208 player rows across EPL, La Liga, Serie A and Ligue 1. All 5 scores reconciled, including own-goal accounting; aggregate personal goals total 11.
+- Original diagnostic records remain unverified / unknown and are excluded from official V2 totals. Synthetic verified/full-match copies were used only to test the helper's acceptance path and do not constitute production approval of the source.
+- Run #7 had failed on an expected competition-label typo; corrected test passed in run #8.
+- No live site runtime/UI, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, or deployment changes. No merge/release.
