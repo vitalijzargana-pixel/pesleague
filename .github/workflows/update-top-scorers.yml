@@ -8,6 +8,8 @@ on:
       - 'tools/diagnose_flashscore_match_stats.py'
       - 'tools/top_scorers_normalizer.py'
       - 'tools/test_top_scorers_normalizer.py'
+      - 'tools/top_scorers_round_parser.py'
+      - 'tools/test_top_scorers_round_parser.py'
       - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
 
@@ -32,7 +34,7 @@ jobs:
       - name: Install request dependency
         run: python -m pip install requests
       - name: Test pure scorer normalization
-        run: python -m unittest discover -s tools -p 'test_top_scorers_normalizer.py' -v
+        run: python -m unittest discover -s tools -p 'test_top_scorers_*.py' -v
       - name: Probe match results and player statistics
         run: python tools/diagnose_flashscore_match_stats.py
       - name: Upload read-only diagnostic payload
