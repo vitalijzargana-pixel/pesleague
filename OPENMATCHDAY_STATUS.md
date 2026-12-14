@@ -426,3 +426,17 @@ The push-triggered test workflow is working now. A future release step must deci
 - Next: validate real response fields and the goal-stat label across sample matches in each competition, then build per-match raw snapshots. Display totals must be calculated through the selected round by excluding each screenshot-covered match entirely from Flashscore contribution and substituting screenshot-confirmed scorer rows for both clubs.
 - No event/substitution reconstruction is required. Preserve raw source data. Do not invent appearances if the source does not provide a reliable participation measure.
 - No changes to production `main`, published site, Open-Matchday, standings, results, penalties, UCL records or 2025/2026 archive.
+
+
+## 2026-12-14 — Live Flashscore per-match scorer probe passed (five competitions)
+
+- Added a read-only GitHub Actions diagnostic on the scorer feature branch. It probes competition results, match details, and per-player match statistics; it does not write scorer feed data or any site data.
+- Run **49377554637** completed successfully. Diagnostic artifact: `flashscore-match-statistics-diagnostic`, ID `16802965765`.
+- All five competitions returned paginated completed-match results containing match ID, round, date, teams and score. First-page sample counts: EPL 108/149; La Liga 104/161; Serie A 108/149; Ligue 1 105/126; Champions League 108/198. All reported two pages at probe time; counts are live and must not be hardcoded.
+- Per-match player statistics returned player and team identity, starter flag, and typed values. The confirmed goal field is named exactly `Goals` in every sampled competition.
+- In each of the five sampled matches, sum of player `Goals` equaled the match score: Crystal Palace 2–1 Manchester United; Real Madrid 5–0 Osasuna; Atalanta 3–0 Genoa; Lyon 1–2 Marseille; Arsenal 2–4 Real Madrid. This validates the match-level goal contribution path.
+- Match details return a distinct round string; domestic rounds parse as Round N, while Champions League uses a stage label such as `League phase - Round 6` and needs separate handling.
+- Player/team IDs allow screenshot replacement for both clubs in a covered match. Do not derive games played from `is_starter=false`; it can include substitutes and unused players. Appearance/Games counting remains a separate unvalidated requirement.
+- The diagnostic script was corrected to emit valid JSON newline formatting after inspecting the first artifact. The initial artifact is still interpretable; no second run was triggered by the bot-authored correction.
+- Next: fetch every results page, obtain per-match player-statistics payloads, preserve immutable raw snapshots by match and round, validate goal totals against match scores, then integrate screenshot-covered match IDs as full replacements for both teams. No simple aggregate addition.
+- Branch only. Production `main`, published site, Open-Matchday feed, results, standings, penalties, UCL fixtures and 2025/2026 archive remain untouched.
