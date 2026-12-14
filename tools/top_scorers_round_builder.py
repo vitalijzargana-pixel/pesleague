@@ -147,7 +147,7 @@ def build_from_directory(data_root, competition, season, selected_round):
     out = root / "rounds" / f"{key}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     temp = out.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n", "utf-8")
+    temp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", "utf-8")
     temp.replace(out)
     return out
 
