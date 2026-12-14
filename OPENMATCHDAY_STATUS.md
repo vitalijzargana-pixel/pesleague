@@ -440,3 +440,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - The diagnostic script was corrected to emit valid JSON newline formatting after inspecting the first artifact. The initial artifact is still interpretable; no second run was triggered by the bot-authored correction.
 - Next: fetch every results page, obtain per-match player-statistics payloads, preserve immutable raw snapshots by match and round, validate goal totals against match scores, then integrate screenshot-covered match IDs as full replacements for both teams. No simple aggregate addition.
 - Branch only. Production `main`, published site, Open-Matchday feed, results, standings, penalties, UCL fixtures and 2025/2026 archive remain untouched.
+
+
+## 2026-12-14 — Controlled full-pagination diagnostic prepared (execution pending)
+
+- Updated `tools/diagnose_flashscore_match_stats.py` in this feature branch (commit `91d5b02e85c1c9e7abb8b86cfd4a63c2313a3d91`).
+- The diagnostic now requests every available results page for each of the five competitions, with a safety cap of 10 pages per competition. It records page counts, round labels, result-row fields and any availability flags.
+- To avoid an uncontrolled burst of requests, it fetches player-statistics details for at most one sample match per results page (maximum 10 match samples across the five competitions if each has two pages). It prefers an explicit positive `has_player_statistics` flag where present.
+- Each sampled match records player-statistic labels, player-level Goals sum and comparison with the match score. The run remains read-only and cannot write site/scorer/result data.
+- The source update is committed, but a new GitHub Actions run has NOT yet been confirmed. Do not treat page-2 pagination, availability flags, or round coverage as validated until a successful run artifact is inspected.
+- No production `main`, published site, Open-Matchday implementation, standings, match results, discipline, UCL fixture data or 2025/2026 archive was changed.
