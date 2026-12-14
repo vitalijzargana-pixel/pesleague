@@ -721,3 +721,15 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - No `index.html`, match result, scorer data, penalty data, Open-Matchday feed/protection, UCL record, or 2025/2026 archive was changed. Production `main` remains untouched.
 - The diagnostic is exploratory only. Passing endpoint responses is not enough for integration; sample lineups/events must be checked against the actual match records, and appearance logic must distinguish starters, used substitutes, and unused substitutes.
 - Next step: inspect the Actions artifact and logs, then decide whether the source provides stable player IDs and complete event data for the scorer pipeline.
+
+
+## 2026-12-14 — Flashscore match-level diagnostic results
+
+- GitHub Actions run `49373335886` completed with **failure** because the strict score-to-goal-event check failed on one of four samples; diagnostic artifact was uploaded.
+- Lineups were returned for all four samples, with 11 starters per side. Substitution events and player IDs were also returned.
+- Goal events/player IDs were present, and three of four matches had goal-event counts matching the final score.
+- Exception: Real Madrid–Osasuna was reported 5–0, while the scraper summary exposed only four `Goal` incidents. This may be a missing goal event or an event-type/parser gap; it must be resolved before trusting goal totals.
+- Liverpool–Leeds (0–0), Chelsea–Liverpool (3–0), and Athletic Bilbao–Real Madrid (1–1) passed the score/event count comparison. The sample set is small and does not prove season-wide completeness.
+- The separate tournament top-scorers diagnostic run `49373335284` completed successfully, but that does not validate per-match appearances or goal events.
+- Decision: Flashscore is a promising candidate for lineup and match-event retrieval, but **not approved for production scorer import**. No production code or data was changed.
+- Next step: inspect all raw incident types for the Real Madrid–Osasuna discrepancy, validate starter/substitute identities and match sample data, and repeat with neutral teams before considering integration.
