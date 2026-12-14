@@ -10,15 +10,15 @@ class RoundBuildError(ValueError):
 
 
 def _goals(value):
-    if isinstance(value, bool):
+    if isinstance(value, bool) or value is None:
         raise RoundBuildError("goal count must be a non-negative integer")
     try:
-        number = int(value)
+        numeric = float(value)
     except (TypeError, ValueError) as exc:
         raise RoundBuildError(f"invalid goal count: {value!r}") from exc
-    if number < 0 or str(number) != str(value).strip():
+    if not numeric.is_integer() or numeric < 0:
         raise RoundBuildError(f"invalid goal count: {value!r}")
-    return number
+    return int(numeric)
 
 
 def _screenshot_rows(record, competition, season, match_id, home_id, away_id):
@@ -34,6 +34,8 @@ def _screenshot_rows(record, competition, season, match_id, home_id, away_id):
         raise RoundBuildError("screenshot player_goals must be a list")
     result = []
     for row in rows:
+        if not isinstance(row, dict):
+            raise RoundBuildError("screenshot scorer row must be an object")
         pid, name, team = row.get("player_id"), row.get("player_name"), str(row.get("team_id") or "")
         count = _goals(row.get("goals"))
         if not pid or not name or team not in {home_id, away_id} or count < 1:
