@@ -8,6 +8,10 @@ class RoundParserTests(unittest.TestCase):
     def test_ucl_league_phase(self):
         result = parse_round_label("League phase - Round 6", "ucl")
         self.assertEqual((result["stage"], result["round_number"]), ("league_phase", 6))
+    def test_ucl_results_endpoint_short_round_label(self):
+        result = parse_round_label("Round 3", "ucl")
+        self.assertEqual((result["stage"], result["round_number"]), ("league_phase", 3))
+
     def test_knockout_labels_are_non_numeric(self):
         for label in ("1/8-finals", "Quarter-finals", "Semi-finals", "Final"):
             result = parse_round_label(label, "ucl")
