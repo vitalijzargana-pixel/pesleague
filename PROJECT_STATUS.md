@@ -776,3 +776,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added JSON export/import round-trip assertions for both legacy playerStats and the proposed scorerV2 envelope, match scores, UCL records, penalties, and unrelated database fields. Repeated import must not append duplicate fixtures or change the resulting database.
 - These are contract tests only. index.html, the live localStorage database, backup importer/exporter, scorer renderer, Open-Matchday, standings, results, discipline, UCL records, and 2025/2026 archive remain unchanged. No merge, main update, or deployment.
 - Next: run the repository test file in a Node-capable CI workflow and review the legacy-row visibility policy before proposing any runtime integration.
+
+
+## 2026-12-15 — Node CI added for scorer schema contract
+
+- Added a branch-scoped GitHub Actions workflow that runs the actual Node test file on pushes affecting the scorer contract test or workflow, with a manual dispatch option.
+- Tightened round-snapshot assertions: unverified records and records with partial coverage are excluded even if their match score is present; unfinished fixtures and fixtures beyond the selected round remain excluded.
+- Corrected whitespace normalization in deterministic fixture/team key generation.
+- CI result will be recorded after the workflow completes. The workflow is limited to test/scorer-schema-v2-migration and does not deploy or alter site/runtime data.
