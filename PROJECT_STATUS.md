@@ -824,3 +824,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important boundary: this module does not fetch or persist raw snapshots, map Flashscore team IDs to site canonical keys, infer Games, or update the UI. Those remain later tasks.
 - No production/main changes or deployment. No match results, standings, Open-Matchday, discipline, UCL fixtures, or 2025/2026 archive data changed.
 - Next: run the updated workflow to validate the tests in GitHub Actions, then extend fixtures with missing/duplicate statistic IDs and test round-key normalization separately before building the incremental snapshot collector.
+
+
+## Top-scorers round parser hardening — 2026-12-14
+
+- Added a standalone typed parser for domestic round labels and Champions League league-phase labels. Domestic labels are parsed only as domestic regular rounds; UCL labels such as `League phase - Round N` are parsed as league-phase rounds.
+- Knockout labels (1/8-finals, Quarter-finals, Semi-finals, Final, and related labels) are classified as knockout stages and never converted into numeric league rounds.
+- Added regression tests for domestic labels, UCL league-phase labels, knockout labels, cross-format rejection, and unknown/empty labels.
+- Updated the Flashscore diagnostic workflow to discover and run all `test_top_scorers_*.py` suites and to trigger when either parser/test file changes.
+- New files: `tools/top_scorers_round_parser.py`, `tools/test_top_scorers_round_parser.py`.
+- Workflow and parser tests have not yet been executed by GitHub Actions. No importer, site UI, standings, results, discipline, UCL fixtures/results, or 2025/2026 archive data changed. Production `main` remains untouched.
