@@ -471,3 +471,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Daily design is incremental and resumable, not a full historical stats refetch: fetch stats only for new/missing/changed completed match IDs, use bounded batches and retries, and preserve successful immutable snapshots.
 - No site/scorer data was changed and no workflow ingestion was enabled. Open-Matchday, match results, standings, discipline, UCL fixtures and archive remain untouched. No production deployment.
 - Next: implement and test a pure per-match normalization/validation layer before broad ingestion or scorer UI integration.
+
+
+## 2026-12-14 — Per-match scorer normalizer implementation journal
+
+- Added pure module `tools/top_scorers_normalizer.py` to normalize a single Flashscore match without network or file writes. It uses player/team IDs and statistic IDs `GOALS` / `GOALS_OWN`, with side-aware score reconciliation.
+- Added five regression tests in `tools/test_top_scorers_normalizer.py`: regular goals, own goals, mismatch rejection, verified screenshot replacement of both teams, and pending screenshot non-replacement.
+- Local verification: **5 tests passed**. The diagnostic GitHub Actions workflow now runs these unit tests before the bounded Flashscore probe; the workflow has not yet been rerun after this change.
+- This is not yet an importer: no raw snapshots are fetched or stored, no site data is written, and no UI is enabled. Team ID canonical mapping, incremental collection, round keys, and appearance validation remain outstanding.
+- Production, match results, Open-Matchday, standings, discipline, UCL fixtures and archive remain untouched.
+- Next: run the updated workflow, add edge-case/round-parser tests, then build the bounded resumable snapshot collector.
