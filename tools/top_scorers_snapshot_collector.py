@@ -78,14 +78,28 @@ class Collector:
         eligible = [m for m in matches if m.get("id") and is_completed(m)]
         eligible.sort(key=lambda m: (str(m.get("date") or ""), str(m.get("id"))))
         pending = [m for m in eligible if str(m["id"]) not in manifest
-                   or manifest[str(m["id"])].get("state") not in {"validated", "quarantined"}]
-        processed, errors = 0, []
-        for listed in pending[:self.max_new]:
+                   or manifest[str(m["id"])].get("state") not in {"validated", "quarantined", "skipped_no_player_statistics"}]
+        processed, errors, skipped_no_stats = 0, [], 0
+        attempts = 0
+        attempt_limit = min(len(pending), self.max_new * 10)
+        for listed in pending:
+            if processed >= self.max_new or attempts >= attempt_limit:
+                break
+            attempts += 1
             match_id = str(listed["id"])
             try:
                 details = self.get("/matches/details", match=match_id)
                 stats = self.get("/matches/player-statistics", match=match_id)
                 players = stats.get("players")
+                if not isinstance(players, list) or not players:
+                    manifest[match_id] = {
+                        "state": "skipped_no_player_statistics",
+                        "reason": "Flashscore returned no player-statistics rows for this match",
+                        "source_match": listed,
+                        "last_checked_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                    skipped_no_stats += 1
+                    continue
                 source_match = {
                     **details, "id": details.get("id") or match_id,
                     "home": details.get("home") or listed.get("home"),
@@ -156,8 +170,9 @@ class Collector:
         temp.replace(index_path)
         return {"competition": competition, "results_rows_seen": len(matches),
                 "completed_rows_seen": len(eligible), "new_candidates": len(pending),
-                "processed": processed, "quarantined": len(errors), "errors": errors,
-                "remaining_candidates": max(0, len(pending) - self.max_new),
+                "processed": processed, "quarantined": len(errors),
+                "skipped_no_player_statistics": skipped_no_stats, "attempted": attempts, "errors": errors,
+                "remaining_candidates": max(0, len(pending) - attempts),
                 "index_path": str(index_path)}
 
 def main():
