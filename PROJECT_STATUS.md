@@ -1,3 +1,5 @@
+- Unified scorer suite: **26/26 tests passed** (12 normalizer, 6 round parser, 8 collector), before the live smoke step.
+
 ## Top scorers — first successful live collector smoke (2026-12-14)
 
 - Workflow run #24: **SUCCESS** — run ID `49391455982`, commit `83426f3ada36b59cab62c47b6f618195969ac8ad`. Unit tests and the full read-only diagnostic passed.
