@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from top_scorers_snapshot_collector import Collector, TOURNAMENTS as COLLECTOR_TOURNAMENTS
 
 BASE = "http://127.0.0.1:8000"
 TOURNAMENTS = {
@@ -179,6 +180,7 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": "read-only full pagination; max ten evenly spaced player-statistics samples per competition (50 total)",
         "competitions": {},
+        "collector_smoke": {"status": "not_run", "data_root": "flashscore-collector-smoke-data", "summary": []},
     }
     try:
         for _ in range(60):
@@ -276,6 +278,25 @@ def main():
                 entry["error"] = f"{type(exc).__name__}: {exc}"
                 print(f"{name}: ERROR {entry['error']}")
             result["competitions"][name] = entry
+
+        # Live collector smoke: at most one new match per competition.
+        # All raw snapshots stay in this disposable workflow workspace.
+        smoke_root = Path("flashscore-collector-smoke-data")
+        smoke = Collector(BASE, smoke_root, "2026-2027", max_new_matches=1)
+        smoke_ok = True
+        for competition, tournament in COLLECTOR_TOURNAMENTS.items():
+            try:
+                summary = smoke.collect_competition(competition, tournament)
+                result["collector_smoke"]["summary"].append(summary)
+                if summary.get("processed") != 1 or summary.get("quarantined") != 0:
+                    smoke_ok = False
+            except Exception as exc:
+                smoke_ok = False
+                result["collector_smoke"]["summary"].append({
+                    "competition": competition,
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+        result["collector_smoke"]["status"] = "ok" if smoke_ok else "error"
     finally:
         server.terminate()
         try:
@@ -287,7 +308,7 @@ def main():
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ok = sum(1 for item in result["competitions"].values() if item.get("status") == "ok")
     print(f"Diagnostic complete: {ok}/{len(TOURNAMENTS)} competitions passed; wrote {out}")
-    if ok != len(TOURNAMENTS):
+    if ok != len(TOURNAMENTS) or result["collector_smoke"]["status"] != "ok":
         raise SystemExit(1)
 
 if __name__ == "__main__":
