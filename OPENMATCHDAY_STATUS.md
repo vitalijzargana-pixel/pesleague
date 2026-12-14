@@ -526,3 +526,5 @@ The push-triggered test workflow is working now. A future release step must deci
 - Preview-adapter CI run #9 (49418351050) passed prior suites and identified two test-harness issues: tied scorer order expectation contradicted alphabetical sorting, and the UCL test fixture reused EPL team IDs. Corrected the test harness; no adapter/runtime/site code changed.
 
 - Run #10 (49418419968) showed the previous test edit had not changed the exact expected-order lines; this was a repeated harness-only failure. Corrected the exact expected order to match the documented alphabetical tie-break. Adapter and site code unchanged.
+
+- Run #11 (49418499858) caught an incorrect test expectation: legacy review correctly contains five rows (2 + 2 + 1) across the selected fixtures, not four. Corrected the assertion; adapter behavior is as intended.
