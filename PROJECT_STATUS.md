@@ -792,3 +792,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The suite covers copy-only v1-to-v2 migration, conservative verification/coverage defaults, deterministic fixture/team keys, preservation of known player IDs, UCL separation, round-limited cumulative snapshots, exclusion of unfinished/unverified/partial-coverage records, JSON backup round-trip, manual-result protection, and idempotent repeated import.
 - The test-only workflow is scoped to test/scorer-schema-v2-migration; no runtime integration, deployment, main-branch change, or live season-data modification occurred.
 - Next: inspect and decide the legacy scorer-row visibility policy, then prepare an integration proposal separately. Do not implement runtime changes without explicit approval.
+
+
+## 2026-12-15 — Legacy scorer visibility policy review
+
+- Inspected the actual scorer renderer on this branch: it currently aggregates legacy playerStats when the match-level statSource is screenshot or flashscore-verified, and renders appearances ("И") and goals ("Г"). It does not read scorerV2.
+- The schema migration deliberately keeps all legacy playerStats and source labels, but marks the new v2 envelope unverified / coverage unknown. Therefore the migration alone does not change the current table, and the old table must not be described as v2-verified.
+- Recommended transition policy: retain legacy rows in a separate, clearly labelled review/provisional view; do not silently delete them; do not present legacy appearances as validated; exclude them from official v2 totals until the entire match contribution is reverified with full coverage. Once verified, use only the v2 fixture contribution for the official total, never add legacy and v2 contributions together.
+- Added isolated assertions for legacy review visibility, preserving goal rows, suppressing unverified appearance counts, excluding legacy rows from official v2 totals, and enabling v2 inclusion only after verified/full-match status. These tests do not alter the live scorer renderer.
+- No production UI/runtime, localStorage, match results, standings, Open-Matchday, discipline, UCL data, or archive changed. No merge, main update, or deployment.
+- Next: if approved, prepare a separate implementation plan for a provisional legacy panel plus verified v2 leaderboard, including fixture deduplication before totals are combined.
