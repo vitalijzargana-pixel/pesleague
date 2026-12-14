@@ -14,7 +14,7 @@ assert.equal(fixture.matches.reduce((n, m) => n + m.playerStats.length, 0), 208)
 const expected = [
   ['EPL', 15, 'Arsenal', 'Bournemouth', 4, 1],
   ['EPL', 14, 'Tottenham Hotspur', 'Arsenal', 1, 1],
-  ['LaLiga', 15, 'Osasuna', 'Elche', 2, 0],
+  ['La Liga', 15, 'Osasuna', 'Elche', 2, 0],
   ['Serie A', 14, 'Napoli', 'Lecce', 0, 1],
   ['Ligue 1', 13, 'Marseille', 'Nice', 1, 0]
 ];
