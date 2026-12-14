@@ -744,3 +744,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Change committed on the diagnostic branch only: `520cb3535b69c163a83705491647eb1432a29606`. The push automatically starts the diagnostic workflow; its artifact and run outcome must be reviewed before any conclusion.
 - This remains read-only exploratory diagnostics. No production `main`, website data, Open-Matchday feed, manual results, discipline records, Champions League results or 2025/2026 archive were changed.
 - Next step: inspect the new artifact's raw incident types for Real Madrid–Osasuna and substitution-in coverage, then verify the neutral-team sample. Flashscore remains not production-approved.
+
+
+## Expanded Flashscore incident review — 2026-12-14
+
+- Diagnostic workflow run #7 completed with **FAILURE** at the deliberate completeness gate; the JSON artifact uploaded successfully (artifact ID `16800597684`). This is a diagnostic rejection, not a production-site failure.
+- Raw incident review identified `Penalty Awarded` in both score-mismatched samples:
+  - Real Madrid–Osasuna, reported 5:0: four `Goal` incidents plus a 23' `Penalty Awarded` incident naming Mbappé; the incident payload's score snapshot is 1:0.
+  - Arsenal–Bournemouth, reported 4:1: three `Goal` incidents plus two `Penalty Awarded` incidents (9' Havertz, score snapshot 1:0; 52' Ødegaard, score snapshot 2:1).
+- These are strong candidates for the missing scoring events, but `Penalty Awarded` alone is not proof that the penalty was converted. Do not silently count these as goals or assign scorers until the source's penalty outcome/score progression is independently verified.
+- Two other samples reconciled: Liverpool–Leeds 0:0, Chelsea–Liverpool 3:0, Athletic Bilbao–Real Madrid 1:1. Neutral sample was found, but Arsenal–Bournemouth itself exposed a second 2-goal event-count discrepancy.
+- Across all six samples, lineups were present and each side reported 11 starters. All substitution incidents currently surfaced as `Substitution - Out`; no `Substitution - In` events were exposed. Therefore this endpoint alone cannot yet establish incoming-player appearances.
+- Diagnostic checks: neutral sample present; raw incidents saved; scorer IDs present; score/event completeness **failed**. Flashscore remains **not production-ready**.
+- Test-only branch; no production `main`, match data, Open-Matchday, penalties, UCL results or archive records changed. Next: inspect alternate match tabs/endpoints for penalty outcomes and incoming substitutions; otherwise use a source that supplies complete match-level player stats or manual screenshots.
