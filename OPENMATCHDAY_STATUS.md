@@ -491,3 +491,6 @@ The push-triggered test workflow is working now. A future release step must deci
 - Updated the Flashscore diagnostic workflow to discover and run all `test_top_scorers_*.py` suites and to trigger when either parser/test file changes.
 - New files: `tools/top_scorers_round_parser.py`, `tools/test_top_scorers_round_parser.py`.
 - Workflow and parser tests have not yet been executed by GitHub Actions. No importer, site UI, standings, results, discipline, UCL fixtures/results, or 2025/2026 archive data changed. Production `main` remains untouched.
+
+- Further hardened the normalizer to reject statistic rows with missing/invalid IDs and duplicate player rows (including duplicate identity on the same team).
+- Added regression cases for missing and duplicate statistic IDs, duplicate player identity, empty/malformed player-statistics payloads, home/away team mismatch, valid 0–0 reconciliation, and own-goal-only reconciliation. These extend the prior five normalizer tests; execution remains pending.
