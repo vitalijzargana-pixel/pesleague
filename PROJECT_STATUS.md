@@ -847,3 +847,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important: this diagnostic sample was previously candidate-ready but not production-ready. The test applies synthetic verified/full-match gates only to a disposable copy to exercise the helper acceptance path; the original sample remains unverified / unknown and is explicitly asserted to contribute zero official V2 rows. This is not approval of Flashscore as a production source.
 - No index.html, runtime integration, localStorage, backup handling, match results, standings, Open-Matchday data, discipline, UCL records, archive, main, or deployment changes. Work remains on test/scorer-v2-runtime-helpers.
 - CI result is pending. Next: inspect any fixture-mapping failures, then review the helper/test result before proposing a separate UI integration stage.
+
+- First CI run #7 (49417400436) passed the existing helper suite but exposed a test expectation typo: the stored competition label is exactly “La Liga”, not “LaLiga”. The sample itself was read correctly; no helper failure was indicated. Corrected the expected label and queued a fresh run.
