@@ -114,3 +114,95 @@ assert.deepEqual(
   legacy.matches.map(({ id, homeGoals, awayGoals, source }) => ({ id, homeGoals, awayGoals, source }))
 );
 console.log('PASS: copy-only migration, v2 envelope, conservative legacy status, stable-ID policy, team IDs, deterministic fixtures, UCL separation, idempotence, and preservation of results/cards.');
+
+
+// Round-cutoff contract for the v2 scorer snapshot. A selected round may be
+// viewed while unfinished, but only saved, completed, fully verified fixtures
+// contribute to cumulative totals. This is test-only; the site renderer is v1.
+function scorerV2Snapshot(matches, selectedRound) {
+  const totals = new Map();
+  matches.filter(m =>
+    Number.isInteger(m.round) && m.round >= 1 && m.round <= selectedRound &&
+    Number.isInteger(m.homeGoals) && Number.isInteger(m.awayGoals) &&
+    m.scorerV2 && m.scorerV2.verificationStatus === 'verified' &&
+    m.scorerV2.coverage === 'full-match'
+  ).forEach(m => m.scorerV2.players.forEach(p => {
+    const key = p.playerId || (p.teamId + '|' + p.player);
+    if (!totals.has(key)) totals.set(key, { player: p.player, goals: 0, appearances: 0 });
+    totals.get(key).goals += p.goals;
+    totals.get(key).appearances += p.appearances;
+  }));
+  return [...totals.values()];
+}
+const verifiedMatch = (id, round, goals, score = [1, 0]) => ({
+  id, league: 'EPL', round, home: 'Arsenal', away: 'Bournemouth',
+  homeGoals: score[0], awayGoals: score[1],
+  scorerV2: { schemaVersion: 2, verificationStatus: 'verified', coverage: 'full-match',
+    players: [{ playerId: 'player-saka', teamId: teamId('Arsenal', 'EPL'),
+      player: 'Bukayo Saka', appearances: 1, goals }] }
+});
+const cutoffMatches = [
+  verifiedMatch('r1', 1, 1),
+  { ...verifiedMatch('r2-pending', 2, 3), homeGoals: null, awayGoals: null },
+  verifiedMatch('r3', 3, 2)
+];
+assert.deepEqual(scorerV2Snapshot(cutoffMatches, 1).map(x => x.goals), [1]);
+assert.deepEqual(scorerV2Snapshot(cutoffMatches, 2).map(x => x.goals), [1],
+  'an unfinished selected round is viewable but contributes no goals');
+assert.deepEqual(scorerV2Snapshot(cutoffMatches, 3).map(x => x.goals), [3],
+  'round 3 cumulative snapshot includes completed rounds 1 and 3 only');
+assert.deepEqual(scorerV2Snapshot(cutoffMatches, 2), scorerV2Snapshot(cutoffMatches, 1));
+
+// The current site backup is JSON.stringify(db, null, 2). Its importer upserts
+// domestic fixtures by league/round/home/away and protects existing manual
+// results from non-manual backup rows. Exercise those semantics without
+// touching live localStorage or changing the site importer.
+function backupExport(db) { return JSON.stringify(db, null, 2); }
+function backupImportMerge(current, incoming) {
+  const out = JSON.parse(JSON.stringify(current));
+  for (const match of incoming.matches) {
+    const old = out.matches.find(x => x.league === match.league &&
+      x.round === match.round && x.home === match.home && x.away === match.away);
+    if (!old) out.matches.push(match);
+    else if (old.source !== 'manual') Object.assign(old, match);
+  }
+  if (incoming.ucl) {
+    for (const match of incoming.ucl.matches) {
+      const old = out.ucl.matches.find(x => x.round === match.round &&
+        x.home === match.home && x.away === match.away);
+      if (!old) out.ucl.matches.push(match);
+      else if (!(old.source === 'manual' && match.source !== 'manual')) Object.assign(old, match);
+    }
+  }
+  if (incoming.penalties) out.penalties = JSON.parse(JSON.stringify(incoming.penalties));
+  return out;
+}
+const backupSource = JSON.parse(JSON.stringify(migrated));
+backupSource.matches[0].scorerV2.verificationStatus = 'verified';
+backupSource.matches[0].scorerV2.coverage = 'full-match';
+const exported = backupExport(backupSource);
+const parsedBackup = JSON.parse(exported);
+assert.deepEqual(parsedBackup, backupSource, 'JSON backup round-trip preserves the complete database');
+assert.deepEqual(parsedBackup.matches[0].playerStats, backupSource.matches[0].playerStats);
+assert.deepEqual(parsedBackup.matches[0].scorerV2, backupSource.matches[0].scorerV2);
+assert.deepEqual(parsedBackup.ucl, backupSource.ucl);
+assert.deepEqual(parsedBackup.penalties, backupSource.penalties);
+
+const localManual = JSON.parse(JSON.stringify(backupSource));
+localManual.matches[1].homeGoals = 9;
+localManual.matches[1].scorerV2 = {
+  schemaVersion: 2, fixtureId: 'local-manual-preserved',
+  verificationStatus: 'verified', coverage: 'full-match', players: []
+};
+const mergedOnce = backupImportMerge(localManual, parsedBackup);
+const mergedTwice = backupImportMerge(mergedOnce, parsedBackup);
+assert.equal(mergedOnce.matches.length, backupSource.matches.length,
+  'import must upsert an existing fixture rather than append a duplicate');
+assert.deepEqual(mergedTwice, mergedOnce,
+  'repeated import of the same backup must be idempotent');
+assert.equal(mergedOnce.matches[1].homeGoals, 9,
+  'an existing manual result remains protected from a backup non-manual row');
+assert.equal(mergedOnce.matches[1].scorerV2.fixtureId, 'local-manual-preserved');
+assert.deepEqual(mergedOnce.penalties, parsedBackup.penalties);
+assert.deepEqual(mergedOnce.ucl, parsedBackup.ucl);
+console.log('PASS: selected-round cumulative cutoff, unfinished-round exclusion, completed-round inclusion, JSON backup round-trip, v1/v2 scorer preservation, UCL/penalty preservation, manual-result protection, and repeated-import idempotence.');
