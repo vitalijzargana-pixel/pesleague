@@ -75,7 +75,9 @@ class Collector:
         old = json.loads(index_path.read_text("utf-8")) if index_path.exists() else {"matches": {}}
         manifest = old.get("matches", {})
         matches = self.results(tournament)
-        eligible = [m for m in matches if m.get("id") and is_completed(m)]
+        eligible = [m for m in matches if m.get("id") and is_completed(m)
+                    and (competition != "ucl" or parse_round_label(
+                        m.get("round") or m.get("round_name"), competition).get("stage") == "league_phase")]
         eligible.sort(key=lambda m: (str(m.get("date") or ""), str(m.get("id"))))
         pending = [m for m in eligible if str(m["id"]) not in manifest
                    or manifest[str(m["id"])].get("state") not in {"validated", "quarantined", "skipped_no_player_statistics"}]
