@@ -1,3 +1,12 @@
+## Top scorers — bounded live collector smoke added (2026-12-14)
+
+- Extended the existing read-only diagnostic job with a live collector smoke, capped at **one new match per competition** (maximum five matches total) across EPL, La Liga, Serie A, Ligue 1 and UCL.
+- Raw snapshots and per-competition index manifests are written only to `flashscore-collector-smoke-data/` in the ephemeral GitHub Actions workspace and included in the expiring workflow artifact. They are not committed to the repository or used by the site.
+- The workflow fails if any competition does not validate exactly one match or quarantines a record. Existing unit tests run before the live probe.
+- Script commit: `1f4e83ceba38d34ffd9a0fbec3820cf7d9ec98b4`; workflow artifact-path commit: `511fbad8c192c4def1de43673984a0319c0f8e96`.
+- Live smoke outcome is pending; do not describe the collector as operational until the Actions run and artifact are inspected.
+- No production/main, website, Open-Matchday, standings, discipline, UCL calendar/results, or archive data is changed.
+
 ## Top scorers — observed Flashscore result status verified (2026-12-14)
 
 - Diagnostic workflow run #14: **SUCCESS** — run ID `49388294715`, commit `99be2faadf2d539e20195b252bba9a9c094fef57`.
