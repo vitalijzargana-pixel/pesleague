@@ -1,3 +1,11 @@
+## Top scorers — first live smoke attempt needs inspection (2026-12-14)
+
+- Run #15 (ID `49388802935`) passed the complete 23-test unit suite and the five-competition read-only Flashscore diagnostic, but the job failed at the new live collector smoke gate.
+- The first version did not print the per-competition smoke summary, and artifact upload was skipped on failure; therefore the exact failing condition is not yet evidenced. No claim is made that any match was successfully collected.
+- Follow-up change prints the complete smoke summary and uploads the diagnostic artifact even on failure: script commit `c1d7574098fcc0213cd0596e675df8117b4edc04`; workflow commit `d715b7a91a5f0098f6b99541ad16c616dd2e4f31`.
+- Next: inspect run #16's smoke summary/artifact, identify whether the candidate match, source payload or normalization caused the failure, then correct only the demonstrated issue. Keep the cap at one new match per competition and retain disposable-only storage.
+- No raw data was committed; production/main, site, Open-Matchday, standings, discipline, UCL and archive remain untouched.
+
 ## Top scorers — bounded live collector smoke added (2026-12-14)
 
 - Extended the existing read-only diagnostic job with a live collector smoke, capped at **one new match per competition** (maximum five matches total) across EPL, La Liga, Serie A, Ligue 1 and UCL.
