@@ -91,13 +91,18 @@ const ownGoal = makeMatch({
       { playerId: 'home-scorer', teamId: teamId('Arsenal', 'EPL'), player: 'Home Scorer',
         team: 'Arsenal', appearances: 1, goals: 1, ownGoals: 0 },
       { playerId: 'away-own', teamId: teamId('Bournemouth', 'EPL'), player: 'Away Defender',
-        team: 'Bournemouth', appearances: 1, goals: 0, ownGoals: 1 }
+        team: 'Bournemouth', appearances: 1, goals: 0, ownGoals: 1 },
+      { playerId: 'away-scorer', teamId: teamId('Bournemouth', 'EPL'), player: 'Away Scorer',
+        team: 'Bournemouth', appearances: 1, goals: 1, ownGoals: 0 }
     ]
   })
 });
 const ownGoalRows = V2.officialScorerRows([ownGoal], 1, 'EPL');
-assert.equal(ownGoalRows.length, 1);
-assert.equal(ownGoalRows[0].goals, 1);
+assert.equal(ownGoalRows.length, 2);
+assert.equal(ownGoalRows.find(row => row.player === 'Home Scorer').goals, 1);
+assert.equal(ownGoalRows.find(row => row.player === 'Away Scorer').goals, 1);
+assert.equal(ownGoalRows.some(row => row.player === 'Away Defender'), false,
+  'own-goal scorer is not credited with an individual goal');
 
 // Score mismatch, unknown club, malformed player rows and incorrect fixture keys fail closed.
 const mismatch = makeMatch({ homeGoals: 3 });
