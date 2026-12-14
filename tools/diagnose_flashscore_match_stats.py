@@ -220,6 +220,27 @@ def main():
                             for m in matches
                             if "has_player_statistics" in m
                         }),
+                        "status_field_present_count": sum(1 for m in matches if "status" in m),
+                        "status_name_field_present_count": sum(1 for m in matches if "status_name" in m),
+                        "status_types": sorted({
+                            type(m.get("status")).__name__
+                            for m in matches if "status" in m
+                        }),
+                        "status_values": sorted({
+                            json.dumps(m.get("status"), ensure_ascii=False, sort_keys=True)
+                            for m in matches if "status" in m
+                        }),
+                        "status_name_values": sorted({
+                            json.dumps(m.get("status_name"), ensure_ascii=False, sort_keys=True)
+                            for m in matches if "status_name" in m
+                        }),
+                        "status_samples": [{
+                            "id": m.get("id"),
+                            "status": m.get("status"),
+                            "status_name": m.get("status_name"),
+                            "home_score": m.get("home_score"),
+                            "away_score": m.get("away_score"),
+                        } for m in matches[:5]],
                     }
                     all_matches.extend((page_number, m) for m in matches)
 
