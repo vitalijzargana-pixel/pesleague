@@ -867,3 +867,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added docs/SCORERS_V2_PREVIEW_INTEGRATION_PROPOSAL.md with the proposed dual-panel preview sequence and safety boundary.
 - Production blocker remains: the five-match neutral diagnostic sample is candidate-ready, not production-ready; synthetic verification flags are used only in tests and originals remain excluded.
 - CI result pending. No site/runtime/UI, storage, backup, results, standings, Open-Matchday, discipline, UCL calendar/results, archive, main, merge or deployment changes.
+
+- Preview-adapter CI run #9 (49418351050) passed the helper and real-sample tests, then caught a test-only expectation-order mismatch (the helper correctly sorts tied scorers alphabetically) and an incomplete UCL fixture test setup that retained EPL-namespaced team IDs. Corrected the test expectations and UCL fixture namespace; adapter implementation unchanged.
