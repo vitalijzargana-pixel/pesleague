@@ -542,3 +542,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added a separate scorers-v2-preview.html test page to display V2 official rows and legacy review rows with competition and round selectors. It reads the existing season localStorage key only.
 - Static inspection test ensures no localStorage writes, deletes, clears, or migration calls. The page is not linked from index.html and is not deployed; actual browser/localStorage review is still pending.
 - No live site renderer, results, standings, Open-Matchday, penalties, UCL data, archive, main, merge or deployment changes.
+
+## 2026-12-15 — Read-only scorer V2 preview safety checks passed
+
+- GitHub Actions run #13 (49418742797) completed SUCCESS: helper suite, 5-match/208-row neutral sample, preview adapter test, and read-only preview page smoke test all passed.
+- The separate preview page has competition/round selectors and official/review panels. Its static safety test confirms it reads the existing localStorage key without any localStorage write, delete, clear, or migration operation.
+- Actual browser rendering with the user's localStorage is still pending; the page is not deployed and must be served from the same origin to access existing site storage.
+- index.html, live site UI, results, standings, Open-Matchday, discipline, UCL data, archive, main, and deployment remain untouched.
