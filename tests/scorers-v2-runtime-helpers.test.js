@@ -41,7 +41,7 @@ const legacy = {
     playerStats: [{ player: 'Saka', team: 'Arsenal', appearances: 1, goals: 2, playerId: 'known-id' },
       { player: 'Player B', team: 'Bournemouth', appearances: 1, goals: 1 }] }],
   ucl: { matches: [{ round: 1, home: 'Real', away: 'PSG', homeGoals: 1, awayGoals: 0,
-    playerStats: [{ player: 'Player C', team: 'Real', appearances: 1, goals: 1 }] } },
+    playerStats: [{ player: 'Player C', team: 'Real', appearances: 1, goals: 1 }] }] },
   penalties: { sample: [{ yellow: 1 }] }, unrelated: { preserve: true }
 };
 const original = JSON.stringify(legacy);
