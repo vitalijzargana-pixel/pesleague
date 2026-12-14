@@ -1,3 +1,11 @@
+## Top scorers — disposable live collector smoke staged (2026-12-14)
+
+- Added a bounded live collector smoke to the scorer diagnostic workflow: maximum one new match per each of the five competitions (five total).
+- All raw snapshots/manifests remain in the ephemeral Actions workspace under `flashscore-collector-smoke-data/`, are uploaded only as a short-lived diagnostic artifact, and are not committed or imported into the website.
+- The workflow requires exactly one validated match and zero quarantines per competition after the existing unit tests pass.
+- Script commit `1f4e83ceba38d34ffd9a0fbec3820cf7d9ec98b4`; artifact configuration commit `511fbad8c192c4def1de43673984a0319c0f8e96`. Run result pending inspection.
+- No Open-Matchday feed/importer or any match, standings, discipline, UCL or archive data was modified; production/main remains untouched.
+
 ## Top scorers — live result status verified (2026-12-14)
 
 - Flashscore diagnostic run #14 completed **SUCCESS** (run ID `49388294715`; commit `99be2faadf2d539e20195b252bba9a9c094fef57`). Artifact ID `16808460410`; SHA-256 `2506a7635c3b30f9b2b1de8fa1613d435b67bbf33cf2928d27b2fe633f79c84f`.
