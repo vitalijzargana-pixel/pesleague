@@ -98,7 +98,7 @@ def summarize_player_statistics(payload):
     """Reconcile per-player GOALS/GOALS_OWN against the match score."""
     sides = {
         "home": {"goals": 0, "own_goals": 0, "goal_rows": [], "own_goal_rows": [], "appearance_candidates": 0},
-        "away": {"goals": 0, "own_goals": 0, "goal_rows": [], "appearance_candidates": 0},
+        "away": {"goals": 0, "own_goals": 0, "goal_rows": [], "own_goal_rows": [], "appearance_candidates": 0},
     }
     players = payload.get("players", []) or []
     minutes_fields = 0
