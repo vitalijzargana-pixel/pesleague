@@ -476,3 +476,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Documented source restrictions, full-fixture screenshot replacement, UCL separation, round cutoff rules, migration and backup safety, and staged testing/review/cutover acceptance criteria.
 - Documentation-only change. No site runtime, Open-Matchday feed/client/workflow, match results, standings, penalties, UCL pairings/results, localStorage, archive, `main`, or deployment was changed.
 - No runtime integration has been implemented or approved. The next engineering stage must remain on an isolated test branch and begin with pure v2 helpers plus regression tests.
+
+
+## 2026-12-15 — Scorer V2 helper implementation journal
+
+- Started isolated branch `test/scorer-v2-runtime-helpers` from the scorer integration-plan branch.
+- Added standalone `scorers-v2.js` with pure functions for deterministic fixture/team identity, conservative copy-only migration, verification and coverage gates, exact controlled-team source policy, score reconciliation including own goals, duplicate fixture exclusion, round-cumulative official totals, and legacy review extraction.
+- Added Node regression tests and a branch-only GitHub Actions workflow (Node 22). The test cases cover round cutoffs, unverified/partial/unfinished exclusion, controlled-club screenshot requirement, score mismatch, own-goal accounting, duplicate fixtures, stable IDs, UCL namespace, migration preservation/idempotence and legacy review.
+- A test-fixture correction was made to ensure an away own goal is credited to the home score while not being counted as an individual goal; zero-goal rows are omitted from the leaderboard.
+- Helper code is not connected to `index.html`. No site UI/runtime, localStorage, backups, match results, standings, Open-Matchday, penalties, UCL records, archive, `main`, or deployment changed.
+- CI result pending. No merge or release; this remains an isolated engineering prototype.
