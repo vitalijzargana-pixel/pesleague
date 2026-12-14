@@ -1,3 +1,11 @@
+## Scorer round builder CI verification and hardening (2026-12-14)
+
+- Workflow run #25: **SUCCESS** — run ID `49392928813`, commit `94bcb21994e4f45ce668424ba8f7c5313a2d5624`.
+- At that run, the unified suite passed **34/34 tests** (12 normalizer, 6 round parser, 8 collector, 8 round builder). The five-competition read-only diagnostic passed and the disposable live smoke again validated one match per competition with zero quarantines.
+- After that run, hardened screenshot scorer validation to reject malformed row objects, missing player IDs, and fractional goal counts; added a ninth round-builder regression test. Latest code/test commits: `0a33af2fa861e2198bfeb953df6076bbed194d48` and `9a99b2283d53c77f6a83550e419ce4b466d243e7`. A fresh Actions run for these last two commits has not yet been observed; do not treat the additional test as passed until CI confirms it.
+- The builder remains a feature-branch component only. No committed raw match dataset, no generated round aggregate, no player/team canonical mapping, no full historical backfill, no site UI or production display.
+- Both project passport and journal updated; production/main, Open-Matchday, match data, discipline, UCL fixture data and archive remain untouched.
+
 ## Top scorers — cumulative round builder implemented (2026-12-14)
 
 - Added `tools/top_scorers_round_builder.py` and `tools/test_top_scorers_round_builder.py`. The builder creates a cumulative snapshot through a selected domestic round or UCL source League phase round, using only validated immutable match revisions.
