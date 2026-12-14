@@ -503,3 +503,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The read-only Flashscore match/player-statistics diagnostic step also completed successfully, and the diagnostic JSON artifact was uploaded (artifact ID `16803453029`, SHA-256 `13db32defd7593b77d1d58ede2e1eb58145b936dea98d22d0b67e69efb2aaf2b`).
 - This validates the current test suites and the diagnostic workflow, not yet a production scorer importer or the reliability of minutes-played across every match.
 - No production `main` changes or edits to site UI, standings, match results, discipline, UCL fixtures/results, Open-Matchday import logic, or the 2025/2026 archive.
+
+
+## 2026-12-14 — Expanded bounded Flashscore minutes validation prepared
+
+- Extended `tools/diagnose_flashscore_match_stats.py` to inspect `MATCH_MINUTES_PLAYED` in up to three evenly spaced, unique completed matches per competition (maximum 15 detailed-statistics requests across EPL, La Liga, Serie A, Ligue 1 and UCL).
+- The diagnostic still paginates the full results index under the existing 10-page-per-competition safety cap, but detailed match-statistics calls remain strictly capped. It records missing/malformed minutes fields, duplicate player IDs, zero/positive minute counts, starter/substitute breakdowns and observed minute range.
+- This is a read-only diagnostic only. It does not create a production Games value, populate scorer snapshots, or change any site data. No conclusion about Games reliability is approved until the resulting artifact is inspected.
+- Change commit: `c9e3812950179889bde78e28071c9b268aa7e17c`. GitHub Actions execution for this commit has not yet been confirmed; bot-authored pushes may not trigger the workflow automatically.
+- No production `main`, Open-Matchday implementation/feed, standings, match results, discipline, UCL fixture/result data or 2025/2026 archive was changed.
