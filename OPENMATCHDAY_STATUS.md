@@ -477,3 +477,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - The separate top-scorers endpoint check, run `49396288142`, completed successfully for all five competitions and confirmed season `2026/2027` plus English names. It remains a coverage/season diagnostic only; aggregate top-scorer totals are not used as the match-level data source.
 - No production ingestion or site UI integration is authorized by these diagnostics. Controlled-club fixtures remain screenshot-authoritative for both sides; UCL League Phase rounds remain distinct from the custom PESLEAGUE five-round calendar. No production results, standings, discipline, Open-Matchday, custom UCL data or 2025/2026 archive changed.
 - Next: exercise the existing collector/normalizer against a small fixture set including the validated Pavlovic own-goal match and screenshot replacement cases, then continue the bounded historical backfill design. No full-season backfill or production deployment has begun.
+
+
+## 2026-12-14 — Per-player rows added for controlled sample conversion
+
+- Extended the diagnostic artifact to retain every player's stable Flashscore ID, English name, team ID/name, side, personal `GOALS`, separate `GOALS_OWN`, and candidate `appearances` (1 if starter or minutes > 0; 0 if minutes are explicitly zero; null if minutes are unknown).
+- This preserves the distinction between a player's own goals and an own goal credited to the opponent, and gives the next test-only conversion step enough data to exercise the site's existing `playerStats` record contract. No UI or scorer table is populated from this artifact yet.
+- Commit `a1b9fd86ae40e4fd88380425e6015f4a49afc1b9`; fresh Actions artifact pending. All existing safeguards remain: screenshot replacement for both sides of controlled-club fixtures, no fuzzy name matching, and no automatic UCL mapping to PESLEAGUE's custom calendar.
