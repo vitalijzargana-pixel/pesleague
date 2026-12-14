@@ -409,3 +409,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - All six samples had lineups and 11 starters per side. Only `Substitution - Out` incidents appeared; no incoming-player events were found. The summary endpoint cannot currently prove substitute appearances.
 - Result: Flashscore still fails completeness/appearance requirements and is not approved for automatic scorer-table ingestion. Continue only with read-only endpoint investigation or verified manual match screenshots.
 - No production `main`, Open-Matchday, match results, penalties, Champions League records or archive data were changed.
+
+
+## 2026-12-14 — Per-match player-statistics and commentary diagnostic
+
+- Extended the read-only Flashscore match diagnostic to query `/matches/player-statistics` for each of the six controlled/neutral sample matches. The report captures player IDs, per-player `GOALS` and `GOALS_OWN`, team attribution, minute-stat availability and candidate appearance counts.
+- Added score reconciliation using credited team goals = own-team `GOALS` + opponent `GOALS_OWN`. This keeps own goals out of individual scorer totals while reconciling the match score correctly.
+- For samples where incident-goal count or player-stat score reconciliation fails, the diagnostic now also captures penalty-related commentary from `/matches/commentary`; a `Penalty Awarded` incident is still not treated as a converted penalty without corroboration.
+- Updated script committed as `820d0530ab5f37341315c4ffeb1ba3e9a1ca2b12` on `test/flashscore-top-scorers-2026-27`. The push-triggered GitHub Actions run must be reviewed before interpreting results.
+- This remains diagnostic-only. It does not approve automatic Flashscore import, alter the production scorer feed, change `index.html`, match results, standings, discipline, Open-Matchday data/protection, UCL records, or the 2025/2026 archive. Production `main` remains untouched.
+- Next: inspect the new artifact and compare player-statistics score reconciliation and minute-field coverage across all six samples. Keep manual screenshots authoritative for matches involving controlled clubs.
