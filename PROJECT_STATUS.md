@@ -757,3 +757,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Across all six samples, lineups were present and each side reported 11 starters. All substitution incidents currently surfaced as `Substitution - Out`; no `Substitution - In` events were exposed. Therefore this endpoint alone cannot yet establish incoming-player appearances.
 - Diagnostic checks: neutral sample present; raw incidents saved; scorer IDs present; score/event completeness **failed**. Flashscore remains **not production-ready**.
 - Test-only branch; no production `main`, match data, Open-Matchday, penalties, UCL results or archive records changed. Next: inspect alternate match tabs/endpoints for penalty outcomes and incoming substitutions; otherwise use a source that supplies complete match-level player stats or manual screenshots.
+
+
+## 2026-12-14 — Per-match player-statistics and commentary diagnostic
+
+- Extended the read-only Flashscore match diagnostic to query `/matches/player-statistics` for each of the six controlled/neutral sample matches. The report captures player IDs, per-player `GOALS` and `GOALS_OWN`, team attribution, minute-stat availability and candidate appearance counts.
+- Added score reconciliation using credited team goals = own-team `GOALS` + opponent `GOALS_OWN`. This keeps own goals out of individual scorer totals while reconciling the match score correctly.
+- For samples where incident-goal count or player-stat score reconciliation fails, the diagnostic now also captures penalty-related commentary from `/matches/commentary`; a `Penalty Awarded` incident is still not treated as a converted penalty without corroboration.
+- Updated script committed as `820d0530ab5f37341315c4ffeb1ba3e9a1ca2b12` on `test/flashscore-top-scorers-2026-27`. The push-triggered GitHub Actions run must be reviewed before interpreting results.
+- This remains diagnostic-only. It does not approve automatic Flashscore import, alter the production scorer feed, change `index.html`, match results, standings, discipline, Open-Matchday data/protection, UCL records, or the 2025/2026 archive. Production `main` remains untouched.
+- Next: inspect the new artifact and compare player-statistics score reconciliation and minute-field coverage across all six samples. Keep manual screenshots authoritative for matches involving controlled clubs.
