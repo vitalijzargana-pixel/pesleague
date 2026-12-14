@@ -375,3 +375,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Released the five English `Top Scorers` tables and the validated 2026/2027 JSON feed: EPL 247 rows, La Liga 262, Serie A 268, Ligue 1 215, UEFA Champions League 327.
 - Daily refresh workflow is now on `main` and scheduled for 04:21 UTC. It validates all five competitions before writing only `data/top-scorers-2026-27.json`.
 - GitHub Pages deployment and the existing Open-Matchday feed were triggered by the merge. No manual results, standings, discipline records, Open-Matchday source logic, or 2025/2026 archive were intentionally changed.
+
+## 2026-12-14 — Scorer data source and manual-match priority
+
+- Confirmed rule: for every match involving a club under Nikitin's or Zargana's control, screenshot-confirmed goals and player appearances are authoritative for BOTH teams in that match. They replace, rather than add to, Flashscore figures for those match appearances.
+- For all other league matches, Flashscore may provide the baseline only after its player, club, appearance and goal fields pass validation. Competition views must aggregate statistics cumulatively through the currently selected round.
+- Appearance definition: a player counts once if they started or entered as a substitute; unused substitutes count zero. No minutes-played or substitution-exit accounting is required.
+- The currently published Flashscore JSON is untrusted: EPL has 247 listed players with exactly 3 goals each. The site renderer has therefore been changed on this feature branch to suppress the unverified feed rather than display misleading figures.
+- Next implementation work: store screenshot-confirmed scorer and appearance records per match (including both clubs), reconcile them against the Flashscore baseline at match level, then render Player, Club, Games and Goals through the selected round. Do not change match scores, standings, discipline, Open-Matchday protection, or the 2025/2026 archive as part of this work.
