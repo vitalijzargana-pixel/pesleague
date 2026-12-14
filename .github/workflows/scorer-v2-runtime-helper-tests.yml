@@ -7,6 +7,8 @@ on:
     paths:
       - 'scorers-v2.js'
       - 'tests/scorers-v2-runtime-helpers.test.js'
+      - 'tests/scorers-v2-real-neutral-sample.test.js'
+      - 'tests/fixtures/neutral-domestic-scorers-2026-27.json.gz.b64'
       - '.github/workflows/scorer-v2-runtime-helper-tests.yml'
   workflow_dispatch:
 
@@ -23,3 +25,5 @@ jobs:
           node-version: 22
       - name: Run scorer v2 helper contract tests
         run: node tests/scorers-v2-runtime-helpers.test.js
+      - name: Validate against real neutral match sample
+        run: node tests/scorers-v2-real-neutral-sample.test.js
