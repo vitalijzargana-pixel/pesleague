@@ -120,7 +120,7 @@ def main():
             server.kill()
 
     out = Path("flashscore-match-statistics-diagnostic.json")
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ok = sum(1 for item in result["competitions"].values() if item.get("status") == "ok")
     print(f"Diagnostic complete: {ok}/{len(TOURNAMENTS)} competitions passed; wrote {out}")
     if ok != len(TOURNAMENTS):
