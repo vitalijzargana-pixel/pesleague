@@ -9,7 +9,7 @@ on:
       - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
   schedule:
-    - cron: '20 4 * * *'
+    - cron: '21 4 * * *'
 
 permissions:
   contents: write
