@@ -102,6 +102,7 @@ def summarize_player_statistics(payload):
     }
     players = payload.get("players", []) or []
     minutes_fields = 0
+    player_rows = []
     for row in players:
         side = row.get("side")
         if side not in sides:
@@ -136,8 +137,23 @@ def summarize_player_statistics(payload):
                     minutes = float(str(minute_stat.get("value", "0")).replace(",", "."))
                 except (TypeError, ValueError):
                     minutes = None
-        if row.get("is_starter") or (minutes is not None and minutes > 0):
+        appearance = 1 if row.get("is_starter") or (minutes is not None and minutes > 0) else (
+            0 if minutes is not None else None
+        )
+        if appearance == 1:
             sides[side]["appearance_candidates"] += 1
+        player_ref = row.get("player") or {}
+        team_ref = row.get("team") or {}
+        player_rows.append({
+            "player_id": player_ref.get("id"),
+            "player": player_ref.get("name"),
+            "team_id": team_ref.get("id"),
+            "team": team_ref.get("name"),
+            "side": side,
+            "goals": int(goals) if float(goals).is_integer() else goals,
+            "own_goals": int(own_goals) if float(own_goals).is_integer() else own_goals,
+            "appearances": appearance,
+        })
 
     home_credit = sides["home"]["goals"] + sides["away"]["own_goals"]
     away_credit = sides["away"]["goals"] + sides["home"]["own_goals"]
@@ -145,6 +161,7 @@ def summarize_player_statistics(payload):
     return {
         "player_count": len(players),
         "minutes_fields_found": minutes_fields,
+        "player_rows": player_rows,
         "home": sides["home"],
         "away": sides["away"],
         "credited_score_from_player_stats": [home_credit, away_credit],
