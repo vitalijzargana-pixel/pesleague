@@ -504,3 +504,5 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added a Node test that maps the actual rows into the V2 helper shape, verifies the five exact fixture identities/scores, and runs score reconciliation and cumulative goal aggregation across the four domestic competitions.
 - Synthetic verified/full-match flags are used only on disposable test copies to exercise the helper. The original diagnostic records are kept unverified/unknown and are asserted to remain excluded from official V2 totals because the diagnostic had not passed the production-readiness gate.
 - No site runtime/UI, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, or deployment changes. CI is pending.
+
+- Initial CI run #7 (49417400436) passed the existing V2 helper suite; the new sample test stopped on a label mismatch in its expected value (“LaLiga” vs the fixture's actual “La Liga”). Corrected the test expectation; no source data or runtime code was changed by the failed run.
