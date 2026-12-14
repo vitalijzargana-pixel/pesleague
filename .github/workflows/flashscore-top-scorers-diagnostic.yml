@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - test/flashscore-top-scorers-2026-27
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
