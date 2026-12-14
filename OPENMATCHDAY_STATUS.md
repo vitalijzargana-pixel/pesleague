@@ -369,3 +369,11 @@ The push-triggered test workflow is working now. A future release step must deci
 
 
 - Second diagnostic confirmed the 2026/2027 season label and populated scorer rows in all five competitions (HTTP 200; sample scorer data present). The first strict language check initially returned false because Flashscore nests player names under `player.name`; corrected the parser to read that documented response shape. A further run is required before calling the English-name check passed.
+
+
+## 2026-12-14 — Flashscore match-level source probe (test only)
+
+- Added an isolated read-only diagnostic for senior Liverpool and Real Madrid match records on the 2026/2027 season.
+- Probe endpoints: team search/results, match details, lineups, and match summary incidents. The JSON artifact captures player lists by lineup group, goal events/player IDs, substitution events, and score/event consistency checks.
+- This is separate from Open-Matchday. No domestic results feed, manual-result protection, penalties, UCL records, or archived 2025/2026 data was edited. Main remains unchanged.
+- No scorer statistics are imported or displayed by this diagnostic. Source data remains untrusted until the sample match records and appearance/event completeness are verified.
