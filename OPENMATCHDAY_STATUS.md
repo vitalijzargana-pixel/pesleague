@@ -528,3 +528,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Run #10 (49418419968) showed the previous test edit had not changed the exact expected-order lines; this was a repeated harness-only failure. Corrected the exact expected order to match the documented alphabetical tie-break. Adapter and site code unchanged.
 
 - Run #11 (49418499858) caught an incorrect test expectation: legacy review correctly contains five rows (2 + 2 + 1) across the selected fixtures, not four. Corrected the assertion; adapter behavior is as intended.
+
+## 2026-12-15 — Scorer V2 preview adapter tests passed
+
+- GitHub Actions run #12 (49418571937) completed SUCCESS. Existing helper suite, real neutral sample test (5 fixtures / 208 player rows), and isolated preview adapter test all passed.
+- Confirmed the preview adapter keeps official verified V2 rows separate from legacy review rows, does not validate legacy appearances, applies selected-round cutoffs, and isolates UCL team/fixture identity from domestic competitions.
+- The adapter is not loaded by index.html and does not write to localStorage or modify match records. Existing site scorer UI remains unchanged.
+- A separate dual-panel browser preview proposal is recorded; no production cutover, merge or deployment has been made.
+- No changes to main, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive.
