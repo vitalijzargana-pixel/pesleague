@@ -71,6 +71,81 @@ def summarize_events(payload):
                 substitutions.append(item)
     return goals, substitutions, incidents
 
+
+def _stat_value(stats, stat_id):
+    for stat in stats:
+        if str(stat.get("id", "")).upper() == stat_id:
+            value = stat.get("numeric_value")
+            if value is None:
+                try:
+                    value = float(str(stat.get("value", "0")).replace(",", "."))
+                except (TypeError, ValueError):
+                    value = 0
+            return value or 0
+    return 0
+
+
+def summarize_player_statistics(payload):
+    """Reconcile per-player GOALS/GOALS_OWN against the match score."""
+    sides = {
+        "home": {"goals": 0, "own_goals": 0, "goal_rows": [], "appearance_candidates": 0},
+        "away": {"goals": 0, "own_goals": 0, "goal_rows": [], "appearance_candidates": 0},
+    }
+    players = payload.get("players", []) or []
+    minutes_fields = 0
+    for row in players:
+        side = row.get("side")
+        if side not in sides:
+            continue
+        stats = row.get("statistics", []) or []
+        goals = _stat_value(stats, "GOALS")
+        own_goals = _stat_value(stats, "GOALS_OWN")
+        sides[side]["goals"] += goals
+        sides[side]["own_goals"] += own_goals
+        if goals > 0:
+            sides[side]["goal_rows"].append({
+                "player_id": (row.get("player") or {}).get("id"),
+                "player": (row.get("player") or {}).get("name"),
+                "team": (row.get("team") or {}).get("name"),
+                "goals": goals,
+            })
+        minute_stat = next((x for x in stats
+            if "minute" in (str(x.get("id", "")) + " " + str(x.get("name", ""))).casefold()), None)
+        minutes = None
+        if minute_stat is not None:
+            minutes_fields += 1
+            minutes = minute_stat.get("numeric_value")
+            if minutes is None:
+                try:
+                    minutes = float(str(minute_stat.get("value", "0")).replace(",", "."))
+                except (TypeError, ValueError):
+                    minutes = None
+        if row.get("is_starter") or (minutes is not None and minutes > 0):
+            sides[side]["appearance_candidates"] += 1
+
+    home_credit = sides["home"]["goals"] + sides["away"]["own_goals"]
+    away_credit = sides["away"]["goals"] + sides["home"]["own_goals"]
+    score = [payload.get("home_score"), payload.get("away_score")]
+    return {
+        "player_count": len(players),
+        "minutes_fields_found": minutes_fields,
+        "home": sides["home"],
+        "away": sides["away"],
+        "credited_score_from_player_stats": [home_credit, away_credit],
+        "match_score": score,
+        "score_reconciles": score == [home_credit, away_credit],
+    }
+
+
+def relevant_commentary(payload):
+    """Keep only penalty/spot-kick comments for matches needing investigation."""
+    rows = []
+    for comment in payload.get("comments", []) or []:
+        body = str(comment.get("text", "")).casefold()
+        if "penalt" in body or "spot kick" in body or "spot-kick" in body:
+            rows.append(comment)
+    return rows
+
 def main():
     subprocess.run(["git", "clone", "--depth", "1",
         "https://github.com/omkarcloud/flashscore-scraper.git", str(SCRAPER_DIR)], check=True)
@@ -129,6 +204,11 @@ def main():
             summary = get("/matches/summary", match=mid)
             goals, substitutions, incidents = summarize_events(summary)
             players = summarize_players(lineups)
+            player_stats_payload = get("/matches/player-statistics", match=mid)
+            player_stats = summarize_player_statistics(player_stats_payload)
+            commentary_penalties = []
+            if not player_stats["score_reconciles"] or len(goals) != ((match.get("home_score") or 0) + (match.get("away_score") or 0)):
+                commentary_penalties = relevant_commentary(get("/matches/commentary", match=mid))
             starters_ok = all(players[s]["starters"] == 11 for s in ("home", "away"))
             event_goal_count = len(goals)
             score_goal_count = (match.get("home_score") or 0) + (match.get("away_score") or 0)
@@ -159,11 +239,15 @@ def main():
                 "eleven_starters_each_side": starters_ok,
                 "lineup_keys": list(lineups.keys()),
                 "summary_keys": list(summary.keys()),
+                "player_statistics": player_stats,
+                "commentary_penalty_mentions": commentary_penalties,
             }
             report.setdefault("matches", []).append(item)
             print(f"{owner_team}: {mid} {item['date']} {item['competition']} | "
                   f"lineups={item['lineups_present']} starters11={starters_ok} "
-                  f"goals={event_goal_count}/{score_goal_count} subs={len(substitutions)}")
+                  f"goals={event_goal_count}/{score_goal_count} "
+                  f"player_stats={player_stats['credited_score_from_player_stats']} "
+                  f"stats_ok={player_stats['score_reconciles']} subs={len(substitutions)}")
 
     finally:
         server.terminate()
@@ -185,6 +269,14 @@ def main():
         "goal_scorer_ids_observed": any(
             any(g.get("player_id") for g in x["goals"]) for x in samples),
     }
+    report["checks"]["player_statistics_available_all"] = bool(samples) and all(
+        x.get("player_statistics", {}).get("player_count", 0) > 0 for x in samples)
+    report["checks"]["player_statistics_score_reconciles_all"] = bool(samples) and all(
+        x.get("player_statistics", {}).get("score_reconciles") for x in samples)
+    report["checks"]["player_statistics_minutes_field_present_all"] = bool(samples) and all(
+        x.get("player_statistics", {}).get("minutes_fields_found", 0) > 0 for x in samples)
+    # Keep the old event-completeness gate fail-closed; this experiment does not
+    # approve Flashscore for automatic ingestion even if player stats reconcile.
     report["production_ready"] = all(report["checks"].values())
     out = ROOT / "artifacts" / "flashscore-match-level-diagnostic.json"
     out.parent.mkdir(parents=True, exist_ok=True)
