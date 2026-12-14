@@ -766,3 +766,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Validation passed in an isolated JavaScript runtime: copy-only input immutability, v2 envelope, no fabricated player IDs, conservative legacy status, manual/source preservation, UCL separation, deterministic fixture key, idempotence, and preservation of scores/cards/other fields.
 - The test is not imported by `index.html`; no live runtime, storage, scorer table, Open-Matchday feed, results, standings, discipline, UCL results, or archive was modified. This is a migration-contract prototype, not approval to switch production aggregation to v2.
 - Next: add round-cutoff and backup export/import round-trip tests around a representative database snapshot, then review whether legacy records should remain visible in the old scorer table while v2 records are introduced. Runtime integration still requires explicit approval.
+
+
+## 2026-12-15 — Scorer round-cutoff and backup compatibility contract
+
+- Extended the isolated test-only schema-v2 suite with cumulative round snapshot checks: a selected unfinished round remains selectable but contributes no goals until its match has a saved integer score; completed matches are included only through the selected round.
+- Added a round-3 fixture to verify later completed rounds are excluded from earlier snapshots and included when selected.
+- Reproduced the current site's backup contract in isolated tests: export serializes the complete database as JSON; domestic imports upsert by league/round/home/away; existing manual results are protected from non-manual backup rows; UCL matches and penalties are retained.
+- Added JSON export/import round-trip assertions for both legacy playerStats and the proposed scorerV2 envelope, match scores, UCL records, penalties, and unrelated database fields. Repeated import must not append duplicate fixtures or change the resulting database.
+- These are contract tests only. index.html, the live localStorage database, backup importer/exporter, scorer renderer, Open-Matchday, standings, results, discipline, UCL records, and 2025/2026 archive remain unchanged. No merge, main update, or deployment.
+- Next: run the repository test file in a Node-capable CI workflow and review the legacy-row visibility policy before proposing any runtime integration.
