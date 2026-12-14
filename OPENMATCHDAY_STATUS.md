@@ -1,3 +1,10 @@
+## Top scorers — live smoke diagnostic follow-up (2026-12-14)
+
+- First bounded live smoke run #15 (`49388802935`) passed all 23 unit tests and the read-only diagnostic across all five competitions, but failed the collector smoke gate. Its per-competition summary was not printed and the artifact was skipped, so the cause is unknown.
+- Updated the diagnostic to print smoke outcomes and the workflow to upload artifacts even when the smoke gate fails. Commits: `c1d7574098fcc0213cd0596e675df8117b4edc04` and `d715b7a91a5f0098f6b99541ad16c616dd2e4f31`.
+- Next: inspect the new run's exact summary/artifact before changing collector behavior. Still capped at one match per competition, disposable workspace only.
+- No raw snapshots committed; Open-Matchday, match results, standings, discipline, UCL, archive and production/main were not modified.
+
 ## Top scorers — disposable live collector smoke staged (2026-12-14)
 
 - Added a bounded live collector smoke to the scorer diagnostic workflow: maximum one new match per each of the five competitions (five total).
