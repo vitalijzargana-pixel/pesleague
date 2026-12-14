@@ -1,3 +1,14 @@
+## Top scorers — bounded live collector smoke passed (2026-12-14)
+
+- Workflow run #24 **SUCCESS** — ID `49391455982`; commit `83426f3ada36b59cab62c47b6f618195969ac8ad`. Tests and full diagnostic passed.
+- Live smoke outcome: **5 of 5 competitions validated one match each; zero quarantines**. Raw snapshots and index manifests were written only into the ephemeral Actions workspace.
+  - EPL 1, La Liga 1, Serie A 1, Ligue 1 1, UCL 1 League phase Round 1 match.
+  - UCL feed exposed 206 rows; 116 are League phase candidates and 90 qualification/knockout rows are excluded from this PESLEAGUE scorer baseline.
+- Artifact ID `16810140024`; SHA-256 `f3f9d2eed865681110305f9390037309923b2a55603163ec7a1ca10ae7d29869`. All five raw envelopes were inspected: normalized scorer rows, score reconciliation, round labels, appearance rows and hashes present.
+- This validates the first bounded live collection only. No backfill, scheduler, round aggregates, screenshot integration or UI exists yet. Raw data was not committed; artifact expires after 14 days.
+- Next: design/test resumable bounded backfill and round snapshots before any site integration. Do not merge/deploy without explicit approval.
+- Open-Matchday and all site results/standings/discipline/UCL fixture/archive data remain untouched.
+
 ## Top scorers — UCL results endpoint label mismatch fixed (2026-12-14)
 
 - Run #22 showed the results endpoint uses `Round N` for UCL league-phase matches, whereas match details uses `League phase - Round N`. The strict parser treated the results rows as unknown and filtered all UCL candidates.
