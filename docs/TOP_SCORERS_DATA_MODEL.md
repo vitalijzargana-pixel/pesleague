@@ -1,3 +1,16 @@
+## Cumulative round snapshot builder — first implementation (2026-12-14)
+
+- Added `tools/top_scorers_round_builder.py`, a pure aggregation layer and explicit CLI. It reads validated immutable match revisions from the per-competition index and writes a derived cumulative snapshot for one selected round. It does not fetch source data or touch the site.
+- Selected round N includes validated completed matches from the same stage through N; a future/unfinished selected round can be built as a view-only cumulative snapshot with zero completed matches in that round. The output reports actual completed match counts but does not claim a round is closed because expected fixture counts are not yet supplied.
+- Every included raw revision must match the index's competition, season, match ID, snapshot hash and round metadata. Missing or mismatched validated revisions stop the build rather than silently dropping a match.
+- A `manual.json` file may provide `{"matches":{"<match-id>":{...}}}` records. Only `manual_verified` replaces Flashscore; the record must match competition/season/match ID, explicitly cover both Flashscore team IDs in `covered_team_ids`, and provide the complete scorer list for both teams in `player_goals`. Each scorer requires a reviewed stable `player_id`, name, participating `team_id`, and positive integer goal count. Pending/rejected records do not override Flashscore. No fuzzy name matching is performed.
+- Screenshot replacement is whole-match replacement: the Flashscore contribution for both sides is omitted, then the full verified screenshot scorer list is counted exactly once. Own goals are not scorer rows. A zero-goal verified match may use an empty `player_goals` list while still covering both teams.
+- Aggregation is by stable player ID; team totals are retained separately so a player transfer does not split the player's season goal total. Output carries per-match source and raw revision provenance. Games/appearances remain omitted.
+- UCL snapshots are keyed as source `league_phase` round N and remain separate from the custom five-round PESLEAGUE UCL fixture calendar; no automatic mapping between the two calendars is implemented.
+- The builder has unit coverage for cumulative selection, whole-match screenshot replacement, pending screenshot behavior, both-team coverage, hash validation, UCL stage scoping, player transfers and future-round view-only snapshots.
+- CLI example: `python tools/top_scorers_round_builder.py --competition epl --season 2026-2027 --round 1`. It writes under `data/top-scorers/<competition>/<season>/rounds/`; it requires the raw/index files to be present locally. This feature-branch step has not yet been run against a committed season dataset.
+- Not yet implemented: automatic all-round generation, round expected-fixture/closure metadata, reviewed Flashscore-to-site team/player maps, screenshot-entry workflow, full historical backfill, scheduler, website/UI integration or production display.
+
 # Top Scorers — per-match data model and ingestion plan (2026/2027)
 
 ## Status
