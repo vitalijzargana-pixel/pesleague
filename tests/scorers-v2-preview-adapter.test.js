@@ -32,7 +32,7 @@ const result = Preview.buildPreview(records, 3, 'EPL', V2, {
   controlledTeams:['Liverpool','Manchester City']
 });
 assert.deepEqual(result.official.map(r=>[r.player,r.goals]),[
-  ['Mohamed Salah',1],['Cole Palmer',1]
+  ['Cole Palmer',1],['Mohamed Salah',1]
 ]);
 assert.equal(result.legacyReview.length, 4);
 assert.ok(result.legacyReview.every(r=>r.status==='legacy-review' && r.appearances===null));
