@@ -143,7 +143,8 @@ body:has(#home.active)>nav{display:none}
 #home .home-tile{display:flex}
 #home a.home-tile{color:#fff}
 
-</style>
+
+.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:560px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:first-child,.scorers-table td:first-child{width:78%;text-align:left;padding-left:10px}.scorers-table th:last-child,.scorers-table td:last-child{width:22%;text-align:center}.scorers-table td{font-size:12px;padding:8px 6px}.scorers-table th{font-size:10px;padding:8px 6px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px}\n</style>
 </head>
 <body>
 <header hidden></header>
@@ -169,16 +170,16 @@ body:has(#home.active)>nav{display:none}
  </div>
 </section>
 
-<section class="view" id="epl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ"><h2>Английская Премьер-лига</h2></div><div id="table-epl"></div><div id="round-epl"></div></div></section>
-<section class="view" id="laliga"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="Логотип Ла Лиги"><h2>Ла Лига</h2></div><div id="table-laliga"></div><div id="round-laliga"></div></div></section>
-<section class="view" id="seriea"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Логотип Серии А"><h2>Серия А</h2></div><div id="table-seriea"></div><div id="round-seriea"></div></div></section>
-<section class="view" id="ligue1"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Логотип Лиги 1"><h2>Лига 1</h2></div><div id="table-ligue1"></div><div id="round-ligue1"></div></div></section>
+<section class="view" id="epl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg" alt="Логотип АПЛ"><h2>Английская Премьер-лига</h2></div><div id="table-epl"></div><div id="round-epl"></div><section class="scorers-section"><h3>Top Scorers</h3><div id="scorers-epl"><div class="empty">Loading top scorers…</div></div></section></div></section>
+<section class="view" id="laliga"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga%202023%20Vertical%20Logo.svg" alt="Логотип Ла Лиги"><h2>Ла Лига</h2></div><div id="table-laliga"></div><div id="round-laliga"></div><section class="scorers-section"><h3>Top Scorers</h3><div id="scorers-laliga"><div class="empty">Loading top scorers…</div></div></section></div></section>
+<section class="view" id="seriea"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Serie%20A%20logo%202022.svg" alt="Логотип Серии А"><h2>Серия А</h2></div><div id="table-seriea"></div><div id="round-seriea"></div><section class="scorers-section"><h3>Top Scorers</h3><div id="scorers-seriea"><div class="empty">Loading top scorers…</div></div></section></div></section>
+<section class="view" id="ligue1"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ligue%201%20McDonald%27s%20logo.svg" alt="Логотип Лиги 1"><h2>Лига 1</h2></div><div id="table-ligue1"></div><div id="round-ligue1"></div><section class="scorers-section"><h3>Top Scorers</h3><div id="scorers-ligue1"><div class="empty">Loading top scorers…</div></div></section></div></section>
 
 <section class="view" id="ucl"><div class="panel"><div class="competition-heading"><img class="competition-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20Logo%20Wordmark.svg" alt="Логотип Лиги чемпионов"><h2>Лига чемпионов — 2026/2027</h2></div>
 <div class="cards"><div class="metric"><b>26</b><span>Команд</span></div><div class="metric"><b>5</b><span>Туров</span></div><div class="metric"><b>5</b><span>Матчей на команду</span></div><div class="metric"><b>—</b><span>Календарь</span></div></div>
 
 <div id="uclTable"></div>
-<div id="uclRounds"></div></div></section>
+<div id="uclRounds"></div><section class="scorers-section"><h3>Top Scorers</h3><div id="scorers-ucl"><div class="empty">Loading top scorers…</div></div></section></div></section>
 
 <section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Автоматически отображаются победы команд Никитина или Зарганы с разницей не менее четырёх мячей. Матчи остаются также в обычных результатах.</p><div id="bigResults"></div></div></section>
 
@@ -414,8 +415,28 @@ function renderPenalties(){
  root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
 }
 
+async function loadTopScorers(){
+ const targets={EPL:'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1','UEFA Champions League':'scorers-ucl'};
+ try{
+  const response=await fetch('./data/top-scorers-2026-27.json?v=20261214',{cache:'no-store'});
+  if(!response.ok)throw new Error('Top-scorers data is not available');
+  const data=await response.json();
+  if(data.season!=='2026/2027'||!data.competitions)throw new Error('Top-scorers data has an unexpected season or format');
+  Object.entries(targets).forEach(([key,id])=>{
+   const root=document.getElementById(id);if(!root)return;
+   const competition=data.competitions[key],rows=competition&&Array.isArray(competition.scorers)?competition.scorers:[];
+   if(!rows.length){root.innerHTML='<div class="empty">No scorer data available yet.</div>';return;}
+   root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>Player</th><th>Goals</th></tr></thead><tbody>'+
+    rows.map(row=>'<tr><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
+    '</tbody></table></div><div class="scorers-updated">Updated: '+safe(data.updated_at||'—')+' · Source: Flashscore</div>';
+  });
+ }catch(error){
+  Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Top scorers are temporarily unavailable.</div>';});
+  console.warn('PESLEAGUE top scorers:',error);
+ }
+}
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
-renderUCL();renderAll();
+renderUCL();renderAll();loadTopScorers();
 </script>
 <script src="openmatchday-feed-client.js?v=20261213-220500"></script>
 </body></html>
