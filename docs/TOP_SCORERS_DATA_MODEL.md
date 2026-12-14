@@ -100,3 +100,14 @@ For a selected round, include all eligible completed matches up to and including
 - Do not alter production `main` or deploy as part of this stage.
 - Do not enable an aggregate Flashscore top-scorers feed; it lacks match-level provenance and cannot support screenshot replacement safely.
 - Do not infer player appearances from `is_starter=false`.
+
+
+## Bounded snapshot collector — first implementation
+
+- `tools/top_scorers_snapshot_collector.py` is a branch-local command-line collector for the five configured competitions. It reads the paginated results index (maximum ten pages per competition), selects completed matches with final scores, and limits new detailed-statistics fetches to ten matches per competition per invocation by default.
+- It stores exact match details and player-statistics responses in content-hash-named raw revision files under `data/top-scorers/<competition>/<season>/raw/<match-id>/<sha256>.json`. Existing raw revisions are never overwritten. A separate per-competition index records match IDs, round, score, validation state, snapshot hash, and raw path.
+- A match is marked validated only after the pure normalizer reconciles both team scores using player `GOALS` and opponent `GOALS_OWN`. Failed or incomplete payloads are quarantined in the index and do not create a zero-goal raw record.
+- Appearance records use `MATCH_MINUTES_PLAYED > 0` for one appearance, zero for none, and `unknown` when the statistic is absent or malformed. Raw statistics remain preserved for audit.
+- Repeated runs skip already validated and quarantined IDs; new candidates are processed in bounded batches. The collector is deliberately not wired to a scheduled or production workflow yet. It has no reviewed canonical site club/player mapping and does not yet generate round aggregates or apply screenshot replacement.
+- Unit tests cover completion gating, request caps, deterministic hashing, successful snapshot persistence, idempotent repeat, and score-mismatch quarantine. The diagnostic workflow runs these tests on the feature branch.
+- This implementation is not a live import run. Before a real fetch, verify the current source completion-status shape and run the collector in a disposable output directory; inspect generated records and quarantine behavior before committing collected data.
