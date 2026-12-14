@@ -1,3 +1,11 @@
+## Top scorers — result-status probe journal entry (2026-12-14)
+
+- Added read-only reporting of actual Flashscore results-row `status` / `status_name` values and types for every paginated results page, plus representative score/status rows, across EPL, La Liga, Serie A, Ligue 1 and UCL.
+- Purpose: verify the collector's completed-match gate against observed live payloads rather than relying on field names alone. No collector/live snapshot writes were made in this step.
+- Diagnostic code commit: `99be2faadf2d539e20195b252bba9a9c094fef57`. The status distribution artifact is pending inspection.
+- No Open-Matchday feed/importer, results, standings, discipline, UCL fixtures/results, archive, or production/main data was changed.
+- Next: inspect the Actions artifact, correct and test the status gate if needed, then run a tightly bounded smoke test into a disposable directory.
+
 ## Champions League selector journal entry (2026-12-13)
 
 - Added a 5-round selector to the UCL page. The selector is shared by the standings snapshot and selected-round fixtures list.
