@@ -544,3 +544,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Workflow path filters now include the collector and tests. This is implementation only: no live collection was run, no scheduled workflow was enabled, and no site/UI/data integration has occurred.
 - Follow-up: run the unit suite in GitHub Actions; then verify source result-status shape and perform a bounded live smoke test into a disposable directory. Do not commit live raw data until inspected. Canonical club/player mapping, screenshot replacement, and round aggregation remain future steps.
 - No production or Open-Matchday files/data were changed.
+
+
+## Snapshot collector CI validation — 2026-12-14
+
+- GitHub Actions run **49387220445** (run #13) completed successfully. The unified suite passed **23/23 tests**, including all six new collector tests.
+- Collector test coverage confirmed successful raw snapshot persistence, immutable hash-addressed raw file on repeat run, no duplicate detail/statistics requests for an already validated match, completed-status/score gating, request caps, and quarantine for score mismatch.
+- The workflow's separate read-only Flashscore diagnostic completed for all five competitions and uploaded artifact **16806233266** (SHA-256 `eb486faf870f56804998a1973cde9adab4e8cef404111630657ddde487ec5986`).
+- Important: the CI did not invoke the collector against live matches. No live snapshots were imported or committed. Exact result-row status values still need verification, followed by a bounded smoke test in a disposable directory.
+- Production site and Open-Matchday remain untouched. No scheduler, scorer UI, screenshot replacement, or round aggregate was enabled.
