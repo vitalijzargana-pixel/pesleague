@@ -782,3 +782,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Fixed the diagnostic JSON writer's trailing newline encoding after inspecting the first artifact. The first successful artifact remains readable after removing the literal suffix; the source script now writes a normal JSON newline. No automatic rerun was triggered by the bot-authored script correction.
 - Next implementation step: expand the diagnostic from one sample per competition to complete paginated match lists, fetch player statistics for every completed match, retain raw per-match snapshots by competition and round, and add regression checks that per-match scorer goals sum to match scores (accounting for own goals if needed). Then apply screenshot match-ID replacement for BOTH teams and build round snapshots.
 - All work remains on `feature/flashscore-scorer-snapshots-2026-27`. No production `main`, published site, match results, standings, Open-Matchday, discipline, UCL fixture data, or 2025/2026 archive was modified.
+
+
+## 2026-12-14 — Controlled full-pagination diagnostic prepared (execution pending)
+
+- Updated `tools/diagnose_flashscore_match_stats.py` in this feature branch (commit `91d5b02e85c1c9e7abb8b86cfd4a63c2313a3d91`).
+- The diagnostic now requests every available results page for each of the five competitions, with a safety cap of 10 pages per competition. It records page counts, round labels, result-row fields and any availability flags.
+- To avoid an uncontrolled burst of requests, it fetches player-statistics details for at most one sample match per results page (maximum 10 match samples across the five competitions if each has two pages). It prefers an explicit positive `has_player_statistics` flag where present.
+- Each sampled match records player-statistic labels, player-level Goals sum and comparison with the match score. The run remains read-only and cannot write site/scorer/result data.
+- The source update is committed, but a new GitHub Actions run has NOT yet been confirmed. Do not treat page-2 pagination, availability flags, or round coverage as validated until a successful run artifact is inspected.
+- No production `main`, published site, Open-Matchday implementation, standings, match results, discipline, UCL fixture data or 2025/2026 archive was changed.
