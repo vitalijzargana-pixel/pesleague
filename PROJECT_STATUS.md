@@ -858,3 +858,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The initial run #7 failed only on a test expectation label typo (LaLiga vs actual La Liga); the correction was followed by successful run #8.
 - No index.html, runtime/UI, localStorage, backups, results, standings, Open-Matchday, discipline, UCL records, archive, main, or deployment changes. No merge or release.
 - Next: prepare a separate interface integration proposal using the verified helper contract; do not connect the helper to the live renderer until explicitly approved.
+
+## 2026-12-15 — Scorer V2 isolated preview adapter
+
+- Inspected the actual legacy scorer functions in index.html: validPlayerStats, scorerRows, renderScorers and loadTopScorers. Confirmed the live page still reads v1 playerStats/statSource and does not import scorerV2.
+- Added an isolated data-only adapter (scorers-v2-preview-adapter.js) and Node tests. It separates official verified V2 totals from legacy review rows, applies the selected-round cutoff, keeps appearances unvalidated in review, and keeps UCL in its own competition namespace.
+- Adapter is not loaded by index.html and does not mutate the DB/localStorage or render HTML. Existing table remains unchanged.
+- Added docs/SCORERS_V2_PREVIEW_INTEGRATION_PROPOSAL.md with the proposed dual-panel preview sequence and safety boundary.
+- Production blocker remains: the five-match neutral diagnostic sample is candidate-ready, not production-ready; synthetic verification flags are used only in tests and originals remain excluded.
+- CI result pending. No site/runtime/UI, storage, backup, results, standings, Open-Matchday, discipline, UCL calendar/results, archive, main, merge or deployment changes.
