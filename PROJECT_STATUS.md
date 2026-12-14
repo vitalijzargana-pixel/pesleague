@@ -1,3 +1,11 @@
+## Top scorers — live result-status field probe (2026-12-14)
+
+- Extended the read-only Flashscore diagnostic to record, for every results page in all five competitions, whether `status` and `status_name` fields are present, their JSON value distributions and types, and up to five representative rows with scores.
+- This closes a specific evidence gap: the previous diagnostic captured field names but not actual status values. The collector's completed-match allowlist remains provisional until the new artifact is inspected.
+- Diagnostic commit: `99be2faadf2d539e20195b252bba9a9c094fef57`. The existing workflow is configured to run on this script path.
+- No live collector run, raw snapshot write, match-result change, Open-Matchday change, standings change, discipline change, UCL calendar/result change, archive change, or production/main change was performed by this diagnostic-code update.
+- Next: inspect status distributions in the Actions artifact; only then adjust the collector's completion gate if evidence requires it, rerun tests, and perform a bounded smoke test in a disposable data directory.
+
 ## Champions League round selector — implementation and verification (2026-12-13)
 
 - Added a 5-round selector to the Champions League page, using the same visual toolbar style as the domestic competition pages.
