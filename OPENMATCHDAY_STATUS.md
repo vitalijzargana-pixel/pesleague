@@ -522,3 +522,8 @@ The push-triggered test workflow is working now. A future release step must deci
 - Important limitation: this reduced candidate payload does **not** retain stable Flashscore player IDs. The current site's scorer contract keys aggregation by team + lower-cased display name, so this fixture validates the existing UI contract but does not resolve identity collisions/name variants. Do not treat this as production-ready; stable-ID preservation and screenshot replacement tests remain required before any ingestion decision.
 - The existing scorer UI and all production data remain unchanged. No main branch, deployment, Open-Matchday feed, results, standings, discipline, custom UCL data, or 2025/2026 archive was modified.
 - Next: recover stable player IDs into the neutral fixture from the immutable diagnostic artifact, then add explicit whole-match screenshot-replacement tests and review the scorer table's appearances/games display before considering production integration.
+
+
+### Follow-up implementation-level contract check
+
+- Ran a temporary Node.js harness using the exact `validPlayerStats` and `scorerRows` function bodies from `index.html` against the decoded fixture. Result: **PASS** — 5/5 records accepted, 208 player rows, round-cutoff totals match, zero-appearance/zero-goal rows are omitted, zero-goal appearances remain, controlled-club Flashscore records are rejected, controlled-club screenshot records are accepted, and duplicate team+name rows are rejected. The harness was temporary and was not committed; the compressed fixture is committed for repeatable future checks.
