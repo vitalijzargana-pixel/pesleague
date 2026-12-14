@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Read-only match-level Flashscore diagnostic for lineups and goal events."""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRAPER_DIR = Path("/tmp/flashscore-scraper")
+BASE = "http://127.0.0.1:8000"
+TARGET_TEAMS = ["Liverpool", "Real Madrid"]
+SEASON_PREFIXES = ("2026-", "2027-")
+
+def get(path, **params):
+    response = requests.get(BASE + path, params=params, timeout=60)
+    response.raise_for_status()
+    payload = response.json()
+    if isinstance(payload, dict) and payload.get("error"):
+        raise RuntimeError(payload["error"])
+    return payload
+
+def flatten_matches(payload):
+    found = []
+    for group in payload.get("competitions", []) if isinstance(payload, dict) else []:
+        competition = group.get("competition", {})
+        for match in group.get("matches", []):
+            row = dict(match)
+            row["competition_name"] = competition.get("name")
+            row["competition_link"] = competition.get("link")
+            found.append(row)
+    return found
+
+def summarize_players(payload):
+    out = {}
+    for side in ("home", "away"):
+        block = payload.get(side, {}) or {}
+        groups = block.get("groups", []) or []
+        group_counts = {}
+        for group in groups:
+            name = group.get("name", "unknown")
+            players = group.get("players", []) or []
+            group_counts[name] = len(players)
+        out[side] = {
+            "formation": block.get("formation"),
+            "groups": group_counts,
+            "starters": group_counts.get("Starting Lineups", 0),
+            "bench": group_counts.get("Substitutes", 0),
+        }
+    return out
+
+def summarize_events(payload):
+    goals, substitutions = [], []
+    for period in payload.get("periods", []) or []:
+        for event in period.get("incidents", []) or []:
+            item = {
+                "minute": event.get("minute"),
+                "type": event.get("type"),
+                "team": event.get("team"),
+                "player": (event.get("player") or {}).get("name"),
+                "player_id": (event.get("player") or {}).get("id"),
+                "assist": (event.get("assist_player") or {}).get("name"),
+            }
+            if event.get("type") == "Goal":
+                goals.append(item)
+            if str(event.get("type", "")).startswith("Substitution"):
+                substitutions.append(item)
+    return goals, substitutions
+
+def main():
+    subprocess.run(["git", "clone", "--depth", "1",
+        "https://github.com/omkarcloud/flashscore-scraper.git", str(SCRAPER_DIR)], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-r",
+        str(SCRAPER_DIR / "requirements.txt")], check=True)
+    server = subprocess.Popen([sys.executable, "run.py"], cwd=SCRAPER_DIR,
+        stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    report = {
+        "source": "Flashscore via omkarcloud/flashscore-scraper (local self-hosted mode)",
+        "season_target": "2026/2027",
+        "read_only": True,
+        "teams": {},
+        "production_ready": False,
+    }
+    try:
+        for _ in range(45):
+            try:
+                if requests.get(BASE + "/health", timeout=5).ok:
+                    break
+            except requests.RequestException:
+                time.sleep(2)
+        else:
+            raise RuntimeError("Local Flashscore scraper did not become healthy")
+
+        selected_matches = []
+        for team_name in TARGET_TEAMS:
+            search = get("/search", query=team_name, type="team", sport="football", limit=20)
+            candidates = [x for x in search.get("results", [])
+                if x.get("type") == "team" and x.get("name", "").casefold() == team_name.casefold()]
+            if not candidates:
+                raise RuntimeError(f"Could not resolve senior team: {team_name}")
+            team = candidates[0]
+            results = get("/teams/results", team=team["id"], page=1)
+            matches = flatten_matches(results)
+            season_matches = [m for m in matches
+                if str(m.get("date", "")).startswith(SEASON_PREFIXES)
+                and m.get("status") == "finished"]
+            # Prefer domestic league match for the first controlled-team sample.
+            domestic = [m for m in season_matches
+                if any(x in str(m.get("competition_name", "")).casefold()
+                       for x in ("premier league", "laliga"))]
+            chosen = (domestic or season_matches)[:2]
+            report["teams"][team_name] = {
+                "team_id": team.get("id"),
+                "matches_returned_page_1": len(matches),
+                "season_matches_found": len(season_matches),
+                "selected_match_ids": [m.get("id") for m in chosen],
+            }
+            for match in chosen:
+                selected_matches.append((team_name, match))
+
+        for owner_team, match in selected_matches:
+            mid = match.get("id")
+            detail = get("/matches/details", match=mid)
+            lineups = get("/matches/lineups", match=mid)
+            summary = get("/matches/summary", match=mid)
+            goals, substitutions = summarize_events(summary)
+            players = summarize_players(lineups)
+            starters_ok = all(players[s]["starters"] == 11 for s in ("home", "away"))
+            event_goal_count = len(goals)
+            score_goal_count = (match.get("home_score") or 0) + (match.get("away_score") or 0)
+            item = {
+                "owner_team_sample": owner_team,
+                "match_id": mid,
+                "match_url": match.get("link"),
+                "date": match.get("date"),
+                "competition": match.get("competition_name"),
+                "round": match.get("round"),
+                "teams": {
+                    "home": (match.get("home") or {}).get("name"),
+                    "away": (match.get("away") or {}).get("name"),
+                },
+                "score": [match.get("home_score"), match.get("away_score")],
+                "available_tabs": detail.get("available_tabs", []),
+                "lineups_present": bool(lineups.get("home") and lineups.get("away")),
+                "players": players,
+                "goals": goals,
+                "substitutions": substitutions,
+                "goal_event_count": event_goal_count,
+                "score_goal_count": score_goal_count,
+                "goal_count_matches_score": event_goal_count == score_goal_count,
+                "eleven_starters_each_side": starters_ok,
+                "lineup_keys": list(lineups.keys()),
+                "summary_keys": list(summary.keys()),
+            }
+            report.setdefault("matches", []).append(item)
+            print(f"{owner_team}: {mid} {item['date']} {item['competition']} | "
+                  f"lineups={item['lineups_present']} starters11={starters_ok} "
+                  f"goals={event_goal_count}/{score_goal_count} subs={len(substitutions)}")
+
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            server.kill()
+
+    samples = report.get("matches", [])
+    report["checks"] = {
+        "at_least_one_match_per_target_team": all(
+            any(x["owner_team_sample"] == t for x in samples) for t in TARGET_TEAMS),
+        "lineups_present_all": bool(samples) and all(x["lineups_present"] for x in samples),
+        "eleven_starters_each_side_all": bool(samples) and all(x["eleven_starters_each_side"] for x in samples),
+        "goal_events_match_score_all": bool(samples) and all(x["goal_count_matches_score"] for x in samples),
+        "substitution_events_observed": any(x["substitutions"] for x in samples),
+        "goal_scorer_ids_observed": any(
+            any(g.get("player_id") for g in x["goals"]) for x in samples),
+    }
+    report["production_ready"] = all(report["checks"].values())
+    out = ROOT / "artifacts" / "flashscore-match-level-diagnostic.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not report["production_ready"]:
+        raise SystemExit("Match-level data did not pass all completeness/consistency checks.")
+
+if __name__ == "__main__":
+    main()
