@@ -496,3 +496,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - The implementation remains a standalone prototype and is not connected to `index.html`. The branch diff contains only the helper module, its regression test, its scoped workflow and the two project documents.
 - No site UI/runtime, localStorage, backup handling, results, standings, Open-Matchday, discipline, UCL records, 2025/2026 archive, `main`, or deployment changed.
 - Next stage: validate the helper against a copied set of real PESLEAGUE fixtures / neutral match-level sample, without wiring it into the live interface.
+
+
+## 2026-12-15 — Scorer V2 real neutral-sample validation
+
+- Added a copy of the existing diagnostic sample (5 neutral domestic fixtures, 208 player rows) to isolated branch test/scorer-v2-runtime-helpers; source fixture SHA: 34027c2c0653c3c064b343fd1fbf7949a549303e.
+- Added a Node test that maps the actual rows into the V2 helper shape, verifies the five exact fixture identities/scores, and runs score reconciliation and cumulative goal aggregation across the four domestic competitions.
+- Synthetic verified/full-match flags are used only on disposable test copies to exercise the helper. The original diagnostic records are kept unverified/unknown and are asserted to remain excluded from official V2 totals because the diagnostic had not passed the production-readiness gate.
+- No site runtime/UI, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, or deployment changes. CI is pending.
