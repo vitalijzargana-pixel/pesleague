@@ -450,3 +450,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - Each sampled match records player-statistic labels, player-level Goals sum and comparison with the match score. The run remains read-only and cannot write site/scorer/result data.
 - The source update is committed, but a new GitHub Actions run has NOT yet been confirmed. Do not treat page-2 pagination, availability flags, or round coverage as validated until a successful run artifact is inspected.
 - No production `main`, published site, Open-Matchday implementation, standings, match results, discipline, UCL fixture data or 2025/2026 archive was changed.
+
+
+## 2026-12-14 — Controlled full-pagination Flashscore diagnostic verified
+
+- GitHub Actions run **49378276267** (run #6) succeeded on the scorer feature branch at commit `91d5b02e85c1c9e7abb8b86cfd4a63c2313a3d91`. Artifact ID: `16802179163` (SHA-256 `fbc88b61d139dd9b5586841ab3875cacc413c93c020fd912d0cd240a0a5383ae`).
+- All result pages were fetched: EPL 149 (100 + 49), La Liga 161 (104 + 57), Serie A 149 (100 + 49), Ligue 1 126 (105 + 21), UCL 198 (108 + 90). Counts are a dated snapshot and must not be hardcoded.
+- Ten controlled per-match player-statistics samples were fetched (one per page). All returned player rows and a `Goals` statistic. Nine samples matched the final score. The only mismatch was Angers 1–2 Rennes, Ligue 1 Round 3: player Goals summed to 2 while the match ended 3 goals because Jordan Lefort had 1 Own goal. Future validation must reconcile own goals separately rather than reject this valid match.
+- Page 2 was successfully read for every competition. UCL round values are strings such as `League phase - Round 1`, so domestic integer parsing must not be reused.
+- The results rows had no `has_player_statistics` field in this run; the probe used its documented one-sample-per-page fallback. This is not evidence that statistics are unavailable.
+- Diagnostic only: 10 stats calls, not full-season ingestion. No match/result, scorer feed, Open-Matchday, discipline, UCL fixture or archive data was changed; no production changes.
+- Next step is a bounded immutable per-match snapshot design with player/team ID normalization and separate credited-goal/own-goal handling. Then implement screenshot match replacement for both teams and add reconciliation tests before any broad ingestion.
