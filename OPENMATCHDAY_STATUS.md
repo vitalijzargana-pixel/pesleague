@@ -522,3 +522,5 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added a design proposal for a dual-panel test preview. Adapter is not imported by the site and does not write storage or mutate match records.
 - Neutral source readiness remains unresolved: the original 5-match sample stays unverified/unknown and is excluded from official totals.
 - No live UI/runtime, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, merge or deployment changes. CI pending.
+
+- Preview-adapter CI run #9 (49418351050) passed prior suites and identified two test-harness issues: tied scorer order expectation contradicted alphabetical sorting, and the UCL test fixture reused EPL team IDs. Corrected the test harness; no adapter/runtime/site code changed.
