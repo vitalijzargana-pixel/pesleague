@@ -67,6 +67,16 @@ class RoundBuilderTests(unittest.TestCase):
                 selected_round={"stage":"regular","round_number":1},index=idx,
                 raw_snapshots={"m1":raw("m1",1,[])},screenshot_records=manual)
 
+    def test_verified_screenshot_rejects_invalid_scorer_rows_and_fractional_goals(self):
+        idx=index([("m1",1,"validated","regular")])
+        for bad_row in (None, goal("p1","Alpha","H",1.5), goal("", "No ID", "H", 1)):
+            manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
+                "status":"manual_verified","covered_team_ids":["H","A"],"player_goals":[bad_row]}}
+            with self.subTest(row=bad_row), self.assertRaises(RoundBuildError):
+                build_round_snapshot(competition="epl",season="2026-2027",
+                    selected_round={"stage":"regular","round_number":1},index=idx,
+                    raw_snapshots={"m1":raw("m1",1,[])},screenshot_records=manual)
+
     def test_raw_hash_must_match_index(self):
         idx=index([("m1",1,"validated","regular")])
         bad=raw("m1",1,[goal("p1","Alpha","H")]); bad["snapshot_sha256"]="wrong"
