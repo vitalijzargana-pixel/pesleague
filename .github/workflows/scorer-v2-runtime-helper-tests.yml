@@ -1,0 +1,25 @@
+name: Scorer V2 runtime helper tests
+
+on:
+  push:
+    branches:
+      - test/scorer-v2-runtime-helpers
+    paths:
+      - 'scorers-v2.js'
+      - 'tests/scorers-v2-runtime-helpers.test.js'
+      - '.github/workflows/scorer-v2-runtime-helper-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorer-v2-runtime-helpers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run scorer v2 helper contract tests
+        run: node tests/scorers-v2-runtime-helpers.test.js
