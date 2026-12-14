@@ -1,3 +1,10 @@
+## Top scorers — UCL results endpoint label mismatch fixed (2026-12-14)
+
+- Run #22 showed the results endpoint uses `Round N` for UCL league-phase matches, whereas match details uses `League phase - Round N`. The strict parser treated the results rows as unknown and filtered all UCL candidates.
+- Parser now accepts both forms as league phase and still excludes qualifying/knockout rounds. Added a regression test for the short results-endpoint label.
+- Commits: parser `67eb75d0a5c4ac7a53b5fb4102329510c645a551`; test `83426f3ada36b59cab62c47b6f618195969ac8ad`.
+- Fresh CI and bounded live smoke pending. No Open-Matchday or site data changed; no raw snapshots committed.
+
 ## Top scorers — UCL qualifying matches excluded from scorer baseline (2026-12-14)
 
 - Run #20 showed the earliest ten UCL result rows were qualifying `1/8-finals` games (2026-07-07) without player statistics. Empty-statistics handling now skips these safely, but the ten-attempt bound was insufficient to reach League phase data.
