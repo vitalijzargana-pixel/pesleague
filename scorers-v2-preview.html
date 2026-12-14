@@ -27,6 +27,8 @@ details{margin-top:16px}
 summary{cursor:pointer;color:#cbd5e1;padding:8px 0}
 .badge{font-size:11px;padding:3px 7px;border-radius:99px;background:#46371c;color:#f4d58b}
 footer{color:#8191a4;font-size:12px;margin-top:24px}
+.reference-scroll{max-height:560px;overflow:auto;border:1px solid #2b3949;border-radius:8px}
+.reference-scroll th{position:sticky;top:0;background:#18212d}
 @media(max-width:600px){body{padding:14px}.panel{padding:12px}.controls{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
@@ -46,6 +48,12 @@ footer{color:#8191a4;font-size:12px;margin-top:24px}
 <h2>Подтверждённые бомбардиры V2</h2>
 <div id="official-status" class="status"></div>
 <div id="official" class="empty">Загрузка…</div>
+</section>
+<section class="panel">
+<h2>Flashscore — общая статистика <span class="badge">справочно · отдельно от V2</span></h2>
+<div class="status">Снимок общей статистики сезона. Не зависит от выбранного тура и не прибавляется к подтверждённым данным V2.</div>
+<div id="flashscore-status" class="status">Загрузка Flashscore…</div>
+<div id="flashscore" class="reference-scroll empty">Загрузка…</div>
 </section>
 <section class="panel">
 <h2>Старые записи — проверка <span class="badge">не входят в официальный рейтинг</span></h2>
@@ -84,9 +92,30 @@ function fillRounds(){
  for(let n=1;n<=max;n++){const o=el('option',n+' тур');o.value=String(n);select.append(o);}
  select.value=String(Math.min(old,max));
 }
+let flashscoreDataPromise=null;
+function renderFlashscore(competition){
+ const host=$('flashscore'),status=$('flashscore-status');
+ const keys={'EPL':'EPL','La Liga':'La Liga','Serie A':'Serie A','Ligue 1':'Ligue 1','UCL':'UEFA Champions League'};
+ status.textContent='Загрузка справочной статистики Flashscore…';
+ if(!flashscoreDataPromise){
+  flashscoreDataPromise=fetch('./data/top-scorers-2026-27.json?v=20261215-scorer-preview',{cache:'no-store'})
+   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();});
+ }
+ flashscoreDataPromise.then(data=>{
+  const section=data.competitions&&data.competitions[keys[competition]];
+  const rows=section&&Array.isArray(section.scorers)?section.scorers.slice():[];
+  rows.sort((a,b)=>(Number(b.goals)||0)-(Number(a.goals)||0)||String(a.player).localeCompare(String(b.player)));
+  status.textContent='Турнир: '+competition+' · игроков: '+rows.length+' · обновлено: '+(data.updated_at||'—')+' · источник: '+(data.source||'Flashscore');
+  table(host,['#','Игрок','Г'],rows.map((row,index)=>[index+1,row.player,Number(row.goals)||0]));
+ }).catch(error=>{
+  status.textContent='Не удалось загрузить справочный файл Flashscore: '+error.message;
+  host.textContent='Данные V2 и старые записи от этого не изменяются.';
+ });
+}
 function render(){
  try{
   const db=readDb(),competition=$('competition').value,round=Number($('round').value)||1;
+  renderFlashscore(competition);
   const matches=competition==='UCL'?db.ucl.matches.map(m=>({...m,league:'UCL'})):db.matches.filter(m=>m.league===competition);
   const result=PESLEAGUEScorersV2Preview.buildPreview(matches,round,competition,PESLEAGUEScorersV2,{controlledTeams:CONTROLLED});
   $('official-status').textContent='Турнир: '+competition+' · накопительно по '+round+' туру · подтверждённых игроков: '+result.official.length;
