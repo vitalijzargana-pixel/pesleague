@@ -499,3 +499,16 @@ The push-triggered test workflow is working now. A future release step must deci
 - The details endpoint supplied explicit round labels for all 13 matches: domestic labels such as `Round 15` and UCL labels such as `League phase - Round 6`. This removes the previous missing-round metadata issue; domestic numeric round parsing can now be tested without inferring from dates.
 - Candidate sample checks remain green: five competitions represented, UCL represented, one verified own-goal case, score reconciliation 13/13, minutes coverage 13/13, appearance/substitution cross-check 13/13. The overall workflow remains failed only because the legacy summary-event count gate is still intentionally strict; `production_ready=false`.
 - Next: produce a disposable neutral-domestic-only conversion fixture from this artifact, excluding any match containing a controlled club (including AC Milan and Lyon) and keeping UCL out until an explicit mapping to the custom PESLEAGUE calendar exists. Validate its rows against the feature branch's existing `playerStats` contract; do not populate or publish the site yet.
+
+
+## 2026-12-14 — Neutral domestic sample joins to the PESLEAGUE fixture calendar
+
+- Compared the five eligible neutral domestic fixtures from the run #33 artifact against the existing `FULL_FIXTURES` calendar on `feature/round-aware-scorers-manual-priority`. All five pairings and numeric rounds match exactly after the one explicit team-name normalization `Tottenham` → `Tottenham Hotspur`:
+  - EPL round 15: Arsenal–Bournemouth.
+  - EPL round 14: Tottenham Hotspur–Arsenal.
+  - LaLiga round 15: Osasuna–Elche.
+  - Serie A round 14: Napoli–Lecce.
+  - Ligue 1 round 13: Marseille–Nice.
+- Excluded Liverpool, Real Madrid, AC Milan and Lyon fixtures because each includes a controlled club; excluded UCL fixtures because Flashscore League Phase round labels must not be mapped to the custom PESLEAGUE UCL calendar without an approved mapping.
+- These five fixtures contain 208 player rows with known appearances and per-player goals. They are a validation candidate only; no records have been inserted into the website database or deployed.
+- Next: package this small sample as an explicitly non-production test fixture and exercise the existing `playerStats` validation/aggregation contract, including cumulative round cutoffs. Keep the live site and manual result store untouched.
