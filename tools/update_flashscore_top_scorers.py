@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,6 +20,17 @@ TOURNAMENTS = {
     "Ligue 1": ("Ligue 1", "https://www.flashscore.com/football/france/ligue-1/"),
     "UEFA Champions League": ("UEFA Champions League", "https://www.flashscore.com/football/europe/champions-league/"),
 }
+
+def is_english_display_name(value):
+    if not isinstance(value, str) or not value.strip():
+        return False
+    for char in value.strip():
+        if char.isalpha():
+            if "LATIN" not in unicodedata.name(char, ""):
+                return False
+        elif char not in " .'-’":
+            return False
+    return True
 
 def main():
     subprocess.run(["git", "clone", "--depth", "1",
@@ -56,7 +68,7 @@ def main():
                 player = row.get("player")
                 name = player.get("name") if isinstance(player, dict) else player
                 goals = row.get("goals")
-                if not isinstance(name, str) or not name.strip() or not name.isascii():
+                if not is_english_display_name(name):
                     raise RuntimeError(f"{output_key}: non-English or missing player name: {name!r}")
                 if not isinstance(goals, int) or goals < 0:
                     raise RuntimeError(f"{output_key}: invalid goal total for {name!r}: {goals!r}")
