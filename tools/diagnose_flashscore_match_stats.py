@@ -308,6 +308,7 @@ def main():
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ok = sum(1 for item in result["competitions"].values() if item.get("status") == "ok")
     print(f"Diagnostic complete: {ok}/{len(TOURNAMENTS)} competitions passed; wrote {out}")
+    print("Collector smoke summary: " + json.dumps(result["collector_smoke"], ensure_ascii=False))
     if ok != len(TOURNAMENTS) or result["collector_smoke"]["status"] != "ok":
         raise SystemExit(1)
 
