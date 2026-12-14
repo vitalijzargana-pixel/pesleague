@@ -494,3 +494,12 @@ The push-triggered test workflow is working now. A future release step must deci
 
 - Further hardened the normalizer to reject statistic rows with missing/invalid IDs and duplicate player rows (including duplicate identity on the same team).
 - Added regression cases for missing and duplicate statistic IDs, duplicate player identity, empty/malformed player-statistics payloads, home/away team mismatch, valid 0–0 reconciliation, and own-goal-only reconciliation. These extend the prior five normalizer tests; execution remains pending.
+
+
+## Top-scorers validation result — 2026-12-14
+
+- GitHub Actions workflow run **49380880103** completed with **SUCCESS** on commit `7d1c549f9abdcad8c9b6e73388d29cc037b12231` in `feature/flashscore-scorer-snapshots-2026-27`.
+- The unified test command discovered and passed **17/17 tests**: 12 normalizer tests and 5 domestic/UCL round-parser tests. The log explicitly reports `Ran 17 tests` and `OK`.
+- The read-only Flashscore match/player-statistics diagnostic step also completed successfully, and the diagnostic JSON artifact was uploaded (artifact ID `16803453029`, SHA-256 `13db32defd7593b77d1d58ede2e1eb58145b936dea98d22d0b67e69efb2aaf2b`).
+- This validates the current test suites and the diagnostic workflow, not yet a production scorer importer or the reliability of minutes-played across every match.
+- No production `main` changes or edits to site UI, standings, match results, discipline, UCL fixtures/results, Open-Matchday import logic, or the 2025/2026 archive.
