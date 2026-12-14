@@ -784,3 +784,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Tightened round-snapshot assertions: unverified records and records with partial coverage are excluded even if their match score is present; unfinished fixtures and fixtures beyond the selected round remain excluded.
 - Corrected whitespace normalization in deterministic fixture/team key generation.
 - CI result will be recorded after the workflow completes. The workflow is limited to test/scorer-schema-v2-migration and does not deploy or alter site/runtime data.
+
+
+## 2026-12-15 — Scorer schema v2 contract CI passed
+
+- GitHub Actions run #1 (49409544142) completed SUCCESS on the test branch. The executable Node test step passed.
+- The suite covers copy-only v1-to-v2 migration, conservative verification/coverage defaults, deterministic fixture/team keys, preservation of known player IDs, UCL separation, round-limited cumulative snapshots, exclusion of unfinished/unverified/partial-coverage records, JSON backup round-trip, manual-result protection, and idempotent repeated import.
+- The test-only workflow is scoped to test/scorer-schema-v2-migration; no runtime integration, deployment, main-branch change, or live season-data modification occurred.
+- Next: inspect and decide the legacy scorer-row visibility policy, then prepare an integration proposal separately. Do not implement runtime changes without explicit approval.
