@@ -1,3 +1,10 @@
+## Top scorers — empty player-statistics response handling (2026-12-14)
+
+- Run #18 artifact showed successful one-match validation for EPL, La Liga, Serie A and Ligue 1. UCL's first candidate had no player-statistics rows, which was incorrectly treated as a quarantined bad record.
+- Collector now marks such matches `skipped_no_player_statistics` and continues within a strict limit of ten candidate attempts for each requested successful match. Smoke still requests at most one successfully validated match per competition.
+- Added regression test for skip-and-continue behavior. Commits: collector `f09c350f88997955c78ae08287fe3d2164a80721`; test `e06d991752a51e41a783ff3fdd011ce4548b8d1a`.
+- Fresh CI and live smoke result pending. Raw data remains disposable artifact only; Open-Matchday and all site/project data remain unchanged.
+
 ## Top scorers — live smoke diagnostic follow-up (2026-12-14)
 
 - First bounded live smoke run #15 (`49388802935`) passed all 23 unit tests and the read-only diagnostic across all five competitions, but failed the collector smoke gate. Its per-competition summary was not printed and the artifact was skipped, so the cause is unknown.
