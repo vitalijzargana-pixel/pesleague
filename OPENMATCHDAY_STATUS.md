@@ -377,3 +377,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Probe endpoints: team search/results, match details, lineups, and match summary incidents. The JSON artifact captures player lists by lineup group, goal events/player IDs, substitution events, and score/event consistency checks.
 - This is separate from Open-Matchday. No domestic results feed, manual-result protection, penalties, UCL records, or archived 2025/2026 data was edited. Main remains unchanged.
 - No scorer statistics are imported or displayed by this diagnostic. Source data remains untrusted until the sample match records and appearance/event completeness are verified.
+
+
+## 2026-12-14 — Match-level Flashscore diagnostic outcome
+
+- Diagnostic run `49373335886` completed; report artifact confirms lineups (11 starters each side), substitution events, and scorer player IDs on all four sampled Liverpool/Real Madrid matches.
+- Three of four samples matched final-score goal totals. Real Madrid–Osasuna (5–0) yielded only four parsed `Goal` incidents, so the strict validation failed. This is unresolved and may be missing source data or an event classification/parser issue.
+- Tournament-level top-scorer workflow `49373335284` passed separately; it does not prove match-level completeness.
+- Flashscore remains exploratory only; do not import production scorer data until the 5–0 discrepancy and neutral-team samples are verified.
+- No Open-Matchday feed, manual-result protection, penalties, UCL records, 2025/2026 archive, or production `main` data was changed.
