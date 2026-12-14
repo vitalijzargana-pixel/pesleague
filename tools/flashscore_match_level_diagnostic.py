@@ -11,7 +11,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SCRAPER_DIR = Path("/tmp/flashscore-scraper")
 BASE = "http://127.0.0.1:8000"
-TARGET_TEAMS = ["Liverpool", "Real Madrid"]
+TARGET_TEAMS = ["Liverpool", "Real Madrid", "Arsenal"]  # Arsenal is an independent/neutral sample
 SEASON_PREFIXES = ("2026-", "2027-")
 
 def get(path, **params):
@@ -52,7 +52,7 @@ def summarize_players(payload):
     return out
 
 def summarize_events(payload):
-    goals, substitutions = [], []
+    goals, substitutions, incidents = [], [], []
     for period in payload.get("periods", []) or []:
         for event in period.get("incidents", []) or []:
             item = {
@@ -63,11 +63,13 @@ def summarize_events(payload):
                 "player_id": (event.get("player") or {}).get("id"),
                 "assist": (event.get("assist_player") or {}).get("name"),
             }
-            if event.get("type") == "Goal":
+            # Keep every source incident verbatim for event-type discovery.
+            incidents.append({**item, "raw": event})
+            if event.get("type") == "Goal" or "goal" in str(event.get("type", "")).casefold():
                 goals.append(item)
-            if str(event.get("type", "")).startswith("Substitution"):
+            if "substitution" in str(event.get("type", "")).casefold():
                 substitutions.append(item)
-    return goals, substitutions
+    return goals, substitutions, incidents
 
 def main():
     subprocess.run(["git", "clone", "--depth", "1",
@@ -125,7 +127,7 @@ def main():
             detail = get("/matches/details", match=mid)
             lineups = get("/matches/lineups", match=mid)
             summary = get("/matches/summary", match=mid)
-            goals, substitutions = summarize_events(summary)
+            goals, substitutions, incidents = summarize_events(summary)
             players = summarize_players(lineups)
             starters_ok = all(players[s]["starters"] == 11 for s in ("home", "away"))
             event_goal_count = len(goals)
@@ -147,6 +149,10 @@ def main():
                 "players": players,
                 "goals": goals,
                 "substitutions": substitutions,
+                "raw_incidents": incidents,
+                "incident_types": sorted({str(x.get("type")) for x in incidents}),
+                "substitution_in_events": [x for x in substitutions if "in" in str(x.get("type", "")).casefold()],
+                "substitution_out_events": [x for x in substitutions if "out" in str(x.get("type", "")).casefold()],
                 "goal_event_count": event_goal_count,
                 "score_goal_count": score_goal_count,
                 "goal_count_matches_score": event_goal_count == score_goal_count,
@@ -174,6 +180,8 @@ def main():
         "eleven_starters_each_side_all": bool(samples) and all(x["eleven_starters_each_side"] for x in samples),
         "goal_events_match_score_all": bool(samples) and all(x["goal_count_matches_score"] for x in samples),
         "substitution_events_observed": any(x["substitutions"] for x in samples),
+        "neutral_team_sample_present": any(x["owner_team_sample"] == "Arsenal" for x in samples),
+        "raw_incidents_saved_all": all("raw_incidents" in x for x in samples),
         "goal_scorer_ids_observed": any(
             any(g.get("player_id") for g in x["goals"]) for x in samples),
     }
