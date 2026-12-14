@@ -818,3 +818,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Specified verified/full-match-only official totals, exact fixture/player identity rules, whole-fixture screenshot replacement for controlled clubs, own-goal treatment, UCL isolation, round cutoffs, copy-only migration, backup/manual-result protections, preview and cutover stages, and acceptance criteria.
 - This commit changes documentation only. No `index.html`, runtime code, localStorage, backup logic, match/results/standings, Open-Matchday, discipline, UCL data, 2025/2026 archive, `main`, Pages deployment, or release settings were changed.
 - Branch: `test/scorer-schema-v2-migration`. No merge or deployment. Runtime implementation remains unapproved and is not started.
+
+
+## 2026-12-15 — Isolated Scorer V2 runtime helpers added
+
+- Created branch `test/scorer-v2-runtime-helpers` from the documented integration-plan branch; no changes to `main` or the working site branch.
+- Added standalone `scorers-v2.js` (CommonJS + browser-global UMD wrapper) with deterministic fixture/team keys, copy-only v1-to-v2 migration, completed-score checks, exact controlled-club source gating, full-match/verified validation, own-goal score reconciliation, duplicate-fixture rejection, round-limited official aggregation, and a provisional legacy-review extractor.
+- Added `tests/scorers-v2-runtime-helpers.test.js` and branch-scoped Node 22 GitHub Actions workflow `.github/workflows/scorer-v2-runtime-helper-tests.yml`.
+- The helper is not imported by `index.html`; no UI, runtime site behavior, localStorage, backup importer/exporter, match data, standings, Open-Matchday, discipline, UCL data, or archive was changed.
+- No production integration, merge, `main` update, or deployment. CI verification is pending; helper behavior must be treated as unverified until the workflow passes.
