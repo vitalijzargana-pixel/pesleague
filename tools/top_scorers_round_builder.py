@@ -65,10 +65,13 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         raw = raw_snapshots.get(str(mid))
         if not isinstance(raw, dict):
             raise RoundBuildError(f"missing raw snapshot for {mid}")
+        raw_round = raw.get("round") or {}
         if (raw.get("competition") != competition or raw.get("season") != season
                 or str(raw.get("match_id")) != str(mid)
-                or raw.get("snapshot_sha256") != entry.get("snapshot_sha256")):
-            raise RoundBuildError(f"raw snapshot identity/hash mismatch for {mid}")
+                or raw.get("snapshot_sha256") != entry.get("snapshot_sha256")
+                or raw_round.get("stage") != stage
+                or raw_round.get("round_number") != rn):
+            raise RoundBuildError(f"raw snapshot identity/hash/round mismatch for {mid}")
         norm = raw.get("normalized") or {}
         if norm.get("validation") != "score_reconciled":
             raise RoundBuildError(f"match {mid} is not score-reconciled")
@@ -125,8 +128,11 @@ def build_from_directory(data_root, competition, season, selected_round):
     root = Path(data_root) / competition / season
     index = json.loads((root / "index.json").read_text("utf-8"))
     raw = {}
+    stage = "league_phase" if competition == "ucl" else "regular"
     for mid, entry in index.get("matches", {}).items():
-        if entry.get("state") == "validated":
+        ri = entry.get("round") or {}
+        if (entry.get("state") == "validated" and ri.get("stage") == stage
+                and isinstance(ri.get("round_number"), int) and ri["round_number"] <= selected_round):
             path = Path(entry["raw_path"])
             if not path.exists():
                 path = Path.cwd() / path
