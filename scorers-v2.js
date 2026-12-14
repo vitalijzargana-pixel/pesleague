@@ -9,11 +9,11 @@
 
   function normalizeLabel(value) {
     return String(value == null ? '' : value)
-      .normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase('en');
+      .normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
   }
 
   function requireLabel(value, field) {
-    const label = String(value == null ? '' : value).normalize('NFKC').trim().replace(/\\s+/g, ' ');
+    const label = String(value == null ? '' : value).normalize('NFKC').trim().replace(/\s+/g, ' ');
     if (!label) throw new TypeError(field + ' is required');
     return label;
   }
