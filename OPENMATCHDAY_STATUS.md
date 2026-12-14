@@ -514,3 +514,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Original diagnostic records remain unverified / unknown and are excluded from official V2 totals. Synthetic verified/full-match copies were used only to test the helper's acceptance path and do not constitute production approval of the source.
 - Run #7 had failed on an expected competition-label typo; corrected test passed in run #8.
 - No live site runtime/UI, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, or deployment changes. No merge/release.
+
+## 2026-12-15 — Scorer V2 preview adapter work
+
+- Inspected the live legacy scorer path in index.html; no v2 script is loaded and the existing scorer table remains v1-only.
+- Added a standalone data-only preview adapter and regression test on test/scorer-v2-runtime-helpers. It separates verified V2 official totals from legacy review rows, respects the round cutoff, marks legacy appearances null, and keeps UCL separate.
+- Added a design proposal for a dual-panel test preview. Adapter is not imported by the site and does not write storage or mutate match records.
+- Neutral source readiness remains unresolved: the original 5-match sample stays unverified/unknown and is excluded from official totals.
+- No live UI/runtime, localStorage, backup, results, standings, Open-Matchday, discipline, UCL data, archive, main, merge or deployment changes. CI pending.
