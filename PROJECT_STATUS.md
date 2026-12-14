@@ -887,3 +887,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added `tools/test_top_scorers_snapshot_collector.py` for completion gating, pagination/request limits, stable hashes, append-only persistence/idempotent repeat, and mismatch quarantine. Updated the feature-branch diagnostic workflow to run the new tests.
 - Not yet live-tested against the source. Before any real data collection, verify the current results status representation and run into a disposable data directory. Canonical site player/club mapping, screenshot replacement integration, and round aggregation remain unimplemented.
 - Changes are confined to `feature/flashscore-scorer-snapshots-2026-27`. No production `main`, published site, match results, standings, Open-Matchday, discipline, UCL fixtures, or 2025/2026 archive was modified.
+
+
+## Snapshot collector CI validation — 2026-12-14
+
+- GitHub Actions run **49387220445** (run #13) completed with **SUCCESS** on collector/workflow commit `1334190592950564343c8835802c8fd502ff2365`.
+- The unified test command passed **23/23 tests**: 12 normalizer, 5 round-parser, and 6 snapshot-collector tests. The collector tests explicitly verified append-only raw snapshot persistence, repeat-run idempotency, bounded pagination/request settings, completed-match gating, and quarantine on score mismatch.
+- The workflow's read-only Flashscore diagnostic also completed for all 5/5 competitions and uploaded artifact **16806233266** (SHA-256 `eb486faf870f56804998a1973cde9adab4e8cef404111630657ddde487ec5986`).
+- This CI run tested the collector's local behavior against controlled fixtures; it did **not** execute the collector against live match data. The artifact belongs to the separate read-only diagnostic, not a collector import.
+- Next: verify exact live results-row status values and run a bounded collector smoke test into a disposable directory before any raw data is committed. Do not enable scheduled ingestion, round aggregation, screenshot replacement, or site UI yet.
