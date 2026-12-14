@@ -210,3 +210,51 @@ assert.equal(mergedOnce.matches[1].scorerV2.fixtureId, 'local-manual-preserved')
 assert.deepEqual(mergedOnce.penalties, parsedBackup.penalties);
 assert.deepEqual(mergedOnce.ucl, parsedBackup.ucl);
 console.log('PASS: selected-round cumulative cutoff, unfinished-round exclusion, completed-round inclusion, JSON backup round-trip, v1/v2 scorer preservation, UCL/penalty preservation, manual-result protection, and repeated-import idempotence.');
+
+
+// Legacy visibility policy proposal:
+// - keep migrated v1 rows inspectable in a clearly provisional review list;
+// - do not include them in official v2 totals until the whole fixture is
+// reverified and marked verified/full-match;
+// - once verified, count the v2 fixture contribution exactly once.
+function legacyRowsForReview(match) {
+  return (Array.isArray(match.playerStats) ? match.playerStats : []).map(p => ({
+    player: p.player, team: p.team, goals: p.goals,
+    appearances: null, status: 'legacy-review'
+  }));
+}
+function officialV2ScorerRows(matches, maxRound) {
+  const totals = new Map();
+  matches.filter(m => Number.isInteger(m.round) && m.round >= 1 &&
+    m.round <= maxRound && Number.isInteger(m.homeGoals) &&
+    Number.isInteger(m.awayGoals) && m.scorerV2 &&
+    m.scorerV2.verificationStatus === 'verified' &&
+    m.scorerV2.coverage === 'full-match'
+  ).forEach(m => m.scorerV2.players.forEach(p => {
+    const key = p.playerId || (p.teamId + '|' + p.player);
+    if (!totals.has(key)) totals.set(key, { player: p.player, team: p.team, goals: 0 });
+    totals.get(key).goals += p.goals;
+  }));
+  return [...totals.values()];
+}
+const legacyManual = migrated.matches[1];
+const legacyReview = legacyRowsForReview(legacyManual);
+assert.equal(legacyReview.length, 1);
+assert.equal(legacyReview[0].status, 'legacy-review');
+assert.equal(legacyReview[0].appearances, null,
+  'unverified legacy appearances are not presented as validated games');
+assert.equal(legacyReview[0].goals, 1,
+  'legacy goal data remains inspectable and is not silently discarded');
+assert.deepEqual(officialV2ScorerRows([legacyManual], 15), [],
+  'legacy rows do not enter official v2 totals before verification');
+
+const reverifiedManual = JSON.parse(JSON.stringify(legacyManual));
+reverifiedManual.scorerV2.verificationStatus = 'verified';
+reverifiedManual.scorerV2.coverage = 'full-match';
+reverifiedManual.scorerV2.players = [{ playerId: 'verified-haaland',
+  teamId: teamId('Manchester City', 'EPL'), player: 'Erling Haaland',
+  team: 'Manchester City', appearances: 1, goals: 1, ownGoals: 0 }];
+assert.deepEqual(officialV2ScorerRows([reverifiedManual], 15).map(x => x.goals), [1]);
+assert.equal(legacyRowsForReview(reverifiedManual).length, 1,
+  'v1 data remains preserved for audit after v2 verification');
+console.log('PASS: legacy visibility proposal preserves review access, withholds unverified appearances and excludes legacy rows from official v2 totals until full-fixture verification.');
