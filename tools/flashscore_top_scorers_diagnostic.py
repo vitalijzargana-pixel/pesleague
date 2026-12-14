@@ -61,8 +61,10 @@ def main():
                         "2026" in season_text and "2027" in season_text
                     )
                     item["english_names_observed"] = bool(item["sample_scorers"]) and all(
-                        isinstance(row.get("player"), str) and row["player"].strip()
-                        and row["player"].isascii()
+                        isinstance(row.get("player"), dict)
+                        and isinstance(row["player"].get("name"), str)
+                        and row["player"]["name"].strip()
+                        and row["player"]["name"].isascii()
                         for row in item["sample_scorers"]
                     )
                 item["request_ok"] = response.ok and not item["error"]
