@@ -351,48 +351,74 @@ The push-triggered test workflow is working now. A future release step must deci
 - Branch-only fix pending preview/browser verification.
 
 
-## 2026-12-14 — English top-scorers tables (feature branch)
+## 2026-12-14 — Separate scorer-source experiment (test only)
 
-- The Flashscore diagnostic completed successfully for all five competitions: HTTP 200, season metadata exactly `2026/2027`, and English/ASCII player names verified in the returned scorer rows.
-- Added a production feed builder `tools/update_flashscore_top_scorers.py`. It fetches all five competitions, rejects missing/incorrect season metadata, empty lists, non-English player names, and invalid goal totals, then writes `data/top-scorers-2026-27.json`.
-- Added `.github/workflows/update-top-scorers.yml`: manual run plus daily refresh; test-branch-only push trigger is path-limited to the workflow and script to avoid loops from generated JSON commits. The workflow writes only the dedicated scorer JSON file.
-- Added a two-column `Player / Goals` table under each of EPL, LaLiga, Serie A, Ligue 1, and UEFA Champions League. Player and competition names are sourced in English. No team column or other statistics are shown.
-- No match results, standings, manual entries, discipline records, Open-Matchday behavior, or 2025/2026 archive were modified. Changes remain on `feature/top-scorers-2026-27`; not yet merged to production.
-
-
-## 2026-12-14 — Top-scorers feed successfully generated
-
-- GitHub Actions run `49356696161` completed successfully. The script verified season `2026/2027` and English player display names for all five competitions, then generated and committed `data/top-scorers-2026-27.json` (1,319 rows total).
-- Verified competition row counts: EPL 247; La Liga 262; Serie A 268; Ligue 1 215; UEFA Champions League 327.
-- The generated data is a separate JSON feed. The website renderer adds only `Player` and `Goals` columns; it does not touch standings, fixtures, manual match results, discipline, Open-Matchday, or the 2025/2026 archive.
-- Daily refresh is scheduled by `.github/workflows/update-top-scorers.yml`; the updater validates all five competitions before replacing the dedicated JSON file.
-- Feature is ready for release review; the production `main` branch has not yet been changed.
+- Open-Matchday remains the sole automatic source for domestic match results; this experiment does not replace or modify that feed.
+- Test branch: `test/flashscore-top-scorers-2026-27`.
+- Added manual workflow `.github/workflows/flashscore-top-scorers-diagnostic.yml` and read-only script `tools/flashscore_top_scorers_diagnostic.py`.
+- Candidate: self-hosted open-source Flashscore scraper, with no login/API key/paid hosted service. Probe targets: Premier League, LaLiga, Serie A, Ligue 1, UEFA Champions League.
+- Report artifact is diagnostic only. Do not integrate or display scorer data until all five competitions return correct 2026/2027 season data and English player names. Main branch, Open-Matchday feed, manual results, penalties, UCL records, and 2025/2026 archive remain untouched.
 
 
-## 2026-12-14 — Top-scorers feature released to main
+## 2026-12-14 — Scorer diagnostic validation tightened
 
-- Merged PR #6 (squash commit `489d4b9cc4c24a5162aef8570630c6d5df6664f5`).
-- Released the five English `Top Scorers` tables and the validated 2026/2027 JSON feed: EPL 247 rows, La Liga 262, Serie A 268, Ligue 1 215, UEFA Champions League 327.
-- Daily refresh workflow is now on `main` and scheduled for 04:21 UTC. It validates all five competitions before writing only `data/top-scorers-2026-27.json`.
-- GitHub Pages deployment and the existing Open-Matchday feed were triggered by the merge. No manual results, standings, discipline records, Open-Matchday source logic, or 2025/2026 archive were intentionally changed.
-
-## 2026-12-14 — Scorer data source and manual-match priority
-
-- Confirmed rule: for every match involving a club under Nikitin's or Zargana's control, screenshot-confirmed goals and player appearances are authoritative for BOTH teams in that match. They replace, rather than add to, Flashscore figures for those match appearances.
-- For all other league matches, Flashscore may provide the baseline only after its player, club, appearance and goal fields pass validation. Competition views must aggregate statistics cumulatively through the currently selected round.
-- Appearance definition: a player counts once if they started or entered as a substitute; unused substitutes count zero. No minutes-played or substitution-exit accounting is required.
-- The currently published Flashscore JSON is untrusted: EPL has 247 listed players with exactly 3 goals each. The site renderer has therefore been changed on this feature branch to suppress the unverified feed rather than display misleading figures.
-- Next implementation work: store screenshot-confirmed scorer and appearance records per match (including both clubs), reconcile them against the Flashscore baseline at match level, then render Player, Club, Games and Goals through the selected round. Do not change match scores, standings, discipline, Open-Matchday protection, or the 2025/2026 archive as part of this work.
+- First GitHub Actions run completed successfully and returned HTTP 200 plus a `top_scorers` payload shape for all five competitions.
+- That first run did not prove the requested season or English player-name output; the initial report truncated actual sample rows. No production-readiness claim is made from HTTP status alone.
+- Updated the diagnostic to record the returned season, competition name, row count, and up to five player/team/goal samples for each tournament. It now separately checks that the season metadata contains 2026 and 2027 and that sample player names are English ASCII strings.
+- The workflow now fails if any competition fails, or if season/name-language checks are not met. Still diagnostic-only; no scorer UI or production data changes.
 
 
-## 2026-12-14 — Match-level scorer aggregation foundation
+- Second diagnostic confirmed the 2026/2027 season label and populated scorer rows in all five competitions (HTTP 200; sample scorer data present). The first strict language check initially returned false because Flashscore nests player names under `player.name`; corrected the parser to read that documented response shape. A further run is required before calling the English-name check passed.
 
-- Added a match-level player statistics contract to the feature branch. Each match may carry `statSource` (`screenshot` or `flashscore-verified`) and `playerStats` rows: `{player, team, appearances: 0|1, goals: non-negative integer}`.
-- The validator requires controlled-club matches (including UCL controlled teams) to use `statSource: "screenshot"`. That record represents BOTH clubs in the match, so its per-match figures replace any external baseline for that match; aggregation does not add a second source for the same match.
-- Added cumulative scorer aggregation through the selected domestic or UCL round and the requested columns: Player, Club logo, Games, Goals. Changing the round refreshes the scorer table.
-- Games count is driven by `appearances`: 1 for a starter or substitute who entered, 0 for an unused substitute. Goal-only records are not enough to infer appearances.
-- Important limitation: this is the storage/validation/aggregation foundation, not a complete data import. No screenshot-derived match rows or verified Flashscore baseline have been populated yet, so scorer tables correctly remain empty until match-level records are supplied. The unreliable aggregate JSON feed remains suppressed.
-- No match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive were changed. Changes remain on `feature/round-aware-scorers-manual-priority`; not deployed to `main`.
+
+## 2026-12-14 — Flashscore match-level source probe (test only)
+
+- Added an isolated read-only diagnostic for senior Liverpool and Real Madrid match records on the 2026/2027 season.
+- Probe endpoints: team search/results, match details, lineups, and match summary incidents. The JSON artifact captures player lists by lineup group, goal events/player IDs, substitution events, and score/event consistency checks.
+- This is separate from Open-Matchday. No domestic results feed, manual-result protection, penalties, UCL records, or archived 2025/2026 data was edited. Main remains unchanged.
+- No scorer statistics are imported or displayed by this diagnostic. Source data remains untrusted until the sample match records and appearance/event completeness are verified.
+
+
+## 2026-12-14 — Match-level Flashscore diagnostic outcome
+
+- Diagnostic run `49373335886` completed; report artifact confirms lineups (11 starters each side), substitution events, and scorer player IDs on all four sampled Liverpool/Real Madrid matches.
+- Three of four samples matched final-score goal totals. Real Madrid–Osasuna (5–0) yielded only four parsed `Goal` incidents, so the strict validation failed. This is unresolved and may be missing source data or an event classification/parser issue.
+- Tournament-level top-scorer workflow `49373335284` passed separately; it does not prove match-level completeness.
+- Flashscore remains exploratory only; do not import production scorer data until the 5–0 discrepancy and neutral-team samples are verified.
+- No Open-Matchday feed, manual-result protection, penalties, UCL records, 2025/2026 archive, or production `main` data was changed.
+
+
+## Flashscore diagnostics expanded — raw incidents and neutral sample (2026-12-14)
+
+- Updated the read-only diagnostic to save every raw incident from match summaries, including unfiltered event payloads and a distinct list of incident types.
+- Added broader goal-type discovery and separate substitution-in/substitution-out lists to identify scoring event types and confirm whether both player directions are exposed.
+- Added Arsenal as a neutral/independent team sample in addition to Liverpool and Real Madrid.
+- Diagnostic script commit: `520cb3535b69c163a83705491647eb1432a29606`. A push-triggered workflow run is expected; artifact review is still pending.
+- No match results, Open-Matchday data, manual entries, penalties, UCL records, archive or production files were modified. No production integration or merge was performed.
+- Next: review raw incident payloads and substitution coverage from the new artifact; keep Flashscore blocked from production until score reconciliation is reliable.
+
+
+## Expanded Flashscore diagnostic findings — penalty and substitution coverage (2026-12-14)
+
+- Workflow run #7 completed at the expected fail-closed completeness check; artifact upload succeeded (ID `16800597684`). No production workflow or site failure occurred.
+- The raw incident payload exposed `Penalty Awarded` records alongside missing goal-event counts:
+  - Real Madrid–Osasuna 5:0: 4 Goal events; a 23' penalty incident naming Mbappé carries a 1:0 score snapshot.
+  - Arsenal–Bournemouth 4:1: 3 Goal events; penalty incidents at 9' (Havertz, 1:0 snapshot) and 52' (Ødegaard, 2:1 snapshot).
+- Penalty-awarded records are not themselves proof of successful conversion. They are candidate explanations for missing goal events, not accepted scorer records. Outcome verification remains required.
+- Liverpool–Leeds 0:0, Chelsea–Liverpool 3:0 and Athletic Bilbao–Real Madrid 1:1 reconciled. Arsenal neutral-team sample was collected but also showed incomplete goal incidents.
+- All six samples had lineups and 11 starters per side. Only `Substitution - Out` incidents appeared; no incoming-player events were found. The summary endpoint cannot currently prove substitute appearances.
+- Result: Flashscore still fails completeness/appearance requirements and is not approved for automatic scorer-table ingestion. Continue only with read-only endpoint investigation or verified manual match screenshots.
+- No production `main`, Open-Matchday, match results, penalties, Champions League records or archive data were changed.
+
+
+## 2026-12-14 — Per-match player-statistics and commentary diagnostic
+
+- Extended the read-only Flashscore match diagnostic to query `/matches/player-statistics` for each of the six controlled/neutral sample matches. The report captures player IDs, per-player `GOALS` and `GOALS_OWN`, team attribution, minute-stat availability and candidate appearance counts.
+- Added score reconciliation using credited team goals = own-team `GOALS` + opponent `GOALS_OWN`. This keeps own goals out of individual scorer totals while reconciling the match score correctly.
+- For samples where incident-goal count or player-stat score reconciliation fails, the diagnostic now also captures penalty-related commentary from `/matches/commentary`; a `Penalty Awarded` incident is still not treated as a converted penalty without corroboration.
+- Updated script committed as `820d0530ab5f37341315c4ffeb1ba3e9a1ca2b12` on `test/flashscore-top-scorers-2026-27`. The push-triggered GitHub Actions run must be reviewed before interpreting results.
+- This remains diagnostic-only. It does not approve automatic Flashscore import, alter the production scorer feed, change `index.html`, match results, standings, discipline, Open-Matchday data/protection, UCL records, or the 2025/2026 archive. Production `main` remains untouched.
+- Next: inspect the new artifact and compare player-statistics score reconciliation and minute-field coverage across all six samples. Keep manual screenshots authoritative for matches involving controlled clubs.
 
 
 ## 2026-12-14 — Player-statistics validation results (Flashscore diagnostic run #11)
@@ -413,3 +439,86 @@ The push-triggered test workflow is working now. A future release step must deci
 - Full key-moment commentary confirms the two omitted summary goals: Mbappé's converted penalty for Real Madrid at 23' and Ødegaard's goal for Arsenal at 52'. The Arsenal–Bournemouth score of 4:1 is therefore reconciled by the player-statistics endpoint even though the summary incident parser surfaced only three goals.
 - Conclusion remains limited to these six samples. The diagnostic does not establish season-wide completeness, does not test an own-goal case, and does not cover neutral samples in Serie A, Ligue 1 or UCL yet. Expand those samples and deliberately validate `GOALS_OWN` before approving neutral-match automation.
 - Controlled-club matches remain screenshot-authoritative for BOTH teams. No production scorer data/UI, match results, standings, discipline, Open-Matchday data, UCL records or 2025/2026 archive was modified.
+
+
+## 2026-12-14 — Expanded neutral-team validation across five competitions
+
+- Extended the read-only match diagnostic to sample up to two finished 2026/2027 matches per selected team, bounded at seven teams / fourteen match records: Liverpool (Premier League), Real Madrid and Osasuna (La Liga), Arsenal (Premier League), Napoli (Serie A), Marseille (Ligue 1), and Bayern Munich (Champions League). The selection requires the expected competition rather than silently substituting another tournament.
+- Added explicit reporting of per-player `GOALS_OWN` rows and checks for coverage of all five target competitions, a UCL match, and at least one actual own-goal case. A missing own-goal sample remains a validation gap, not a zero-goal conclusion.
+- Code committed to `test/flashscore-top-scorers-2026-27` as `7233d5c6a9487be5ab22cd9603267707484ffbd3`. Push-triggered Actions run and artifact are pending inspection; no results are claimed yet.
+- The workflow remains read-only. Controlled-team match contributions must still be replaced by complete screenshot records for both teams. No site UI, production scorer feed, league results, standings, discipline, Open-Matchday records, custom UCL fixtures/results, or 2025/2026 archive changed; `main` is untouched.
+- Next: inspect the run artifact for the actual competition mix and own-goal evidence; if a required team/competition is unavailable or no own-goal sample appears, document that limitation and use a deliberately selected historical own-goal fixture rather than relaxing reconciliation.
+
+
+## 2026-12-14 — Expanded diagnostic run #19: own-goal row initialization fix
+
+- The expanded 14-match diagnostic reached all five competitions and produced match-level output for Liverpool, Real Madrid, Arsenal, Osasuna, Napoli, Marseille and Bayern Munich. It then stopped on an implementation error: the new `own_goal_rows` collection had been initialized for home players but not away players. No diagnostic artifact was written, so no final aggregate conclusion is drawn from this run.
+- The console output already showed multiple matches where player-statistics score reconciliation depended on the own-goal component (for example, 2:2 / 1:1 and 3:1 / 1:1 cases). This makes the dedicated own-goal validation especially important; the exact scorer attribution will be checked from the corrected report.
+- Fixed the missing away-side initializer in commit `52018815d3cf025ab43ff4b49ab464dd6b1d1633`. A new Actions run is pending. The diagnostic remains read-only and capped at two matches per target team. No production/site/league/discipline/Open-Matchday/UCL-calendar/archive data changed.
+
+
+## 2026-12-14 — Five-competition sample results and deduplication
+
+- Corrected diagnostic run `49396057923` uploaded artifact `16811845881`: **14 selected match records** across all five competitions, including UCL, with all new checks passing. One fixture (Real Madrid–Osasuna) was selected from both clubs' result lists, so the sample represented 13 unique fixtures.
+- Player statistics reconciled the final score in **14/14 selected records**. Minutes were present for all returned player rows in all 14 records, and the appearance candidate count matched 11 starters plus substitution-out events in **14/14**.
+- A real own-goal case was captured: Aleksandar Pavlovic (Bayern Munich) recorded `GOALS_OWN=1` in Lille–Bayern (2:1). The credited score reconciled correctly: Lille's total included Bayern's own goal, while Pavlovic's own goal is not counted as a personal scorer goal.
+- The legacy summary-event goal list matched the final score in only **9/14** selected records; five records were incomplete. This confirms that summary incidents must not be the primary scorer source.
+- The overall diagnostic job remains **FAILURE by design** because the old event-completeness gate is retained as a fail-closed check. The new player-statistics sample checks passed, but this is still a bounded sample, not full-season proof.
+- Follow-up commit `d7fa7ec087ac6bb062bc2df802e66b883110176b` deduplicates fixtures selected from both teams' result pages and adds a separate `player_statistics_candidate_ready` indicator. Its fresh Actions run is pending; no final result is claimed yet.
+- Still preserve the rule that any match involving a controlled club must be replaced as a whole by the user's verified screenshot scorer list for both sides. No production/site data, match results, standings, discipline, Open-Matchday, custom UCL calendar/results or 2025/2026 archive changed.
+
+
+## 2026-12-14 — Deduplicated five-competition validation confirmed (run #25)
+
+- Corrected diagnostic Actions run `49396288117` uploaded artifact `16812185889`. The deduplicated report contains **13 unique finished matches** selected from seven team searches across the Premier League, LaLiga, Serie A, Ligue 1 and Champions League League Phase.
+- `player_statistics_candidate_ready = true`: all five competitions and UCL represented; a real own-goal case found; player statistics available and final score reconciled in **13/13**; minutes present for every player row in **13/13**; appearance candidates matched 11 starters plus substitution-out counts in **13/13**.
+- Own-goal validation: in Lille–Bayern (2:1), Flashscore lists Aleksandar Pavlovic (Bayern) with `GOALS_OWN=1`. The builder's score-credit rule reconciles this as Lille's goal, while Pavlovic receives no personal goal. This is the first directly observed own-goal fixture in this diagnostic.
+- Summary incident goals matched the final score in only **8/13** unique matches. The diagnostic workflow therefore still ends **FAILURE** on the deliberately retained old event-completeness gate; this does not contradict the successful player-statistics candidate checks. The report's `production_ready` remains false.
+- The separate top-scorers endpoint check, run `49396288142`, completed successfully for all five competitions and confirmed season `2026/2027` plus English names. It remains a coverage/season diagnostic only; aggregate top-scorer totals are not used as the match-level data source.
+- No production ingestion or site UI integration is authorized by these diagnostics. Controlled-club fixtures remain screenshot-authoritative for both sides; UCL League Phase rounds remain distinct from the custom PESLEAGUE five-round calendar. No production results, standings, discipline, Open-Matchday, custom UCL data or 2025/2026 archive changed.
+- Next: exercise the existing collector/normalizer against a small fixture set including the validated Pavlovic own-goal match and screenshot replacement cases, then continue the bounded historical backfill design. No full-season backfill or production deployment has begun.
+
+
+## 2026-12-14 — Per-player rows added for controlled sample conversion
+
+- Extended the diagnostic artifact to retain every player's stable Flashscore ID, English name, team ID/name, side, personal `GOALS`, separate `GOALS_OWN`, and candidate `appearances` (1 if starter or minutes > 0; 0 if minutes are explicitly zero; null if minutes are unknown).
+- This preserves the distinction between a player's own goals and an own goal credited to the opponent, and gives the next test-only conversion step enough data to exercise the site's existing `playerStats` record contract. No UI or scorer table is populated from this artifact yet.
+- Commit `a1b9fd86ae40e4fd88380425e6015f4a49afc1b9`; fresh Actions artifact pending. All existing safeguards remain: screenshot replacement for both sides of controlled-club fixtures, no fuzzy name matching, and no automatic UCL mapping to PESLEAGUE's custom calendar.
+
+
+## 2026-12-14 — Match round label capture
+
+- The 13-match artifact confirmed full player-level rows and zero unknown appearance flags, but team-results rows did not carry a round label. The diagnostic now falls back to the match-details `round` field and records both the resolved round and the raw detail label.
+- This is needed before any neutral sample can be joined to PESLEAGUE's existing round-based cumulative table. The change is diagnostic-only; no round mapping, UCL mapping, match result or site record is inferred from dates.
+- Commit `034d6a558dfd2ed6b54460509dcfb22a82600566`; fresh Actions verification pending.
+
+
+## 2026-12-14 — Per-player payload and round metadata verified (run #33)
+
+- Actions run `49397028453` uploaded artifact `16811446836`. The 13 unique match records each now include every player row: stable player ID, English display name, team ID/name, personal goals, separate own goals, and appearance flag. There were **zero unknown appearance flags** in this sample.
+- The details endpoint supplied explicit round labels for all 13 matches: domestic labels such as `Round 15` and UCL labels such as `League phase - Round 6`. This removes the previous missing-round metadata issue; domestic numeric round parsing can now be tested without inferring from dates.
+- Candidate sample checks remain green: five competitions represented, UCL represented, one verified own-goal case, score reconciliation 13/13, minutes coverage 13/13, appearance/substitution cross-check 13/13. The overall workflow remains failed only because the legacy summary-event count gate is still intentionally strict; `production_ready=false`.
+- Next: produce a disposable neutral-domestic-only conversion fixture from this artifact, excluding any match containing a controlled club (including AC Milan and Lyon) and keeping UCL out until an explicit mapping to the custom PESLEAGUE calendar exists. Validate its rows against the feature branch's existing `playerStats` contract; do not populate or publish the site yet.
+
+
+## 2026-12-14 — Neutral domestic sample joins to the PESLEAGUE fixture calendar
+
+- Compared the five eligible neutral domestic fixtures from the run #33 artifact against the existing `FULL_FIXTURES` calendar on `feature/round-aware-scorers-manual-priority`. All five pairings and numeric rounds match exactly after the one explicit team-name normalization `Tottenham` → `Tottenham Hotspur`:
+  - EPL round 15: Arsenal–Bournemouth.
+  - EPL round 14: Tottenham Hotspur–Arsenal.
+  - LaLiga round 15: Osasuna–Elche.
+  - Serie A round 14: Napoli–Lecce.
+  - Ligue 1 round 13: Marseille–Nice.
+- Excluded Liverpool, Real Madrid, AC Milan and Lyon fixtures because each includes a controlled club; excluded UCL fixtures because Flashscore League Phase round labels must not be mapped to the custom PESLEAGUE UCL calendar without an approved mapping.
+- These five fixtures contain 208 player rows with known appearances and per-player goals. They are a validation candidate only; no records have been inserted into the website database or deployed.
+- Next: package this small sample as an explicitly non-production test fixture and exercise the existing `playerStats` validation/aggregation contract, including cumulative round cutoffs. Keep the live site and manual result store untouched.
+
+
+## 2026-12-14 — Neutral domestic playerStats contract fixture
+
+- Created isolated branch `test/neutral-domestic-scorers-contract` from the scorer UI contract branch. Added `tests/fixtures/neutral-domestic-scorers-2026-27.json.gz.b64` as a gzip-compressed, base64-encoded **test-only** fixture derived from the five verified neutral domestic matches. It is not wired to the site, database, Open-Matchday, or production deployment.
+- Converted competition identifiers to the exact site keys (`EPL`, `La Liga`, `Serie A`, `Ligue 1`) and normalized `Tottenham` to `Tottenham Hotspur`. Added `homeGoals`/`awayGoals` alongside the original score for compatibility with the site's match record shape. The five pairings and rounds were checked against the existing `FULL_FIXTURES` calendar.
+- Exercised the existing `validPlayerStats` / `scorerRows` contract shape: all 208 player rows satisfy required player/team/appearance/goals types; no duplicate team+normalized-name rows within a match; all five match player-goal totals reconcile to the final score; no controlled club and no UCL rows are present. Round cutoffs and cumulative totals pass (EPL through R14 = 2 goals; through R15 = 7; La Liga R15 = 2; Serie A R14 = 1; Ligue 1 R13 = 1). A zero-appearance/zero-goal row is omitted from a single-match scorer result, while a zero-goal player with an appearance remains.
+- Important limitation: this reduced candidate payload does **not** retain stable Flashscore player IDs. The current site's scorer contract keys aggregation by team + lower-cased display name, so this fixture validates the existing UI contract but does not resolve identity collisions/name variants. Do not treat this as production-ready; stable-ID preservation and screenshot replacement tests remain required before any ingestion decision.
+- The existing scorer UI and all production data remain unchanged. No main branch, deployment, Open-Matchday feed, results, standings, discipline, custom UCL data, or 2025/2026 archive was modified.
+- Next: recover stable player IDs into the neutral fixture from the immutable diagnostic artifact, then add explicit whole-match screenshot-replacement tests and review the scorer table's appearances/games display before considering production integration.
