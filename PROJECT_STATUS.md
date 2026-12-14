@@ -1,3 +1,17 @@
+## Top scorers — first successful live collector smoke (2026-12-14)
+
+- Workflow run #24: **SUCCESS** — run ID `49391455982`, commit `83426f3ada36b59cab62c47b6f618195969ac8ad`. Unit tests and the full read-only diagnostic passed.
+- Disposable live collector smoke: **5/5 competitions validated one match each; 0 quarantines**. Each competition created one immutable raw snapshot and an index entry in the Actions workspace only.
+  - EPL: 1 validated; 0 skipped; 0 quarantined.
+  - La Liga: 1 validated; 0 skipped; 0 quarantined.
+  - Serie A: 1 validated; 0 skipped; 0 quarantined.
+  - Ligue 1: 1 validated; 0 skipped; 0 quarantined.
+  - UCL: 1 validated League phase Round 1 match; 90 of 206 results rows excluded from this scorer baseline because they are qualification/knockout rounds; 0 skipped; 0 quarantined.
+- Artifact ID `16810140024`; SHA-256 `f3f9d2eed865681110305f9390037309923b2a55603163ec7a1ca10ae7d29869`. Inspected all five raw envelopes: each includes source match and player-statistics payload, normalized scorers, round metadata, appearance rows, and snapshot hash. Scores reconcile under the normalizer.
+- This is a successful bounded smoke, not yet a full historical backfill, scheduled collector, round-snapshot builder, screenshot replacement integration, or UI. Raw snapshots were not committed and are retained only in the expiring Actions artifact.
+- Next: implement and test a resumable bounded backfill/round aggregation plan, preserving raw immutability and screenshot replacement for both teams; only then plan UI integration. Do not merge/deploy without explicit approval.
+- Production/main, website, Open-Matchday, domestic results, standings, discipline, custom UCL fixtures/results and archive remain unchanged.
+
 ## Top scorers — UCL result-round label normalization corrected (2026-12-14)
 
 - Run #22 confirmed all four domestic competitions still validate one match each. UCL candidates were zero because the results endpoint labels league-phase rows as `Round N`, while the details endpoint expands the same phase as `League phase - Round N`.
