@@ -809,3 +809,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - GitHub Actions run #2 (49411284488) completed SUCCESS; the executable Node contract suite passed after adding the legacy visibility policy assertions.
 - Policy review result: preserve legacy scorer rows for audit/review, but do not treat their appearances as validated or include them in official v2 totals until the complete fixture has verified status and full-match coverage. The current v1 renderer remains unchanged and still reads v1 fields only.
 - The proposed review panel and v2 official leaderboard are not implemented. No runtime, UI, localStorage, season data, main branch, or deployment changes.
+
+
+## 2026-12-15 — Scorer v2 interface integration plan prepared
+
+- Added `docs/SCORERS_V2_INTEGRATION_PLAN.md` as a design-only implementation plan for the official verified v2 leaderboard and separate legacy review panel.
+- The plan is based on inspection of the current `index.html`: existing competition scorer containers and round-selector refresh hooks can be retained, but the live renderer currently reads only legacy `playerStats` / `statSource` and does not read `scorerV2`.
+- Specified verified/full-match-only official totals, exact fixture/player identity rules, whole-fixture screenshot replacement for controlled clubs, own-goal treatment, UCL isolation, round cutoffs, copy-only migration, backup/manual-result protections, preview and cutover stages, and acceptance criteria.
+- This commit changes documentation only. No `index.html`, runtime code, localStorage, backup logic, match/results/standings, Open-Matchday, discipline, UCL data, 2025/2026 archive, `main`, Pages deployment, or release settings were changed.
+- Branch: `test/scorer-schema-v2-migration`. No merge or deployment. Runtime implementation remains unapproved and is not started.
