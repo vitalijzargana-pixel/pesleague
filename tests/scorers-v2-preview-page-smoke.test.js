@@ -6,7 +6,7 @@ assert.match(html, /scorers-v2\.js/);
 assert.match(html, /scorers-v2-preview-adapter\.js/);
 assert.match(html, /pesleague_2026_2027_v1/);
 assert.match(html, /getItem\(KEY\)/);
-assert.match(html, /data\\/top-scorers-2026-27\\.json/);
+assert.ok(html.includes('data/top-scorers-2026-27.json'));
 assert.match(html, /Flashscore — общая статистика/);
 assert.match(html, /справочно · отдельно от V2/);
 assert.match(html, /не прибавляется к подтверждённым данным V2/);
