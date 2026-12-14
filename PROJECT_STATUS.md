@@ -1,3 +1,11 @@
+## Top scorers — no-statistics matches handled explicitly (2026-12-14)
+
+- Run #18's disposable smoke artifact showed four competitions each validated one match with zero quarantines. UCL's first candidate returned an empty player-statistics response, causing a quarantine and the smoke gate to fail. This was a source-coverage condition, not a score-reconciliation failure.
+- Collector now records empty player-statistics responses as terminal `skipped_no_player_statistics` states, not quarantines, and continues through a bounded maximum of ten candidate attempts per requested successful match. The successful-match cap remains one per competition in the smoke run.
+- Added a regression test proving an empty-statistics match is skipped and the next valid match is collected. Collector change commit `f09c350f88997955c78ae08287fe3d2164a80721`; test commit `e06d991752a51e41a783ff3fdd011ce4548b8d1a`.
+- Next: rerun the full test suite and bounded live smoke; inspect artifact for five validated matches, skip counts, and zero quarantines.
+- No raw data committed; production/main, site, Open-Matchday, standings, discipline, UCL pairings/results, and archive remain untouched.
+
 ## Top scorers — first live smoke attempt needs inspection (2026-12-14)
 
 - Run #15 (ID `49388802935`) passed the complete 23-test unit suite and the five-competition read-only Flashscore diagnostic, but the job failed at the new live collector smoke gate.
