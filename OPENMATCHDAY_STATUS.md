@@ -484,3 +484,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Extended the diagnostic artifact to retain every player's stable Flashscore ID, English name, team ID/name, side, personal `GOALS`, separate `GOALS_OWN`, and candidate `appearances` (1 if starter or minutes > 0; 0 if minutes are explicitly zero; null if minutes are unknown).
 - This preserves the distinction between a player's own goals and an own goal credited to the opponent, and gives the next test-only conversion step enough data to exercise the site's existing `playerStats` record contract. No UI or scorer table is populated from this artifact yet.
 - Commit `a1b9fd86ae40e4fd88380425e6015f4a49afc1b9`; fresh Actions artifact pending. All existing safeguards remain: screenshot replacement for both sides of controlled-club fixtures, no fuzzy name matching, and no automatic UCL mapping to PESLEAGUE's custom calendar.
+
+
+## 2026-12-14 — Match round label capture
+
+- The 13-match artifact confirmed full player-level rows and zero unknown appearance flags, but team-results rows did not carry a round label. The diagnostic now falls back to the match-details `round` field and records both the resolved round and the raw detail label.
+- This is needed before any neutral sample can be joined to PESLEAGUE's existing round-based cumulative table. The change is diagnostic-only; no round mapping, UCL mapping, match result or site record is inferred from dates.
+- Commit `034d6a558dfd2ed6b54460509dcfb22a82600566`; fresh Actions verification pending.
