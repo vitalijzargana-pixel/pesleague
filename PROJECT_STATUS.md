@@ -787,3 +787,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Full key-moment commentary confirms the two omitted summary goals: Mbappé's converted penalty for Real Madrid at 23' and Ødegaard's goal for Arsenal at 52'. The Arsenal–Bournemouth score of 4:1 is therefore reconciled by the player-statistics endpoint even though the summary incident parser surfaced only three goals.
 - Conclusion remains limited to these six samples. The diagnostic does not establish season-wide completeness, does not test an own-goal case, and does not cover neutral samples in Serie A, Ligue 1 or UCL yet. Expand those samples and deliberately validate `GOALS_OWN` before approving neutral-match automation.
 - Controlled-club matches remain screenshot-authoritative for BOTH teams. No production scorer data/UI, match results, standings, discipline, Open-Matchday data, UCL records or 2025/2026 archive was modified.
+
+
+## 2026-12-14 — Expanded neutral-team validation across five competitions
+
+- Extended the read-only match diagnostic to sample up to two finished 2026/2027 matches per selected team, bounded at seven teams / fourteen match records: Liverpool (Premier League), Real Madrid and Osasuna (La Liga), Arsenal (Premier League), Napoli (Serie A), Marseille (Ligue 1), and Bayern Munich (Champions League). The selection requires the expected competition rather than silently substituting another tournament.
+- Added explicit reporting of per-player `GOALS_OWN` rows and checks for coverage of all five target competitions, a UCL match, and at least one actual own-goal case. A missing own-goal sample remains a validation gap, not a zero-goal conclusion.
+- Code committed to `test/flashscore-top-scorers-2026-27` as `7233d5c6a9487be5ab22cd9603267707484ffbd3`. Push-triggered Actions run and artifact are pending inspection; no results are claimed yet.
+- The workflow remains read-only. Controlled-team match contributions must still be replaced by complete screenshot records for both teams. No site UI, production scorer feed, league results, standings, discipline, Open-Matchday records, custom UCL fixtures/results, or 2025/2026 archive changed; `main` is untouched.
+- Next: inspect the run artifact for the actual competition mix and own-goal evidence; if a required team/competition is unavailable or no own-goal sample appears, document that limitation and use a deliberately selected historical own-goal fixture rather than relaxing reconciliation.
