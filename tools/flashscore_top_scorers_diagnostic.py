@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-"""Read-only Flashscore top-scorers coverage diagnostic.
-
-Runs against the local, open-source Flashscore scraper. No account, API key,
-or paid service is used. This script only writes a diagnostic JSON artifact.
-"""
+"""Read-only Flashscore top-scorers diagnostic; no production data is changed."""
 import json
-import os
 import subprocess
 import sys
 import time
@@ -25,24 +20,17 @@ TOURNAMENTS = {
 }
 
 def main():
-    subprocess.run(
-        ["git", "clone", "--depth", "1", "https://github.com/omkarcloud/flashscore-scraper.git", str(SCRAPER_DIR)],
-        check=True,
-    )
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", "-r", str(SCRAPER_DIR / "requirements.txt")],
-        check=True,
-    )
-    server = subprocess.Popen(
-        [sys.executable, "run.py"], cwd=SCRAPER_DIR,
-        stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
-    )
+    subprocess.run(["git", "clone", "--depth", "1",
+        "https://github.com/omkarcloud/flashscore-scraper.git", str(SCRAPER_DIR)], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-r",
+        str(SCRAPER_DIR / "requirements.txt")], check=True)
+    server = subprocess.Popen([sys.executable, "run.py"], cwd=SCRAPER_DIR,
+        stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     results = {}
     try:
         for _ in range(45):
             try:
-                health = requests.get(BASE + "/health", timeout=5)
-                if health.ok:
+                if requests.get(BASE + "/health", timeout=5).ok:
                     break
             except requests.RequestException:
                 time.sleep(2)
@@ -50,37 +38,41 @@ def main():
             raise RuntimeError("Local Flashscore scraper did not become healthy")
 
         for name, url in TOURNAMENTS.items():
-            item = {"url": url, "http_status": None, "ok": False}
+            item = {"url": url, "http_status": None, "request_ok": False}
             try:
-                response = requests.get(
-                    BASE + "/tournaments/top-scorers",
-                    params={"tournament": url},
-                    timeout=45,
-                )
+                response = requests.get(BASE + "/tournaments/top-scorers",
+                    params={"tournament": url}, timeout=45)
                 item["http_status"] = response.status_code
                 payload = response.json()
                 item["response_keys"] = list(payload) if isinstance(payload, dict) else []
                 item["error"] = payload.get("error") if isinstance(payload, dict) else None
-                # Keep only a small sample for diagnosis; do not publish full payloads.
-                candidates = []
-                def walk(value, path="$"):
-                    if isinstance(value, dict):
-                        if any(k.lower() in {"goals", "goal", "scorer", "top_scorers", "topscorers"} for k in value):
-                            candidates.append({"path": path, "keys": list(value)[:30]})
-                        for k, v in value.items():
-                            if isinstance(v, (dict, list)):
-                                walk(v, path + "." + str(k))
-                    elif isinstance(value, list):
-                        for i, v in enumerate(value[:5]):
-                            walk(v, path + f"[{i}]")
-                walk(payload)
-                item["goal_data_shapes"] = candidates[:15]
-                item["sample"] = payload if len(json.dumps(payload, ensure_ascii=False)) < 6000 else {"truncated": True}
-                item["ok"] = response.ok and not item["error"]
+                if isinstance(payload, dict):
+                    item["competition_name"] = payload.get("name")
+                    item["season_raw"] = payload.get("season")
+                    item["count"] = payload.get("count")
+                    scorers = payload.get("top_scorers") or []
+                    item["scorer_rows"] = len(scorers) if isinstance(scorers, list) else None
+                    item["sample_scorers"] = [
+                        {k: row.get(k) for k in ("rank", "player", "team", "goals")}
+                        for row in scorers[:5] if isinstance(row, dict)
+                    ] if isinstance(scorers, list) else []
+                    season_text = json.dumps(item["season_raw"], ensure_ascii=False).lower()
+                    item["season_2026_27_confirmed"] = (
+                        "2026" in season_text and "2027" in season_text
+                    )
+                    item["english_names_observed"] = bool(item["sample_scorers"]) and all(
+                        isinstance(row.get("player"), str) and row["player"].strip()
+                        and row["player"].isascii()
+                        for row in item["sample_scorers"]
+                    )
+                item["request_ok"] = response.ok and not item["error"]
             except Exception as exc:
                 item["error"] = f"{type(exc).__name__}: {exc}"
             results[name] = item
-            print(f"{name}: HTTP {item['http_status']} | ok={item['ok']} | error={item.get('error')}")
+            print(f"{name}: HTTP {item['http_status']} | request_ok={item['request_ok']} | "
+                  f"season_2026_27={item.get('season_2026_27_confirmed')} | "
+                  f"english_names={item.get('english_names_observed')}")
+
     finally:
         server.terminate()
         try:
@@ -90,17 +82,25 @@ def main():
 
     out = ROOT / "artifacts" / "flashscore-top-scorers-diagnostic.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({
+    all_requests = all(x.get("request_ok") for x in results.values())
+    all_seasons = all(x.get("season_2026_27_confirmed") for x in results.values())
+    all_english = all(x.get("english_names_observed") for x in results.values())
+    report = {
         "source": "Flashscore via omkarcloud/flashscore-scraper (local self-hosted mode)",
         "season_target": "2026/2027",
-        "language_requirement": "English competition and player names",
-        "note": "Diagnostic only. Verify season selection and player-name language before production use.",
+        "language_requirement": "English player and competition names",
+        "coverage_all_five": all_requests,
+        "season_verified_all_five": all_seasons,
+        "english_names_verified_all_five": all_english,
+        "production_ready": all_requests and all_seasons and all_english,
+        "note": "HTTP success alone is not proof of correct season or English output.",
         "results": results,
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    if not any(x["ok"] for x in results.values()):
-        raise SystemExit("No competition returned usable top-scorer data; inspect the artifact.")
-    if not all(x["ok"] for x in results.values()):
-        raise SystemExit("Partial coverage only; inspect the artifact before implementation.")
+    }
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not all_requests:
+        raise SystemExit("One or more competitions failed to return scorer data.")
+    if not all_seasons or not all_english:
+        raise SystemExit("Data endpoint responds, but season and/or English-name checks are not verified.")
 
 if __name__ == "__main__":
     main()
