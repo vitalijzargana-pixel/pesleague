@@ -837,3 +837,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Branch diff against `test/scorer-schema-v2-migration` contains only the new standalone helper, its test, its scoped workflow, and the two required project documents. `index.html` is not changed and the helper is not imported by the site.
 - No UI/runtime integration, localStorage or backup importer/exporter changes, match/results/standings/Open-Matchday/discipline/UCL/archive changes, `main` update, merge, or deployment.
 - This verifies the isolated helper contract only. Next step, if approved, is to test the helpers against a copied sample database and real fixture records before any interface wiring.
+
+
+## 2026-12-15 — Scorer V2 validation against real neutral-match sample
+
+- Copied the previously reviewed five-match neutral domestic diagnostic fixture into this isolated branch (tests/fixtures/neutral-domestic-scorers-2026-27.json.gz.b64); source fixture SHA: 34027c2c0653c3c064b343fd1fbf7949a549303e.
+- Added tests/scorers-v2-real-neutral-sample.test.js and extended the branch-scoped Node workflow to exercise the V2 helper against the actual 5 fixtures / 208 player rows across EPL, La Liga, Serie A and Ligue 1.
+- The test checks exact fixture identities and scores, player-row mapping, score reconciliation (including own-goal accounting), and 11 total player goals.
+- Important: this diagnostic sample was previously candidate-ready but not production-ready. The test applies synthetic verified/full-match gates only to a disposable copy to exercise the helper acceptance path; the original sample remains unverified / unknown and is explicitly asserted to contribute zero official V2 rows. This is not approval of Flashscore as a production source.
+- No index.html, runtime integration, localStorage, backup handling, match results, standings, Open-Matchday data, discipline, UCL records, archive, main, or deployment changes. Work remains on test/scorer-v2-runtime-helpers.
+- CI result is pending. Next: inspect any fixture-mapping failures, then review the helper/test result before proposing a separate UI integration stage.
