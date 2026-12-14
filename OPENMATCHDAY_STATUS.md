@@ -1,3 +1,11 @@
+## Top scorers — live result status verified (2026-12-14)
+
+- Flashscore diagnostic run #14 completed **SUCCESS** (run ID `49388294715`; commit `99be2faadf2d539e20195b252bba9a9c094fef57`). Artifact ID `16808460410`; SHA-256 `2506a7635c3b30f9b2b1de8fa1613d435b67bbf33cf2928d27b2fe633f79c84f`.
+- Inspected all 816 result rows across EPL (157), La Liga (165), Serie A (157), Ligue 1 (131) and UCL (206): every row contains string `status: "finished"`; `status_name` is absent; sampled rows have both scores.
+- The collector's current `finished` completion gate matches the observed live payload. This is a bounded observation, not a guarantee that all future status variants have been seen.
+- Next: one-match-per-competition live collector smoke into a disposable Actions workspace directory; review successful validation and quarantines. Do not commit raw snapshots until reviewed.
+- This work did not alter Open-Matchday feed/importer, results, standings, discipline, UCL pairings/results, archive or production/main.
+
 ## Top scorers — result-status probe journal entry (2026-12-14)
 
 - Added read-only reporting of actual Flashscore results-row `status` / `status_name` values and types for every paginated results page, plus representative score/status rows, across EPL, La Liga, Serie A, Ligue 1 and UCL.
