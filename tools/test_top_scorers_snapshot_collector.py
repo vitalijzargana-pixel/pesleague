@@ -97,6 +97,27 @@ class SnapshotCollectorTests(unittest.TestCase):
             self.assertEqual(idx["matches"]["m-empty"]["state"],"skipped_no_player_statistics")
             self.assertEqual(idx["matches"]["m-valid"]["state"],"validated")
 
+    def test_ucl_collector_uses_league_phase_only(self):
+        qualifier = {"id":"qualifier","status":"finished","home_score":1,"away_score":0,
+                     "home":{"id":"H","name":"Home"},"away":{"id":"A","name":"Away"},
+                     "round":"1/8-finals","date":"2026-07-07"}
+        league, stats = fixtures()
+        league["id"] = "ucl-league"
+        league["round"] = "League phase - Round 1"
+        mapping = {
+            ("/tournaments/results",(("page",1),("tournament","ucl"))): {
+                "total_pages":1,"matches":[qualifier,league]},
+            ("/matches/details",(("match","ucl-league"),)): league,
+            ("/matches/player-statistics",(("match","ucl-league"),)): stats,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            result=Collector("http://local",Path(tmp),"2026-2027",
+                             max_new_matches=1,session=Session(mapping)).collect_competition("ucl","ucl")
+            self.assertEqual(result["completed_rows_seen"],1)
+            self.assertEqual(result["processed"],1)
+            self.assertEqual(result["quarantined"],0)
+            self.assertEqual(result["skipped_no_player_statistics"],0)
+
     def test_score_mismatch_is_quarantined(self):
         match, stats=fixtures(); stats["players"][0]["statistics"][0]["numeric_value"]=0
         mapping={
