@@ -711,3 +711,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 
 
 - Second diagnostic confirmed the 2026/2027 season label and populated scorer rows in all five competitions (HTTP 200; sample scorer data present). The first strict language check initially returned false because Flashscore nests player names under `player.name`; corrected the parser to read that documented response shape. A further run is required before calling the English-name check passed.
+
+
+## 2026-12-14 — Flashscore match-level lineup and goal-event diagnostic (test only)
+
+- Added read-only script `tools/flashscore_match_level_diagnostic.py` and workflow `.github/workflows/flashscore-match-level-diagnostic.yml` on `test/flashscore-top-scorers-2026-27`.
+- The diagnostic resolves senior Liverpool and Real Madrid team IDs, reads their finished 2026/2027-season matches, and probes match details, lineups, and incident summaries for each selected match.
+- It records starting-XI/bench counts, goal scorer names and IDs, substitutions, score-to-goal-event consistency, and the availability of match tabs in a JSON artifact.
+- No `index.html`, match result, scorer data, penalty data, Open-Matchday feed/protection, UCL record, or 2025/2026 archive was changed. Production `main` remains untouched.
+- The diagnostic is exploratory only. Passing endpoint responses is not enough for integration; sample lineups/events must be checked against the actual match records, and appearance logic must distinguish starters, used substitutes, and unused substitutes.
+- Next step: inspect the Actions artifact and logs, then decide whether the source provides stable player IDs and complete event data for the scorer pipeline.
