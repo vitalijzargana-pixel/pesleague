@@ -733,3 +733,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The separate tournament top-scorers diagnostic run `49373335284` completed successfully, but that does not validate per-match appearances or goal events.
 - Decision: Flashscore is a promising candidate for lineup and match-event retrieval, but **not approved for production scorer import**. No production code or data was changed.
 - Next step: inspect all raw incident types for the Real Madrid–Osasuna discrepancy, validate starter/substitute identities and match sample data, and repeat with neutral teams before considering integration.
+
+
+## Flashscore diagnostic expansion — raw incidents and neutral-team sample (2026-12-14)
+
+- Extended `tools/flashscore_match_level_diagnostic.py` to preserve every raw match incident, its original source fields, event type, team/player identifiers, minute and assist data.
+- Goal-event collection now also flags event types containing the word `goal`, while retaining all incidents separately so unrecognized scoring event types can be investigated rather than silently discarded.
+- Added explicit separate reporting of substitution-in and substitution-out events to inspect whether the source provides both sides of each change.
+- Added Arsenal as an independent neutral-team sample alongside Liverpool and Real Madrid; this checks whether match-level data is consistently available beyond the controlled clubs.
+- Change committed on the diagnostic branch only: `520cb3535b69c163a83705491647eb1432a29606`. The push automatically starts the diagnostic workflow; its artifact and run outcome must be reviewed before any conclusion.
+- This remains read-only exploratory diagnostics. No production `main`, website data, Open-Matchday feed, manual results, discipline records, Champions League results or 2025/2026 archive were changed.
+- Next step: inspect the new artifact's raw incident types for Real Madrid–Osasuna and substitution-in coverage, then verify the neutral-team sample. Flashscore remains not production-approved.
