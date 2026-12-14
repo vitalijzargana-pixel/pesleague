@@ -1,0 +1,102 @@
+# Top Scorers — per-match data model and ingestion plan (2026/2027)
+
+## Status
+
+Architecture proposal based on the successful bounded Flashscore diagnostic (GitHub Actions run 49378276267). This document defines the next implementation boundary; it does not itself enable imports or change the scorer UI.
+
+## Source contract established by live responses
+
+- Competition results endpoint: `GET /tournaments/results?tournament=<competition-link>&page=<n>`. Result rows expose stable match ID, date, round, status, home/away team objects and scores. Pagination must be read dynamically; observed counts are a dated snapshot, not constants.
+- Match details endpoint: `GET /matches/details?match=<match-id>`.
+- Player statistics endpoint: `GET /matches/player-statistics?match=<match-id>`.
+- Player rows expose `player.id`, `player.name`, `team.id`, `team.name`, `side`, `is_starter`, and a typed `statistics[]` collection. Match samples across all five competitions expose stable player and team IDs.
+- Goal statistic IDs observed: `GOALS` / label `Goals`; `GOALS_OWN` / label `Own goals`. Use statistic IDs, not localized display labels, as the primary keys.
+- The result list did not expose `has_player_statistics` in the successful run. Its absence must not be interpreted as statistics being unavailable.
+- Domestic rounds are strings such as `Round 15`. UCL rounds are strings such as `League phase - Round 6`; preserve the original label and parse UCL stage/round separately.
+
+## Immutable storage layout
+
+Recommended static-repository layout:
+
+```text
+data/top-scorers/
+  raw/
+    epl/<match-id>.json
+    laliga/<match-id>.json
+    serie-a/<match-id>.json
+    ligue-1/<match-id>.json
+    ucl/<match-id>.json
+  index/
+    epl.json
+    laliga.json
+    serie-a.json
+    ligue-1.json
+    ucl.json
+  rounds/
+    epl/<round-key>.json
+    laliga/<round-key>.json
+    serie-a/<round-key>.json
+    ligue-1/<round-key>.json
+    ucl/<round-key>.json
+```
+
+- Raw match snapshots are append-only and keyed by competition + season + match ID. Never rewrite a raw payload in place. If the source changes, write a new version/revision with fetched timestamp and content hash, while retaining the previous revision.
+- Each raw envelope stores source name, competition key, season key, match ID, fetched-at UTC, source match metadata, exact player-statistics response, source status, and SHA-256 content hash.
+- The per-competition index maps match IDs to round key, date, status, home/away team IDs, score, raw snapshot revision, and validation state. It is a derived manifest and may be rebuilt from raw snapshots.
+- Round snapshots are derived outputs, never source-of-truth. Store their generation timestamp and the exact input match IDs/revisions so a result can be reproduced.
+- Never place screenshots or user-entered result records into Flashscore raw storage. Keep screenshot scorer data in its own manual source file keyed by competition + season + match ID.
+
+## Incremental collection — bounded, resumable
+
+1. Fetch all results pages for each competition and build a current match-ID manifest. Follow the API's pagination values; never hardcode page counts or result totals.
+2. Classify only completed matches with valid final scores as eligible. Preserve postponed, live, abandoned, and incomplete rows in the manifest with explicit statuses; do not fetch their player statistics as if final.
+3. Compare eligible match IDs and metadata with the local index. Request player statistics only for unseen matches, missing snapshots, or matches whose source metadata indicates a material change. Do not re-fetch every historical match on every daily run.
+4. Process in small batches with a configurable per-run request ceiling, modest concurrency, timeouts, retry/backoff for transient errors, and a persisted cursor/queue. A failed batch must resume without losing successful snapshots.
+5. If a source request fails or a response is malformed, mark that match `pending` or `error`; never silently convert it to zero goals and never replace a previously valid snapshot with an error response.
+6. A scheduled refresh can check result pages daily, while full player-stat refreshes are incremental. Any deliberate historical refresh must be an explicit, bounded workflow input.
+
+## Normalization and goal accounting
+
+- Player identity key: Flashscore player ID. Display name is metadata, not a primary key.
+- Club identity key: Flashscore team ID mapped through a reviewed competition/season team map to the site's canonical club key. Do not merge players or clubs by fuzzy display-name matching.
+- Scorer credit: sum each player's `GOALS` value only. Do not add `GOALS_OWN` to the own-goal scorer's personal goal total.
+- Match-score reconciliation is team-aware. For a given side, expected score = that team's player `GOALS` + the opposing team's `GOALS_OWN`. In the Angers 1–2 Rennes sample, Angers had one credited goal and Jordan Lefort's own goal; Rennes had one credited goal. Thus the score reconciles as Angers 1, Rennes 1 + 1 own goal.
+- Do not use the simple sum of all player `GOALS` as a universal match-score invariant. The Angers–Rennes sample proves that own goals must be included in score reconciliation but excluded from the own-goal scorer's league tally.
+- A match is eligible for the scorer table only after both sides reconcile or a documented exception is reviewed. Unreconciled matches remain quarantined and are not silently included.
+
+## Screenshot replacement contract
+
+- A manually confirmed screenshot record is keyed by the exact competition + season + match ID and contains the full scorer list for both teams, including own-goal designation where relevant.
+- If a match ID is screenshot-covered, exclude the entire Flashscore contribution for that match for both clubs and replace it with the complete screenshot contribution for both clubs.
+- Never add screenshot goals on top of Flashscore match rows. Never replace only the controlled club side while retaining the opponent's Flashscore contribution.
+- Screenshot coverage state is explicit: `manual_verified`, `pending_review`, or `rejected`. Only `manual_verified` replaces the source match.
+- If a screenshot entry has an unknown player identity, keep its confirmed display name and resolve it through a reviewed alias/player map; do not silently match by similar names.
+
+## Round calculation
+
+For a selected round, include all eligible completed matches up to and including that round according to the competition's round ordering. A selected unfinished round is still viewable; only completed matches in it contribute.
+- Domestic round keys are numeric `round-N` parsed from `Round N`.
+- UCL round keys preserve the stage and number, e.g. `league-phase-round-6`. Do not coerce knockout labels or other stage strings into domestic integers.
+- For each match in scope, select exactly one contribution source: verified screenshot replacement OR validated Flashscore raw snapshot. Never both.
+- Aggregate player goals by canonical player ID and club mapping. Sort by goals descending, with a stable deterministic tie-break (club/player display name) that does not change between refreshes.
+- Games/appearances may be derived from `MATCH_MINUTES_PLAYED > 0` only after the minutes field is validated across a broader sample and the data owner approves it. The current 10 samples are promising: the field was present for every player row; all starters had positive minutes; non-starters with zero minutes were unused, while non-starters with positive minutes represented appearances. This is a candidate validation, not yet a season-wide guarantee. Until the follow-up test is complete, omit Games rather than use `is_starter`.
+
+## Required regression tests before enabling production display
+
+1. Every raw snapshot has unique competition + season + match ID and a valid source hash.
+2. A repeated daily run does not duplicate match contributions or mutate prior raw revisions.
+3. A failed/malformed match fetch never becomes a zero-goal record and never destroys a valid prior snapshot.
+4. Player and team IDs map deterministically; unknown IDs quarantine the match rather than fuzzy-merge.
+5. Ordinary goal totals reconcile to both team scores when adjusted for opponent own goals.
+6. Own goals do not increase the own-goal scorer's personal league total.
+7. Screenshot replacement removes Flashscore contributions for both sides of exactly one match and adds the full verified manual contribution exactly once.
+8. Changing selected round changes the included match set predictably; an unfinished round is not falsely marked complete.
+9. Domestic and UCL round parsers are tested independently.
+10. If Games is enabled, minutes > 0 is tested against known starter, substitute and unused-player examples in every competition.
+
+## Explicit non-goals / protection
+
+- Do not modify Open-Matchday, domestic standings, match results, discipline, UCL fixtures, or the 2025/2026 archive.
+- Do not alter production `main` or deploy as part of this stage.
+- Do not enable an aggregate Flashscore top-scorers feed; it lacks match-level provenance and cannot support screenshot replacement safely.
+- Do not infer player appearances from `is_starter=false`.
