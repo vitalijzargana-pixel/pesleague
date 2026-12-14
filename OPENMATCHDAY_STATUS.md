@@ -358,3 +358,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added manual workflow `.github/workflows/flashscore-top-scorers-diagnostic.yml` and read-only script `tools/flashscore_top_scorers_diagnostic.py`.
 - Candidate: self-hosted open-source Flashscore scraper, with no login/API key/paid hosted service. Probe targets: Premier League, LaLiga, Serie A, Ligue 1, UEFA Champions League.
 - Report artifact is diagnostic only. Do not integrate or display scorer data until all five competitions return correct 2026/2027 season data and English player names. Main branch, Open-Matchday feed, manual results, penalties, UCL records, and 2025/2026 archive remain untouched.
+
+
+## 2026-12-14 — Scorer diagnostic validation tightened
+
+- First GitHub Actions run completed successfully and returned HTTP 200 plus a `top_scorers` payload shape for all five competitions.
+- That first run did not prove the requested season or English player-name output; the initial report truncated actual sample rows. No production-readiness claim is made from HTTP status alone.
+- Updated the diagnostic to record the returned season, competition name, row count, and up to five player/team/goal samples for each tournament. It now separately checks that the season metadata contains 2026 and 2027 and that sample player names are English ASCII strings.
+- The workflow now fails if any competition fails, or if season/name-language checks are not met. Still diagnostic-only; no scorer UI or production data changes.
