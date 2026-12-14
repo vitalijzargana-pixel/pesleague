@@ -89,7 +89,7 @@ const ownGoal = makeMatch({
   scorerV2: Object.assign({}, makeMatch().scorerV2, {
     players: [
       { playerId: 'home-scorer', teamId: teamId('Arsenal', 'EPL'), player: 'Home Scorer',
-        team: 'Arsenal', appearances: 1, goals: 2, ownGoals: 0 },
+        team: 'Arsenal', appearances: 1, goals: 1, ownGoals: 0 },
       { playerId: 'away-own', teamId: teamId('Bournemouth', 'EPL'), player: 'Away Defender',
         team: 'Bournemouth', appearances: 1, goals: 0, ownGoals: 1 }
     ]
@@ -97,7 +97,7 @@ const ownGoal = makeMatch({
 });
 const ownGoalRows = V2.officialScorerRows([ownGoal], 1, 'EPL');
 assert.equal(ownGoalRows.length, 1);
-assert.equal(ownGoalRows[0].goals, 2);
+assert.equal(ownGoalRows[0].goals, 1);
 
 // Score mismatch, unknown club, malformed player rows and incorrect fixture keys fail closed.
 const mismatch = makeMatch({ homeGoals: 3 });
