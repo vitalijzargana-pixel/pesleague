@@ -1,3 +1,13 @@
+## Top scorers — cumulative round builder added (2026-12-14)
+
+- Added a separate pure round builder and eight regression tests. It creates cumulative scorer snapshots through a selected round from validated immutable raw match revisions only.
+- Selected-round builds include completed matches through N; later/unfinished selected rounds can be represented without claiming the round is complete. Actual fixture closure remains unknown until expected fixture metadata is connected.
+- Verified screenshot records replace the entire Flashscore contribution for both teams only when match identity is exact, both teams are explicitly covered, and scorer rows have reviewed stable player IDs. Pending/rejected records do not override; no fuzzy matching or double counting.
+- Output retains per-match source/hash provenance and player totals across team transfers. Games omitted.
+- UCL source League phase numbering is deliberately not mapped to the custom five-round PESLEAGUE UCL calendar.
+- CI pending. CLI is not yet run on a committed season dataset; no raw/derived data or site UI has been changed.
+- Next: verify CI, then design reviewed identity mapping and bounded historical backfill. No Open-Matchday/site data changed.
+
 - Unified scorer suite: **26/26 tests passed** (12 normalizer, 6 round parser, 8 collector), before the live smoke step.
 
 ## Top scorers — bounded live collector smoke passed (2026-12-14)
