@@ -144,7 +144,7 @@ body:has(#home.active)>nav{display:none}
 #home a.home-tile{color:#fff}
 
 
-.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:560px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:first-child,.scorers-table td:first-child{width:78%;text-align:left;padding-left:10px}.scorers-table th:last-child,.scorers-table td:last-child{width:22%;text-align:center}.scorers-table td{font-size:12px;padding:8px 6px}.scorers-table th{font-size:10px;padding:8px 6px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px}\n</style>
+.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:560px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:first-child,.scorers-table td:first-child{width:42%;text-align:left;padding-left:10px}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:18%;text-align:center}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3),.scorers-table th:last-child,.scorers-table td:last-child{width:20%;text-align:center}.scorers-table td{font-size:12px;padding:8px 6px}.scorers-table th{font-size:10px;padding:8px 6px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px}\n</style>
 </head>
 <body>
 <header hidden></header>
@@ -237,6 +237,7 @@ document.addEventListener('change',function(event){
  if(target&&target.id==='uclRoundFilter'){
   selectedUCLRound=Math.max(1,Math.min(5,Number(target.value)||1));
   renderUCL();
+  loadTopScorers();
   return;
  }
  if(target&&target.id&&target.id.startsWith('roundFilter-')){
@@ -246,6 +247,7 @@ document.addEventListener('change',function(event){
    roundSelectionManual[league]=true;
    renderStandings(league);
    renderRound(league);
+   loadTopScorers();
   }
  }
 });
@@ -348,7 +350,7 @@ function bigWins(){return db.matches.filter(m=>{const diff=m.homeGoals-m.awayGoa
 function setTextIfPresent(id,value){const node=document.getElementById(id);if(node)node.textContent=value;}
 function renderBig(){const national=bigWins();const ucl=(db.ucl.matches||[]).filter(m=>Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&Math.abs(m.homeGoals-m.awayGoals)>=4&&(uclOwner(m.home)||uclOwner(m.away))).map(m=>({ucl:true,...m}));const rows=national.map(renderMatch).concat(ucl.map(m=>`<div class="match bigwin"><div class="club">${teamMark(m.home)}<span class="teamname ${ownerClass(uclOwner(m.home))}">${safe(m.home)}</span></div><div class="score">${m.homeGoals} : ${m.awayGoals}</div><div class="club right"><span class="teamname ${ownerClass(uclOwner(m.away))}">${safe(m.away)}</span>${teamMark(m.away)}</div><small style="grid-column:1/-1;text-align:center">Лига чемпионов · Тур ${m.round} · ТЕСТ</small></div>`));const resultsNode=document.getElementById('bigResults');if(resultsNode)resultsNode.innerHTML=rows.length?rows.join(''):'<div class="empty">Крупных побед пока нет.</div>';setTextIfPresent('bigCount',rows.length);}
 function renderHome(){setTextIfPresent('matchCount',db.matches.length);}
-function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();renderPenalties();}
+function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();renderPenalties();loadTopScorers();}
 // Навигация и карточки обрабатываются единым capture-обработчиком выше.
 // Standalone all-results filters were removed with the duplicate Results screen.
 const exportBtn=document.getElementById('exportBtn');if(exportBtn)exportBtn.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PESLEAGUE_2026-2027_backup.json';a.click();URL.revokeObjectURL(a.href);});
@@ -415,25 +417,46 @@ function renderPenalties(){
  root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
 }
 
-async function loadTopScorers(){
- const targets={EPL:'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1','UEFA Champions League':'scorers-ucl'};
- try{
-  const response=await fetch('./data/top-scorers-2026-27.json?v=20261214',{cache:'no-store'});
-  if(!response.ok)throw new Error('Top-scorers data is not available');
-  const data=await response.json();
-  if(data.season!=='2026/2027'||!data.competitions)throw new Error('Top-scorers data has an unexpected season or format');
-  Object.entries(targets).forEach(([key,id])=>{
-   const root=document.getElementById(id);if(!root)return;
-   const competition=data.competitions[key],rows=competition&&Array.isArray(competition.scorers)?competition.scorers:[];
-   if(!rows.length){root.innerHTML='<div class="empty">No scorer data available yet.</div>';return;}
-   root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>Player</th><th>Goals</th></tr></thead><tbody>'+
-    rows.map(row=>'<tr><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
-    '</tbody></table></div><div class="scorers-updated">Updated: '+safe(data.updated_at||'—')+' · Source: Flashscore</div>';
-  });
- }catch(error){
-  Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Top scorers are temporarily unavailable.</div>';});
-  console.warn('PESLEAGUE top scorers:',error);
- }
+/* Match-level player statistics. One record per player per match:
+   {player, team, appearances:0|1, goals:integer}. The match-level
+   statSource is "screenshot" for owner matches or "flashscore-verified"
+   for independently validated neutral matches. */
+function validPlayerStats(match, isUcl=false){
+ if(!Array.isArray(match.playerStats)||!['screenshot','flashscore-verified'].includes(match.statSource))return false;
+ const controlled=isUcl?!!(uclOwner(match.home)||uclOwner(match.away)):matchIsManualRequired(match);
+ if(controlled&&match.statSource!=='screenshot')return false;
+ const seen=new Set();
+ return match.playerStats.every(row=>{
+  if(!row||typeof row.player!=='string'||!row.player.trim()||
+     ![match.home,match.away].includes(row.team)||
+     !Number.isInteger(row.appearances)||![0,1].includes(row.appearances)||
+     !Number.isInteger(row.goals)||row.goals<0)return false;
+  const key=row.team+'|'+row.player.trim().toLowerCase();
+  if(seen.has(key))return false;seen.add(key);
+  return true;
+ });
+}
+function scorerRows(matches,maxRound,isUcl=false){
+ const totals=new Map();
+ matches.filter(m=>Number.isInteger(m.round)&&m.round>=1&&m.round<=maxRound&&validPlayerStats(m,isUcl))
+  .forEach(m=>m.playerStats.forEach(p=>{
+   const key=p.team+'|'+p.player.trim().toLowerCase();
+   if(!totals.has(key))totals.set(key,{player:p.player.trim(),team:p.team,games:0,goals:0});
+   const row=totals.get(key);row.games+=p.appearances;row.goals+=p.goals;
+  }));
+ return [...totals.values()].filter(r=>r.games||r.goals).sort((a,b)=>b.goals-a.goals||b.games-a.games||a.player.localeCompare(b.player));
+}
+function renderScorers(id,rows){
+ const root=document.getElementById(id);if(!root)return;
+ if(!rows.length){root.innerHTML='<div class="empty">Пока нет подтверждённых данных по игрокам. Статистика появится после внесения авторов голов и сыгравших футболистов по матчам.</div>';return;}
+ root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>Игрок</th><th>Клуб</th><th>И</th><th>Г</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td style="text-align:left">'+safe(r.player)+'</td><td>'+teamMark(r.team)+'</td><td>'+r.games+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
+ '</tbody></table></div>';
+}
+function loadTopScorers(){
+ const rounds={epl:selectedRounds.epl||1,laliga:selectedRounds.laliga||1,seriea:selectedRounds.seriea||1,ligue1:selectedRounds.ligue1||1};
+ Object.entries(rounds).forEach(([league,round])=>renderScorers('scorers-'+league,scorerRows(db.matches.filter(m=>m.league===league),round)));
+ renderScorers('scorers-ucl',scorerRows(db.ucl.matches||[],selectedUCLRound||1,true));
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
 renderUCL();renderAll();loadTopScorers();
