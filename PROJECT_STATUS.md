@@ -871,3 +871,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Preview-adapter CI run #9 (49418351050) passed the helper and real-sample tests, then caught a test-only expectation-order mismatch (the helper correctly sorts tied scorers alphabetically) and an incomplete UCL fixture test setup that retained EPL-namespaced team IDs. Corrected the test expectations and UCL fixture namespace; adapter implementation unchanged.
 
 - Run #10 (49418419968) repeated the same tied-scorer ordering assertion because the prior text replacement did not match the file's exact formatting. Confirmed adapter ordering is deterministic and correct (alphabetical for tied goals/appearances); fixed the exact assertion line. No production or adapter logic changed.
+
+- Run #11 (49418499858) confirmed the adapter preserves all five legacy player rows across the three in-scope fixtures; the test expected four and was undercounting the unverified fixture's row. Corrected the test count to five. No implementation change.
