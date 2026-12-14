@@ -855,3 +855,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - This is a read-only diagnostic only. It does not create a production Games value, populate scorer snapshots, or change any site data. No conclusion about Games reliability is approved until the resulting artifact is inspected.
 - Change commit: `c9e3812950179889bde78e28071c9b268aa7e17c`. GitHub Actions execution for this commit has not yet been confirmed; bot-authored pushes may not trigger the workflow automatically.
 - No production `main`, Open-Matchday implementation/feed, standings, match results, discipline, UCL fixture/result data or 2025/2026 archive was changed.
+
+
+## Initial Flashscore minutes diagnostic outcome — 2026-12-14
+
+- GitHub Actions run **49381614883** completed with **SUCCESS** on commit `c9e3812950179889bde78e28071c9b268aa7e17c` in `feature/flashscore-scorer-snapshots-2026-27`. The unified test command passed **17/17** normalizer and round-parser tests; the read-only diagnostic completed and uploaded artifact **16803578674** (SHA-256 `95a37797edb744f587027c7b6ae4036234dc1697b1974e1c176cd36a5cd7aeed`).
+- All five competitions completed results pagination under the existing safety cap and produced three evenly spaced detailed-match samples each (15 requests maximum). Fourteen samples returned player statistics; one UCL qualification-stage sample (`Qualification - 1/8-finals`) had no player statistics and is not part of the league-phase appearance assessment.
+- Across the 14 samples with player statistics: **614 of 615 player rows** had exactly one valid `MATCH_MINUTES_PLAYED` value. There were **433 positive-minute rows**, **181 zero-minute rows**, no duplicate player IDs, no malformed/duplicate minutes-stat rows, and no missing minute values. One La Liga Round 1 row (Johan Mojica, Alaves–Getafe) had an empty statistics array and therefore no minutes stat.
+- All 22 starters in each sampled match had positive minutes. Substitutes with positive minutes had entered the match; substitutes with zero minutes had not. This supports the provisional rule **Games = MATCH_MINUTES_PLAYED > 0**, while rows with no minutes stat must remain unknown rather than being counted as zero.
+- This is encouraging but still only 14 matches across five competitions. It does **not** establish complete season-wide coverage or authorize production display of Games. The next diagnostic is being expanded to ten evenly spaced matches per competition (up to 50 detailed-statistics requests) before a production decision.
+- The diagnostic is read-only. No scorer feed, site UI, match results, Open-Matchday, standings, discipline, UCL fixture data, or 2025/2026 archive was changed; `main` and the published site remain untouched.
