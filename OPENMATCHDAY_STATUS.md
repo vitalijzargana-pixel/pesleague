@@ -404,3 +404,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The six samples contained no own-goal example, so `GOALS_OWN` crediting still requires a dedicated own-goal match validation. More neutral-team samples across all five competitions, including UCL, are also required.
 - Decision: Flashscore player statistics are a stronger candidate baseline for neutral-team matches than summary goal incidents. Matches involving Nikitin's or Zargana's controlled clubs remain screenshot-authoritative for BOTH teams; Flashscore must not override those records.
 - Follow-up diagnostic commit `b715486d44a6cc4188bedd5700475c6c9e449ec7` adds score-bearing/key commentary moments and an explicit appearance/substitution comparison. Its Actions run is still pending review. No production feed, site UI, match results, standings, discipline, Open-Matchday, UCL records, or 2025/2026 archive was changed.
+
+
+## 2026-12-14 — Follow-up commentary and appearance cross-check (run #14)
+
+- Follow-up Actions run `49394509608` uploaded artifact `16810181656`. The job remains **FAILURE by design** because the original summary-event count gate is still false; artifact upload succeeded and the new player-statistics checks passed.
+- Player-statistics availability, score reconciliation, minutes-field presence, and appearance/substitution-count comparison all passed for **6/6** samples. For each team, candidate appearances equalled 11 starters plus the number of `Substitution - Out` incidents, independently matching the match's substitution count.
+- Full key-moment commentary confirms the two omitted summary goals: Mbappé's converted penalty for Real Madrid at 23' and Ødegaard's goal for Arsenal at 52'. The Arsenal–Bournemouth score of 4:1 is therefore reconciled by the player-statistics endpoint even though the summary incident parser surfaced only three goals.
+- Conclusion remains limited to these six samples. The diagnostic does not establish season-wide completeness, does not test an own-goal case, and does not cover neutral samples in Serie A, Ligue 1 or UCL yet. Expand those samples and deliberately validate `GOALS_OWN` before approving neutral-match automation.
+- Controlled-club matches remain screenshot-authoritative for BOTH teams. No production scorer data/UI, match results, standings, discipline, Open-Matchday data, UCL records or 2025/2026 archive was modified.
