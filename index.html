@@ -237,6 +237,7 @@ document.addEventListener('change',function(event){
  if(target&&target.id==='uclRoundFilter'){
   selectedUCLRound=Math.max(1,Math.min(5,Number(target.value)||1));
   renderUCL();
+  loadTopScorers();
   return;
  }
  if(target&&target.id&&target.id.startsWith('roundFilter-')){
@@ -246,6 +247,7 @@ document.addEventListener('change',function(event){
    roundSelectionManual[league]=true;
    renderStandings(league);
    renderRound(league);
+   loadTopScorers();
   }
  }
 });
