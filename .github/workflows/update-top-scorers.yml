@@ -1,6 +1,12 @@
 name: Update Flashscore top scorers
 
 on:
+  push:
+    branches:
+      - feature/top-scorers-2026-27
+    paths:
+      - 'tools/update_flashscore_top_scorers.py'
+      - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
   schedule:
     - cron: '20 4 * * *'
@@ -20,7 +26,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Python
         uses: actions/setup-python@v5
