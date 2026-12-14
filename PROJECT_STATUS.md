@@ -735,3 +735,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Games count is driven by `appearances`: 1 for a starter or substitute who entered, 0 for an unused substitute. Goal-only records are not enough to infer appearances.
 - Important limitation: this is the storage/validation/aggregation foundation, not a complete data import. No screenshot-derived match rows or verified Flashscore baseline have been populated yet, so scorer tables correctly remain empty until match-level records are supplied. The unreliable aggregate JSON feed remains suppressed.
 - No match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive were changed. Changes remain on `feature/round-aware-scorers-manual-priority`; not deployed to `main`.
+
+
+## 2026-12-14 — Player-statistics validation results (Flashscore diagnostic run #11)
+
+- GitHub Actions match-level diagnostic run `49394303994` uploaded artifact `16810661665`. The job is marked failed because the original summary-event completeness gate remains intentionally fail-closed; this is not a production-site failure.
+- The separate `/matches/player-statistics` response was available for all six samples (40–46 player rows per match). Per-player `GOALS` plus opponent `GOALS_OWN` reconciled the final score in **6/6** matches, including Real Madrid–Osasuna 5:0 and Arsenal–Bournemouth 4:1 where summary goal incidents were incomplete.
+- Commentary confirmed the missing Real Madrid penalty goal by Mbappé and the early Arsenal penalty goal by Havertz. Do not infer conversion from `Penalty Awarded` alone; the commentary outcome is the corroborating evidence.
+- A minutes-like stat field was present for every player row in all six samples. Candidate appearances (starter or minutes > 0) yielded 11 starters plus the same number of substitutes as the corresponding `Substitution - Out` incidents for each side in all six matches. This is a promising cross-check, not yet a season-wide approval.
+- The six samples contained no own-goal example, so `GOALS_OWN` crediting still requires a dedicated own-goal match validation. More neutral-team samples across all five competitions, including UCL, are also required.
+- Decision: Flashscore player statistics are a stronger candidate baseline for neutral-team matches than summary goal incidents. Matches involving Nikitin's or Zargana's controlled clubs remain screenshot-authoritative for BOTH teams; Flashscore must not override those records.
+- Follow-up diagnostic commit `b715486d44a6cc4188bedd5700475c6c9e449ec7` adds score-bearing/key commentary moments and an explicit appearance/substitution comparison. Its Actions run is still pending review. No production feed, site UI, match results, standings, discipline, Open-Matchday, UCL records, or 2025/2026 archive was changed.
