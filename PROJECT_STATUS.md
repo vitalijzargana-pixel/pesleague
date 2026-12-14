@@ -792,3 +792,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Each sampled match records player-statistic labels, player-level Goals sum and comparison with the match score. The run remains read-only and cannot write site/scorer/result data.
 - The source update is committed, but a new GitHub Actions run has NOT yet been confirmed. Do not treat page-2 pagination, availability flags, or round coverage as validated until a successful run artifact is inspected.
 - No production `main`, published site, Open-Matchday implementation, standings, match results, discipline, UCL fixture data or 2025/2026 archive was changed.
+
+
+## 2026-12-14 — Controlled full-pagination diagnostic verified
+
+- GitHub Actions run **49378276267** (run #6) completed successfully on `feature/flashscore-scorer-snapshots-2026-27`, head commit `91d5b02e85c1c9e7abb8b86cfd4a63c2313a3d91`. Diagnostic artifact ID: `16802179163` (SHA-256 `fbc88b61d139dd9b5586841ab3875cacc413c93c020fd912d0cd240a0a5383ae`).
+- Full pagination was confirmed for all five competitions: EPL 149 matches (100 + 49); La Liga 161 (104 + 57); Serie A 149 (100 + 49); Ligue 1 126 (105 + 21); UEFA Champions League 198 (108 + 90). These are live counts from this run, not constants.
+- The diagnostic collected 10 player-statistics samples: one per page for each competition. All 10 returned player-level rows and the `Goals` statistic. Nine samples had player Goals sum equal to the final score. The one mismatch was Angers 1–2 Rennes (Ligue 1, Round 3): player Goals sum 2 versus score total 3, explained by Jordan Lefort recording 1 Own goal. Therefore validation must account for own goals separately; a raw player Goals sum alone is not a universal match-score invariant.
+- Samples covered page 2 for all five competitions, confirming the second page is accessible and contains older rounds. UCL round strings use `League phase - Round N`; keep a dedicated UCL parser.
+- Results rows do not expose `has_player_statistics` in this run, so the diagnostic correctly fell back to one sample match per page. Do not interpret absence of that field as absence of player statistics.
+- This remains a bounded diagnostic, not a full ingestion: only 10 match-statistics payloads were fetched. No scorer feed, website, match result, standings, Open-Matchday, discipline, UCL fixture data or 2025/2026 archive was modified. No production merge/deploy was performed.
+- Next: design the ingestion and validation layer to preserve immutable per-match raw payloads, normalize player/team IDs and distinguish credited Goals from Own goals. Add a regression rule that reconciles credited goals plus own goals with match score, then apply screenshot-covered match replacement for both teams. Do not start an unrestricted hundreds-of-calls fetch until request volume, retries, and snapshot storage are bounded.
