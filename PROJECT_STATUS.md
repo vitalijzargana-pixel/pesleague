@@ -708,3 +708,6 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - That first run did not prove the requested season or English player-name output; the initial report truncated actual sample rows. No production-readiness claim is made from HTTP status alone.
 - Updated the diagnostic to record the returned season, competition name, row count, and up to five player/team/goal samples for each tournament. It now separately checks that the season metadata contains 2026 and 2027 and that sample player names are English ASCII strings.
 - The workflow now fails if any competition fails, or if season/name-language checks are not met. Still diagnostic-only; no scorer UI or production data changes.
+
+
+- Second diagnostic confirmed the 2026/2027 season label and populated scorer rows in all five competitions (HTTP 200; sample scorer data present). The first strict language check initially returned false because Flashscore nests player names under `player.name`; corrected the parser to read that documented response shape. A further run is required before calling the English-name check passed.
