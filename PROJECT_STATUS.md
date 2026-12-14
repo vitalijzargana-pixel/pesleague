@@ -1,3 +1,12 @@
+## Top scorers — observed Flashscore result status verified (2026-12-14)
+
+- Diagnostic workflow run #14: **SUCCESS** — run ID `49388294715`, commit `99be2faadf2d539e20195b252bba9a9c094fef57`.
+- Artifact `16808460410`, SHA-256 `2506a7635c3b30f9b2b1de8fa1613d435b67bbf33cf2928d27b2fe633f79c84f`.
+- Inspected all paginated results rows in the artifact: EPL 157, La Liga 165, Serie A 157, Ligue 1 131, UCL 206 (816 total). Every row had a string `status` field with value `finished`; no `status_name` field was present. All sampled rows included home/away scores.
+- The collector's existing `finished` status allowlist is therefore consistent with the observed live results feed for all five competitions. This validates the observed feed shape, not every possible future status value.
+- Next: perform a live collector smoke test capped at one new match per competition, writing only to a disposable Actions workspace directory; inspect validated/quarantined outcomes before any raw data is considered for persistence.
+- No collector raw snapshots were committed. No production/main, site, Open-Matchday, standings, discipline, UCL fixture/result, or archive data was changed.
+
 ## Top scorers — live result-status field probe (2026-12-14)
 
 - Extended the read-only Flashscore diagnostic to record, for every results page in all five competitions, whether `status` and `status_name` fields are present, their JSON value distributions and types, and up to five representative rows with scores.
