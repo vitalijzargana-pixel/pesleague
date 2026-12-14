@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PESLEAGUE HUB — Scorer V2 Preview</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#10151d;color:#edf2f7}
+body{margin:0;padding:24px;max-width:1200px;margin-inline:auto}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}
+.note{padding:12px 14px;border:1px solid #735d25;background:#302714;border-radius:10px;color:#f8e5ae;line-height:1.45}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
+label{display:flex;gap:8px;align-items:center;color:#cbd5e1}
+select,button{background:#202b39;color:#fff;border:1px solid #46566a;border-radius:8px;padding:9px 12px;font-size:15px}
+button{cursor:pointer}
+.panel{background:#18212d;border:1px solid #2c3b4d;border-radius:12px;padding:16px;margin:16px 0}
+.panel h2{margin:0 0 12px;font-size:20px}
+.panel h3{margin:0 0 10px;font-size:17px}
+.status{color:#aab8c8;font-size:13px;margin:8px 0 12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:10px 12px;border-bottom:1px solid #2b3949;text-align:center}
+th{color:#9fb2c8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{text-align:left}
+.empty{color:#aab8c8;padding:16px 0}
+details{margin-top:16px}
+summary{cursor:pointer;color:#cbd5e1;padding:8px 0}
+.badge{font-size:11px;padding:3px 7px;border-radius:99px;background:#46371c;color:#f4d58b}
+footer{color:#8191a4;font-size:12px;margin-top:24px}
+@media(max-width:600px){body{padding:14px}.panel{padding:12px}.controls{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<h1>Бомбардиры — V2 · тестовый просмотр</h1>
+<p class="note"><b>Тестовая страница.</b> Она только читает существующую резервную базу localStorage. Ничего не сохраняет, не мигрирует и не меняет. Текущая таблица сайта остаётся без изменений. Непроверенные записи не попадают в официальный рейтинг.</p>
+<div class="controls">
+<label>Турнир <select id="competition">
+<option value="EPL">АПЛ</option><option value="La Liga">Ла Лига</option>
+<option value="Serie A">Серия А</option><option value="Ligue 1">Лига 1</option>
+<option value="UCL">Лига чемпионов</option>
+</select></label>
+<label>По какой тур включительно <select id="round"></select></label>
+<button id="refresh" type="button">Перечитать данные</button>
+</div>
+<section class="panel">
+<h2>Подтверждённые бомбардиры V2</h2>
+<div id="official-status" class="status"></div>
+<div id="official" class="empty">Загрузка…</div>
+</section>
+<section class="panel">
+<h2>Старые записи — проверка <span class="badge">не входят в официальный рейтинг</span></h2>
+<div id="legacy-status" class="status"></div>
+<details><summary>Показать записи для сверки</summary><div id="legacy" class="empty"></div></details>
+</section>
+<footer>Тестовый просмотр PESLEAGUE HUB · только чтение · сезон 2026/2027</footer>
+<script src="scorers-v2.js"></script>
+<script src="scorers-v2-preview-adapter.js"></script>
+<script>
+(function(){
+'use strict';
+const KEY='pesleague_2026_2027_v1';
+const MAX_ROUNDS={'EPL':38,'La Liga':38,'Serie A':38,'Ligue 1':34,'UCL':5};
+const CONTROLLED=['Manchester City','Liverpool','Barcelona','Real Madrid','Inter','Milan','Lyon','Paris Saint-Germain'];
+const $=id=>document.getElementById(id);
+function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=String(text);return node;}
+function table(host,headers,rows){
+ host.replaceChildren();
+ if(!rows.length){host.append(el('div','Нет записей для отображения.'));host.className='empty';return;}
+ host.className='table-wrap';
+ const t=el('table'),thead=el('thead'),tr=el('tr');
+ headers.forEach(h=>tr.append(el('th',h)));thead.append(tr);t.append(thead);
+ const body=el('tbody');
+ rows.forEach(row=>{const r=el('tr');row.forEach(v=>r.append(el('td',v==null?'—':v)));body.append(r);});
+ t.append(body);host.append(t);
+}
+function readDb(){
+ try{const raw=localStorage.getItem(KEY);if(!raw)return {matches:[],ucl:{matches:[]}};
+  const db=JSON.parse(raw);return {matches:Array.isArray(db.matches)?db.matches:[],ucl:{matches:Array.isArray(db.ucl&&db.ucl.matches)?db.ucl.matches:[]}};
+ }catch(e){throw new Error('Не удалось прочитать базу localStorage: '+e.message);}
+}
+function fillRounds(){
+ const competition=$('competition').value,max=MAX_ROUNDS[competition],select=$('round'),old=Number(select.value)||max;
+ select.replaceChildren();
+ for(let n=1;n<=max;n++){const o=el('option',n+' тур');o.value=String(n);select.append(o);}
+ select.value=String(Math.min(old,max));
+}
+function render(){
+ try{
+  const db=readDb(),competition=$('competition').value,round=Number($('round').value)||1;
+  const matches=competition==='UCL'?db.ucl.matches.map(m=>({...m,league:'UCL'})):db.matches.filter(m=>m.league===competition);
+  const result=PESLEAGUEScorersV2Preview.buildPreview(matches,round,competition,PESLEAGUEScorersV2,{controlledTeams:CONTROLLED});
+  $('official-status').textContent='Турнир: '+competition+' · накопительно по '+round+' туру · подтверждённых игроков: '+result.official.length;
+  table($('official'),['Игрок','Клуб','И','Г'],result.official.map(r=>[r.player,r.team,r.appearances,r.goals]));
+  $('legacy-status').textContent='Старых строк для проверки: '+result.legacyReview.length+' · количество матчей не подтверждается';
+  table($('legacy'),['Тур','Матч','Игрок','Клуб','Г','Статус'],result.legacyReview.map(r=>[r.round,r.home+' '+r.score+' '+r.away,r.player,r.team,r.goals,'На проверке']));
+ }catch(e){
+  $('official-status').textContent='Ошибка чтения/обработки';
+  $('official').textContent=e.message;$('legacy').textContent='Данные не изменялись.';
+ }
+}
+$('competition').addEventListener('change',()=>{fillRounds();render();});
+$('round').addEventListener('change',render);
+$('refresh').addEventListener('click',render);
+fillRounds();render();
+})();
+</script>
+</body>
+</html>

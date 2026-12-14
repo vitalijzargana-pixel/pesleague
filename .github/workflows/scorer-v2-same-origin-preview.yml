@@ -1,0 +1,36 @@
+name: Scorer V2 same-origin preview safety
+
+on:
+  push:
+    branches:
+      - test/scorer-v2-same-origin-preview
+    paths:
+      - 'scorers-v2.js'
+      - 'scorers-v2-preview-adapter.js'
+      - 'scorers-v2-preview.html'
+      - 'tests/scorers-v2-preview-page-smoke.test.js'
+      - '.github/workflows/scorer-v2-same-origin-preview.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scorers-v2.js'
+      - 'scorers-v2-preview-adapter.js'
+      - 'scorers-v2-preview.html'
+      - 'tests/scorers-v2-preview-page-smoke.test.js'
+      - '.github/workflows/scorer-v2-same-origin-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify preview is read-only and uses same-origin storage key
+        run: node tests/scorers-v2-preview-page-smoke.test.js
