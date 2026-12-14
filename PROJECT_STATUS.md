@@ -735,3 +735,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Games count is driven by `appearances`: 1 for a starter or substitute who entered, 0 for an unused substitute. Goal-only records are not enough to infer appearances.
 - Important limitation: this is the storage/validation/aggregation foundation, not a complete data import. No screenshot-derived match rows or verified Flashscore baseline have been populated yet, so scorer tables correctly remain empty until match-level records are supplied. The unreliable aggregate JSON feed remains suppressed.
 - No match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive were changed. Changes remain on `feature/round-aware-scorers-manual-priority`; not deployed to `main`.
+
+
+## 2026-12-14 — Scorer workflow scope corrected: Flashscore snapshots by round
+
+- User clarified the intended source contract: Flashscore is the accepted source for scorer statistics. The project must import and display its supplied totals; it must not independently reconstruct appearances, inspect substitutions, reconcile goal incidents, or require match-level player validation.
+- The match-level diagnostic direction (lineups, starters, substitution-in/out, penalty-event reconciliation) is no longer part of the scorer implementation plan. Its findings remain diagnostic history only and do not gate use of the aggregate Flashscore top-scorers feed.
+- Required behavior: GitHub Actions refreshes Flashscore scorer tables daily; each successful refresh is retained as historical data, associated with the corresponding competition round, and made available to the site round selector. A selected round displays the scorer standings as captured for that round, including an in-progress round snapshot. The visible table is formatted for PESLEAGUE HUB rather than changing the source figures.
+- The current single latest-snapshot JSON is insufficient for historical round selection. The next implementation step is a separate round-aware snapshot archive and a scheduled updater, without overwriting prior round snapshots. The existing scorer data, match results, Open-Matchday importer, discipline records, UCL fixtures/results and 2025/2026 archive must remain isolated.
+- This work is on branch `feature/flashscore-scorer-snapshots-2026-27`, based on the scorer UI foundation. No changes to `main` or the published site have been made. The old match-level appearance/manual-priority model is superseded for this feature and must not be extended.
