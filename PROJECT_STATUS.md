@@ -1,3 +1,11 @@
+## Top scorers — UCL result-round label normalization corrected (2026-12-14)
+
+- Run #22 confirmed all four domestic competitions still validate one match each. UCL candidates were zero because the results endpoint labels league-phase rows as `Round N`, while the details endpoint expands the same phase as `League phase - Round N`.
+- Updated the UCL round parser to accept both observed labels as `league_phase`, while continuing to classify `1/8-finals`, quarter-finals, semi-finals and final as knockout. The collector's UCL league-phase-only filter now uses the actual results-row format.
+- Added parser regression test for `Round 3` in UCL. Commits: parser `67eb75d0a5c4ac7a53b5fb4102329510c645a551`; test `83426f3ada36b59cab62c47b6f618195969ac8ad`.
+- Next: rerun all scorer tests and the bounded live smoke; expect one validated UCL League phase match, with qualifying rows excluded.
+- No raw snapshots committed; production/main, website, Open-Matchday, domestic results, standings, discipline, custom UCL fixtures/results and archive untouched.
+
 ## Top scorers — UCL feed scoped to the agreed league phase (2026-12-14)
 
 - Run #20 artifact showed that the first ten chronological UCL results were all qualifying-round `1/8-finals` matches dated 2026-07-07, with no player statistics. The new skip behavior correctly avoided quarantining them, but the bounded ten-attempt smoke could not reach the league phase.
