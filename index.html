@@ -415,12 +415,46 @@ function renderPenalties(){
  root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
 }
 
-function loadTopScorers(){
- const targets=['scorers-epl','scorers-laliga','scorers-seriea','scorers-ligue1','scorers-ucl'];
- targets.forEach(id=>{
-  const root=document.getElementById(id);
-  if(root)root.innerHTML='<div class="empty">Статистика временно отключена: источник проверяется. Данные Flashscore не показываются до проверки точности и учёта результатов наших матчей.</div>';
+/* Match-level player statistics. One record per player per match:
+   {player, team, appearances:0|1, goals:integer}. The match-level
+   statSource is "screenshot" for owner matches or "flashscore-verified"
+   for independently validated neutral matches. */
+function validPlayerStats(match, isUcl=false){
+ if(!Array.isArray(match.playerStats)||!['screenshot','flashscore-verified'].includes(match.statSource))return false;
+ const controlled=isUcl?!!(uclOwner(match.home)||uclOwner(match.away)):matchIsManualRequired(match);
+ if(controlled&&match.statSource!=='screenshot')return false;
+ const seen=new Set();
+ return match.playerStats.every(row=>{
+  if(!row||typeof row.player!=='string'||!row.player.trim()||
+     ![match.home,match.away].includes(row.team)||
+     !Number.isInteger(row.appearances)||![0,1].includes(row.appearances)||
+     !Number.isInteger(row.goals)||row.goals<0)return false;
+  const key=row.team+'|'+row.player.trim().toLowerCase();
+  if(seen.has(key))return false;seen.add(key);
+  return true;
  });
+}
+function scorerRows(matches,maxRound,isUcl=false){
+ const totals=new Map();
+ matches.filter(m=>Number.isInteger(m.round)&&m.round>=1&&m.round<=maxRound&&validPlayerStats(m,isUcl))
+  .forEach(m=>m.playerStats.forEach(p=>{
+   const key=p.team+'|'+p.player.trim().toLowerCase();
+   if(!totals.has(key))totals.set(key,{player:p.player.trim(),team:p.team,games:0,goals:0});
+   const row=totals.get(key);row.games+=p.appearances;row.goals+=p.goals;
+  }));
+ return [...totals.values()].filter(r=>r.games||r.goals).sort((a,b)=>b.goals-a.goals||b.games-a.games||a.player.localeCompare(b.player));
+}
+function renderScorers(id,rows){
+ const root=document.getElementById(id);if(!root)return;
+ if(!rows.length){root.innerHTML='<div class="empty">Пока нет подтверждённых данных по игрокам. Статистика появится после внесения авторов голов и сыгравших футболистов по матчам.</div>';return;}
+ root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>Игрок</th><th>Клуб</th><th>И</th><th>Г</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td style="text-align:left">'+safe(r.player)+'</td><td>'+teamMark(r.team)+'</td><td>'+r.games+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
+ '</tbody></table></div>';
+}
+function loadTopScorers(){
+ const rounds={epl:selectedRounds.epl||1,laliga:selectedRounds.laliga||1,seriea:selectedRounds.seriea||1,ligue1:selectedRounds.ligue1||1};
+ Object.entries(rounds).forEach(([league,round])=>renderScorers('scorers-'+league,scorerRows(db.matches.filter(m=>m.league===league),round)));
+ renderScorers('scorers-ucl',scorerRows(db.ucl.matches||[],selectedUCLRound||1,true));
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
 renderUCL();renderAll();loadTopScorers();
