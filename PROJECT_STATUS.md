@@ -803,3 +803,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Results rows do not expose `has_player_statistics` in this run, so the diagnostic correctly fell back to one sample match per page. Do not interpret absence of that field as absence of player statistics.
 - This remains a bounded diagnostic, not a full ingestion: only 10 match-statistics payloads were fetched. No scorer feed, website, match result, standings, Open-Matchday, discipline, UCL fixture data or 2025/2026 archive was modified. No production merge/deploy was performed.
 - Next: design the ingestion and validation layer to preserve immutable per-match raw payloads, normalize player/team IDs and distinguish credited Goals from Own goals. Add a regression rule that reconciles credited goals plus own goals with match score, then apply screenshot-covered match replacement for both teams. Do not start an unrestricted hundreds-of-calls fetch until request volume, retries, and snapshot storage are bounded.
+
+
+## 2026-12-14 — Top Scorers per-match data architecture documented
+
+- Added `docs/TOP_SCORERS_DATA_MODEL.md` as the implementation contract for immutable match snapshots, incremental/resumable collection, normalized player/team IDs, per-match goal validation, round aggregation, and screenshot replacement.
+- Confirmed exact statistic IDs in the diagnostic artifact: `GOALS` (credited goals) and `GOALS_OWN` (own goals). Match score reconciliation must be side-aware: a team's score equals its players' credited Goals plus own goals recorded by the opposing team. Own goals are not added to the own-goal scorer's personal scorer tally.
+- Additional review of all 10 diagnostic samples found `MATCH_MINUTES_PLAYED` present on every player row. All starters had positive minutes; non-starters with zero minutes were unused players, and non-starters with positive minutes represented appearances. This is promising evidence for Games = minutes > 0, but remains a candidate pending broader validation across more matches and approval before display. Do not use `is_starter` as appearances.
+- The architecture explicitly requires incremental fetching (new/missing/changed match IDs only), bounded batches, retry/backoff and resumable checkpoints; it prohibits an unbounded daily refetch of every historical match.
+- No production code or scorer feed was changed in this step. No match/result, Open-Matchday, standings, discipline, UCL fixture or 2025/2026 archive data was modified. Work remains feature-branch only.
+- Next implementation: add a small pure normalizer/validator with fixture tests for normal goals, own-goal score reconciliation, invalid/missing stats, stable IDs, and screenshot replacement on both sides. Do not yet enable the scorer UI or broad ingestion.
