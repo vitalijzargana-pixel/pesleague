@@ -349,3 +349,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Converted those three tiles to hash links targeting the existing `bigwins`, `penalties`, and `backup` sections and broadened the delegated handler to `.home-tile[data-open]`. The same synchronous `showView()` and browser-history path now handles both competition and service tiles.
 - Existing Big Wins rendering, penalty records/editing, backup export/import controls, localStorage keys, match data, Open-Matchday behavior, and the 2025/2026 archive were not intentionally changed.
 - Branch-only fix pending preview/browser verification.
+
+
+## 2026-12-14 — Separate scorer-source experiment (test only)
+
+- Open-Matchday remains the sole automatic source for domestic match results; this experiment does not replace or modify that feed.
+- Test branch: `test/flashscore-top-scorers-2026-27`.
+- Added manual workflow `.github/workflows/flashscore-top-scorers-diagnostic.yml` and read-only script `tools/flashscore_top_scorers_diagnostic.py`.
+- Candidate: self-hosted open-source Flashscore scraper, with no login/API key/paid hosted service. Probe targets: Premier League, LaLiga, Serie A, Ligue 1, UEFA Champions League.
+- Report artifact is diagnostic only. Do not integrate or display scorer data until all five competitions return correct 2026/2027 season data and English player names. Main branch, Open-Matchday feed, manual results, penalties, UCL records, and 2025/2026 archive remain untouched.
