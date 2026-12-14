@@ -282,7 +282,8 @@ def main():
                 "match_url": match.get("link"),
                 "date": match.get("date"),
                 "competition": match.get("competition_name"),
-                "round": match.get("round"),
+                "round": detail.get("round") or match.get("round"),
+                "round_from_details": detail.get("round"),
                 "teams": {
                     "home": (match.get("home") or {}).get("name"),
                     "away": (match.get("away") or {}).get("name"),
