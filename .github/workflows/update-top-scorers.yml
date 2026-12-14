@@ -10,6 +10,8 @@ on:
       - 'tools/test_top_scorers_normalizer.py'
       - 'tools/top_scorers_round_parser.py'
       - 'tools/test_top_scorers_round_parser.py'
+      - 'tools/top_scorers_snapshot_collector.py'
+      - 'tools/test_top_scorers_snapshot_collector.py'
       - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
 
