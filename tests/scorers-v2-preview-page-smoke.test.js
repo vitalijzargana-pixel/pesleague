@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('scorers-v2-preview.html','utf8');
+assert.match(html, /scorers-v2\.js/);
+assert.match(html, /scorers-v2-preview-adapter\.js/);
+assert.match(html, /pesleague_2026_2027_v1/);
+assert.match(html, /getItem\(KEY\)/);
+assert.match(html, /Ничего не сохраняет, не мигрирует и не меняет/);
+assert.doesNotMatch(html, /localStorage\.(?:setItem|removeItem|clear)\s*\(/);
+assert.doesNotMatch(html, /PESLEAGUEScorersV2\.migrate/);
+console.log('PASS: standalone V2 preview page loads helper/adapter, reads only the existing DB key, and contains no localStorage write or migration call.');
