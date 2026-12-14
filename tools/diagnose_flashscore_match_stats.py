@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Controlled, read-only Flashscore goals and minutes validation probe.
 
-Fetches every results page and at most three detailed match samples per
-competition (15 total). Never writes scorer feeds, match results, or site data.
+Fetches every results page and at most ten detailed match samples per
+competition (50 total). Never writes scorer feeds, match results, or site data.
 """
 import json
 import subprocess
@@ -22,7 +22,7 @@ TOURNAMENTS = {
     "UEFA Champions League": "https://www.flashscore.com/football/europe/champions-league/",
 }
 MAX_PAGES_PER_TOURNAMENT = 10
-MAX_SAMPLES_PER_TOURNAMENT = 3
+MAX_SAMPLES_PER_TOURNAMENT = 10
 
 def get(path, **params):
     response = requests.get(BASE + path, params=params, timeout=90)
@@ -177,7 +177,7 @@ def main():
                               stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "mode": "read-only full pagination; max three evenly spaced player-statistics samples per competition (15 total)",
+        "mode": "read-only full pagination; max ten evenly spaced player-statistics samples per competition (50 total)",
         "competitions": {},
     }
     try:
@@ -223,7 +223,7 @@ def main():
                     }
                     all_matches.extend((page_number, m) for m in matches)
 
-                # Select at most three evenly spaced, unique completed matches
+                # Select at most ten evenly spaced, unique completed matches
                 # across the competition's complete paginated result set.
                 unique = []
                 seen_match_ids = set()
@@ -233,11 +233,14 @@ def main():
                         seen_match_ids.add(match_id)
                         unique.append((page_number, match))
                 if unique:
-                    indexes = sorted(set([
-                        0,
-                        (len(unique) - 1) // 2,
-                        len(unique) - 1,
-                    ]))[:MAX_SAMPLES_PER_TOURNAMENT]
+                    sample_count = min(MAX_SAMPLES_PER_TOURNAMENT, len(unique))
+                    if sample_count == 1:
+                        indexes = [0]
+                    else:
+                        indexes = sorted(set(
+                            round(i * (len(unique) - 1) / (sample_count - 1))
+                            for i in range(sample_count)
+                        ))
                     for index in indexes:
                         page_number, candidate = unique[index]
                         sample = probe_match(candidate, page_number)
