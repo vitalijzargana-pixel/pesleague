@@ -467,3 +467,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - GitHub Actions run #2 (49411284488) completed SUCCESS; the executable Node contract suite passed after adding the legacy visibility policy assertions.
 - Policy review result: preserve legacy scorer rows for audit/review, but do not treat their appearances as validated or include them in official v2 totals until the complete fixture has verified status and full-match coverage. The current v1 renderer remains unchanged and still reads v1 fields only.
 - The proposed review panel and v2 official leaderboard are not implemented. No runtime, UI, localStorage, season data, main branch, or deployment changes.
+
+
+## 2026-12-15 — Scorer v2 interface integration plan recorded
+
+- Added `docs/SCORERS_V2_INTEGRATION_PLAN.md` on `test/scorer-schema-v2-migration` to define the future interface transition: official v2 verified/full-match totals plus a separate provisional legacy review panel.
+- The plan records the current integration facts: the existing scorer sections and round-selector refresh hooks are present, while the current renderer remains v1-only and does not consume `scorerV2`.
+- Documented source restrictions, full-fixture screenshot replacement, UCL separation, round cutoff rules, migration and backup safety, and staged testing/review/cutover acceptance criteria.
+- Documentation-only change. No site runtime, Open-Matchday feed/client/workflow, match results, standings, penalties, UCL pairings/results, localStorage, archive, `main`, or deployment was changed.
+- No runtime integration has been implemented or approved. The next engineering stage must remain on an isolated test branch and begin with pure v2 helpers plus regression tests.
