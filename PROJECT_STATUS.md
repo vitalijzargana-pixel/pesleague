@@ -691,3 +691,23 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Converted those three tiles to hash links targeting the existing `bigwins`, `penalties`, and `backup` sections and broadened the delegated handler to `.home-tile[data-open]`. The same synchronous `showView()` and browser-history path now handles both competition and service tiles.
 - Existing Big Wins rendering, penalty records/editing, backup export/import controls, localStorage keys, match data, Open-Matchday behavior, and the 2025/2026 archive were not intentionally changed.
 - Branch-only fix pending preview/browser verification.
+
+
+## 2026-12-14 — Flashscore top-scorers source evaluation (test only)
+
+- Created test branch `test/flashscore-top-scorers-2026-27`; production `main` and GitHub Pages are unchanged.
+- Added a manual GitHub Actions diagnostic that runs the open-source MIT-licensed `omkarcloud/flashscore-scraper` locally, without an account, API key, paid hosted service, or proxy.
+- The diagnostic probes competition top-scorers for Premier League, LaLiga, Serie A, Ligue 1, and UEFA Champions League, and uploads a JSON artifact. It is read-only and does not modify match data or site UI.
+- English player/competition names are a requirement. Season 2026/2027 selection and actual English-name output must be verified from the diagnostic response before production integration; no scorer table has been added yet.
+- This is an experimental candidate source only. Open-Matchday remains the sole automatic domestic match-results source. No NB-Bet integration is reintroduced.
+
+
+## 2026-12-14 — Scorer diagnostic validation tightened
+
+- First GitHub Actions run completed successfully and returned HTTP 200 plus a `top_scorers` payload shape for all five competitions.
+- That first run did not prove the requested season or English player-name output; the initial report truncated actual sample rows. No production-readiness claim is made from HTTP status alone.
+- Updated the diagnostic to record the returned season, competition name, row count, and up to five player/team/goal samples for each tournament. It now separately checks that the season metadata contains 2026 and 2027 and that sample player names are English ASCII strings.
+- The workflow now fails if any competition fails, or if season/name-language checks are not met. Still diagnostic-only; no scorer UI or production data changes.
+
+
+- Second diagnostic confirmed the 2026/2027 season label and populated scorer rows in all five competitions (HTTP 200; sample scorer data present). The first strict language check initially returned false because Flashscore nests player names under `player.name`; corrected the parser to read that documented response shape. A further run is required before calling the English-name check passed.

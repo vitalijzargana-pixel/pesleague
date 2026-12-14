@@ -1,0 +1,36 @@
+name: Flashscore top scorers diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/flashscore-top-scorers-2026-27
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install diagnostic dependency
+        run: python -m pip install requests
+      - name: Test Flashscore top scorers for all five competitions
+        run: python tools/flashscore_top_scorers_diagnostic.py
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flashscore-top-scorers-diagnostic
+          path: artifacts/flashscore-top-scorers-diagnostic.json
+          if-no-files-found: warn
