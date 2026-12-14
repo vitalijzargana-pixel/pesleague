@@ -396,3 +396,16 @@ The push-triggered test workflow is working now. A future release step must deci
 - Diagnostic script commit: `520cb3535b69c163a83705491647eb1432a29606`. A push-triggered workflow run is expected; artifact review is still pending.
 - No match results, Open-Matchday data, manual entries, penalties, UCL records, archive or production files were modified. No production integration or merge was performed.
 - Next: review raw incident payloads and substitution coverage from the new artifact; keep Flashscore blocked from production until score reconciliation is reliable.
+
+
+## Expanded Flashscore diagnostic findings — penalty and substitution coverage (2026-12-14)
+
+- Workflow run #7 completed at the expected fail-closed completeness check; artifact upload succeeded (ID `16800597684`). No production workflow or site failure occurred.
+- The raw incident payload exposed `Penalty Awarded` records alongside missing goal-event counts:
+  - Real Madrid–Osasuna 5:0: 4 Goal events; a 23' penalty incident naming Mbappé carries a 1:0 score snapshot.
+  - Arsenal–Bournemouth 4:1: 3 Goal events; penalty incidents at 9' (Havertz, 1:0 snapshot) and 52' (Ødegaard, 2:1 snapshot).
+- Penalty-awarded records are not themselves proof of successful conversion. They are candidate explanations for missing goal events, not accepted scorer records. Outcome verification remains required.
+- Liverpool–Leeds 0:0, Chelsea–Liverpool 3:0 and Athletic Bilbao–Real Madrid 1:1 reconciled. Arsenal neutral-team sample was collected but also showed incomplete goal incidents.
+- All six samples had lineups and 11 starters per side. Only `Substitution - Out` incidents appeared; no incoming-player events were found. The summary endpoint cannot currently prove substitute appearances.
+- Result: Flashscore still fails completeness/appearance requirements and is not approved for automatic scorer-table ingestion. Continue only with read-only endpoint investigation or verified manual match screenshots.
+- No production `main`, Open-Matchday, match results, penalties, Champions League records or archive data were changed.
