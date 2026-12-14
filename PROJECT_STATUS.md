@@ -1,3 +1,11 @@
+## Top scorers — UCL feed scoped to the agreed league phase (2026-12-14)
+
+- Run #20 artifact showed that the first ten chronological UCL results were all qualifying-round `1/8-finals` matches dated 2026-07-07, with no player statistics. The new skip behavior correctly avoided quarantining them, but the bounded ten-attempt smoke could not reach the league phase.
+- Because the PESLEAGUE UCL scorer table is based on the agreed 26-team, five-round league phase, the collector now includes only UCL rows parsed as `league_phase`; qualifying and knockout rows are excluded from this scorer feed. Domestic competitions remain unchanged.
+- Added regression coverage proving qualification rows are ignored and a League phase Round 1 match is collected. Collector commit `f3222aabe1e8e7038120ecb318855e5d3a3611bb`; test commit `ff4f90c34c41d5ae4bf27900898a3ee9dd1df053`.
+- Next: rerun all tests and the five-competition bounded smoke. Target: one validated match per competition, zero quarantines; UCL qualifying rows must not count as candidates.
+- No raw data committed; no production/main, website, Open-Matchday, domestic results, standings, discipline, custom UCL fixtures/results or archive changes.
+
 ## Top scorers — no-statistics matches handled explicitly (2026-12-14)
 
 - Run #18's disposable smoke artifact showed four competitions each validated one match with zero quarantines. UCL's first candidate returned an empty player-statistics response, causing a quarantine and the smoke gate to fail. This was a source-coverage condition, not a score-reconciliation failure.
