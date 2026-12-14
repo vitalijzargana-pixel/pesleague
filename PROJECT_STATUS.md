@@ -839,3 +839,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The 13-match artifact confirmed full player-level rows and zero unknown appearance flags, but team-results rows did not carry a round label. The diagnostic now falls back to the match-details `round` field and records both the resolved round and the raw detail label.
 - This is needed before any neutral sample can be joined to PESLEAGUE's existing round-based cumulative table. The change is diagnostic-only; no round mapping, UCL mapping, match result or site record is inferred from dates.
 - Commit `034d6a558dfd2ed6b54460509dcfb22a82600566`; fresh Actions verification pending.
+
+
+## 2026-12-14 — Per-player payload and round metadata verified (run #33)
+
+- Actions run `49397028453` uploaded artifact `16811446836`. The 13 unique match records each now include every player row: stable player ID, English display name, team ID/name, personal goals, separate own goals, and appearance flag. There were **zero unknown appearance flags** in this sample.
+- The details endpoint supplied explicit round labels for all 13 matches: domestic labels such as `Round 15` and UCL labels such as `League phase - Round 6`. This removes the previous missing-round metadata issue; domestic numeric round parsing can now be tested without inferring from dates.
+- Candidate sample checks remain green: five competitions represented, UCL represented, one verified own-goal case, score reconciliation 13/13, minutes coverage 13/13, appearance/substitution cross-check 13/13. The overall workflow remains failed only because the legacy summary-event count gate is still intentionally strict; `production_ready=false`.
+- Next: produce a disposable neutral-domestic-only conversion fixture from this artifact, excluding any match containing a controlled club (including AC Milan and Lyon) and keeping UCL out until an explicit mapping to the custom PESLEAGUE calendar exists. Validate its rows against the feature branch's existing `playerStats` contract; do not populate or publish the site yet.
