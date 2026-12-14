@@ -744,3 +744,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Required behavior: GitHub Actions refreshes Flashscore scorer tables daily; each successful refresh is retained as historical data, associated with the corresponding competition round, and made available to the site round selector. A selected round displays the scorer standings as captured for that round, including an in-progress round snapshot. The visible table is formatted for PESLEAGUE HUB rather than changing the source figures.
 - The current single latest-snapshot JSON is insufficient for historical round selection. The next implementation step is a separate round-aware snapshot archive and a scheduled updater, without overwriting prior round snapshots. The existing scorer data, match results, Open-Matchday importer, discipline records, UCL fixtures/results and 2025/2026 archive must remain isolated.
 - This work is on branch `feature/flashscore-scorer-snapshots-2026-27`, based on the scorer UI foundation. No changes to `main` or the published site have been made. The old match-level appearance/manual-priority model is superseded for this feature and must not be extended.
+
+
+## 2026-12-14 — Two-source scorer model confirmed by user
+
+- Scorer statistics must combine exactly two source types, with strict match-level source ownership:
+  1. **Flashscore** supplies the general player statistics for all other championship matches.
+  2. **User screenshots** supply the confirmed goal-scorer statistics for BOTH teams in each of our controlled matches.
+- For a match covered by screenshots, the screenshot record fully replaces Flashscore's contribution for that match. Never add screenshot goals on top of Flashscore's goals for the same match; never double-count a player or goal.
+- The replacement applies to both sides of the match, not only the club controlled by Nikitin or Zargana. A screenshot record is the authoritative scorer record for that whole match.
+- Keep the daily Flashscore snapshots/history by competition round as the general baseline. Apply screenshot match records as replacements when producing the displayed round totals. Preserve the original Flashscore snapshot separately; do not mutate or discard the raw imported source data.
+- Implementation dependency: to avoid double counting while retaining the Flashscore season totals, the integration must identify and remove the Flashscore contribution for each screenshot-covered match before adding the screenshot-confirmed contribution. If the available Flashscore feed exposes only cumulative totals and not match-level scorer contributions, do not pretend exact replacement is possible: first determine a reliable way to obtain the per-match Flashscore contribution (or otherwise reconcile the affected players) before enabling the combined totals. Do not simply add screenshot rows to aggregate totals.
+- No independent reconstruction of appearances, substitutions or minutes is required. This rule concerns scorer/goal statistics. Existing league round selection must show cumulative standings as of the selected round, including an unfinished round.
+- This source contract supersedes any earlier wording that treated the whole scorer table as Flashscore-only or required match-level appearance reconstruction. Keep all work on this feature branch; no production changes.
