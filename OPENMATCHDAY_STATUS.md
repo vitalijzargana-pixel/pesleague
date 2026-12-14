@@ -536,3 +536,9 @@ The push-triggered test workflow is working now. A future release step must deci
 - The adapter is not loaded by index.html and does not write to localStorage or modify match records. Existing site scorer UI remains unchanged.
 - A separate dual-panel browser preview proposal is recorded; no production cutover, merge or deployment has been made.
 - No changes to main, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive.
+
+## 2026-12-15 — Read-only scorer V2 preview page
+
+- Added a separate scorers-v2-preview.html test page to display V2 official rows and legacy review rows with competition and round selectors. It reads the existing season localStorage key only.
+- Static inspection test ensures no localStorage writes, deletes, clears, or migration calls. The page is not linked from index.html and is not deployed; actual browser/localStorage review is still pending.
+- No live site renderer, results, standings, Open-Matchday, penalties, UCL data, archive, main, merge or deployment changes.
