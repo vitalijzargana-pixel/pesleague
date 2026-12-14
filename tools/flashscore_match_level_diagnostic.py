@@ -11,7 +11,16 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SCRAPER_DIR = Path("/tmp/flashscore-scraper")
 BASE = "http://127.0.0.1:8000"
-TARGET_TEAMS = ["Liverpool", "Real Madrid", "Arsenal"]  # Arsenal is an independent/neutral sample
+TARGET_TEAMS = {
+    "Liverpool": "premier league",
+    "Real Madrid": "laliga",
+    "Arsenal": "premier league",
+    "Osasuna": "laliga",
+    "Napoli": "serie a",
+    "Marseille": "ligue 1",
+    "Bayern Munich": "champions league",
+}
+MAX_MATCH_SAMPLES_PER_TEAM = 2  # bounded read-only diagnostic
 SEASON_PREFIXES = ("2026-", "2027-")
 
 def get(path, **params):
@@ -88,7 +97,7 @@ def _stat_value(stats, stat_id):
 def summarize_player_statistics(payload):
     """Reconcile per-player GOALS/GOALS_OWN against the match score."""
     sides = {
-        "home": {"goals": 0, "own_goals": 0, "goal_rows": [], "appearance_candidates": 0},
+        "home": {"goals": 0, "own_goals": 0, "goal_rows": [], "own_goal_rows": [], "appearance_candidates": 0},
         "away": {"goals": 0, "own_goals": 0, "goal_rows": [], "appearance_candidates": 0},
     }
     players = payload.get("players", []) or []
@@ -108,6 +117,13 @@ def summarize_player_statistics(payload):
                 "player": (row.get("player") or {}).get("name"),
                 "team": (row.get("team") or {}).get("name"),
                 "goals": goals,
+            })
+        if own_goals > 0:
+            sides[side]["own_goal_rows"].append({
+                "player_id": (row.get("player") or {}).get("id"),
+                "player": (row.get("player") or {}).get("name"),
+                "team": (row.get("team") or {}).get("name"),
+                "own_goals": own_goals,
             })
         minute_stat = next((x for x in stats
             if "minute" in (str(x.get("id", "")) + " " + str(x.get("name", ""))).casefold()), None)
@@ -174,7 +190,7 @@ def main():
             raise RuntimeError("Local Flashscore scraper did not become healthy")
 
         selected_matches = []
-        for team_name in TARGET_TEAMS:
+        for team_name, expected_competition in TARGET_TEAMS.items():
             search = get("/search", query=team_name, type="team", sport="football", limit=20)
             candidates = [x for x in search.get("results", [])
                 if x.get("type") == "team" and x.get("name", "").casefold() == team_name.casefold()]
@@ -186,12 +202,15 @@ def main():
             season_matches = [m for m in matches
                 if str(m.get("date", "")).startswith(SEASON_PREFIXES)
                 and m.get("status") == "finished"]
-            # Prefer domestic league match for the first controlled-team sample.
-            domestic = [m for m in season_matches
-                if any(x in str(m.get("competition_name", "")).casefold()
-                       for x in ("premier league", "laliga"))]
-            chosen = (domestic or season_matches)[:2]
+            chosen = [m for m in season_matches
+                if expected_competition in str(m.get("competition_name", "")).casefold()
+            ][:MAX_MATCH_SAMPLES_PER_TEAM]
+            if not chosen:
+                raise RuntimeError(
+                    f"No 2026/2027 finished {expected_competition} sample found for {team_name}"
+                )
             report["teams"][team_name] = {
+                "expected_competition": expected_competition,
                 "team_id": team.get("id"),
                 "matches_returned_page_1": len(matches),
                 "season_matches_found": len(season_matches),
@@ -273,6 +292,16 @@ def main():
     report["checks"] = {
         "at_least_one_match_per_target_team": all(
             any(x["owner_team_sample"] == t for x in samples) for t in TARGET_TEAMS),
+        "all_five_competitions_sampled": all(
+            any(expected in str(x.get("competition", "")).casefold() for x in samples)
+            for expected in ("premier league", "laliga", "serie a", "ligue 1", "champions league")),
+        "ucl_sample_present": any(
+            "champions league" in str(x.get("competition", "")).casefold() for x in samples),
+        "own_goal_case_observed": any(
+            side.get("own_goals", 0) > 0
+            for x in samples
+            for side in (x.get("player_statistics", {}).get("home", {}),
+                         x.get("player_statistics", {}).get("away", {}))),
         "lineups_present_all": bool(samples) and all(x["lineups_present"] for x in samples),
         "eleven_starters_each_side_all": bool(samples) and all(x["eleven_starters_each_side"] for x in samples),
         "goal_events_match_score_all": bool(samples) and all(x["goal_count_matches_score"] for x in samples),
