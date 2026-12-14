@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Controlled, read-only pagination and per-match Flashscore statistics probe.
+"""Controlled, read-only Flashscore goals and minutes validation probe.
 
-Fetches every results page for five competitions, but only requests detailed
-player statistics for at most one eligible match per page (10 samples max).
-Never updates scorer feeds, match results, or website data.
+Fetches every results page and at most three detailed match samples per
+competition (15 total). Never writes scorer feeds, match results, or site data.
 """
 import json
 import subprocess
@@ -23,6 +22,7 @@ TOURNAMENTS = {
     "UEFA Champions League": "https://www.flashscore.com/football/europe/champions-league/",
 }
 MAX_PAGES_PER_TOURNAMENT = 10
+MAX_SAMPLES_PER_TOURNAMENT = 3
 
 def get(path, **params):
     response = requests.get(BASE + path, params=params, timeout=90)
@@ -43,6 +43,80 @@ def player_goal_sum(players):
                     total += int(float(value))
                     found = True
     return total if found else None
+
+def minute_diagnostic(players):
+    """Summarize MATCH_MINUTES_PLAYED coverage and row consistency."""
+    seen = set()
+    duplicate_ids = []
+    missing_id = 0
+    missing_value = 0
+    malformed_value = 0
+    positive = 0
+    zero = 0
+    starters = {"positive": 0, "zero": 0, "unknown": 0}
+    substitutes = {"positive": 0, "zero": 0, "unknown": 0}
+    values = []
+    for row in players:
+        player = row.get("player") or {}
+        player_id = player.get("id")
+        if player_id:
+            if player_id in seen:
+                duplicate_ids.append(str(player_id))
+            seen.add(player_id)
+        stat_rows = [s for s in (row.get("statistics") or [])
+                     if isinstance(s, dict) and s.get("id") == "MATCH_MINUTES_PLAYED"]
+        if len(stat_rows) != 1:
+            missing_id += int(len(stat_rows) == 0)
+            if len(stat_rows) > 1:
+                malformed_value += 1
+            continue
+        value = stat_rows[0].get("numeric_value")
+        if value is None:
+            value = stat_rows[0].get("value")
+        try:
+            number = float(value)
+            if not number.is_integer() or number < 0:
+                raise ValueError()
+        except (TypeError, ValueError):
+            if value is None:
+                missing_value += 1
+            else:
+                malformed_value += 1
+            continue
+        minutes = int(number)
+        values.append(minutes)
+        starter = row.get("is_starter")
+        group = starters if starter is True else substitutes if starter is False else None
+        if minutes > 0:
+            positive += 1
+            if group is not None:
+                group["positive"] += 1
+        else:
+            zero += 1
+            if group is not None:
+                group["zero"] += 1
+        if group is None:
+            if minutes > 0:
+                starters["unknown"] += 1
+            else:
+                starters["unknown"] += 1
+    return {
+        "player_rows": len(players),
+        "unique_player_ids": len(seen),
+        "duplicate_player_ids": sorted(set(duplicate_ids)),
+        "rows_missing_minutes_stat_id": missing_id,
+        "rows_missing_minutes_value": missing_value,
+        "rows_with_malformed_or_duplicate_minutes_stat": malformed_value,
+        "positive_minutes_rows": positive,
+        "zero_minutes_rows": zero,
+        "starter_rows": starters,
+        "substitute_rows": substitutes,
+        "valid_minutes_values": len(values),
+        "minutes_min": min(values) if values else None,
+        "minutes_max": max(values) if values else None,
+        "minutes_total": sum(values),
+    }
+
 
 def probe_match(match, page_number):
     match_id = match.get("id")
@@ -88,6 +162,7 @@ def probe_match(match, page_number):
         "player_goals_sum": goal_sum,
         "score_goals_sum": score_sum,
         "goal_sum_matches_score": (goal_sum == score_sum) if goal_sum is not None and score_sum is not None else None,
+        "minutes_diagnostic": minute_diagnostic(players),
         "players": players,
     }
 
@@ -102,7 +177,7 @@ def main():
                               stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "mode": "read-only controlled pagination; max one player-statistics sample per page",
+        "mode": "read-only full pagination; max three evenly spaced player-statistics samples per competition (15 total)",
         "competitions": {},
     }
     try:
@@ -123,6 +198,7 @@ def main():
                 total_pages = int(first.get("total_pages") or 1)
                 if total_pages > MAX_PAGES_PER_TOURNAMENT:
                     raise RuntimeError(f"Unexpected page count {total_pages}; safety cap is {MAX_PAGES_PER_TOURNAMENT}")
+                all_matches = []
                 for page_number in range(1, total_pages + 1):
                     page = first if page_number == 1 else get(
                         "/tournaments/results", tournament=tournament, page=page_number
@@ -145,20 +221,31 @@ def main():
                             if "has_player_statistics" in m
                         }),
                     }
-                    if not matches:
-                        continue
-                    # One controlled sample per page. Prefer an explicit positive
-                    # availability flag; otherwise inspect the first result only.
-                    candidates = [
-                        m for m in matches
-                        if m.get("has_player_statistics") is True
-                    ]
-                    candidate = candidates[0] if candidates else matches[0]
-                    sample = probe_match(candidate, page_number)
-                    entry["samples"].append(sample)
-                    print(f"{name} page {page_number}: {len(matches)} matches; "
-                          f"sample={sample.get('match_id')} status={sample.get('status')} "
-                          f"round={sample.get('round')}")
+                    all_matches.extend((page_number, m) for m in matches)
+
+                # Select at most three evenly spaced, unique completed matches
+                # across the competition's complete paginated result set.
+                unique = []
+                seen_match_ids = set()
+                for page_number, match in all_matches:
+                    match_id = match.get("id")
+                    if match_id and match_id not in seen_match_ids:
+                        seen_match_ids.add(match_id)
+                        unique.append((page_number, match))
+                if unique:
+                    indexes = sorted(set([
+                        0,
+                        (len(unique) - 1) // 2,
+                        len(unique) - 1,
+                    ]))[:MAX_SAMPLES_PER_TOURNAMENT]
+                    for index in indexes:
+                        page_number, candidate = unique[index]
+                        sample = probe_match(candidate, page_number)
+                        entry["samples"].append(sample)
+                        print(f"{name}: {len(unique)} unique matches; "
+                              f"sample={sample.get('match_id')} status={sample.get('status')} "
+                              f"round={sample.get('round')} minutes={sample.get('minutes_diagnostic')}")
+
                 entry["status"] = "ok"
             except Exception as exc:
                 entry["status"] = "error"
