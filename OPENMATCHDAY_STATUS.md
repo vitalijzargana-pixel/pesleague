@@ -486,3 +486,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - A test-fixture correction was made to ensure an away own goal is credited to the home score while not being counted as an individual goal; zero-goal rows are omitted from the leaderboard.
 - Helper code is not connected to `index.html`. No site UI/runtime, localStorage, backups, match results, standings, Open-Matchday, penalties, UCL records, archive, `main`, or deployment changed.
 - CI result pending. No merge or release; this remains an isolated engineering prototype.
+
+
+## 2026-12-15 — Scorer V2 runtime helper CI passed
+
+- GitHub Actions run #6 (`49416045437`) on `test/scorer-v2-runtime-helpers` completed **SUCCESS** using Node 22.
+- The passing suite covers deterministic fixture/team identity, copy-only and idempotent v1 migration, preservation of old fields/UCL/penalties, official verified/full-match aggregation, round cutoff, controlled-team screenshot-only source gating, score reconciliation including own goals, duplicate-fixture rejection, invalid player/team/fixture rejection, legacy review visibility and omission of zero-goal rows.
+- Earlier failed CI runs were used to identify and fix test-code issues; the final run passed. No failed run changed user data.
+- The implementation remains a standalone prototype and is not connected to `index.html`. The branch diff contains only the helper module, its regression test, its scoped workflow and the two project documents.
+- No site UI/runtime, localStorage, backup handling, results, standings, Open-Matchday, discipline, UCL records, 2025/2026 archive, `main`, or deployment changed.
+- Next stage: validate the helper against a copied set of real PESLEAGUE fixtures / neutral match-level sample, without wiring it into the live interface.
