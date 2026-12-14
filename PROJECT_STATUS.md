@@ -1,3 +1,15 @@
+## Top scorers — cumulative round builder implemented (2026-12-14)
+
+- Added `tools/top_scorers_round_builder.py` and `tools/test_top_scorers_round_builder.py`. The builder creates a cumulative snapshot through a selected domestic round or UCL source League phase round, using only validated immutable match revisions.
+- Enforces index/raw identity, revision hash and round consistency. Missing/mismatched raw data stops the build rather than silently omitting a match.
+- Supports exact-match screenshot replacement from a separate `manual.json`: only `manual_verified`, exact competition/season/match ID, explicit coverage of both teams, and complete scorer rows with reviewed stable player IDs. Pending/rejected records retain Flashscore. No fuzzy matching or additive double counting.
+- Aggregates by player ID and retains team-level goal totals (including transfers); provenance identifies the source and raw revision for each included match. Games remains omitted.
+- UCL source League phase rounds remain separate from the custom five-round PESLEAGUE UCL calendar. No automatic calendar mapping.
+- Added eight regression tests. Workflow path filters updated to run the complete scorer test suite, including the builder. CI result pending.
+- CLI exists but has not been run against a committed season dataset; no raw snapshots or round aggregates have been committed, and no website/UI integration has been made.
+- Next: inspect CI, correct any test failures, then design explicit reviewed player/team identity maps and a controlled historical backfill. Do not merge/deploy without approval.
+- Production/main, site, Open-Matchday, match results, standings, discipline, custom UCL fixtures/results and archive untouched.
+
 - Unified scorer suite: **26/26 tests passed** (12 normalizer, 6 round parser, 8 collector), before the live smoke step.
 
 ## Top scorers — first successful live collector smoke (2026-12-14)
