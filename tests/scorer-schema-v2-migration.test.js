@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 
 function normalizeLabel(value) {
-  return String(value || '').normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase('en');
+  return String(value || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
 }
 function fixtureId(match, competition) {
   const teams = [match.home, match.away].map(normalizeLabel).sort();
@@ -144,7 +144,9 @@ const verifiedMatch = (id, round, goals, score = [1, 0]) => ({
 const cutoffMatches = [
   verifiedMatch('r1', 1, 1),
   { ...verifiedMatch('r2-pending', 2, 3), homeGoals: null, awayGoals: null },
-  verifiedMatch('r3', 3, 2)
+  verifiedMatch('r3', 3, 2),
+  { ...verifiedMatch('r1-unverified', 1, 7), scorerV2: { schemaVersion: 2, verificationStatus: 'unverified', coverage: 'full-match', players: [{ playerId: 'unknown', teamId: teamId('Arsenal', 'EPL'), player: 'Unknown', appearances: 1, goals: 7 }] } },
+  { ...verifiedMatch('r1-partial', 1, 8), scorerV2: { schemaVersion: 2, verificationStatus: 'verified', coverage: 'partial', players: [{ playerId: 'partial', teamId: teamId('Arsenal', 'EPL'), player: 'Partial', appearances: 1, goals: 8 }] } }
 ];
 assert.deepEqual(scorerV2Snapshot(cutoffMatches, 1).map(x => x.goals), [1]);
 assert.deepEqual(scorerV2Snapshot(cutoffMatches, 2).map(x => x.goals), [1],
@@ -152,6 +154,8 @@ assert.deepEqual(scorerV2Snapshot(cutoffMatches, 2).map(x => x.goals), [1],
 assert.deepEqual(scorerV2Snapshot(cutoffMatches, 3).map(x => x.goals), [3],
   'round 3 cumulative snapshot includes completed rounds 1 and 3 only');
 assert.deepEqual(scorerV2Snapshot(cutoffMatches, 2), scorerV2Snapshot(cutoffMatches, 1));
+assert.deepEqual(scorerV2Snapshot(cutoffMatches, 3).map(x => x.player), ['Bukayo Saka'],
+  'unverified or partial-coverage fixtures must never enter cumulative totals');
 
 // The current site backup is JSON.stringify(db, null, 2). Its importer upserts
 // domestic fixtures by league/round/home/away and protects existing manual
