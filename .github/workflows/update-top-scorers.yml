@@ -1,49 +1,40 @@
-name: Update Flashscore top scorers
+name: Flashscore per-match statistics diagnostic
 
 on:
   push:
     branches:
-      - feature/top-scorers-2026-27
+      - feature/flashscore-scorer-snapshots-2026-27
     paths:
-      - 'tools/update_flashscore_top_scorers.py'
+      - 'tools/diagnose_flashscore_match_stats.py'
       - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '21 4 * * *'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: flashscore-top-scorers
+  group: flashscore-match-statistics-diagnostic
   cancel-in-progress: false
 
 jobs:
-  update:
+  diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - name: Check out repository
+      - name: Check out diagnostic branch
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install request dependency
         run: python -m pip install requests
-      - name: Fetch and validate top scorers
-        run: python tools/update_flashscore_top_scorers.py
-      - name: Commit updated scorer data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/top-scorers-2026-27.json
-          if git diff --cached --quiet; then
-            echo "Top-scorer data is unchanged."
-          else
-            git commit -m "Update 2026/2027 top scorers"
-            git push
-          fi
+      - name: Probe match results and player statistics
+        run: python tools/diagnose_flashscore_match_stats.py
+      - name: Upload read-only diagnostic payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: flashscore-match-statistics-diagnostic
+          path: flashscore-match-statistics-diagnostic.json
+          if-no-files-found: error
+          retention-days: 14
