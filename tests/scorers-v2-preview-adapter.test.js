@@ -44,8 +44,9 @@ assert.equal(result.official.reduce((n,r)=>n+r.goals,0),2);
 assert.equal(result.hasOfficialRows,true);
 assert.equal(result.hasLegacyReviewRows,true);
 
-const ucl = Preview.buildPreview([
-  {...records[1], league:'UCL', scorerV2:{...records[1].scorerV2,fixtureId:V2.fixtureId(records[1],'UCL')}}
-],5,'UCL',V2,{controlledTeams:['Liverpool']});
+const uclMatch = {...records[1], league:'UCL'};
+uclMatch.scorerV2 = {...records[1].scorerV2, fixtureId:V2.fixtureId(uclMatch,'UCL'),
+  players:records[1].scorerV2.players.map(p=>({...p,teamId:V2.teamId(p.team,'UCL')}))};
+const ucl = Preview.buildPreview([uclMatch],5,'UCL',V2,{controlledTeams:['Liverpool']});
 assert.equal(ucl.official.length,2,'UCL uses a separate competition namespace and accepts verified screenshot data');
 console.log('PASS: isolated preview adapter separates official V2 rows from legacy review rows, applies round cutoff, and retains legacy audit rows without validating appearances.');
