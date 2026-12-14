@@ -1,0 +1,24 @@
+name: Scorer schema v2 contract tests
+
+on:
+  push:
+    branches:
+      - test/scorer-schema-v2-migration
+    paths:
+      - tests/scorer-schema-v2-migration.test.js
+      - .github/workflows/scorer-schema-v2-tests.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run isolated scorer migration and compatibility tests
+        run: node tests/scorer-schema-v2-migration.test.js
