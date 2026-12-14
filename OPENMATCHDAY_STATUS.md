@@ -461,3 +461,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - The results rows had no `has_player_statistics` field in this run; the probe used its documented one-sample-per-page fallback. This is not evidence that statistics are unavailable.
 - Diagnostic only: 10 stats calls, not full-season ingestion. No match/result, scorer feed, Open-Matchday, discipline, UCL fixture or archive data was changed; no production changes.
 - Next step is a bounded immutable per-match snapshot design with player/team ID normalization and separate credited-goal/own-goal handling. Then implement screenshot match replacement for both teams and add reconciliation tests before any broad ingestion.
+
+
+## 2026-12-14 — Top Scorers data architecture and field validation
+
+- Added `docs/TOP_SCORERS_DATA_MODEL.md` to specify append-only raw match snapshots, per-competition indexes, derived round snapshots, incremental bounded fetching, player/team ID mapping, validation, and full-match screenshot replacement for both teams.
+- Confirmed stat IDs `GOALS` and `GOALS_OWN`. For score checks, own goals count toward the opposing team's match score but do not count as personal league goals for the own-goal scorer. The Angers–Rennes sample demonstrates why a global player-goals sum is not enough.
+- Reviewed `MATCH_MINUTES_PLAYED` in all 10 samples: field present on every player row; starters all had positive minutes; non-starters with 0 minutes were unused, while non-starters with positive minutes represented appearances. Treat this as a promising candidate for Games, not yet production-approved; broader validation required.
+- Daily design is incremental and resumable, not a full historical stats refetch: fetch stats only for new/missing/changed completed match IDs, use bounded batches and retries, and preserve successful immutable snapshots.
+- No site/scorer data was changed and no workflow ingestion was enabled. Open-Matchday, match results, standings, discipline, UCL fixtures and archive remain untouched. No production deployment.
+- Next: implement and test a pure per-match normalization/validation layer before broad ingestion or scorer UI integration.
