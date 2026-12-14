@@ -383,3 +383,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Appearance definition: a player counts once if they started or entered as a substitute; unused substitutes count zero. No minutes-played or substitution-exit accounting is required.
 - The currently published Flashscore JSON is untrusted: EPL has 247 listed players with exactly 3 goals each. The site renderer has therefore been changed on this feature branch to suppress the unverified feed rather than display misleading figures.
 - Next implementation work: store screenshot-confirmed scorer and appearance records per match (including both clubs), reconcile them against the Flashscore baseline at match level, then render Player, Club, Games and Goals through the selected round. Do not change match scores, standings, discipline, Open-Matchday protection, or the 2025/2026 archive as part of this work.
+
+
+## 2026-12-14 — Match-level scorer aggregation foundation
+
+- Added a match-level player statistics contract to the feature branch. Each match may carry `statSource` (`screenshot` or `flashscore-verified`) and `playerStats` rows: `{player, team, appearances: 0|1, goals: non-negative integer}`.
+- The validator requires controlled-club matches (including UCL controlled teams) to use `statSource: "screenshot"`. That record represents BOTH clubs in the match, so its per-match figures replace any external baseline for that match; aggregation does not add a second source for the same match.
+- Added cumulative scorer aggregation through the selected domestic or UCL round and the requested columns: Player, Club logo, Games, Goals. Changing the round refreshes the scorer table.
+- Games count is driven by `appearances`: 1 for a starter or substitute who entered, 0 for an unused substitute. Goal-only records are not enough to infer appearances.
+- Important limitation: this is the storage/validation/aggregation foundation, not a complete data import. No screenshot-derived match rows or verified Flashscore baseline have been populated yet, so scorer tables correctly remain empty until match-level records are supplied. The unreliable aggregate JSON feed remains suppressed.
+- No match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive were changed. Changes remain on `feature/round-aware-scorers-manual-priority`; not deployed to `main`.
