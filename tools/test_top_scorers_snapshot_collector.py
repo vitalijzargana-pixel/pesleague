@@ -71,6 +71,32 @@ class SnapshotCollectorTests(unittest.TestCase):
             self.assertEqual(raw.read_bytes(),original)
             self.assertEqual(len([x for x in session.calls if x[0]!="/tournaments/results"]),2)
 
+    def test_empty_player_statistics_are_skipped_and_next_match_is_collected(self):
+        first = {"id":"m-empty","status":"finished","home_score":0,"away_score":0,
+                 "home":{"id":"H","name":"Home"},"away":{"id":"A","name":"Away"},
+                 "round":"Round 1","date":"2026-08-01"}
+        second, stats = fixtures()
+        second["id"] = "m-valid"
+        second["date"] = "2026-08-02"
+        mapping = {
+            ("/tournaments/results",(("page",1),("tournament","league"))): {
+                "total_pages":1,"matches":[first,second]},
+            ("/matches/details",(("match","m-empty"),)): first,
+            ("/matches/player-statistics",(("match","m-empty"),)): {"players":[]},
+            ("/matches/details",(("match","m-valid"),)): second,
+            ("/matches/player-statistics",(("match","m-valid"),)): stats,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            session=Session(mapping)
+            result=Collector("http://local",Path(tmp),"2026-2027",
+                             max_new_matches=1,session=session).collect_competition("epl","league")
+            self.assertEqual(result["processed"],1)
+            self.assertEqual(result["quarantined"],0)
+            self.assertEqual(result["skipped_no_player_statistics"],1)
+            idx=json.loads(Path(result["index_path"]).read_text())
+            self.assertEqual(idx["matches"]["m-empty"]["state"],"skipped_no_player_statistics")
+            self.assertEqual(idx["matches"]["m-valid"]["state"],"validated")
+
     def test_score_mismatch_is_quarantined(self):
         match, stats=fixtures(); stats["players"][0]["statistics"][0]["numeric_value"]=0
         mapping={
