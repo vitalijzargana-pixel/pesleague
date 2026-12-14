@@ -386,3 +386,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Tournament-level top-scorer workflow `49373335284` passed separately; it does not prove match-level completeness.
 - Flashscore remains exploratory only; do not import production scorer data until the 5–0 discrepancy and neutral-team samples are verified.
 - No Open-Matchday feed, manual-result protection, penalties, UCL records, 2025/2026 archive, or production `main` data was changed.
+
+
+## Flashscore diagnostics expanded — raw incidents and neutral sample (2026-12-14)
+
+- Updated the read-only diagnostic to save every raw incident from match summaries, including unfiltered event payloads and a distinct list of incident types.
+- Added broader goal-type discovery and separate substitution-in/substitution-out lists to identify scoring event types and confirm whether both player directions are exposed.
+- Added Arsenal as a neutral/independent team sample in addition to Liverpool and Real Madrid.
+- Diagnostic script commit: `520cb3535b69c163a83705491647eb1432a29606`. A push-triggered workflow run is expected; artifact review is still pending.
+- No match results, Open-Matchday data, manual entries, penalties, UCL records, archive or production files were modified. No production integration or merge was performed.
+- Next: review raw incident payloads and substitution coverage from the new artifact; keep Flashscore blocked from production until score reconciliation is reliable.
