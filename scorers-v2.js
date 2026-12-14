@@ -167,7 +167,7 @@
         total.goals += player.goals;
       });
     });
-    return Array.from(totals.values()).sort(function (a, b) {
+    return Array.from(totals.values()).filter(function (row) { return row.goals > 0; }).sort(function (a, b) {
       return b.goals - a.goals || b.appearances - a.appearances ||
         a.player.localeCompare(b.player);
     });
