@@ -72,6 +72,47 @@ class NormalizerTests(unittest.TestCase):
             {"new-home", "new-away"},
         )
 
+
+    def test_missing_statistic_id_is_rejected(self):
+        bad = row("p1", "One", "H", 1)
+        bad["statistics"][0].pop("id")
+        with self.assertRaises(MatchValidationError):
+            normalize_match(competition="epl", season="2026-2027", match=self.match(1, 0), players=[bad])
+
+    def test_duplicate_statistic_id_is_rejected(self):
+        bad = row("p1", "One", "H", 1)
+        bad["statistics"].append({"id": "GOALS", "numeric_value": 1})
+        with self.assertRaises(MatchValidationError):
+            normalize_match(competition="epl", season="2026-2027", match=self.match(1, 0), players=[bad])
+
+    def test_duplicate_player_identity_is_rejected(self):
+        with self.assertRaises(MatchValidationError):
+            normalize_match(competition="epl", season="2026-2027", match=self.match(1, 0),
+                            players=[row("p1", "One", "H", 1), row("p1", "One", "H")])
+
+    def test_empty_or_malformed_player_statistics_are_rejected(self):
+        cases = [[], [{"player": {"id": "p1"}, "team": {"id": "H"}, "statistics": "bad"}]]
+        for players in cases:
+            with self.subTest(players=players), self.assertRaises(MatchValidationError):
+                normalize_match(competition="epl", season="2026-2027", match=self.match(0, 0), players=players)
+
+    def test_home_away_team_mismatch_is_rejected(self):
+        with self.assertRaises(MatchValidationError):
+            normalize_match(competition="epl", season="2026-2027", match=self.match(1, 0),
+                            players=[row("p1", "One", "A", 1)])
+
+    def test_valid_zero_zero_match_reconciles(self):
+        out = normalize_match(competition="epl", season="2026-2027", match=self.match(0, 0),
+                              players=[row("p1", "One", "H"), row("p2", "Two", "A")])
+        self.assertEqual(out["validation"], "score_reconciled")
+        self.assertEqual(out["player_goals"], [])
+
+    def test_own_goal_only_match_reconciles(self):
+        out = normalize_match(competition="epl", season="2026-2027", match=self.match(1, 0),
+                              players=[row("p1", "Defender", "A", own=1), row("p2", "Home player", "H")])
+        self.assertEqual(out["player_goals"], [])
+        self.assertEqual(out["own_goals_by_defending_team"], {"H": 0, "A": 1})
+
     def test_unverified_screenshot_does_not_override(self):
         flashscore = {"match_id": "match-1", "source": "flashscore"}
         screenshot = {
