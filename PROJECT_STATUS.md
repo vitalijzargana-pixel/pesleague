@@ -873,3 +873,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Run #10 (49418419968) repeated the same tied-scorer ordering assertion because the prior text replacement did not match the file's exact formatting. Confirmed adapter ordering is deterministic and correct (alphabetical for tied goals/appearances); fixed the exact assertion line. No production or adapter logic changed.
 
 - Run #11 (49418499858) confirmed the adapter preserves all five legacy player rows across the three in-scope fixtures; the test expected four and was undercounting the unverified fixture's row. Corrected the test count to five. No implementation change.
+
+## 2026-12-15 — Scorer V2 preview adapter regression passed
+
+- GitHub Actions run #12 (49418571937) completed SUCCESS. All three stages passed: helper contract suite, real neutral 5-match / 208-player diagnostic sample, and isolated preview-adapter tests.
+- Adapter contract verifies: only verified/full-match contributions enter official totals; legacy rows remain separately reviewable (including rows from fixtures with a V2 representation); legacy appearances are null; selected-round cutoff is respected; tied scorer ordering is deterministic; UCL uses a separate competition/team namespace and accepts screenshot source for controlled fixtures.
+- Adapter is data-only, not imported by index.html, and does not mutate localStorage or match records. Current live renderer remains unchanged.
+- Integration proposal is documented in docs/SCORERS_V2_PREVIEW_INTEGRATION_PROPOSAL.md. Next milestone would be a separate test-only dual-panel browser preview, preserving the current table. No production cutover is authorized or performed.
+- No main, merge, deployment, localStorage, backup, match results, standings, Open-Matchday, penalties, UCL calendar/results or archive changes.
