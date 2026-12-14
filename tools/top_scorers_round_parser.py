@@ -2,7 +2,7 @@
 import re
 
 DOMESTIC = re.compile(r"^\s*(?:Round|Matchday|Jornada|Giornata)\s+(\d+)\s*$", re.I)
-UCL = re.compile(r"^\s*League\s+phase\s*[-–—]\s*Round\s+(\d+)\s*$", re.I)
+UCL = re.compile(r"^\s*(?:League\s+phase\s*[-–—]\s*)?Round\s+(\d+)\s*$", re.I)
 KNOCKOUT = re.compile(r"^\s*(?:Play[- ]?off|Knockout|Round of\s+\d+|1/\d+[- ]finals?|Quarter[- ]finals?|Semi[- ]finals?|Final)\s*$", re.I)
 
 def parse_round_label(label, competition):
