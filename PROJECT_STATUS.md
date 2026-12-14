@@ -849,3 +849,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - CI result is pending. Next: inspect any fixture-mapping failures, then review the helper/test result before proposing a separate UI integration stage.
 
 - First CI run #7 (49417400436) passed the existing helper suite but exposed a test expectation typo: the stored competition label is exactly “La Liga”, not “LaLiga”. The sample itself was read correctly; no helper failure was indicated. Corrected the expected label and queued a fresh run.
+
+## 2026-12-15 — Real neutral-sample V2 validation passed
+
+- GitHub Actions run #8 (49417512692) completed SUCCESS on commit 5edf01e825d0f87436e544d69eaab6d60403341f. Both the existing scorer V2 helper suite and the new real-sample validation step passed.
+- Confirmed 5 exact neutral fixtures / 208 player rows across EPL, La Liga, Serie A and Ligue 1; all 5 match scores reconcile through the V2 helper, including own-goal accounting; total personal goals reconcile to 11.
+- Confirmed the original diagnostic sample remains unverified / unknown and contributes zero official V2 scorer rows. The synthetic verified/full-match copies were used only to exercise the acceptance path; they are not production data or source approval.
+- The initial run #7 failed only on a test expectation label typo (LaLiga vs actual La Liga); the correction was followed by successful run #8.
+- No index.html, runtime/UI, localStorage, backups, results, standings, Open-Matchday, discipline, UCL records, archive, main, or deployment changes. No merge or release.
+- Next: prepare a separate interface integration proposal using the verified helper contract; do not connect the helper to the live renderer until explicitly approved.
