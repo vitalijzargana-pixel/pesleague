@@ -850,3 +850,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - This is a feasibility investigation only. Domestic scorer rows continue to show Flashscore season aggregates; screenshot replacement is not yet enabled. No goal or appearance values are subtracted or added until match-level coverage and metric semantics are verified.
 - UCL scorer work remains paused pending Nikitin's approved custom calendar. No UCL fixtures or importer behavior changed.
 - Test branch only; no merge or production deployment.
+
+
+## Controlled-match scorer audit — results verified (2026-12-15)
+
+- GitHub Actions audit run #3: **SUCCESS** — https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49523768974
+- Flashscore season-results pages returned 109 EPL, 105 La Liga, 109 Serie A and 105 Ligue 1 fixtures. The audit found and inspected 74 fixtures involving the controlled clubs: EPL 21, La Liga 21, Serie A 11, Ligue 1 21.
+- Per-match player statistics were available for all 74 inspected fixtures. The sum of player goals plus opposing own-goal events reconciled exactly to the official match score in all 74/74 fixtures; 0 request errors and 0 score mismatches.
+- The audit confirms a viable exact-match source for subtracting controlled-match player goals from Flashscore season aggregates. Own goals are retained as a separate event and are not credited as a personal scorer goal.
+- Important remaining verification: appearances/minutes have not yet been audited or subtracted; screenshot-confirmed scorer rows are not yet integrated into the domestic calculation. Therefore the published domestic scorer tables remain unchanged and must not yet be described as screenshot-reconciled.
+- Audit report artifact: `controlled-scorer-match-audit`, Actions run #3, retained until 2026-12-29. Workflow and script are test-branch only.
+- UCL work remains paused pending Nikitin's approved calendar. No production/main, match results, discipline records, or archive data changed.
