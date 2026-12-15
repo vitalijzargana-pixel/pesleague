@@ -793,3 +793,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The workflow then failed its output validation because the writer appended the two literal characters `\\n` after the JSON document instead of a newline. The generated file was therefore not committed.
 - Correcting the JSON terminator to a real newline. No claim is made that the feed is ready until the next workflow validates the file, and all scorer/UI regression checks pass.
 - Work remains on `test/scorer-v2-inline-tabs-ucl-filter`; PR #11 remains unmerged. `main`, production, manual match data, penalties, and the 2025/2026 archive remain untouched.
+
+
+## 2026-12-15 — UCL live importer first successful build (test branch)
+
+- Corrected JSON serialization to append a real newline. GitHub Actions build run [49494740287](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494740287) completed successfully: importer unit tests, live build, output validation and test-branch feed commit all passed.
+- Generated `data/ucl-scorer-match-stats-2026-27.json`: 26 custom teams, 65 custom fixtures, 3 exact-match verified Flashscore records and 62 skipped fixtures. The three records are Napoli 0–1 Arsenal (round 1), Aston Villa 6–0 Fenerbahçe (round 2), and Galatasaray 1–0 Aston Villa (round 5). Player-goal totals reconcile with each final score.
+- The low coverage is a material limitation, not a complete UCL feed. Skipped reasons include no exact Flashscore fixture and ambiguous duplicate fixtures. Do not represent this snapshot as complete; investigate round/competition matching and duplicate handling before enabling broad use.
+- Scorer V2 regression workflow [49494740235](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494740235) passed calendar scoping, inline tab wiring, read-only preview safety and Flashscore data validation.
+- Both runs and the generated JSON are on `test/scorer-v2-inline-tabs-ucl-filter`. PR #11 remains unmerged; `main`, production, domestic feeds, manual results, penalties and the 2025/2026 archive remain untouched.
