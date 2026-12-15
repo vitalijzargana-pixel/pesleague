@@ -230,7 +230,7 @@ def main():
         "validated": True,
         "season": "2026/2027",
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "source": "Flashscore team squad season statistics",
+        "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
         "competitions": competitions,
     }
     path = ROOT / "data" / "top-scorers-2026-27.json"
