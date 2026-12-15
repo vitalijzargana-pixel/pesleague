@@ -1,0 +1,1279 @@
+{
+  "schema_version": 1,
+  "season": "2026/2027",
+  "competition": "UEFA Champions League",
+  "custom_team_count": 26,
+  "custom_fixture_count": 65,
+  "source": "Flashscore exact-match player statistics; custom calendar intersection",
+  "generated_at": "2026-12-15T08:46:33.556238+00:00",
+  "matches": [
+    {
+      "round": 1,
+      "home": "Наполи",
+      "away": "Арсенал",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "scorerV2": {
+        "schemaVersion": 2,
+        "fixtureId": "2026/2027|ucl|1|арсенал|наполи",
+        "source": "flashscore-verified",
+        "verificationStatus": "verified",
+        "coverage": "full-match",
+        "flashscoreMatchId": "juiAv14K",
+        "players": [
+          {
+            "playerId": "EBsz2tTd",
+            "player": "Meret Alex",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "MP69NX2i",
+            "player": "Di Lorenzo Giovanni",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "8Sw4X8wk",
+            "player": "Rrahmani Amir",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "KIwYY1AC",
+            "player": "Marin Rafa",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "bwAJqLBt",
+            "player": "Olivera Mathias",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "MsPs6OI5",
+            "player": "De Bruyne Kevin",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "MPhh66QA",
+            "player": "Gilmour Billy",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "0Qcw6Yy1",
+            "player": "Lobotka Stanislav",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "lxWZKRDD",
+            "player": "Politano Matteo",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "0lk9Mt7D",
+            "player": "Hojlund Rasmus",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "tYb4OysQ",
+            "player": "Alisson Santos",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Mw0wd0xM",
+            "player": "Milinkovic-Savic Vanja",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "0bwMG5SF",
+            "player": "Vergara Antonio",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "x4AiZlG7",
+            "player": "Favasuli Costantino",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "r9dHjC84",
+            "player": "David Neres",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "UVyQpa9t",
+            "player": "Lucca Lorenzo",
+            "team": "Наполи",
+            "teamId": "team|ucl|наполи",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "nkVV0IXb",
+            "player": "Raya David",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "pvGdJANj",
+            "player": "White Ben",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "4CQLQWTa",
+            "player": "Konsa Ezri",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "tEcnVXMS",
+            "player": "Gabriel",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "2TTElOLP",
+            "player": "Hincapie Piero",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "zkQ8Cm6n",
+            "player": "Rice Declan",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "QFt86bm1",
+            "player": "Merino Mikel",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "08NLEo06",
+            "player": "Saka Bukayo",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "ID32TGhp",
+            "player": "Odegaard Martin",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 1,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Stf4BYFn",
+            "player": "Eze Eberechi",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "zaBZ1xIk",
+            "player": "Gyokeres Viktor",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "fNI6Gsdr",
+            "player": "Zubimendi Martin",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "xtyKanzU",
+            "player": "Guimarães Bruno",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "rH8BZWiI",
+            "player": "Havertz Kai",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Ac57P9Pt",
+            "player": "Madueke Noni",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "484Acu9H",
+            "player": "Tzolis Christos",
+            "team": "Арсенал",
+            "teamId": "team|ucl|арсенал",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "home": "Астон Вилла",
+      "away": "Фенербахче",
+      "homeGoals": 6,
+      "awayGoals": 0,
+      "scorerV2": {
+        "schemaVersion": 2,
+        "fixtureId": "2026/2027|ucl|2|астон вилла|фенербахче",
+        "source": "flashscore-verified",
+        "verificationStatus": "verified",
+        "coverage": "full-match",
+        "flashscoreMatchId": "OhXJC6X0",
+        "players": [
+          {
+            "playerId": "4bDDVvmT",
+            "player": "Suzuki Zion",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "hfxPh7Kn",
+            "player": "Cash Matty",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "OIp0Le1f",
+            "player": "Lindelof Victor",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "AVUHg8JU",
+            "player": "Torres Pau",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "faGmGOOh",
+            "player": "Wan-Bissaka Aaron",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "bcI1EvBk",
+            "player": "Kamara Boubacar",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Stsozgbg",
+            "player": "Barkley Ross",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 2,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "rgGnzD2e",
+            "player": "McGinn John",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "pIqmcnKc",
+            "player": "Manzambi Johan",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 1,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "nkxtcGo7",
+            "player": "Mbaye Ibrahim",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "jXg8d5RJ",
+            "player": "Jackson Nicolas",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 2,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "l2JpsMjB",
+            "player": "Goretzka Leon",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "rcOLZhUD",
+            "player": "Joao Gomes",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "jqrfFKsi",
+            "player": "Garnacho Alejandro",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "2m3ojzuh",
+            "player": "Alysson",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "OYhxyduf",
+            "player": "Abraham Tammy",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 1,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "UDODA71I",
+            "player": "Ederson",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "EyHywivj",
+            "player": "Semedo Nelson",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "EqBuG0nE",
+            "player": "Skriniar Milan",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "6LBvaQoh",
+            "player": "Ake Nathan",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "p6vn3k5m",
+            "player": "Brown Archie",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "2gB80hOu",
+            "player": "Yuksek Ismail",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "6ZesE86o",
+            "player": "Guendouzi Matteo",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "hxe108Jl",
+            "player": "Greenwood Mason",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "868GJoU8",
+            "player": "Kahveci Irfan",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "YsDqjj95",
+            "player": "Aydin Oguz",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "CjwNDgqi",
+            "player": "Muriqi Vedat",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "ppoWi7k8",
+            "player": "Elmaz Bartug",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "dCkG0Iw0",
+            "player": "Lukaku Romelu",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "dYKp5yA4",
+            "player": "Nene Dorgeles",
+            "team": "Фенербахче",
+            "teamId": "team|ucl|фенербахче",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "home": "Галатасарай",
+      "away": "Астон Вилла",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "scorerV2": {
+        "schemaVersion": 2,
+        "fixtureId": "2026/2027|ucl|5|астон вилла|галатасарай",
+        "source": "flashscore-verified",
+        "verificationStatus": "verified",
+        "coverage": "full-match",
+        "flashscoreMatchId": "OCNDYmfK",
+        "players": [
+          {
+            "playerId": "p858Jtvs",
+            "player": "Cakir Ugurcan",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Ym8dZot0",
+            "player": "Singo Wilfried",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "dbPhv0VQ",
+            "player": "Sanchez Davinson",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "KKx4FhJ9",
+            "player": "Bardakci Abdulkerim",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "0YpRCTwo",
+            "player": "Jakobs Ismail",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "dYDkA1lR",
+            "player": "Lemina Mario",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "YDRDxdU6",
+            "player": "Torreira Lucas",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "GMMnzfim",
+            "player": "Akgun Yunus",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "YonOaxsi",
+            "player": "Batrakov Alexey",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "OObz6ieb",
+            "player": "Elmali Eren",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "8dwASoxi",
+            "player": "Yilmaz Baris",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "hCQ7jhL3",
+            "player": "Gundogan Ilkay",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "OYlVjZg3",
+            "player": "Sara Gabriel",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "v96vkvGe",
+            "player": "Ugochukwu Lesley",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "48cVffnH",
+            "player": "Gul Deniz",
+            "team": "Галатасарай",
+            "teamId": "team|ucl|галатасарай",
+            "appearances": 1,
+            "goals": 1,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "4bDDVvmT",
+            "player": "Suzuki Zion",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "2J6t1Fdl",
+            "player": "Harwood-Bellis Taylor",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "OIp0Le1f",
+            "player": "Lindelof Victor",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "x6Gedmgl",
+            "player": "Mings Tyrone",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "nPiZrgf3",
+            "player": "Maatsen Ian",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "bcI1EvBk",
+            "player": "Kamara Boubacar",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "rcOLZhUD",
+            "player": "Joao Gomes",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "2m3ojzuh",
+            "player": "Alysson",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "rgGnzD2e",
+            "player": "McGinn John",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "pIqmcnKc",
+            "player": "Manzambi Johan",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "jXg8d5RJ",
+            "player": "Jackson Nicolas",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "Stsozgbg",
+            "player": "Barkley Ross",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "l2JpsMjB",
+            "player": "Goretzka Leon",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "dYDvGYIu",
+            "player": "Buendia Emiliano",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "h468RYvs",
+            "player": "Hemmings George",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          },
+          {
+            "playerId": "nkxtcGo7",
+            "player": "Mbaye Ibrahim",
+            "team": "Астон Вилла",
+            "teamId": "team|ucl|астон вилла",
+            "appearances": 1,
+            "goals": 0,
+            "ownGoals": 0
+          }
+        ]
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "round": 1,
+      "home": "Астон Вилла",
+      "away": "Боруссия Дортмунд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Атлетико Мадрид",
+      "away": "Ливерпуль",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Барселона",
+      "away": "Марсель",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Бетис",
+      "away": "Лилль",
+      "reason": "ambiguous duplicate fixtures"
+    },
+    {
+      "round": 1,
+      "home": "Брюгге",
+      "away": "ПСВ Эйндховен",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Вильярреал",
+      "away": "ПСЖ",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Галатасарай",
+      "away": "Фейеноорд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Интер",
+      "away": "Реал",
+      "reason": "ambiguous duplicate fixtures"
+    },
+    {
+      "round": 1,
+      "home": "Комо",
+      "away": "Ланс",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Манчестер Сити",
+      "away": "Порту",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Манчестер Юнайтед",
+      "away": "Спортинг",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 1,
+      "home": "Рома",
+      "away": "Фенербахче",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Арсенал",
+      "away": "Боруссия Дортмунд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Атлетико Мадрид",
+      "away": "Рома",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Барселона",
+      "away": "Галатасарай",
+      "reason": "controlled-team fixture requires screenshot source"
+    },
+    {
+      "round": 2,
+      "home": "Бетис",
+      "away": "Фейеноорд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Брюгге",
+      "away": "Наполи",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Вильярреал",
+      "away": "Манчестер Юнайтед",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Интер",
+      "away": "Марсель",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Комо",
+      "away": "ПСЖ",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Ланс",
+      "away": "Ливерпуль",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Лилль",
+      "away": "Реал",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "Манчестер Сити",
+      "away": "Спортинг",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 2,
+      "home": "ПСВ Эйндховен",
+      "away": "Порту",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Арсенал",
+      "away": "Барселона",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Астон Вилла",
+      "away": "ПСЖ",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Атлетико Мадрид",
+      "away": "Манчестер Юнайтед",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Бетис",
+      "away": "Боруссия Дортмунд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Брюгге",
+      "away": "Ланс",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Вильярреал",
+      "away": "Фенербахче",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Галатасарай",
+      "away": "Спортинг",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Интер",
+      "away": "ПСВ Эйндховен",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Комо",
+      "away": "Фейеноорд",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Ливерпуль",
+      "away": "Марсель",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Лилль",
+      "away": "Рома",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Манчестер Сити",
+      "away": "Наполи",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 3,
+      "home": "Порту",
+      "away": "Реал",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Арсенал",
+      "away": "Бетис",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Астон Вилла",
+      "away": "Брюгге",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Атлетико Мадрид",
+      "away": "ПСВ Эйндховен",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Барселона",
+      "away": "Комо",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Боруссия Дортмунд",
+      "away": "Вильярреал",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Галатасарай",
+      "away": "Лилль",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Интер",
+      "away": "Фейеноорд",
+      "reason": "controlled-team fixture requires screenshot source"
+    },
+    {
+      "round": 4,
+      "home": "Ланс",
+      "away": "Спортинг",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Ливерпуль",
+      "away": "Фенербахче",
+      "reason": "controlled-team fixture requires screenshot source"
+    },
+    {
+      "round": 4,
+      "home": "Манчестер Сити",
+      "away": "ПСЖ",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Манчестер Юнайтед",
+      "away": "Рома",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Марсель",
+      "away": "Реал",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 4,
+      "home": "Наполи",
+      "away": "Порту",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Арсенал",
+      "away": "Лилль",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Атлетико Мадрид",
+      "away": "Фенербахче",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Барселона",
+      "away": "Спортинг",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Бетис",
+      "away": "Ливерпуль",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Боруссия Дортмунд",
+      "away": "Интер",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Брюгге",
+      "away": "ПСЖ",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Вильярреал",
+      "away": "Наполи",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Комо",
+      "away": "Манчестер Юнайтед",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Ланс",
+      "away": "Манчестер Сити",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "Марсель",
+      "away": "Рома",
+      "reason": "no exact Flashscore fixture"
+    },
+    {
+      "round": 5,
+      "home": "ПСВ Эйндховен",
+      "away": "Реал",
+      "reason": "controlled-team fixture requires screenshot source"
+    },
+    {
+      "round": 5,
+      "home": "Порту",
+      "away": "Фейеноорд",
+      "reason": "no exact Flashscore fixture"
+    }
+  ],
+  "summary": {
+    "verified_flashscore_matches": 3,
+    "skipped_fixtures": 62,
+    "flashscore_results_pages": 2,
+    "flashscore_results_total": 198
+  }
+}

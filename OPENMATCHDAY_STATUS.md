@@ -408,3 +408,114 @@ The push-triggered test workflow is working now. A future release step must deci
 - Live scraper integration was attempted on 2026-12-15 in GitHub Actions. The scorer chart supplied club IDs, but at least one club (Bologna) exposed only a `Total` squad table and no exact `Serie A` table. The refresh correctly stopped rather than using cross-competition totals; the old malformed JSON was not overwritten. Unit/regression checks passed, but end-to-end feed generation remains blocked until an exact competition-scoped appearances source is available for all clubs.
 
 - Follow-up implementation on 2026-12-15: stopped requiring a separate per-competition squad filter. The squad Total table is now used strictly to discover roster player IDs/URLs; its combined goals/appearances are never displayed. For each candidate, the scraper reads the player career page and accepts only a row matching all three keys: season 2026/2027, exact competition name, and exact club ID. This also covers competitions where Flashscore exposes only a Total squad table (e.g. Bologna) while the player's career page carries the league row. Regression tests now cover exact season/competition/club matching and rejection of other competitions/clubs.
+ 
+
+## 2026-12-15 — Scorer V2 test-branch changes (tracking note)
+
+- Scorer V2 interface work is isolated on `test/scorer-v2-inline-tabs-ucl-filter`; no Open-Matchday source, feed, importer, or workflow behavior was changed.
+- Added the agreed in-place standings/scorers switch to all four domestic league pages and the custom Champions League page. Existing match calendar and round selectors remain available.
+- UCL scorer aggregation is now scoped to exact fixtures in the existing custom five-round calendar. It rejects out-of-calendar pairs, rounds beyond five, duplicate records, and Flashscore data for controlled-team fixtures; controlled matches must use screenshot evidence.
+- Current Flashscore UCL career feed is unsuitable for this custom stage because it contains 36 clubs and all-stage season totals. The new UCL view therefore uses only verified per-match Scorer V2 records and will show no leaderboard until eligible match records exist.
+- No Open-Matchday records or behavior were changed. Automated checks and browser review are pending. Main remains untouched.
+
+- Scorer V2 verification note: GitHub Actions run [49492910477](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49492910477) passed the UCL fixture-scope and inline-tab wiring checks. This work did not change the Open-Matchday integration.
+- Draft PR #11: https://github.com/vitalijzargana-pixel/pesleague/pull/11. Main remains unchanged; no merge or deployment.
+
+### 2026-12-15 — UCL scorer source intake (test branch)
+
+- Added a fail-closed Flashscore match-level importer scoped to the exact 26-team / 65-fixture / five-round custom calendar. It validates competition, round, exact pair and score; only non-controlled fixtures may use Flashscore.
+- Controlled-team fixtures remain screenshot-only. Screenshot records replace Flashscore records for the same fixture; duplicates are excluded.
+- The manual workflow writes a match-level feed only to the test branch. It has not yet been run against Flashscore; no verified UCL scorer feed is being claimed at this stage.
+- No Open-Matchday feed/import or match/penalty data was changed. Main remains unchanged.
+
+- Latest scorer regression runs [49493751221](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493751221) and [49493758815](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493758815) passed. These are tests only; no Flashscore UCL feed build has been dispatched and no Open-Matchday data was altered.
+
+
+## Scorer V2 UCL importer journal — 2026-12-15
+
+- Importer parser correction: custom `UCL_FIXTURES` is JavaScript syntax with single-quoted strings, so the builder now uses safe Python literal parsing rather than JSON parsing. Unit tests passed in Actions run #49494411221.
+- Live Flashscore collection in run #49494411221 reached the provider and returned 3 verified candidate matches; 62 of 65 custom fixtures were skipped by the strict matching/eligibility rules.
+- The validation step caught a serialization defect: a literal backslash-n was written after the JSON payload, causing `JSONDecodeError: Extra data`. No generated feed was committed.
+- Fixing the writer to append an actual newline, then rerunning validation. This is not yet a completed/approved UCL scorer feed.
+- Test branch only; no changes to `main`, production, saved results, penalties, or archive data.
+
+
+## 2026-12-15 — UCL scorer live importer result
+
+- Fixed the JSON writer newline defect. Build run [49494740287](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494740287) passed end-to-end and committed the generated match-level JSON to the test branch.
+- Current snapshot: 3 verified exact-match records from 65 custom fixtures; 62 skipped. Included matches: Napoli 0–1 Arsenal (R1), Aston Villa 6–0 Fenerbahçe (R2), Galatasaray 1–0 Aston Villa (R5). Each match's player-goal total reconciles to the final score.
+- The 62 skips are not silently treated as zero-goal games. Audit reasons include missing exact Flashscore fixture and ambiguous duplicate fixtures. Coverage is currently insufficient for a complete custom UCL scorer table; investigate matching and duplicates next.
+- Regression run [49494740235](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494740235) passed the UCL calendar, inline tabs, read-only safety and feed validation checks.
+- This is scorer-only work; no Open-Matchday feed/import behavior or match results/discipline data changed. Main and production remain untouched; PR #11 is still unmerged.
+
+
+## 2026-12-15 — UCL Flashscore pagination diagnosis and fix
+
+- Root cause identified in the upstream scraper contract: `/tournaments/results` returns `total_pages` under `pagination.total_pages`, not at the response root. The importer read the wrong location and therefore processed only page 1 of the season results.
+- Updated `fetch_all_results` to read the documented nested pagination field and request every results page; season validation remains enforced on each page.
+- Added a regression test with a three-page mock response to prove all pages are requested and combined. This change does not relax exact round/team/competition checks, controlled-team screenshot-only policy, or player-goal reconciliation.
+- Live rebuild and broader audit are pending. Existing three-match JSON is stale relative to this fix and must not be treated as complete.
+- Test branch `test/scorer-v2-inline-tabs-ucl-filter` only. No main/production deployment, manual results, discipline, Open-Matchday data, domestic scorer feeds, or 2025/2026 archive changed; PR #11 remains unmerged.
+
+- Added audit counters to the generated feed summary (`flashscore_results_pages` and `flashscore_results_total`) so the next live build will prove how many source pages were actually consumed; automated/live verification is still pending.
+
+
+## 2026-12-15 — UCL results pagination contract correction
+
+- Live build run [49500263784](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500263784) completed successfully after fixing a Python syntax defect; all six UCL importer tests passed and the Scorer V2 regression run [49500263822](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500263822) passed.
+- The generated feed contained 4 verified matches, 61 skipped fixtures, and reported one results page with no total count. Investigation of the upstream scraper source (`routes.py` `paginate`) showed that its hosted API deliberately flattens pagination into top-level `total_pages` and `count`; the earlier nested-field assumption was incorrect.
+- Corrected importer and regression fixture to use the documented flat response contract. This is the required pagination fix; another live build is required to verify the real page count and resulting fixture coverage. The four-match snapshot must not be treated as complete.
+- No matching rules were loosened. Exact custom-calendar fixture matching, controlled-team screenshot-only policy, and player-goal reconciliation remain intact. Main/production, manual match data, discipline, Open-Matchday records and 2025/2026 archive remain untouched; PR #11 remains unmerged.
+
+
+## 2026-12-15 — UCL scorer feed: latest live verification
+
+- Build [49500656804](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500656804) succeeded and committed the generated UCL match-level feed; read-only Scorer V2 regression [49500656816](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500656816) also passed.
+- Pagination is verified against the upstream hosted API's **flat** response contract: 2 pages, 198 results. Earlier journal wording that described nested `pagination.total_pages` was incorrect.
+- Current feed: 3 verified exact matches; 62 skipped (56 no exact Flashscore fixture, 2 ambiguous duplicates, 4 controlled-team fixtures reserved for screenshot data). This is incomplete and must not be treated as a full UCL scorer feed.
+- No matching safeguards were relaxed. No Open-Matchday data/imports, domestic feeds, manual match results, discipline, `main`/production, or 2025/2026 archive were changed. PR #11 remains unmerged.
+
+
+## 2026-12-15 — Domestic scorer tabs cleanup; UCL work paused
+
+- Removed the duplicate legacy Top Scorers panels from La Liga, Serie A, Ligue 1 and UCL markup; each scorer tab now has a unique mount point. Domestic scorer data is labeled as a season-wide Flashscore aggregate and no longer shows a misleading per-round selector.
+- Current validated domestic feed snapshot: EPL 59 rows, La Liga 65, Serie A 71, Ligue 1 114. Legacy UCL aggregate (36 clubs) is not used by the custom UCL scorer view.
+- Per user direction, pause all UCL scorer importer/build work until Nikitin provides the approved custom 26-team / five-round calendar. Do not change the existing UCL fixture list before receiving it.
+- Domestic screenshot replacement is not yet complete: current Flashscore aggregate lacks exact per-match player contributions needed to remove controlled matches before applying screenshot records. Never add screenshots on top of an aggregate that already includes those matches. Keep this explicitly open rather than publishing double-counted totals.
+- Only scorer-tab HTML/test cleanup on this branch. No Open-Matchday feed/import, manual match results, discipline, production/main, or 2025/2026 archive changes.
+
+
+## Domestic scorer reconciliation — read-only Flashscore audit added (2026-12-15)
+
+- Added a diagnostic for controlled-team fixtures in the four domestic leagues. It requests per-match Flashscore player statistics and records which statistic labels and goal rows are actually available.
+- Added a dedicated GitHub Actions workflow that stores the audit JSON as an artifact; it does not publish or overwrite scorer data.
+- No manual match records, screenshot records, Open-Matchday feed, UCL results/calendar, discipline entries, or 2025/2026 archive data were changed.
+- Screenshot replacement remains pending until the audit verifies complete match coverage and a reliable goal-stat field. Do not add screenshot totals to the existing aggregate because that would risk double counting.
+- UCL remains paused until Nikitin supplies the approved calendar. Work is confined to `test/scorer-v2-inline-tabs-ucl-filter`.
+
+
+## Controlled-match scorer audit — first complete validation (2026-12-15)
+
+- Dedicated read-only Flashscore audit passed in Actions run #3: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49523768974
+- Inspected 74 controlled-team fixtures across the four domestic leagues: EPL 21, La Liga 21, Serie A 11, Ligue 1 21. Flashscore player-statistics responses were available for every inspected fixture.
+- Player goal totals plus opposing own-goal events matched the final score in all 74 fixtures. No request errors or score mismatches.
+- This validates match-level player-goal data as a reliable subtraction source. Appearance/minute reconciliation and screenshot replacement still need implementation and verification; current scorer JSON and visible tables were not changed.
+- The audit is diagnostic-only and isolated to `test/scorer-v2-inline-tabs-ucl-filter`. UCL remains paused pending Nikitin's calendar.
+
+ 
+## 2026-12-15 — Domestic round 1 screenshot scorer intake
+
+- Recorded the 8 user-provided first-round results and scorer lists in `data/screenshot-scorers-round-1-2026-27.json`: EPL, La Liga, Serie A and Ligue 1, two fixtures per competition, 31 goals.
+- Added a clearly separated screenshot-only round 1 scorer table under each domestic Flashscore season aggregate. No screenshot row is currently added to the Flashscore season totals, avoiding double counting.
+- The screenshot data includes scorers only; each listed scorer is assigned one confirmed appearance. Non-scorer appearances and full-match player coverage are not available from the supplied final-score screens.
+- This is not yet the reconciled domestic season leaderboard. Flashscore per-match contributions and appearances still require subtraction/verification before screenshot records can replace them in the aggregate.
+- UCL remains paused until Nikitin supplies the approved custom calendar. No UCL, Open-Matchday, results, discipline, production/main or archive data changed.
+- Test branch only; PR #11 remains unmerged.
+
+
+## 2026-12-15 — Round 1 screenshot results added to test standings
+
+- Fixed the missing-results defect in the scorer preview: the same 8 screenshot-confirmed first-round results are now merged into the test branch's local season database at preview startup.
+- All 8 results are checked against the approved domestic round 1 fixture list; manual source records are preserved on repeat loads. Existing non-manual entries for these exact controlled fixtures are replaced by the confirmed manual scores.
+- Standings and round-result views now calculate matches played, goals, goal difference, points, wins/draws/losses from those 8 records. No Open-Matchday feed data, UCL, penalties, production/main, or archive is modified.
+- Scorer tables remain explicitly source-separated from Flashscore until appearance reconciliation is complete.

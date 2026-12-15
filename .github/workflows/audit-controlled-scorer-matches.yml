@@ -1,0 +1,35 @@
+name: Audit controlled-team Flashscore scorer stats
+
+on:
+  push:
+    branches:
+      - test/scorer-v2-inline-tabs-ucl-filter
+    paths:
+      - 'tools/audit_controlled_scorer_matches.py'
+      - '.github/workflows/audit-controlled-scorer-matches.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run read-only Flashscore audit
+        run: |
+          python -m pip install requests
+          python tools/audit_controlled_scorer_matches.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controlled-scorer-match-audit
+          path: artifacts/controlled-scorer-match-audit.json
+          if-no-files-found: warn
+          retention-days: 14

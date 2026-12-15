@@ -173,6 +173,48 @@
     });
   }
 
+  function uclScorerRows(matches, fixtures, maxRound, scorerV2, options) {
+    const opts = options || {};
+    const allowed = new Set();
+    (Array.isArray(fixtures) ? fixtures : []).forEach(function (roundFixtures, index) {
+      const round = index + 1;
+      if (round > maxRound || round > 5) return;
+      (Array.isArray(roundFixtures) ? roundFixtures : []).forEach(function (pair) {
+        if (!Array.isArray(pair) || pair.length !== 2) return;
+        try { allowed.add(fixtureId({ round: round, home: pair[0], away: pair[1] }, 'UCL', opts.season)); }
+        catch (_) {}
+      });
+    });
+    const grouped = new Map();
+    (Array.isArray(matches) ? matches : []).forEach(function (match) {
+      if (!match || !Number.isInteger(match.round) || match.round < 1 ||
+          match.round > Math.min(5, maxRound)) return;
+      let id;
+      try { id = fixtureId(match, 'UCL', opts.season); } catch (_) { return; }
+      if (!allowed.has(id)) return;
+      if (!grouped.has(id)) grouped.set(id, []);
+      grouped.get(id).push(match);
+    });
+    const eligible = [];
+    grouped.forEach(function (records) {
+      // Screenshot evidence is authoritative and replaces Flashscore for the same fixture.
+      const screenshots = records.filter(function (match) {
+        return match && match.scorerV2 && match.scorerV2.source === 'screenshot';
+      });
+      if (screenshots.length === 1) {
+        eligible.push(screenshots[0]);
+        return;
+      }
+      if (screenshots.length > 1) return;
+      // Without screenshot evidence, one unique Flashscore record may be used.
+      const flashscore = records.filter(function (match) {
+        return match && match.scorerV2 && match.scorerV2.source === 'flashscore-verified';
+      });
+      if (flashscore.length === 1 && records.length === 1) eligible.push(flashscore[0]);
+    });
+    return scorerV2.officialScorerRows(eligible, Math.min(5, maxRound), 'UCL', opts);
+  }
+
   function legacyRowsForReview(match) {
     return (Array.isArray(match && match.playerStats) ? match.playerStats : []).map(function (row) {
       return { player: row.player, team: row.team, goals: row.goals,
@@ -183,6 +225,6 @@
   return Object.freeze({
     normalizeLabel, fixtureId, teamId, migrateMatch, migrateDatabaseV1ToV2,
     isCompletedScore, isControlledFixture, isOfficialV2Fixture,
-    officialScorerRows, legacyRowsForReview
+    officialScorerRows, uclScorerRows, legacyRowsForReview
   });
 });

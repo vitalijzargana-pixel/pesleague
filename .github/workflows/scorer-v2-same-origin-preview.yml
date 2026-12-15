@@ -3,15 +3,25 @@ name: Scorer V2 same-origin preview safety
 on:
   push:
     branches:
-      - test/scorer-v2-same-origin-preview
+      - test/scorer-v2-inline-tabs-ucl-filter
     paths:
       - 'scorers-v2.js'
       - 'scorers-v2-preview-adapter.js'
       - 'scorers-v2-preview.html'
+      - 'index.html'
+      - 'tests/scorers-v2-ucl-calendar.test.js'
+      - 'tests/scorers-v2-inline-tabs.test.js'
+      - 'tools/build_ucl_scorer_match_stats.py'
+      - 'tests/test_ucl_match_scorer_import.py'
+      - 'data/ucl-scorer-match-stats-2026-27.json'
       - 'tests/scorers-v2-preview-page-smoke.test.js'
       - 'tests/test_flashscore_scorers.py'
+      - 'tests/test_ucl_match_scorer_import.py'
+      - 'tools/build_ucl_scorer_match_stats.py'
       - 'tools/update_flashscore_top_scorers.py'
       - '.github/workflows/scorer-v2-same-origin-preview.yml'
+      - '.github/workflows/update-ucl-match-scorers.yml'
+      - 'data/ucl-scorer-match-stats-2026-27.json'
   pull_request:
     branches:
       - main
@@ -34,9 +44,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify UCL scorer rows follow the custom five-round fixture calendar
+        run: node tests/scorers-v2-ucl-calendar.test.js
+      - name: Verify inline competition tabs and UCL renderer wiring
+        run: node tests/scorers-v2-inline-tabs.test.js
       - name: Verify preview is read-only and uses same-origin storage key
         run: node tests/scorers-v2-preview-page-smoke.test.js
       - name: Verify Flashscore scorer data validation
         run: |
           python -m pip install requests
           python tests/test_flashscore_scorers.py
+          python tests/test_ucl_match_scorer_import.py
