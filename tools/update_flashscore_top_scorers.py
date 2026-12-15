@@ -44,17 +44,24 @@ def is_english_display_name(value):
             return False
     return True
 
-def competition_squad_rows(squad_payload, aliases, team_hint):
-    """Select only the exact competition table, never the squad's all-comps total."""
-    entries = squad_payload.get("by_competition") or []
-    wanted = {normalize(x) for x in aliases}
-    match = next((entry for entry in entries
-                  if normalize(entry.get("competition")) in wanted), None)
-    if match is None:
-        available = [x.get("competition") for x in entries]
-        raise RuntimeError(f"{team_hint}: no exact competition squad table for {aliases}; available={available}")
-    return [player for group in (match.get("groups") or [])
+def squad_roster_players(squad_payload):
+    """Return the complete roster. Total is used only to discover player IDs."""
+    return [player for group in (squad_payload.get("groups") or [])
             for player in (group.get("players") or [])]
+
+
+def career_competition_row(career_payload, aliases, season, team_id):
+    """Find one exact season + competition + club row in the player's career."""
+    wanted = {normalize(x) for x in aliases}
+    for section in career_payload.get("career") or []:
+        for row in section.get("seasons") or []:
+            comp = (row.get("competition") or {}).get("name")
+            team = row.get("team") or {}
+            if (str(row.get("season") or "").strip() == season
+                    and normalize(comp) in wanted
+                    and str(team.get("id") or "") == str(team_id)):
+                return row
+    return None
 
 def validate_rows(competition, rows):
     if not rows:
@@ -83,6 +90,12 @@ def build_competition_rows(top_payload, aliases, competition):
     scorer_rows = top_payload.get("top_scorers")
     if not isinstance(scorer_rows, list) or not scorer_rows:
         raise RuntimeError(f"{competition}: top-scorer chart is empty")
+    season = str(top_payload.get("season", "")).strip()
+    if season != "2026/2027":
+        raise RuntimeError(f"{competition}: expected season 2026/2027, got {season!r}")
+
+    # The tournament chart discovers participating clubs and their crests.
+    # Player numbers come from exact season/competition rows on player pages.
     teams = {}
     for row in scorer_rows:
         team = row.get("team") or {}
@@ -90,10 +103,8 @@ def build_competition_rows(top_payload, aliases, competition):
         if not team_id:
             raise RuntimeError(f"{competition}: top-scorer chart row is missing team ID")
         teams[str(team_id)] = {
-            "id": str(team_id),
-            "name": team.get("name"),
-            "logo": team.get("logo"),
-            "link": team.get("link") or team.get("id"),
+            "id": str(team_id), "name": team.get("name"),
+            "logo": team.get("logo"), "link": team.get("link") or team.get("id"),
         }
     if len(teams) < 8:
         raise RuntimeError(f"{competition}: suspiciously few clubs in scorer chart: {len(teams)}")
@@ -104,49 +115,67 @@ def build_competition_rows(top_payload, aliases, competition):
         response.raise_for_status()
         return hint, response.json()
 
-    # Keep concurrency bounded: the source is a public scraper, not a bulk API.
     with ThreadPoolExecutor(max_workers=6) as pool:
         squad_results = list(pool.map(fetch_team_squad, teams.values()))
 
-    output = []
-    seen = set()
+    candidates = []
     for hint, squad in squad_results:
-        team_id = hint["id"]
         if squad.get("error"):
             raise RuntimeError(f"{competition}: squad request failed for {hint.get('name')}: {squad['error']}")
         club = squad.get("name") or hint.get("name")
         logo = squad.get("logo") or hint.get("logo")
         if not club or not logo:
-            raise RuntimeError(f"{competition}: missing club identity/crest for team {team_id}")
-        players = competition_squad_rows(squad, aliases, club)
-        for item in players:
+            raise RuntimeError(f"{competition}: missing club identity/crest for team {hint['id']}")
+        for item in squad_roster_players(squad):
             player = item.get("player") or {}
-            name = player.get("name") if isinstance(player, dict) else player
-            player_id = player.get("id") if isinstance(player, dict) else None
-            appearances = item.get("matches_played")
-            goals = item.get("goals")
-            # Squad pages may include a coach row without a player ID or stats.
-            if appearances is None and goals is None:
+            if not isinstance(player, dict):
                 continue
-            if not is_english_display_name(name):
-                raise RuntimeError(f"{competition}: invalid squad player name {name!r} at {club}")
-            if not isinstance(appearances, int) or not isinstance(goals, int):
-                raise RuntimeError(f"{competition}: missing numeric appearances/goals for {name!r} at {club}")
-            if goals <= 0:
+            name, link, player_id = player.get("name"), player.get("link"), player.get("id")
+            total_goals = item.get("goals")
+            # Total goals only prunes players with zero goals across all events;
+            # the combined number is never copied into the competition feed.
+            if total_goals is None or total_goals <= 0:
                 continue
-            key = (str(player_id or normalize(name)), team_id)
-            if key in seen:
-                continue
-            seen.add(key)
-            output.append({
-                "player": name.strip(),
-                "player_id": player_id,
-                "team": club,
-                "team_id": team_id,
-                "team_logo": logo,
-                "appearances": appearances,
-                "goals": goals,
+            if not link or not player_id:
+                raise RuntimeError(f"{competition}: scorer {name!r} at {club} has no Flashscore player URL")
+            candidates.append({
+                "id": str(player_id), "link": link, "name": name,
+                "team": club, "team_id": hint["id"], "team_logo": logo,
             })
+
+    unique = {(p["id"], p["team_id"]): p for p in candidates}
+    def fetch_career(candidate):
+        response = requests.get(BASE + "/players/career",
+            params={"player": candidate["link"]}, timeout=60)
+        response.raise_for_status()
+        payload = response.json()
+        if payload.get("error"):
+            raise RuntimeError(f"player career failed for {candidate['name']}: {payload['error']}")
+        return candidate, payload
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        careers = list(pool.map(fetch_career, unique.values()))
+
+    output = []
+    for candidate, career in careers:
+        row = career_competition_row(career, aliases, season, candidate["team_id"])
+        if row is None:
+            continue
+        appearances, goals = row.get("matches_played"), row.get("goals")
+        if not isinstance(appearances, int) or not isinstance(goals, int):
+            raise RuntimeError(
+                f"{competition}: missing exact competition appearances/goals for "
+                f"{candidate['name']!r} at {candidate['team']}"
+            )
+        if goals <= 0:
+            continue
+        output.append({
+            "player": candidate["name"], "player_id": candidate["id"],
+            "team": candidate["team"], "team_id": candidate["team_id"],
+            "team_logo": candidate["team_logo"],
+            "appearances": appearances, "goals": goals,
+        })
+
     output.sort(key=lambda item: (-item["goals"], item["player"].casefold(), item["team"].casefold()))
     validate_rows(competition, output)
     return output, len(teams)
