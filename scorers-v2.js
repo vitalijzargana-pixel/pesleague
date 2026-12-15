@@ -175,37 +175,30 @@
 
   function uclScorerRows(matches, fixtures, maxRound, scorerV2, options) {
     const opts = options || {};
-    const allowed = new Map();
+    const allowed = new Set();
     (Array.isArray(fixtures) ? fixtures : []).forEach(function (roundFixtures, index) {
       const round = index + 1;
       if (round > maxRound || round > 5) return;
       (Array.isArray(roundFixtures) ? roundFixtures : []).forEach(function (pair) {
         if (!Array.isArray(pair) || pair.length !== 2) return;
-        try {
-          const id = fixtureId({ round: round, home: pair[0], away: pair[1] }, 'UCL', opts.season);
-          allowed.set(id, { round: round, home: pair[0], away: pair[1] });
-        } catch (_) {}
+        try { allowed.add(fixtureId({ round: round, home: pair[0], away: pair[1] }, 'UCL', opts.season)); }
+        catch (_) {}
       });
     });
-    const unique = [];
-    const seen = new Set();
+    const grouped = new Map();
     (Array.isArray(matches) ? matches : []).forEach(function (match) {
-      if (!match || !Number.isInteger(match.round) || match.round < 1 || match.round > maxRound || match.round > 5) return;
+      if (!match || !Number.isInteger(match.round) || match.round < 1 ||
+          match.round > Math.min(5, maxRound)) return;
       let id;
       try { id = fixtureId(match, 'UCL', opts.season); } catch (_) { return; }
-      if (!allowed.has(id) || seen.has(id)) return;
-      // Only one saved record per scheduled pair is eligible. Duplicate records are ambiguous.
-      seen.add(id);
-      unique.push(match);
+      if (!allowed.has(id)) return;
+      if (!grouped.has(id)) grouped.set(id, []);
+      grouped.get(id).push(match);
     });
-    const counts = new Map();
-    unique.forEach(function (match) {
-      const id = fixtureId(match, 'UCL', opts.season);
-      counts.set(id, (counts.get(id) || 0) + 1);
-    });
-    const eligible = unique.filter(function (match) {
-      const id = fixtureId(match, 'UCL', opts.season);
-      return counts.get(id) === 1;
+    const eligible = [];
+    grouped.forEach(function (records) {
+      // Duplicate saved records for one scheduled fixture are ambiguous: exclude the pair.
+      if (records.length === 1) eligible.push(records[0]);
     });
     return scorerV2.officialScorerRows(eligible, Math.min(5, maxRound), 'UCL', opts);
   }
