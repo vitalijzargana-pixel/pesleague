@@ -420,3 +420,10 @@ The push-triggered test workflow is working now. A future release step must deci
 
 - Scorer V2 verification note: GitHub Actions run [49492910477](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49492910477) passed the UCL fixture-scope and inline-tab wiring checks. This work did not change the Open-Matchday integration.
 - Draft PR #11: https://github.com/vitalijzargana-pixel/pesleague/pull/11. Main remains unchanged; no merge or deployment.
+
+### 2026-12-15 — UCL scorer source intake (test branch)
+
+- Added a fail-closed Flashscore match-level importer scoped to the exact 26-team / 65-fixture / five-round custom calendar. It validates competition, round, exact pair and score; only non-controlled fixtures may use Flashscore.
+- Controlled-team fixtures remain screenshot-only. Screenshot records replace Flashscore records for the same fixture; duplicates are excluded.
+- The manual workflow writes a match-level feed only to the test branch. It has not yet been run against Flashscore; no verified UCL scorer feed is being claimed at this stage.
+- No Open-Matchday feed/import or match/penalty data was changed. Main remains unchanged.
