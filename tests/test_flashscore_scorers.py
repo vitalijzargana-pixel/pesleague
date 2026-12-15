@@ -1,5 +1,13 @@
+import importlib.util
+import pathlib
 import unittest
-from tools.update_flashscore_top_scorers import competition_squad_rows, validate_rows
+
+SCRIPT = pathlib.Path(__file__).resolve().parents[1] / 'tools' / 'update_flashscore_top_scorers.py'
+SPEC = importlib.util.spec_from_file_location('flashscore_scorer_builder', SCRIPT)
+BUILDER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BUILDER)
+competition_squad_rows = BUILDER.competition_squad_rows
+validate_rows = BUILDER.validate_rows
 
 class ScorerFeedTests(unittest.TestCase):
     def test_selects_competition_specific_squad_table(self):
