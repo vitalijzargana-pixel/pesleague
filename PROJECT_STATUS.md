@@ -768,3 +768,16 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 
 - Automated verification completed successfully: GitHub Actions run [49492910477](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49492910477) — UCL calendar filter tests, inline-tab wiring/round-control smoke tests, read-only preview safety test, and Flashscore feed validation all passed.
 - Draft PR #11 is open for review: https://github.com/vitalijzargana-pixel/pesleague/pull/11. No merge or production deployment has occurred. A live browser visual review of the PR branch is still outstanding.
+
+ 
+### 2026-12-15 — Flashscore match-level UCL scorer intake (test branch)
+
+- Added `tools/build_ucl_scorer_match_stats.py` and manual workflow `.github/workflows/update-ucl-match-scorers.yml`.
+- The importer reads the actual custom calendar from `UCL_FIXTURES` in `index.html`, expects exactly 26 teams / 65 fixtures / five rounds, and intersects it with completed Flashscore UEFA Champions League results. It then rechecks competition, round, exact home/away pair and final score against match details.
+- Only non-controlled-team fixtures may use Flashscore. The seven controlled teams remain screenshot-only. Match-level player statistics are accepted only when player minutes and goals are explicitly available and the player-goal totals reconcile exactly to the final score. Matches with missing/ambiguous data or score discrepancies (including unaccounted own goals) are skipped, not guessed.
+- Output schema: `data/ucl-scorer-match-stats-2026-27.json`; it contains match-level Scorer V2 rows and a skipped-fixture audit list. The site reads this file and combines it with locally saved screenshot rows.
+- Updated aggregation precedence: one verified screenshot row replaces Flashscore for the same fixture; duplicate screenshot records remain ambiguous and are excluded. Flashscore is never used for controlled-team fixtures.
+- Scorer table now uses the site's native club crest resolver.
+- Added Python tests for team aliases, fixture identity, appearance derivation from positive minutes, missing-stat rejection and score reconciliation; expanded JS tests for screenshot-over-Flashscore precedence.
+- The UCL data workflow is manual-dispatch only and writes to this test branch. It has not been run against the live Flashscore endpoint yet; importer integration with the upstream data and the actual resulting feed remain unverified.
+- No match results, penalty records, Open-Matchday data, localStorage, archive 2025/2026, or `main` branch were modified. No merge or production deployment.
