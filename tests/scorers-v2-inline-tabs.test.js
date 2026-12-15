@@ -7,6 +7,7 @@ for (const league of ['epl','laliga','seriea','ligue1','ucl']) {
   assert.match(html,new RegExp('data-scorer-mode="scorers" data-league="'+league+'"'));
   assert.match(html,new RegExp('id="table-view-'+league+'"'));
   assert.match(html,new RegExp('id="scorers-view-'+league+'"'));
+  assert.match(html,new RegExp('id="scorer-round-'+league+'"'));
 }
 assert.match(html,/scorers-v2\.js/);
 assert.match(html,/uclScorerRows\(matches,UCL_FIXTURES/);
