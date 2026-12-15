@@ -85,7 +85,7 @@ def main():
         else:
             raise RuntimeError("Flashscore scraper did not become healthy")
 
-        results_cache = {}
+        results_cache = {}\n        stats_cache = {}
         for item in evidence["records"]:
             comp = item["competition"]
             if comp not in TOURNAMENTS:
@@ -155,10 +155,39 @@ def main():
                                                   "player_name": player.get("name"),
                                                   "team_id": team.get("id"),
                                                   "team_name": team.get("name")})
+                            # If a scorer did not feature in this exact real-world fixture,
+                            # search other season match-stat rows for the same exact club ID.
+                            if not found and expected_team_id:
+                                for season_row in results_cache[comp]:
+                                    season_home = season_row.get("home") or {}
+                                    season_away = season_row.get("away") or {}
+                                    if (str((season_home.get("id"))) != str(expected_team_id)
+                                            and str((season_away.get("id"))) != str(expected_team_id)):
+                                        continue
+                                    season_mid = str(season_row.get("id") or "")
+                                    if not season_mid:
+                                        continue
+                                    if season_mid not in stats_cache:
+                                        try:
+                                            stats_cache[season_mid] = get(
+                                                "/matches/player-statistics", match=season_mid).get("players") or []
+                                        except Exception:
+                                            stats_cache[season_mid] = []
+                                    for player_row in stats_cache[season_mid]:
+                                        player = player_row.get("player") or {}
+                                        team = player_row.get("team") or {}
+                                        if (norm(player.get("name")) == norm(scorer.get("player_name"))
+                                                and str(team.get("id")) == str(expected_team_id)):
+                                            found.append({"player_id": player.get("id"),
+                                                          "player_name": player.get("name"),
+                                                          "team_id": team.get("id"),
+                                                          "team_name": team.get("name")})
+                                    if found:
+                                        break
                             identity_rows.append({
                                 "screenshot_player": scorer.get("player_name"),
                                 "screenshot_team": scorer.get("team"),
-                                "status": "exact_match" if len(found) == 1 else "ambiguous" if len(found) > 1 else "not_in_fixture_player_stats",
+                                "status": "exact_match" if len(found) == 1 else "ambiguous" if len(found) > 1 else "not_found_in_season_team_stats",
                                 "matches": found,
                             })
                         candidate["player_identity_checks"] = identity_rows
