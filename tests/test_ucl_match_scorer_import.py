@@ -35,6 +35,8 @@ class UCLMatchStatsTests(unittest.TestCase):
         self.assertEqual(session.pages, [1, 2, 3])
         self.assertEqual([m["id"] for m in matches], ["match-1", "match-2", "match-3"])
         self.assertEqual(identity["season"], MODULE.SEASON)
+        self.assertEqual(identity["total_pages"], 3)
+        self.assertEqual(identity["count"], 3)
 
     def test_fixture_identity_matches_browser_scoring_module_format(self):
         self.assertEqual(
