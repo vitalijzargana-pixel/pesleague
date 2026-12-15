@@ -2,8 +2,8 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-15 06:10 UTC",
-  "source": "Flashscore team squad season statistics",
+  "updated_at": "2026-12-15 06:13 UTC",
+  "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
