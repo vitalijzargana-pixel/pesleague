@@ -109,8 +109,13 @@ def inspect_fixture(league, match):
     away_goals = int(match.get("away_score") or 0)
     home_player_goals = sum(x["goals"] for x in goals if x.get("side") == "home" and x.get("stat") == "goals")
     away_player_goals = sum(x["goals"] for x in goals if x.get("side") == "away" and x.get("stat") == "goals")
-    own_goals = sum(x["goals"] for x in goals if x.get("stat") == "own goals")
-    score_match = (home_player_goals == home_goals and away_player_goals == away_goals)
+    home_own_goals = sum(x["goals"] for x in goals if x.get("side") == "home" and x.get("stat") == "own goals")
+    away_own_goals = sum(x["goals"] for x in goals if x.get("side") == "away" and x.get("stat") == "own goals")
+    own_goals = home_own_goals + away_own_goals
+    # An own goal is credited to the opposing team's score, not to the player.
+    home_score_from_player_events = home_player_goals + away_own_goals
+    away_score_from_player_events = away_player_goals + home_own_goals
+    score_match = (home_score_from_player_events == home_goals and away_score_from_player_events == away_goals)
     zero_zero_without_goal_rows = home_goals == 0 and away_goals == 0 and home_player_goals == 0 and away_player_goals == 0
     return {
         "league": league, "match_id": match_id, "date": match.get("date"),
@@ -119,6 +124,9 @@ def inspect_fixture(league, match):
         "player_count": payload.get("player_count"),
         "available_tabs": payload.get("available_tabs"),
         "home_player_goals": home_player_goals, "away_player_goals": away_player_goals,
+        "home_own_goals": home_own_goals, "away_own_goals": away_own_goals,
+        "home_score_from_player_events": home_score_from_player_events,
+        "away_score_from_player_events": away_score_from_player_events,
         "own_goals_stat_total": own_goals, "score_reconciles_to_player_goals": score_match,
         "zero_zero_fixture": zero_zero_without_goal_rows,
         "goal_stat_rows": goals, "stat_labels": labels,
