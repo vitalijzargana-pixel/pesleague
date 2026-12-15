@@ -5,7 +5,7 @@
   "custom_team_count": 26,
   "custom_fixture_count": 65,
   "source": "Flashscore exact-match player statistics; custom calendar intersection",
-  "generated_at": "2026-12-15T08:44:23.771338+00:00",
+  "generated_at": "2026-12-15T08:46:33.556238+00:00",
   "matches": [
     {
       "round": 1,
@@ -305,311 +305,6 @@
             "player": "Tzolis Christos",
             "team": "Арсенал",
             "teamId": "team|ucl|арсенал",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          }
-        ]
-      }
-    },
-    {
-      "round": 1,
-      "home": "Лилль",
-      "away": "Бетис",
-      "homeGoals": 2,
-      "awayGoals": 3,
-      "scorerV2": {
-        "schemaVersion": 2,
-        "fixtureId": "2026/2027|ucl|1|бетис|лилль",
-        "source": "flashscore-verified",
-        "verificationStatus": "verified",
-        "coverage": "full-match",
-        "flashscoreMatchId": "StY6NNoJ",
-        "players": [
-          {
-            "playerId": "lfgHI1Ge",
-            "player": "Ozer Berke",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "vBypn8GA",
-            "player": "Santos Tiago",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "x6Zak7to",
-            "player": "Ngoy Nathan",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "6kFjexWI",
-            "player": "Alexsandro",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 1,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "l6FMek3E",
-            "player": "Perraud Romain",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "YPYwQXje",
-            "player": "Andre Benjamin",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "UVRm5Kjk",
-            "player": "Bentaleb Nabil",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "OADlCrGQ",
-            "player": "Mbappe Ethan",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "UZDgIuNN",
-            "player": "Haraldsson Hakon",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "GMQ5M5dn",
-            "player": "Perrin Gaetan",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "8Ssd0upn",
-            "player": "Ueda Ayase",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 1,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "0nrO9gb3",
-            "player": "Kjaergaard Maurits",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "2Nyle1h2",
-            "player": "Mukau Ngalayel",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "AJPBp2as",
-            "player": "Giroud Olivier",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "x4JfNzq1",
-            "player": "Bakwa Dilane",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "E5J0klxS",
-            "player": "Onal Basar",
-            "team": "Лилль",
-            "teamId": "team|ucl|лилль",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "fk9lRE6p",
-            "player": "Valles Alvaro",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "pxq49QlK",
-            "player": "Bellerin Hector",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "8K4WA9Gh",
-            "player": "Bartra Marc",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 2,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "dpUJtnsM",
-            "player": "Natan",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "hhe17rb7",
-            "player": "Firpo Junior",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "xAFDc3gd",
-            "player": "Bernal Facundo",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "CfghB0gf",
-            "player": "Fornals Pablo",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "dIe4SZEK",
-            "player": "Antony",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "ULLmpdEb",
-            "player": "Isco",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "2iQMPvBg",
-            "player": "Riquelme Rodrigo",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "K6H9Uptn",
-            "player": "Parrott Troy",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 1,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "faBFjCzE",
-            "player": "Gomez Valentin",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "tURBbW9S",
-            "player": "Garcia Fran",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "0SJZRycC",
-            "player": "Roca Marc",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "xYV9A9yU",
-            "player": "Deossa Nelson",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
-            "appearances": 1,
-            "goals": 0,
-            "ownGoals": 0
-          },
-          {
-            "playerId": "xhkOoavF",
-            "player": "Fidalgo Alvaro",
-            "team": "Бетис",
-            "teamId": "team|ucl|бетис",
             "appearances": 1,
             "goals": 0,
             "ownGoals": 0
@@ -1222,6 +917,12 @@
     },
     {
       "round": 1,
+      "home": "Бетис",
+      "away": "Лилль",
+      "reason": "ambiguous duplicate fixtures"
+    },
+    {
+      "round": 1,
       "home": "Брюгге",
       "away": "ПСВ Эйндховен",
       "reason": "no exact Flashscore fixture"
@@ -1242,7 +943,7 @@
       "round": 1,
       "home": "Интер",
       "away": "Реал",
-      "reason": "controlled-team fixture requires screenshot source"
+      "reason": "ambiguous duplicate fixtures"
     },
     {
       "round": 1,
@@ -1570,9 +1271,9 @@
     }
   ],
   "summary": {
-    "verified_flashscore_matches": 4,
-    "skipped_fixtures": 61,
-    "flashscore_results_pages": 1,
-    "flashscore_results_total": null
+    "verified_flashscore_matches": 3,
+    "skipped_fixtures": 62,
+    "flashscore_results_pages": 2,
+    "flashscore_results_total": 198
   }
 }
