@@ -55,13 +55,13 @@ def canonical_team(value: Any) -> str | None:
     return TEAM_ALIASES.get(raw.casefold()) or TEAM_ALIASES.get(norm(raw)) or raw if raw else None
 
 def label(value: Any) -> str:
-    return re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", str(value or "")).strip()).casefold()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(value or "")).strip()).casefold()
 
 def fixture_key(round_no: int, home: str, away: str) -> tuple[int, str, str]:
     return round_no, *sorted((label(home), label(away)))
 
 def extract_round(value: Any) -> int | None:
-    match = re.search(r"(?:round|matchday|match day)\\s*(\\d+)", str(value or ""), re.I)
+    match = re.search(r"(?:round|matchday|match day)\s*(\d+)", str(value or ""), re.I)
     return int(match.group(1)) if match else None
 
 def fetch_all_results(session: requests.Session) -> tuple[dict, list[dict]]:
