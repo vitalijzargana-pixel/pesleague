@@ -10,6 +10,6 @@ for (const league of ['epl','laliga','seriea','ligue1','ucl']) {
   assert.match(html,new RegExp('id="scorer-round-'+league+'"'));
 }
 assert.match(html,/scorers-v2\.js/);
-assert.match(html,/uclScorerRows\(matches,UCL_FIXTURES/);
+assert.match(html,/uclScorerRows\(combined,UCL_FIXTURES/);
 assert.match(html,/Накопительно по/);
 console.log('PASS: all five competitions expose inline standings/scorers tabs and UCL uses calendar-scoped scorer rows.');
