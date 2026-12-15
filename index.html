@@ -450,7 +450,20 @@ async function loadScreenshotRoundScorers(){
  const response=await fetch('./data/screenshot-scorers-round-1-2026-27.json?v=20261215-r1',{cache:'no-store'});
  if(!response.ok)throw new Error('Screenshot scorer round feed is not available');
  const data=await response.json();
- if(data.season!=='2026/2027'||data.round!==1||!data.competitions)throw new Error('Screenshot scorer round feed has an invalid schema');
+ if(data.season!=='2026/2027'||data.round!==1||!data.competitions||!Array.isArray(data.results))throw new Error('Screenshot scorer round feed has an invalid schema');
+ let resultsChanged=false;
+ data.results.forEach((m,index)=>{
+  if(m.round!==1||!LEAGUES[m.league]||!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals)||m.homeGoals<0||m.awayGoals<0)throw new Error('Invalid screenshot-confirmed round 1 result at row '+(index+1));
+  const fixture=(FULL_FIXTURES[m.league]||[]).find(f=>f.round===1&&((f.home===m.home&&f.away===m.away)||(f.home===m.away&&f.away===m.home)));
+  if(!fixture)throw new Error('Round 1 result is not in the approved fixture list: '+m.home+' — '+m.away);
+  const existing=db.matches.find(x=>x.league===m.league&&x.round===1&&((x.home===m.home&&x.away===m.away)||(x.home===m.away&&x.away===m.home)));
+  if(existing&&existing.source==='manual')return;
+  const record={id:'manual-'+m.league.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-r1-'+(index+1),league:m.league,round:1,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,source:'manual'};
+  validate(record);
+  if(existing){Object.assign(existing,record);}else{db.matches.push(record);}
+  resultsChanged=true;
+ });
+ if(resultsChanged)save();
  const targets={'EPL':'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1'};
  Object.entries(targets).forEach(([competition,id])=>{
   const root=document.getElementById(id);if(!root)return;
