@@ -130,7 +130,7 @@ def parse_player_rows(payload: dict, home: str, away: str, score_home: int, scor
             "playerId": (player.get("player") or {}).get("id"),
             "player": name,
             "team": team_name,
-            "teamId": "team|ucl|" + norm(team_name),
+            "teamId": "team|ucl|" + label(team_name),
             "appearances": 1,
             "goals": goals,
             "ownGoals": 0,
@@ -229,7 +229,7 @@ def build_feed(session: requests.Session) -> dict:
             "homeGoals": score_home, "awayGoals": score_away,
             "scorerV2": {
                 "schemaVersion": 2,
-                "fixtureId": "|".join([SEASON, "ucl", str(key[0]), *sorted([norm(actual_home), norm(actual_away)])]),
+                "fixtureId": "|".join([SEASON, "ucl", str(key[0]), *sorted([label(actual_home), label(actual_away)])]),
                 "source": "flashscore-verified",
                 "verificationStatus": "verified",
                 "coverage": "full-match",
