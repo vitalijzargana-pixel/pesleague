@@ -9,7 +9,7 @@ SPEC.loader.exec_module(MODULE)
 
 class UCLMatchStatsTests(unittest.TestCase):
 
-    def test_fetch_all_results_reads_nested_pagination_and_collects_every_page(self):
+    def test_fetch_all_results_reads_flat_pagination_and_collects_every_page(self):
         class Response:
             def __init__(self, payload):
                 self.payload = payload
@@ -27,7 +27,7 @@ class UCLMatchStatsTests(unittest.TestCase):
                 return Response({
                     "season": MODULE.SEASON,
                     "matches": [{"id": f"match-{page}"}],
-                    "pagination": {"total_pages": 3, "current_page": page},
+                    "total_pages": 3, "current_page": page, "count": 3,
                 })
 
         session = Session()
