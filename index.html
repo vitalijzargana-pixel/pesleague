@@ -483,7 +483,8 @@ async function loadTopScorers(){
   Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Статистика временно недоступна.</div>';});
   console.warn('PESLEAGUE top scorers:',error);
  }
- try{await loadScreenshotRoundScorers();}catch(error){console.warn('PESLEAGUE screenshot scorer round:',error);}\n renderUCLScorers();renderScorerRoundControls();
+ try{await loadScreenshotRoundScorers();}catch(error){console.warn('PESLEAGUE screenshot scorer round:',error);}
+ renderUCLScorers();renderScorerRoundControls();
 }
 let uclFlashscoreScorerMatches = null;
 let uclFlashscoreScorerLoadPromise = null;
