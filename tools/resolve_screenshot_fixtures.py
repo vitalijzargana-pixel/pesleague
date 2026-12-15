@@ -62,11 +62,12 @@ def main():
     evidence_path = Path("data/top-scorers/manual-evidence/2026-12-14-screenshot-batch-01.json")
     evidence = json.loads(evidence_path.read_text("utf-8"))
     scraper = Path("/tmp/flashscore-scraper")
-    subprocess.run(["git", "clone", "--depth", "1",
-                    "https://github.com/omkarcloud/flashscore-scraper.git",
-                    str(scraper)], check=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-r",
-                    str(scraper / "requirements.txt")], check=True)
+    if not scraper.exists():
+        subprocess.run(["git", "clone", "--depth", "1",
+                        "https://github.com/omkarcloud/flashscore-scraper.git",
+                        str(scraper)], check=True)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-r",
+                        str(scraper / "requirements.txt")], check=True)
     server = subprocess.Popen([sys.executable, "run.py"], cwd=scraper,
                               stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     output = {"source": "Flashscore results fixture lookup",
