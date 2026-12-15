@@ -871,3 +871,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important: this is an interim source-separated display, not yet the final reconciled season leaderboard. Do not add these rows to Flashscore totals or subtract Flashscore contributions until the per-match player-goal and appearance reconciliation is implemented and validated.
 - UCL remains paused pending Nikitin's approved calendar. No UCL data, match results, standings, penalties, Open-Matchday, production/main, or 2025/2026 archive changed.
 - Test branch only: `test/scorer-v2-inline-tabs-ucl-filter`; PR #11 remains unmerged.
+
+
+## 2026-12-15 — Domestic round 1 manual match results seeded in test preview
+
+- Corrected the earlier omission: added all 8 screenshot-confirmed round 1 results (two per domestic league) to the test preview's season match database on first load.
+- The preview validates every record against the exact round 1 fixture allowlist, uses source `manual`, and preserves an already-entered manual result. A conflicting non-manual record for the same fixture is replaced by the user-confirmed screenshot result.
+- This makes played matches, goals for/against, W/D/L and points appear in domestic standings, and records the same results in the round results panel. It does not alter the production branch or the 2025/2026 archive.
+- Scorer screenshots remain displayed separately from Flashscore season aggregates pending full player-appearance reconciliation.
+- UCL remains paused pending Nikitin's approved calendar.
