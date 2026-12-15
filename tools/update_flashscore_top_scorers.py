@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -97,13 +98,20 @@ def build_competition_rows(top_payload, aliases, competition):
     if len(teams) < 8:
         raise RuntimeError(f"{competition}: suspiciously few clubs in scorer chart: {len(teams)}")
 
-    session = requests.Session()
+    def fetch_team_squad(hint):
+        response = requests.get(BASE + "/teams/squad",
+            params={"team": hint["link"] or hint["id"]}, timeout=60)
+        response.raise_for_status()
+        return hint, response.json()
+
+    # Keep concurrency bounded: the source is a public scraper, not a bulk API.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        squad_results = list(pool.map(fetch_team_squad, teams.values()))
+
     output = []
     seen = set()
-    for team_id, hint in teams.items():
-        response = session.get(BASE + "/teams/squad", params={"team": hint["link"] or team_id}, timeout=60)
-        response.raise_for_status()
-        squad = response.json()
+    for hint, squad in squad_results:
+        team_id = hint["id"]
         if squad.get("error"):
             raise RuntimeError(f"{competition}: squad request failed for {hint.get('name')}: {squad['error']}")
         club = squad.get("name") or hint.get("name")
