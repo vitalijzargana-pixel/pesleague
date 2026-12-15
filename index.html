@@ -428,7 +428,7 @@ function renderScorerTable(root, rows, updated, sourceLabel) {
  if(!rows.length){root.innerHTML='<div class="empty">Пока нет подтверждённых данных для отображения.</div>';return;}
  const sorted=rows.slice().sort((a,b)=>Number(b.goals)-Number(a.goals)||Number(b.appearances)-Number(a.appearances)||String(a.player).localeCompare(String(b.player)));
  root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>#</th><th>Клуб</th><th>Игрок</th><th>И</th><th>Г</th></tr></thead><tbody>'+
- sorted.map((row,i)=>'<tr><td>'+(i+1)+'</td><td><span class="club-cell">'+(row.team_logo?'<img class="club-logo" src="'+safe(row.team_logo)+'" alt="">':'')+'<span>'+safe(row.team)+'</span></span></td><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td>'+Number(row.appearances)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
+ sorted.map((row,i)=>'<tr><td>'+(i+1)+'</td><td><span class="club-cell">'+teamMark(row.team)+'<span>'+safe(row.team)+'</span></span></td><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td>'+Number(row.appearances)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
  '</tbody></table></div><div class="scorers-updated">'+safe(updated||'')+' · '+safe(sourceLabel)+'</div>';
 }
 function renderScorerRoundControls(){
