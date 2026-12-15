@@ -1025,3 +1025,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Restricted the generic incremental backfill to the four domestic leagues. UCL is explicitly reported as excluded until the reviewed PESLEAGUE-specific 26-club / five-round fixture mapping is available; generic Flashscore League phase results must not silently widen the agreed custom UCL scorer scope.
 - The backfill workflow has still not been dispatched. These are source-level corrections only; no live match data was fetched or committed by this review.
 - `main`, the published site, Open-Matchday data, standings, results, discipline, custom UCL fixtures/results and the 2025/2026 archive remain untouched.
+
+
+## 2026-12-15 — UCL calendar replaced with Nikitin's five-round schedule
+
+- Replaced the previous UCL fixture pairings/order in `index.html` with the 65 fixtures supplied by Nikitin for rounds 1–5. Kept the existing 26 canonical site team names, mapping abbreviations/variants (МС, Манчестер Юн, Боруссия Д, Атлетико М, Лиль, РЕАЛ, ИНТЕР, РОМА, ЛИВЕРПУЛЬ) to the existing display names.
+- Structural validation passed: 5 rounds, 13 matches per round, all 26 teams appear exactly once in every round, and no unknown team labels remain.
+- Existing UCL standings, selected-round rendering and result records continue to use the same canonical team names and round numbers. No match scores/results were added, edited or deleted; no standings, discipline, Open-Matchday feed, scorer snapshots, domestic competitions, production `main`, published site or 2025/2026 archive were changed.
+- Feature-branch commit: `a95d001571dc86d28119fddf9eb45aa22a3c0d81`. This commit updates the working feature branch only; it is not a production deployment.
