@@ -840,3 +840,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - UCL Scorer V2 importer investigation/build work is now paused at the user's direction until Nikitin supplies the approved 26-team / five-round calendar. Do not run/rework the UCL importer or change UCL fixtures before that calendar arrives.
 - Important remaining domestic data rule: screenshot records for user-controlled matches must replace Flashscore contributions for those exact matches, never be added on top. The current domestic career aggregate does not expose match-level player contributions needed to subtract controlled fixtures reliably. Do not claim screenshot replacement is complete or add screenshot totals blindly; resolve this with exact per-match source attribution before declaring domestic scorer data final.
 - Added regression assertions for unique scorer mount IDs, absence of duplicate legacy panels, and season-wide domestic labeling. Changes remain on the test branch; PR #11 stays draft/unmerged. Main/production, results, discipline, Open-Matchday records, and 2025/2026 archive remain untouched.
+
+
+## Domestic scorer reconciliation — controlled-match audit added (2026-12-15)
+
+- Added `tools/audit_controlled_scorer_matches.py`, a read-only diagnostic that enumerates current-season results in EPL, La Liga, Serie A and Ligue 1, selects fixtures involving the manually controlled clubs, and inspects Flashscore per-match player-statistics responses.
+- Added `.github/workflows/audit-controlled-scorer-matches.yml` to run the audit on changes to the diagnostic and to retain its JSON report as a 14-day Actions artifact.
+- The audit does not modify `data/top-scorers-2026-27.json`, match results, screenshot records, local browser storage, UCL data, penalties or the 2025/2026 archive.
+- This is a feasibility investigation only. Domestic scorer rows continue to show Flashscore season aggregates; screenshot replacement is not yet enabled. No goal or appearance values are subtracted or added until match-level coverage and metric semantics are verified.
+- UCL scorer work remains paused pending Nikitin's approved custom calendar. No UCL fixtures or importer behavior changed.
+- Test branch only; no merge or production deployment.
