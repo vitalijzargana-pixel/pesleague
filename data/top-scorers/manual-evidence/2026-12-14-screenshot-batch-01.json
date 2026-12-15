@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "season": "2026-2027",
+  "recorded_from": "user-provided PESLEAGUE gameplay screenshots and prior-chat transcription supplied in conversation",
+  "status": "pending_match_identity_review",
+  "policy": "Do not feed this evidence into the cumulative scorer builder until each record is matched to an exact competition match_id, both canonical team IDs are confirmed, and every scorer receives a reviewed stable player_id. Once verified, screenshot rows replace the entire Flashscore contribution for both teams in that exact match.",
+  "records": [
+    {
+      "competition": "serie-a",
+      "home": "Inter",
+      "away": "Monza",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "scorers": [
+        {
+          "player_name": "Marcus Thuram",
+          "team": "Inter",
+          "minutes": [
+            "3",
+            "16"
+          ],
+          "goals": 2
+        },
+        {
+          "player_name": "Lautaro Martínez",
+          "team": "Inter",
+          "minutes": [
+            "77"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Andrea Colpani",
+          "team": "Monza",
+          "minutes": [
+            "30"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Cyril Ngonge",
+          "team": "Monza",
+          "minutes": [
+            "86"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "home": "Torino",
+      "away": "Milan",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "scorers": [
+        {
+          "player_name": "Giovanni Simeone",
+          "team": "Torino",
+          "minutes": [
+            "26"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Diego Moreira",
+          "team": "Milan",
+          "minutes": [
+            "22",
+            "50"
+          ],
+          "goals": 2
+        },
+        {
+          "player_name": "Samuel Chukwueze",
+          "team": "Milan",
+          "minutes": [
+            "56"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "ligue-1",
+      "home": "Toulouse",
+      "away": "Lyon",
+      "score": {
+        "home": 0,
+        "away": 5
+      },
+      "scorers": [
+        {
+          "player_name": "Lois Openda",
+          "team": "Lyon",
+          "minutes": [
+            "30",
+            "72",
+            "75"
+          ],
+          "goals": 3
+        },
+        {
+          "player_name": "Mads Bidstrup",
+          "team": "Lyon",
+          "minutes": [
+            "19"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Noah Nartey",
+          "team": "Lyon",
+          "minutes": [
+            "87"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "ligue-1",
+      "home": "Paris Saint-Germain",
+      "away": "Rennes",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "scorers": [
+        {
+          "player_name": "Ousmane Dembélé",
+          "team": "Paris Saint-Germain",
+          "minutes": [
+            "8",
+            "57"
+          ],
+          "goals": 2
+        },
+        {
+          "player_name": "João Neves",
+          "team": "Paris Saint-Germain",
+          "minutes": [
+            "16"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Esteban Lepaul",
+          "team": "Rennes",
+          "minutes": [
+            "37"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "epl",
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "scorers": [
+        {
+          "player_name": "Joelinton",
+          "team": "Newcastle United",
+          "minutes": [
+            "51"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Anthony Elanga",
+          "team": "Newcastle United",
+          "minutes": [
+            "69"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Alexander Isak",
+          "team": "Liverpool",
+          "minutes": [
+            "49"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "epl",
+      "home": "Manchester City",
+      "away": "Bournemouth",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "scorers": [
+        {
+          "player_name": "Erling Haaland",
+          "team": "Manchester City",
+          "minutes": [
+            "9"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Tyler Adams",
+          "team": "Bournemouth",
+          "minutes": [
+            "33"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "laliga",
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "scorers": [
+        {
+          "player_name": "Endrick",
+          "team": "Real Madrid",
+          "minutes": [
+            "15"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Vinícius Júnior",
+          "team": "Real Madrid",
+          "minutes": [
+            "27"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Federico Valverde",
+          "team": "Real Madrid",
+          "minutes": [
+            "80"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Arda Güler",
+          "team": "Real Madrid",
+          "minutes": [
+            "90+3"
+          ],
+          "goals": 1
+        },
+        {
+          "player_name": "Mikel Oyarzabal",
+          "team": "Real Sociedad",
+          "minutes": [
+            "45+1"
+          ],
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "competition": "laliga",
+      "home": "Barcelona",
+      "away": "Athletic Club",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "scorers": [
+        {
+          "player_name": "Lamine Yamal",
+          "team": "Barcelona",
+          "minutes": [
+            "51",
+            "83"
+          ],
+          "goals": 2
+        },
+        {
+          "player_name": "Rodrigo",
+          "team": "Barcelona",
+          "minutes": [
+            "44"
+          ],
+          "goals": 1
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Eight match results and scorer lists transcribed from the supplied screenshots/chat captures.",
+    "The screenshots establish the PESLEAGUE match evidence, but the exact Flashscore match IDs, fixture rounds/dates and canonical player/team IDs are not established by these images alone.",
+    "No assumptions were made about player identity where canonical IDs are not yet reviewed.",
+    "This evidence ledger is intentionally excluded from production and from round-builder input until identity review is complete."
+  ]
+}
