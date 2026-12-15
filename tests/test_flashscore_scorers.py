@@ -25,7 +25,7 @@ class ScorerFeedTests(unittest.TestCase):
 
     def test_rejects_all_identical_goal_totals(self):
         rows = [
-            {"player": f"Player {i}", "team": "Club", "team_logo": "https://x/logo.png",
+            {"player": f"Player {chr(65 + i)}", "team": "Club", "team_logo": "https://x/logo.png",
              "appearances": 1, "goals": 3}
             for i in range(6)
         ]
