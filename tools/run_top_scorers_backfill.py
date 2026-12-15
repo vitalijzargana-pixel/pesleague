@@ -63,7 +63,7 @@ def main():
             "quarantined_total": sum(x.get("quarantined", 0) for x in summaries),
         }
         Path("top-scorers-backfill-batch-report.json").write_text(
-            json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if report["quarantined_total"]:
             raise SystemExit("Batch contains quarantined matches; inspect report before continuing")
