@@ -811,3 +811,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added a regression test with a three-page mock response to prove all pages are requested and combined. This change does not relax exact round/team/competition checks, controlled-team screenshot-only policy, or player-goal reconciliation.
 - Live rebuild and broader audit are pending. Existing three-match JSON is stale relative to this fix and must not be treated as complete.
 - Test branch `test/scorer-v2-inline-tabs-ucl-filter` only. No main/production deployment, manual results, discipline, Open-Matchday data, domestic scorer feeds, or 2025/2026 archive changed; PR #11 remains unmerged.
+
+- Added audit counters to the generated feed summary (`flashscore_results_pages` and `flashscore_results_total`) so the next live build will prove how many source pages were actually consumed; automated/live verification is still pending.
