@@ -417,3 +417,6 @@ The push-triggered test workflow is working now. A future release step must deci
 - UCL scorer aggregation is now scoped to exact fixtures in the existing custom five-round calendar. It rejects out-of-calendar pairs, rounds beyond five, duplicate records, and Flashscore data for controlled-team fixtures; controlled matches must use screenshot evidence.
 - Current Flashscore UCL career feed is unsuitable for this custom stage because it contains 36 clubs and all-stage season totals. The new UCL view therefore uses only verified per-match Scorer V2 records and will show no leaderboard until eligible match records exist.
 - No Open-Matchday records or behavior were changed. Automated checks and browser review are pending. Main remains untouched.
+
+- Scorer V2 verification note: GitHub Actions run [49492910477](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49492910477) passed the UCL fixture-scope and inline-tab wiring checks. This work did not change the Open-Matchday integration.
+- Draft PR #11: https://github.com/vitalijzargana-pixel/pesleague/pull/11. Main remains unchanged; no merge or deployment.
