@@ -466,3 +466,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - The generated feed contained 4 verified matches, 61 skipped fixtures, and reported one results page with no total count. Investigation of the upstream scraper source (`routes.py` `paginate`) showed that its hosted API deliberately flattens pagination into top-level `total_pages` and `count`; the earlier nested-field assumption was incorrect.
 - Corrected importer and regression fixture to use the documented flat response contract. This is the required pagination fix; another live build is required to verify the real page count and resulting fixture coverage. The four-match snapshot must not be treated as complete.
 - No matching rules were loosened. Exact custom-calendar fixture matching, controlled-team screenshot-only policy, and player-goal reconciliation remain intact. Main/production, manual match data, discipline, Open-Matchday records and 2025/2026 archive remain untouched; PR #11 remains unmerged.
+
+
+## 2026-12-15 — UCL scorer feed: latest live verification
+
+- Build [49500656804](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500656804) succeeded and committed the generated UCL match-level feed; read-only Scorer V2 regression [49500656816](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500656816) also passed.
+- Pagination is verified against the upstream hosted API's **flat** response contract: 2 pages, 198 results. Earlier journal wording that described nested `pagination.total_pages` was incorrect.
+- Current feed: 3 verified exact matches; 62 skipped (56 no exact Flashscore fixture, 2 ambiguous duplicates, 4 controlled-team fixtures reserved for screenshot data). This is incomplete and must not be treated as a full UCL scorer feed.
+- No matching safeguards were relaxed. No Open-Matchday data/imports, domestic feeds, manual match results, discipline, `main`/production, or 2025/2026 archive were changed. PR #11 remains unmerged.
