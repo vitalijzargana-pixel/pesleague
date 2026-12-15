@@ -3,11 +3,14 @@ name: Scorer V2 same-origin preview safety
 on:
   push:
     branches:
-      - test/scorer-v2-same-origin-preview
+      - test/scorer-v2-inline-tabs-ucl-filter
     paths:
       - 'scorers-v2.js'
       - 'scorers-v2-preview-adapter.js'
       - 'scorers-v2-preview.html'
+      - 'index.html'
+      - 'tests/scorers-v2-ucl-calendar.test.js'
+      - 'tests/scorers-v2-inline-tabs.test.js'
       - 'tests/scorers-v2-preview-page-smoke.test.js'
       - 'tests/test_flashscore_scorers.py'
       - 'tools/update_flashscore_top_scorers.py'
@@ -34,6 +37,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify UCL scorer rows follow the custom five-round fixture calendar
+        run: node tests/scorers-v2-ucl-calendar.test.js
+      - name: Verify inline competition tabs and UCL renderer wiring
+        run: node tests/scorers-v2-inline-tabs.test.js
       - name: Verify preview is read-only and uses same-origin storage key
         run: node tests/scorers-v2-preview-page-smoke.test.js
       - name: Verify Flashscore scorer data validation
