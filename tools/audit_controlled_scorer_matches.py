@@ -81,7 +81,7 @@ def player_goal_values(payload):
             label = norm(stat.get("name"))
             if label:
                 labels.add(label)
-            if label in GOAL_LABELS:
+            if label in GOAL_LABELS or label == "own goals":
                 raw = stat.get("numeric_value")
                 if raw is None:
                     raw = stat.get("value")
@@ -89,14 +89,13 @@ def player_goal_values(payload):
                     goals = int(float(str(raw).replace(",", ".")))
                 except (TypeError, ValueError):
                     continue
-                if goals:
-                    p = player.get("player") or {}
-                    team = player.get("team") or {}
-                    extracted.append({
-                        "player_id": p.get("id"), "player": p.get("name"),
-                        "team_id": team.get("id"), "team": team.get("name"),
-                        "goals": goals,
-                    })
+                p = player.get("player") or {}
+                team = player.get("team") or {}
+                extracted.append({
+                    "player_id": p.get("id"), "player": p.get("name"),
+                    "team_id": team.get("id"), "team": team.get("name"),
+                    "side": player.get("side"), "stat": label, "goals": goals,
+                })
     return extracted, sorted(labels)
 
 def inspect_fixture(league, match):
@@ -106,14 +105,24 @@ def inspect_fixture(league, match):
     payload = get_json("/matches/player-statistics", match=match_id)
     goals, labels = player_goal_values(payload)
     home, away = match_sides(match)
+    home_goals = int(match.get("home_score") or 0)
+    away_goals = int(match.get("away_score") or 0)
+    home_player_goals = sum(x["goals"] for x in goals if x.get("side") == "home" and x.get("stat") == "goals")
+    away_player_goals = sum(x["goals"] for x in goals if x.get("side") == "away" and x.get("stat") == "goals")
+    own_goals = sum(x["goals"] for x in goals if x.get("stat") == "own goals")
+    score_match = (home_player_goals == home_goals and away_player_goals == away_goals)
+    zero_zero_without_goal_rows = home_goals == 0 and away_goals == 0 and home_player_goals == 0 and away_player_goals == 0
     return {
         "league": league, "match_id": match_id, "date": match.get("date"),
         "home": home, "away": away,
-        "home_score": match.get("home_score"), "away_score": match.get("away_score"),
+        "home_score": home_goals, "away_score": away_goals,
         "player_count": payload.get("player_count"),
         "available_tabs": payload.get("available_tabs"),
+        "home_player_goals": home_player_goals, "away_player_goals": away_player_goals,
+        "own_goals_stat_total": own_goals, "score_reconciles_to_player_goals": score_match,
+        "zero_zero_fixture": zero_zero_without_goal_rows,
         "goal_stat_rows": goals, "stat_labels": labels,
-        "status": "goal_stats_found" if goals else "no_explicit_goal_stat",
+        "status": "score_reconciled" if score_match else "score_mismatch",
     }
 
 def main():
@@ -174,12 +183,14 @@ def main():
     by_league = {}
     for league in TOURNAMENTS:
         league_rows = [r for r in rows if r["league"] == league]
-        found = sum(bool(r.get("goal_stat_rows")) for r in league_rows)
+        found = sum(bool(r.get("goal_stat_rows")) or r.get("zero_zero_fixture") for r in league_rows)
+        reconciled = sum(bool(r.get("score_reconciles_to_player_goals")) for r in league_rows)
         by_league[league] = {
             **audits.get(league, {}),
             "inspected_fixture_count": len(league_rows),
             "goal_stat_fixture_count": found,
-            "fixtures_without_explicit_goal_stats": len(league_rows) - found,
+            "score_reconciled_fixture_count": reconciled,
+            "score_mismatch_fixture_count": len(league_rows) - reconciled,
         }
     output = {
         "schema_version": 1, "season": "2026/2027",
