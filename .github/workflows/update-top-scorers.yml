@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/top-scorers-2026-27
+      - test/scorer-v2-complete-flashscore-stats
     paths:
       - 'tools/update_flashscore_top_scorers.py'
       - '.github/workflows/update-top-scorers.yml'
@@ -34,6 +35,8 @@ jobs:
           python-version: '3.12'
       - name: Install request dependency
         run: python -m pip install requests
+      - name: Test exact competition career-row mapping and feed validation
+        run: python tests/test_flashscore_scorers.py
       - name: Fetch and validate top scorers
         run: python tools/update_flashscore_top_scorers.py
       - name: Commit updated scorer data
