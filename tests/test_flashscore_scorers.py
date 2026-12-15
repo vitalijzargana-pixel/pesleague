@@ -34,7 +34,7 @@ class ScorerFeedTests(unittest.TestCase):
 
     def test_rejects_missing_crest(self):
         rows = [
-            {"player": f"Player {i}", "team": "Club", "team_logo": "",
+            {"player": f"Player {chr(65 + i)}", "team": "Club", "team_logo": "",
              "appearances": i + 1, "goals": i}
             for i in range(6)
         ]
@@ -43,7 +43,7 @@ class ScorerFeedTests(unittest.TestCase):
 
     def test_rejects_missing_appearances(self):
         rows = [
-            {"player": f"Player {i}", "team": "Club", "team_logo": "https://x/logo.png",
+            {"player": f"Player {chr(65 + i)}", "team": "Club", "team_logo": "https://x/logo.png",
              "appearances": None, "goals": i}
             for i in range(6)
         ]
