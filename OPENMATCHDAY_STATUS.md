@@ -492,3 +492,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - No manual match records, screenshot records, Open-Matchday feed, UCL results/calendar, discipline entries, or 2025/2026 archive data were changed.
 - Screenshot replacement remains pending until the audit verifies complete match coverage and a reliable goal-stat field. Do not add screenshot totals to the existing aggregate because that would risk double counting.
 - UCL remains paused until Nikitin supplies the approved calendar. Work is confined to `test/scorer-v2-inline-tabs-ucl-filter`.
+
+
+## Controlled-match scorer audit — first complete validation (2026-12-15)
+
+- Dedicated read-only Flashscore audit passed in Actions run #3: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49523768974
+- Inspected 74 controlled-team fixtures across the four domestic leagues: EPL 21, La Liga 21, Serie A 11, Ligue 1 21. Flashscore player-statistics responses were available for every inspected fixture.
+- Player goal totals plus opposing own-goal events matched the final score in all 74 fixtures. No request errors or score mismatches.
+- This validates match-level player-goal data as a reliable subtraction source. Appearance/minute reconciliation and screenshot replacement still need implementation and verification; current scorer JSON and visible tables were not changed.
+- The audit is diagnostic-only and isolated to `test/scorer-v2-inline-tabs-ucl-filter`. UCL remains paused pending Nikitin's calendar.
