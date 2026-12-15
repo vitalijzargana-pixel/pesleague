@@ -635,3 +635,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The workflow's separate read-only Flashscore diagnostic completed for all five competitions and uploaded artifact **16806233266** (SHA-256 `eb486faf870f56804998a1973cde9adab4e8cef404111630657ddde487ec5986`).
 - Important: the CI did not invoke the collector against live matches. No live snapshots were imported or committed. Exact result-row status values still need verification, followed by a bounded smoke test in a disposable directory.
 - Production site and Open-Matchday remain untouched. No scheduler, scorer UI, screenshot replacement, or round aggregate was enabled.
+
+
+## Screenshot scorer evidence batch 01 captured (2026-12-15)
+
+- Added pending evidence ledger `data/top-scorers/manual-evidence/2026-12-14-screenshot-batch-01.json` on the Flashscore scorer feature branch; commit `616e358bbe63a4632336d9ba11c851034cbcb3dc`.
+- Captured eight matches with scores and goal scorers/minutes from the user-provided screenshots: two each in Serie A, Ligue 1, EPL and La Liga.
+- Kept all eight records pending exact match-ID and canonical team/player-ID review. They are not marked `manual_verified`, not included in round aggregates, and do not override Flashscore yet.
+- No Open-Matchday feed/importer, production website, match results, standings, discipline, custom UCL fixtures/results or archive data was changed.
+- Next: resolve exact raw match IDs and reviewed stable identities, then run the builder tests and generate cumulative snapshots without duplicate Flashscore contributions.
