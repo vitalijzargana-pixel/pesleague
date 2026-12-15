@@ -861,3 +861,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Important remaining verification: appearances/minutes have not yet been audited or subtracted; screenshot-confirmed scorer rows are not yet integrated into the domestic calculation. Therefore the published domestic scorer tables remain unchanged and must not yet be described as screenshot-reconciled.
 - Audit report artifact: `controlled-scorer-match-audit`, Actions run #3, retained until 2026-12-29. Workflow and script are test-branch only.
 - UCL work remains paused pending Nikitin's approved calendar. No production/main, match results, discipline records, or archive data changed.
+
+ 
+## 2026-12-15 — Domestic round 1 screenshot scorer intake
+
+- Added `data/screenshot-scorers-round-1-2026-27.json` with the 8 user-confirmed domestic fixtures from round 1: two each in EPL, La Liga, Serie A and Ligue 1; 31 goals total.
+- The four domestic scorer panes now display a second, explicitly separate table: “Наши матчи · подтверждено скриншотами · 1-й тур”. It is sourced from the screenshot-only JSON and does not modify or merge into the season-wide Flashscore aggregate.
+- The screenshot table counts one appearance for each listed scorer because scoring confirms that player's participation. It does not represent non-scoring players or full-match appearances.
+- Important: this is an interim source-separated display, not yet the final reconciled season leaderboard. Do not add these rows to Flashscore totals or subtract Flashscore contributions until the per-match player-goal and appearance reconciliation is implemented and validated.
+- UCL remains paused pending Nikitin's approved calendar. No UCL data, match results, standings, penalties, Open-Matchday, production/main, or 2025/2026 archive changed.
+- Test branch only: `test/scorer-v2-inline-tabs-ucl-filter`; PR #11 remains unmerged.
