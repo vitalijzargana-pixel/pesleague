@@ -205,7 +205,7 @@ def main():
             server.kill()
 
     Path("flashscore-screenshot-fixture-resolution.json").write_text(
-        json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Wrote flashscore-screenshot-fixture-resolution.json")
 
 if __name__ == "__main__":
