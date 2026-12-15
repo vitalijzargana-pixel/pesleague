@@ -18,7 +18,10 @@ button{cursor:pointer}
 .panel h3{margin:0 0 10px;font-size:17px}
 .status{color:#aab8c8;font-size:13px;margin:8px 0 12px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:480px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+.club-cell{display:flex;align-items:center;gap:8px;justify-content:flex-start;white-space:nowrap}
+.club-logo{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+.player-cell{text-align:left;white-space:nowrap}
 th,td{padding:10px 12px;border-bottom:1px solid #2b3949;text-align:center}
 th{color:#9fb2c8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 td:first-child,th:first-child{text-align:left}
@@ -51,7 +54,7 @@ footer{color:#8191a4;font-size:12px;margin-top:24px}
 </section>
 <section class="panel">
 <h2>Flashscore — общая статистика <span class="badge">справочно · отдельно от V2</span></h2>
-<div class="status">Снимок общей статистики сезона. Не зависит от выбранного тура и не прибавляется к подтверждённым данным V2.</div>
+<div class="status">Сезонная статистика Flashscore. Не зависит от выбранного тура и не прибавляется к подтверждённым данным V2.</div>
 <div id="flashscore-status" class="status">Загрузка Flashscore…</div>
 <div id="flashscore" class="reference-scroll empty">Загрузка…</div>
 </section>
@@ -103,10 +106,23 @@ function renderFlashscore(competition){
  }
  flashscoreDataPromise.then(data=>{
   const section=data.competitions&&data.competitions[keys[competition]];
-  const rows=section&&Array.isArray(section.scorers)?section.scorers.slice():[];
-  rows.sort((a,b)=>(Number(b.goals)||0)-(Number(a.goals)||0)||String(a.player).localeCompare(String(b.player)));
-  status.textContent='Турнир: '+competition+' · игроков: '+rows.length+' · обновлено: '+(data.updated_at||'—')+' · источник: '+(data.source||'Flashscore');
-  table(host,['#','Игрок','Г'],rows.map((row,index)=>[index+1,row.player,Number(row.goals)||0]));
+  if(data.schema_version!==2||data.validated!==true||!section||!Array.isArray(section.scorers)) throw new Error('Файл содержит старый или непроверенный формат. Ожидается проверенная статистика V2 feed.');
+  const rows=section.scorers.slice();
+  if(!rows.length||rows.some(row=>!row.player||!row.team||!row.team_logo||!Number.isInteger(row.appearances)||!Number.isInteger(row.goals))) throw new Error('В данных отсутствует клуб, логотип, количество матчей или голов. Таблица скрыта до исправления источника.');
+  rows.sort((a,b)=>b.goals-a.goals||String(a.player).localeCompare(String(b.player)));
+  status.textContent='Турнир: '+competition+' · игроков: '+rows.length+' · клубов: '+(section.team_count||'—')+' · обновлено: '+(data.updated_at||'—')+' · источник: '+(data.source||'Flashscore');
+  host.replaceChildren();host.className='table-wrap';
+  const t=el('table'),head=el('thead'),hr=el('tr');
+  ['#','Клуб','Игрок','И','Г'].forEach(x=>hr.append(el('th',x)));
+  head.append(hr);t.append(head);const body=el('tbody');
+  rows.forEach((row,index)=>{
+   const tr=el('tr'),rank=el('td',index+1),club=el('td'),wrap=el('span');wrap.className='club-cell';
+   const logo=el('img');logo.className='club-logo';logo.src=row.team_logo;logo.alt='';logo.loading='lazy';logo.referrerPolicy='no-referrer';
+   const clubName=el('span',row.team);wrap.append(logo,clubName);club.append(wrap);
+   const player=el('td',row.player);player.className='player-cell';
+   tr.append(rank,club,player,el('td',row.appearances),el('td',row.goals));body.append(tr);
+  });
+  t.append(body);host.append(t);
  }).catch(error=>{
   status.textContent='Не удалось загрузить справочный файл Flashscore: '+error.message;
   host.textContent='Данные V2 и старые записи от этого не изменяются.';
