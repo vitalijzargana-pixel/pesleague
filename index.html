@@ -446,6 +446,28 @@ document.addEventListener('change',function(event){
   selectedUCLRound=Math.max(1,Math.min(5,Number(target.value)||1));renderUCL();renderUCLScorers();renderScorerRoundControls();
  }
 });
+async function loadScreenshotRoundScorers(){
+ const response=await fetch('./data/screenshot-scorers-round-1-2026-27.json?v=20261215-r1',{cache:'no-store'});
+ if(!response.ok)throw new Error('Screenshot scorer round feed is not available');
+ const data=await response.json();
+ if(data.season!=='2026/2027'||data.round!==1||!data.competitions)throw new Error('Screenshot scorer round feed has an invalid schema');
+ const targets={'EPL':'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1'};
+ Object.entries(targets).forEach(([competition,id])=>{
+  const root=document.getElementById(id);if(!root)return;
+  let panel=document.getElementById(id+'-screenshot-round');
+  if(!panel){panel=document.createElement('section');panel.id=id+'-screenshot-round';panel.className='scorer-screenshot-round';root.appendChild(panel);}
+  const matches=Array.isArray(data.competitions[competition])?data.competitions[competition]:[];
+  const totals=new Map();
+  matches.forEach(match=>(match.scorers||[]).forEach(row=>{
+   const key=String(row.team)+'|'+String(row.player);
+   if(!totals.has(key))totals.set(key,{player:row.player,team:row.team,appearances:0,goals:0});
+   const total=totals.get(key);total.appearances+=Number(row.appearances)||0;total.goals+=Number(row.goals)||0;
+  }));
+  panel.innerHTML='<h4>Наши матчи · подтверждено скриншотами · 1-й тур</h4><p class="hint">Отдельный источник. Эти строки пока не прибавлены к сезонному Flashscore и не вычтены из него.</p>';
+  const table=document.createElement('div');panel.appendChild(table);
+  renderScorerTable(table,Array.from(totals.values()),'1-й тур · '+matches.length+' матча','Скриншоты наших матчей · отдельно от Flashscore');
+ });
+}
 async function loadTopScorers(){
  const targets={EPL:'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1'};
  try{
@@ -461,7 +483,7 @@ async function loadTopScorers(){
   Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Статистика временно недоступна.</div>';});
   console.warn('PESLEAGUE top scorers:',error);
  }
- renderUCLScorers();renderScorerRoundControls();
+ try{await loadScreenshotRoundScorers();}catch(error){console.warn('PESLEAGUE screenshot scorer round:',error);}\n renderUCLScorers();renderScorerRoundControls();
 }
 let uclFlashscoreScorerMatches = null;
 let uclFlashscoreScorerLoadPromise = null;
