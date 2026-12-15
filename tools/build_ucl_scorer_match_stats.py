@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build match-level UCL scorer records for the custom PESLEAGUE five-round calendar.
 
+This module is CI-tested; live collection is performed only by the test-branch workflow.
+
 The script is deliberately fail-closed: only completed Flashscore UEFA Champions
 League league-phase fixtures that exactly match one of the supplied custom
 calendar pairings are considered. It does not use season scorer totals.
