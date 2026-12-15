@@ -9,6 +9,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
+import sys
+import time
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
@@ -247,9 +250,37 @@ def build_feed(session: requests.Session) -> dict:
         "summary": {"verified_flashscore_matches": len(output), "skipped_fixtures": len(skipped)},
     }
 
+def start_flashscore_api() -> subprocess.Popen:
+    scraper_dir = Path("/tmp/pesleague-flashscore-scraper")
+    subprocess.run(["git", "clone", "--depth", "1",
+                    "https://github.com/omkarcloud/flashscore-scraper.git",
+                    str(scraper_dir)], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-r",
+                    str(scraper_dir / "requirements.txt")], check=True)
+    server = subprocess.Popen([sys.executable, "run.py"], cwd=scraper_dir,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    for _ in range(45):
+        try:
+            response = requests.get(API + "/health", timeout=5)
+            if response.ok:
+                return server
+        except requests.RequestException:
+            pass
+        time.sleep(2)
+    server.terminate()
+    raise RuntimeError("Flashscore scraper API did not become healthy")
+
 def main() -> None:
-    session = requests.Session()
-    feed = build_feed(session)
+    server = start_flashscore_api()
+    try:
+        session = requests.Session()
+        feed = build_feed(session)
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            server.kill()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temp = OUTPUT.with_suffix(".json.tmp")
     temp.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
