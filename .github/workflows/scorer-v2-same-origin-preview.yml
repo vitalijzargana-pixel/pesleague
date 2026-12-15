@@ -20,6 +20,8 @@ on:
       - 'tools/build_ucl_scorer_match_stats.py'
       - 'tools/update_flashscore_top_scorers.py'
       - '.github/workflows/scorer-v2-same-origin-preview.yml'
+      - '.github/workflows/update-ucl-match-scorers.yml'
+      - 'data/ucl-scorer-match-stats-2026-27.json'
   pull_request:
     branches:
       - main
