@@ -1,6 +1,12 @@
 name: Build custom UCL match-level scorer feed
 
 on:
+  push:
+    branches:
+      - test/scorer-v2-inline-tabs-ucl-filter
+    paths:
+      - 'tools/build_ucl_scorer_match_stats.py'
+      - '.github/workflows/update-ucl-match-scorers.yml'
   workflow_dispatch:
 
 permissions:
