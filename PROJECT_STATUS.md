@@ -750,3 +750,18 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Live scraper integration was attempted on 2026-12-15 in GitHub Actions. The scorer chart supplied club IDs, but at least one club (Bologna) exposed only a `Total` squad table and no exact `Serie A` table. The refresh correctly stopped rather than using cross-competition totals; the old malformed JSON was not overwritten. Unit/regression checks passed, but end-to-end feed generation remains blocked until an exact competition-scoped appearances source is available for all clubs.
 
 - Follow-up implementation on 2026-12-15: stopped requiring a separate per-competition squad filter. The squad Total table is now used strictly to discover roster player IDs/URLs; its combined goals/appearances are never displayed. For each candidate, the scraper reads the player career page and accepts only a row matching all three keys: season 2026/2027, exact competition name, and exact club ID. This also covers competitions where Flashscore exposes only a Total squad table (e.g. Bologna) while the player's career page carries the league row. Regression tests now cover exact season/competition/club matching and rejection of other competitions/clubs.
+
+ 
+## 2026-12-15 — Scorer V2 inline tabs and Champions League fixture scoping (test branch)
+
+- Work branch: `test/scorer-v2-inline-tabs-ucl-filter`, created from current `main`.
+- Added the agreed in-place `Турнирная таблица / Бомбардиры` mode switch to EPL, La Liga, Serie A, Ligue 1 and Champions League sections. The existing round selectors and match-calendar areas remain in place.
+- Domestic scorer view uses the validated Flashscore season feed and displays rank, club crest/name, player, appearances and goals. This is explicitly season-to-date Flashscore aggregate data; it is not falsely presented as a per-round breakdown.
+- Removed the old separate scorer blocks below the standings so the new views occupy the standings position.
+- Added `uclScorerRows` to Scorer V2. It accepts only exact round/home/away pairs from the supplied five-round UCL calendar, excludes rounds outside 1–5 and ambiguous duplicate records, and delegates verification/source policy to the existing V2 validator. Controlled-team matches require screenshot source through the existing source policy.
+- The production Flashscore UCL feed currently contains 36 clubs and career-season totals (including events beyond our custom stage). It is deliberately not used by the new UCL view. The UCL view shows only verified per-match V2 rows from the 26-team/65-fixture custom calendar.
+- The actual UCL calendar was read from the existing `UCL_TEAMS` and `UCL_FIXTURES` definitions in `index.html`: 26 teams, 13 fixtures per round, five rounds. No pairings were invented.
+- Added Node regression tests for allowed calendar fixtures, outsider clubs, wrong pairings, round 6, controlled-team Flashscore rejection and duplicate fixture records; added UI wiring smoke tests and workflow steps.
+- No changes to match results, penalty records, Open-Matchday feed/import, localStorage, archive season 2025/2026, or the production `main` branch.
+- Verification: pending GitHub Actions run and browser review. The UCL view will remain empty until confirmed per-match scorer data is present; aggregate Flashscore season totals are not a valid substitute.
+- Next step: run automated checks, fix any failures, then provide a test preview for user review. Do not merge to `main` without explicit approval.
