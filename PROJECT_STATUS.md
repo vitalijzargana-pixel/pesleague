@@ -990,3 +990,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The workflow's read-only Flashscore diagnostic also completed for all 5/5 competitions and uploaded artifact **16806233266** (SHA-256 `eb486faf870f56804998a1973cde9adab4e8cef404111630657ddde487ec5986`).
 - This CI run tested the collector's local behavior against controlled fixtures; it did **not** execute the collector against live match data. The artifact belongs to the separate read-only diagnostic, not a collector import.
 - Next: verify exact live results-row status values and run a bounded collector smoke test into a disposable directory before any raw data is committed. Do not enable scheduled ingestion, round aggregation, screenshot replacement, or site UI yet.
+
+
+## Screenshot scorer evidence batch 01 recorded (2026-12-15)
+
+- Added `data/top-scorers/manual-evidence/2026-12-14-screenshot-batch-01.json` on this feature branch (commit `616e358bbe63a4632336d9ba11c851034cbcb3dc`).
+- Recorded eight user-confirmed PESLEAGUE matches and scorer/minute breakdowns: Inter–Monza 3:2; Torino–Milan 1:3; Toulouse–Lyon 0:5; PSG–Rennes 3:1; Newcastle–Liverpool 2:1; Manchester City–Bournemouth 1:1; Real Madrid–Real Sociedad 4:1; Barcelona–Athletic Club 3:0.
+- Evidence is explicitly `pending_match_identity_review`: exact Flashscore match IDs, fixture rounds/dates and canonical team/player IDs are not established by the supplied screenshots. Therefore this file is an evidence ledger only and is not consumed by the round builder; no screenshot replacement or scorer aggregate is claimed yet.
+- No production/main, website UI, Open-Matchday, match results/standings, discipline, UCL fixtures/results or 2025/2026 archive changed.
+- Next: map each evidence record to its exact validated raw match ID and review stable team/player IDs; only then promote it to `manual.json` with `manual_verified` status and run the cumulative builder.
