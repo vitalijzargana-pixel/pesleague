@@ -447,3 +447,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The 62 skips are not silently treated as zero-goal games. Audit reasons include missing exact Flashscore fixture and ambiguous duplicate fixtures. Coverage is currently insufficient for a complete custom UCL scorer table; investigate matching and duplicates next.
 - Regression run [49494740235](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494740235) passed the UCL calendar, inline tabs, read-only safety and feed validation checks.
 - This is scorer-only work; no Open-Matchday feed/import behavior or match results/discipline data changed. Main and production remain untouched; PR #11 is still unmerged.
+
+
+## 2026-12-15 — UCL Flashscore pagination diagnosis and fix
+
+- Root cause identified in the upstream scraper contract: `/tournaments/results` returns `total_pages` under `pagination.total_pages`, not at the response root. The importer read the wrong location and therefore processed only page 1 of the season results.
+- Updated `fetch_all_results` to read the documented nested pagination field and request every results page; season validation remains enforced on each page.
+- Added a regression test with a three-page mock response to prove all pages are requested and combined. This change does not relax exact round/team/competition checks, controlled-team screenshot-only policy, or player-goal reconciliation.
+- Live rebuild and broader audit are pending. Existing three-match JSON is stale relative to this fix and must not be treated as complete.
+- Test branch `test/scorer-v2-inline-tabs-ucl-filter` only. No main/production deployment, manual results, discipline, Open-Matchday data, domestic scorer feeds, or 2025/2026 archive changed; PR #11 remains unmerged.
