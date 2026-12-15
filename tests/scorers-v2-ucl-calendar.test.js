@@ -41,7 +41,19 @@ const controlledFlashscore = match(1,'Team A','Team B','flashscore-verified','A 
 rows = scorer.uclScorerRows([controlledFlashscore],fixtures,5,scorer,opts);
 assert.equal(rows.length,0);
 
-// Duplicate records for one allowed fixture are ambiguous and must not be summed.
+
+const flashscoreSubstitute = {...allowedScreenshot,
+  scorerV2: {...allowedScreenshot.scorerV2, source:'flashscore-verified',
+    players:[{playerId:'A Player',player:'A Player',team:'Team A',
+      teamId:scorer.teamId('Team A','UCL'),appearances:1,goals:3,ownGoals:0}]}
+};
+rows = scorer.uclScorerRows(
+  [flashscoreSubstitute, allowedScreenshot], fixtures, 5, scorer, opts
+);
+assert.equal(rows.length,1);
+assert.equal(rows[0].goals,1); // screenshot fully replaces Flashscore, never adds to it
+
+// Duplicate screenshot records for one allowed fixture remain ambiguous.
 rows = scorer.uclScorerRows(
   [allowedScreenshot, {...allowedScreenshot}], fixtures, 5, scorer, opts
 );
