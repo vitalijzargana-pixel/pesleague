@@ -77,7 +77,7 @@ def fetch_all_results(session: requests.Session) -> tuple[dict, list[dict]]:
     if str(payload.get("season") or "") != SEASON:
         raise RuntimeError(f"Wrong Flashscore season: {payload.get('season')!r}")
     matches = list(payload.get("matches") or [])
-    pages = int((payload.get("pagination") or {}).get("total_pages") or 1)
+    pages = int(payload.get("total_pages") or 1)
     for page in range(2, pages + 1):
         response = session.get(API + "/tournaments/results",
                                params={"tournament": TOURNAMENT, "page": page}, timeout=60)
@@ -254,8 +254,8 @@ def build_feed(session: requests.Session) -> dict:
         "generated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
         "matches": output, "skipped": skipped,
         "summary": {"verified_flashscore_matches": len(output), "skipped_fixtures": len(skipped),
-                    "flashscore_results_pages": int((tournament.get("pagination") or {}).get("total_pages") or 1),
-                    "flashscore_results_total": (tournament.get("pagination") or {}).get("total_count")},
+                    "flashscore_results_pages": int(tournament.get("total_pages") or 1),
+                    "flashscore_results_total": tournament.get("count")},
     }
 
 def start_flashscore_api() -> subprocess.Popen:
