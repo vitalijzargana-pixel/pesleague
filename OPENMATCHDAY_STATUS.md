@@ -501,3 +501,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Player goal totals plus opposing own-goal events matched the final score in all 74 fixtures. No request errors or score mismatches.
 - This validates match-level player-goal data as a reliable subtraction source. Appearance/minute reconciliation and screenshot replacement still need implementation and verification; current scorer JSON and visible tables were not changed.
 - The audit is diagnostic-only and isolated to `test/scorer-v2-inline-tabs-ucl-filter`. UCL remains paused pending Nikitin's calendar.
+
+ 
+## 2026-12-15 — Domestic round 1 screenshot scorer intake
+
+- Recorded the 8 user-provided first-round results and scorer lists in `data/screenshot-scorers-round-1-2026-27.json`: EPL, La Liga, Serie A and Ligue 1, two fixtures per competition, 31 goals.
+- Added a clearly separated screenshot-only round 1 scorer table under each domestic Flashscore season aggregate. No screenshot row is currently added to the Flashscore season totals, avoiding double counting.
+- The screenshot data includes scorers only; each listed scorer is assigned one confirmed appearance. Non-scorer appearances and full-match player coverage are not available from the supplied final-score screens.
+- This is not yet the reconciled domestic season leaderboard. Flashscore per-match contributions and appearances still require subtraction/verification before screenshot records can replace them in the aggregate.
+- UCL remains paused until Nikitin supplies the approved custom calendar. No UCL, Open-Matchday, results, discipline, production/main or archive data changed.
+- Test branch only; PR #11 remains unmerged.
