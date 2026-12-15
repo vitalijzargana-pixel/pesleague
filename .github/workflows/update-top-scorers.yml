@@ -14,6 +14,8 @@ on:
       - 'tools/test_top_scorers_snapshot_collector.py'
       - 'tools/top_scorers_round_builder.py'
       - 'tools/test_top_scorers_round_builder.py'
+      - 'tools/resolve_screenshot_fixtures.py'
+      - 'data/top-scorers/manual-evidence/**'
       - '.github/workflows/update-top-scorers.yml'
   workflow_dispatch:
 
@@ -42,6 +44,8 @@ jobs:
         run: python -m unittest discover -s tools -p 'test_top_scorers_*.py' -v
       - name: Probe match results and player statistics
         run: python tools/diagnose_flashscore_match_stats.py
+      - name: Resolve screenshot fixtures by exact home/away clubs
+        run: python tools/resolve_screenshot_fixtures.py
       - name: Upload read-only diagnostic payload
         if: always()
         uses: actions/upload-artifact@v4
@@ -50,5 +54,6 @@ jobs:
           path: |
             flashscore-match-statistics-diagnostic.json
             flashscore-collector-smoke-data/
+            flashscore-screenshot-fixture-resolution.json
           if-no-files-found: error
           retention-days: 14
