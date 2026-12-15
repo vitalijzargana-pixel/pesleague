@@ -197,8 +197,20 @@
     });
     const eligible = [];
     grouped.forEach(function (records) {
-      // Duplicate saved records for one scheduled fixture are ambiguous: exclude the pair.
-      if (records.length === 1) eligible.push(records[0]);
+      // Screenshot evidence is authoritative and replaces Flashscore for the same fixture.
+      const screenshots = records.filter(function (match) {
+        return match && match.scorerV2 && match.scorerV2.source === 'screenshot';
+      });
+      if (screenshots.length === 1) {
+        eligible.push(screenshots[0]);
+        return;
+      }
+      if (screenshots.length > 1) return;
+      // Without screenshot evidence, one unique Flashscore record may be used.
+      const flashscore = records.filter(function (match) {
+        return match && match.scorerV2 && match.scorerV2.source === 'flashscore-verified';
+      });
+      if (flashscore.length === 1 && records.length === 1) eligible.push(flashscore[0]);
     });
     return scorerV2.officialScorerRows(eligible, Math.min(5, maxRound), 'UCL', opts);
   }
