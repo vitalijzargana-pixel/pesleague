@@ -1,6 +1,12 @@
 name: Flashscore top scorers resumable backfill
 
 on:
+  push:
+    branches:
+      - feature/flashscore-scorer-snapshots-2026-27
+    paths:
+      - .github/workflows/backfill-top-scorers.yml
+      - tools/run_top_scorers_backfill.py
   workflow_dispatch:
     inputs:
       max_new_matches:
