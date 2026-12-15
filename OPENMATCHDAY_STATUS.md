@@ -458,3 +458,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Test branch `test/scorer-v2-inline-tabs-ucl-filter` only. No main/production deployment, manual results, discipline, Open-Matchday data, domestic scorer feeds, or 2025/2026 archive changed; PR #11 remains unmerged.
 
 - Added audit counters to the generated feed summary (`flashscore_results_pages` and `flashscore_results_total`) so the next live build will prove how many source pages were actually consumed; automated/live verification is still pending.
+
+
+## 2026-12-15 — UCL results pagination contract correction
+
+- Live build run [49500263784](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500263784) completed successfully after fixing a Python syntax defect; all six UCL importer tests passed and the Scorer V2 regression run [49500263822](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49500263822) passed.
+- The generated feed contained 4 verified matches, 61 skipped fixtures, and reported one results page with no total count. Investigation of the upstream scraper source (`routes.py` `paginate`) showed that its hosted API deliberately flattens pagination into top-level `total_pages` and `count`; the earlier nested-field assumption was incorrect.
+- Corrected importer and regression fixture to use the documented flat response contract. This is the required pagination fix; another live build is required to verify the real page count and resulting fixture coverage. The four-match snapshot must not be treated as complete.
+- No matching rules were loosened. Exact custom-calendar fixture matching, controlled-team screenshot-only policy, and player-goal reconciliation remain intact. Main/production, manual match data, discipline, Open-Matchday records and 2025/2026 archive remain untouched; PR #11 remains unmerged.
