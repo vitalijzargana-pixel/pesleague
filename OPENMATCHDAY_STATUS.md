@@ -653,3 +653,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Seven of eight screenshot fixture pairs resolve to exact Flashscore Round 1 pairings; PSG–Rennes remains unresolved. Existing resolver aliases already include Paris Saint-Germain / PSG / Paris SG. Screenshot records remain pending; no manual replacement or additive merge occurred.
 - Next: implement controlled resumable backfill with durable batch artifacts and completeness checks; resolve the remaining fixture using the full paginated results set; then review player/team identity mappings. No site/Open-Matchday data changes.
 - Production `main`, website, standings, discipline, UCL custom calendar/results and archive are unchanged.
+
+## Resumable Flashscore scorer backfill workflow (2026-12-15)
+
+- Added `tools/run_top_scorers_backfill.py` to run one controlled incremental collection batch across the five configured competitions (EPL, La Liga, Serie A, Ligue 1, UCL). Default is 25 new matches per competition per run; accepted range 1–100.
+- Added manually dispatched workflow `.github/workflows/backfill-top-scorers.yml`. It runs scorer unit tests, starts the Flashscore scraper, processes the next batch, commits immutable raw snapshots and per-competition indexes to this feature branch, and uploads a batch report. Subsequent runs resume from committed indexes and do not refetch already validated matches.
+- The collector's existing pagination safety cap remains 10 pages per competition. The batch workflow fails closed when any match is quarantined; inspect the report and resolve source/schema issues before continuing.
+- This workflow has been created but not yet dispatched or runtime-validated. No claim of successful data collection is made. The default branch and published site remain unchanged.
+- Next: dispatch the workflow with default batch size, inspect unit-test and scraper results, verify the committed index/raw snapshot counts and remaining candidates, then repeat batches until all eligible fixtures are covered. Build cumulative round tables only after completeness and screenshot replacement review.
