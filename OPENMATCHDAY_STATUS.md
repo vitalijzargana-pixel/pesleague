@@ -474,3 +474,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Pagination is verified against the upstream hosted API's **flat** response contract: 2 pages, 198 results. Earlier journal wording that described nested `pagination.total_pages` was incorrect.
 - Current feed: 3 verified exact matches; 62 skipped (56 no exact Flashscore fixture, 2 ambiguous duplicates, 4 controlled-team fixtures reserved for screenshot data). This is incomplete and must not be treated as a full UCL scorer feed.
 - No matching safeguards were relaxed. No Open-Matchday data/imports, domestic feeds, manual match results, discipline, `main`/production, or 2025/2026 archive were changed. PR #11 remains unmerged.
+
+
+## 2026-12-15 — Domestic scorer tabs cleanup; UCL work paused
+
+- Removed the duplicate legacy Top Scorers panels from La Liga, Serie A, Ligue 1 and UCL markup; each scorer tab now has a unique mount point. Domestic scorer data is labeled as a season-wide Flashscore aggregate and no longer shows a misleading per-round selector.
+- Current validated domestic feed snapshot: EPL 59 rows, La Liga 65, Serie A 71, Ligue 1 114. Legacy UCL aggregate (36 clubs) is not used by the custom UCL scorer view.
+- Per user direction, pause all UCL scorer importer/build work until Nikitin provides the approved custom 26-team / five-round calendar. Do not change the existing UCL fixture list before receiving it.
+- Domestic screenshot replacement is not yet complete: current Flashscore aggregate lacks exact per-match player contributions needed to remove controlled matches before applying screenshot records. Never add screenshots on top of an aggregate that already includes those matches. Keep this explicitly open rather than publishing double-counted totals.
+- Only scorer-tab HTML/test cleanup on this branch. No Open-Matchday feed/import, manual match results, discipline, production/main, or 2025/2026 archive changes.
