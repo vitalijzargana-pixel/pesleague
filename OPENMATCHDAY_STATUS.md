@@ -408,3 +408,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Live scraper integration was attempted on 2026-12-15 in GitHub Actions. The scorer chart supplied club IDs, but at least one club (Bologna) exposed only a `Total` squad table and no exact `Serie A` table. The refresh correctly stopped rather than using cross-competition totals; the old malformed JSON was not overwritten. Unit/regression checks passed, but end-to-end feed generation remains blocked until an exact competition-scoped appearances source is available for all clubs.
 
 - Follow-up implementation on 2026-12-15: stopped requiring a separate per-competition squad filter. The squad Total table is now used strictly to discover roster player IDs/URLs; its combined goals/appearances are never displayed. For each candidate, the scraper reads the player career page and accepts only a row matching all three keys: season 2026/2027, exact competition name, and exact club ID. This also covers competitions where Flashscore exposes only a Total squad table (e.g. Bologna) while the player's career page carries the league row. Regression tests now cover exact season/competition/club matching and rejection of other competitions/clubs.
+ 
+
+## 2026-12-15 — Scorer V2 test-branch changes (tracking note)
+
+- Scorer V2 interface work is isolated on `test/scorer-v2-inline-tabs-ucl-filter`; no Open-Matchday source, feed, importer, or workflow behavior was changed.
+- Added the agreed in-place standings/scorers switch to all four domestic league pages and the custom Champions League page. Existing match calendar and round selectors remain available.
+- UCL scorer aggregation is now scoped to exact fixtures in the existing custom five-round calendar. It rejects out-of-calendar pairs, rounds beyond five, duplicate records, and Flashscore data for controlled-team fixtures; controlled matches must use screenshot evidence.
+- Current Flashscore UCL career feed is unsuitable for this custom stage because it contains 36 clubs and all-stage season totals. The new UCL view therefore uses only verified per-match Scorer V2 records and will show no leaderboard until eligible match records exist.
+- No Open-Matchday records or behavior were changed. Automated checks and browser review are pending. Main remains untouched.
