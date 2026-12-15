@@ -85,7 +85,8 @@ def main():
         else:
             raise RuntimeError("Flashscore scraper did not become healthy")
 
-        results_cache = {}\n        stats_cache = {}
+        results_cache = {}
+        stats_cache = {}
         for item in evidence["records"]:
             comp = item["competition"]
             if comp not in TOURNAMENTS:
