@@ -6,22 +6,44 @@ SCRIPT = pathlib.Path(__file__).resolve().parents[1] / 'tools' / 'update_flashsc
 SPEC = importlib.util.spec_from_file_location('flashscore_scorer_builder', SCRIPT)
 BUILDER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BUILDER)
-competition_squad_rows = BUILDER.competition_squad_rows
+squad_roster_players = BUILDER.squad_roster_players
+career_competition_row = BUILDER.career_competition_row
 validate_rows = BUILDER.validate_rows
 
 class ScorerFeedTests(unittest.TestCase):
-    def test_selects_competition_specific_squad_table(self):
-        payload = {
-            "by_competition": [
-                {"competition": "Total", "groups": [{"players": [{"matches_played": 30, "goals": 10}]}]},
-                {"competition": "Premier League", "groups": [{"players": [
-                    {"player": {"id": "p1", "name": "Player One"}, "matches_played": 12, "goals": 5}
-                ]}]}
-            ]
-        }
-        rows = competition_squad_rows(payload, ["Premier League"], "Club")
-        self.assertEqual(rows[0]["goals"], 5)
-        self.assertEqual(rows[0]["matches_played"], 12)
+    def test_total_squad_is_only_roster_discovery(self):
+        payload = {"groups": [{"name": "Forwards", "players": [
+            {"player": {"id": "p1", "name": "Player One"}, "matches_played": 30, "goals": 10}
+        ]}]}
+        rows = squad_roster_players(payload)
+        self.assertEqual(rows[0]["player"]["id"], "p1")
+        self.assertEqual(rows[0]["goals"], 10)
+
+    def test_uses_exact_season_competition_and_club_career_row(self):
+        payload = {"career": [
+            {"name": "League", "seasons": [
+                {"season": "2026/2027", "team": {"id": "club1"},
+                 "competition": {"name": "Serie A"}, "matches_played": 12, "goals": 5},
+                {"season": "2026/2027", "team": {"id": "club1"},
+                 "competition": {"name": "Coppa Italia"}, "matches_played": 2, "goals": 1},
+                {"season": "2025/2026", "team": {"id": "club1"},
+                 "competition": {"name": "Serie A"}, "matches_played": 30, "goals": 10}
+            ]}
+        ]}
+        row = career_competition_row(payload, ["Serie A"], "2026/2027", "club1")
+        self.assertEqual(row["matches_played"], 12)
+        self.assertEqual(row["goals"], 5)
+
+    def test_does_not_fallback_to_total_or_other_club(self):
+        payload = {"career": [
+            {"name": "League", "seasons": [
+                {"season": "2026/2027", "team": {"id": "club2"},
+                 "competition": {"name": "Serie A"}, "matches_played": 12, "goals": 5},
+                {"season": "2026/2027", "team": {"id": "club1"},
+                 "competition": {"name": "Coppa Italia"}, "matches_played": 2, "goals": 1}
+            ]}
+        ]}
+        self.assertIsNone(career_competition_row(payload, ["Serie A"], "2026/2027", "club1"))
 
     def test_rejects_all_identical_goal_totals(self):
         rows = [
