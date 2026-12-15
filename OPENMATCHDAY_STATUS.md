@@ -483,3 +483,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Per user direction, pause all UCL scorer importer/build work until Nikitin provides the approved custom 26-team / five-round calendar. Do not change the existing UCL fixture list before receiving it.
 - Domestic screenshot replacement is not yet complete: current Flashscore aggregate lacks exact per-match player contributions needed to remove controlled matches before applying screenshot records. Never add screenshots on top of an aggregate that already includes those matches. Keep this explicitly open rather than publishing double-counted totals.
 - Only scorer-tab HTML/test cleanup on this branch. No Open-Matchday feed/import, manual match results, discipline, production/main, or 2025/2026 archive changes.
+
+
+## Domestic scorer reconciliation — read-only Flashscore audit added (2026-12-15)
+
+- Added a diagnostic for controlled-team fixtures in the four domestic leagues. It requests per-match Flashscore player statistics and records which statistic labels and goal rows are actually available.
+- Added a dedicated GitHub Actions workflow that stores the audit JSON as an artifact; it does not publish or overwrite scorer data.
+- No manual match records, screenshot records, Open-Matchday feed, UCL results/calendar, discipline entries, or 2025/2026 archive data were changed.
+- Screenshot replacement remains pending until the audit verifies complete match coverage and a reliable goal-stat field. Do not add screenshot totals to the existing aggregate because that would risk double counting.
+- UCL remains paused until Nikitin supplies the approved calendar. Work is confined to `test/scorer-v2-inline-tabs-ucl-filter`.
