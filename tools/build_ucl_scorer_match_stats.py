@@ -289,7 +289,7 @@ def main() -> None:
             server.kill()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temp = OUTPUT.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(OUTPUT)
     print(json.dumps(feed["summary"], ensure_ascii=False))
 
