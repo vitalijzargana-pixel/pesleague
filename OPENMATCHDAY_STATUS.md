@@ -661,3 +661,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - The collector's existing pagination safety cap remains 10 pages per competition. The batch workflow fails closed when any match is quarantined; inspect the report and resolve source/schema issues before continuing.
 - This workflow has been created but not yet dispatched or runtime-validated. No claim of successful data collection is made. The default branch and published site remain unchanged.
 - Next: dispatch the workflow with default batch size, inspect unit-test and scraper results, verify the committed index/raw snapshot counts and remaining candidates, then repeat batches until all eligible fixtures are covered. Build cumulative round tables only after completeness and screenshot replacement review.
+
+
+## 2026-12-15 — Backfill safety review
+
+- Code review found the report writers were appending a literal escaped backslash-n instead of a real line ending; corrected both the backfill report and screenshot fixture-resolution report writers.
+- Restricted the generic incremental backfill to the four domestic leagues. UCL is explicitly reported as excluded until the reviewed PESLEAGUE-specific 26-club / five-round fixture mapping is available; generic Flashscore League phase results must not silently widen the agreed custom UCL scorer scope.
+- The backfill workflow has still not been dispatched. These are source-level corrections only; no live match data was fetched or committed by this review.
+- `main`, the published site, Open-Matchday data, standings, results, discipline, custom UCL fixtures/results and the 2025/2026 archive remain untouched.
