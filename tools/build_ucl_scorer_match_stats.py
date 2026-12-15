@@ -8,6 +8,7 @@ League league-phase fixtures that exactly match one of the supplied custom
 calendar pairings are considered. It does not use season scorer totals.
 """
 from __future__ import annotations
+import ast
 import json
 import os
 import re
@@ -92,7 +93,7 @@ def read_custom_fixtures() -> list[list[list[str]]]:
     marker = "const UCL_FIXTURES="
     start = html.index(marker) + len(marker)
     end = html.index("];", start) + 1
-    fixtures = json.loads(html[start:end])
+    fixtures = ast.literal_eval(html[start:end])
     if len(fixtures) != 5 or any(len(round_rows) != 13 for round_rows in fixtures):
         raise RuntimeError("Expected exactly 5 rounds × 13 custom fixtures")
     return fixtures
