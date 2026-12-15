@@ -781,3 +781,6 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added Python tests for team aliases, fixture identity, appearance derivation from positive minutes, missing-stat rejection and score reconciliation; expanded JS tests for screenshot-over-Flashscore precedence.
 - The UCL data workflow is manual-dispatch only and writes to this test branch. It has not been run against the live Flashscore endpoint yet; importer integration with the upstream data and the actual resulting feed remain unverified.
 - No match results, penalty records, Open-Matchday data, localStorage, archive 2025/2026, or `main` branch were modified. No merge or production deployment.
+
+- Latest regression workflow passed: [49493751221](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493751221) and [49493758815](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493758815). JS calendar/UI/read-only checks and Python scorer importer unit tests passed.
+- The live Flashscore data-build workflow has not yet been dispatched. Therefore no match-level Flashscore UCL feed is claimed as generated or verified. The data builder remains fail-closed and its manual workflow is available on the test branch.
