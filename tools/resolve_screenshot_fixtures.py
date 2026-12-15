@@ -37,8 +37,8 @@ ALIASES = {
     "Milan": ["AC Milan", "Milan"],
     "Toulouse": ["Toulouse"],
     "Lyon": ["Lyon", "Olympique Lyonnais"],
-    "Paris Saint-Germain": ["Paris Saint-Germain", "PSG"],
-    "Rennes": ["Rennes"],
+    "Paris Saint-Germain": ["Paris Saint-Germain", "PSG", "Paris SG"],
+    "Rennes": ["Rennes", "Stade Rennais"],
 }
 
 def norm(value):
@@ -136,6 +136,32 @@ def main():
                             "round": details.get("round"),
                             "date": details.get("date"),
                         }
+                        stats = get("/matches/player-statistics", match=row["id"])
+                        players = stats.get("players") or []
+                        team_ids = {
+                            item["home"]: (details.get("home") or {}).get("id"),
+                            item["away"]: (details.get("away") or {}).get("id"),
+                        }
+                        identity_rows = []
+                        for scorer in item.get("scorers", []):
+                            expected_team_id = team_ids.get(scorer.get("team"))
+                            found = []
+                            for player_row in players:
+                                player = player_row.get("player") or {}
+                                team = player_row.get("team") or {}
+                                if (norm(player.get("name")) == norm(scorer.get("player_name"))
+                                        and team.get("id") == expected_team_id):
+                                    found.append({"player_id": player.get("id"),
+                                                  "player_name": player.get("name"),
+                                                  "team_id": team.get("id"),
+                                                  "team_name": team.get("name")})
+                            identity_rows.append({
+                                "screenshot_player": scorer.get("player_name"),
+                                "screenshot_team": scorer.get("team"),
+                                "status": "exact_match" if len(found) == 1 else "ambiguous" if len(found) > 1 else "not_in_fixture_player_stats",
+                                "matches": found,
+                            })
+                        candidate["player_identity_checks"] = identity_rows
                     except Exception as exc:
                         candidate["details_error"] = f"{type(exc).__name__}: {exc}"
                 record["candidates"].append(candidate)
