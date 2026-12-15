@@ -253,7 +253,9 @@ def build_feed(session: requests.Session) -> dict:
         "source": "Flashscore exact-match player statistics; custom calendar intersection",
         "generated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
         "matches": output, "skipped": skipped,
-        "summary": {"verified_flashscore_matches": len(output), "skipped_fixtures": len(skipped),\n                    "flashscore_results_pages": int((tournament.get("pagination") or {}).get("total_pages") or 1),\n                    "flashscore_results_total": (tournament.get("pagination") or {}).get("total_count")},
+        "summary": {"verified_flashscore_matches": len(output), "skipped_fixtures": len(skipped),
+                    "flashscore_results_pages": int((tournament.get("pagination") or {}).get("total_pages") or 1),
+                    "flashscore_results_total": (tournament.get("pagination") or {}).get("total_count")},
     }
 
 def start_flashscore_api() -> subprocess.Popen:
