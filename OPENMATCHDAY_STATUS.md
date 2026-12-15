@@ -429,3 +429,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - No Open-Matchday feed/import or match/penalty data was changed. Main remains unchanged.
 
 - Latest scorer regression runs [49493751221](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493751221) and [49493758815](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493758815) passed. These are tests only; no Flashscore UCL feed build has been dispatched and no Open-Matchday data was altered.
+
+
+## Scorer V2 UCL importer journal — 2026-12-15
+
+- Importer parser correction: custom `UCL_FIXTURES` is JavaScript syntax with single-quoted strings, so the builder now uses safe Python literal parsing rather than JSON parsing. Unit tests passed in Actions run #49494411221.
+- Live Flashscore collection in run #49494411221 reached the provider and returned 3 verified candidate matches; 62 of 65 custom fixtures were skipped by the strict matching/eligibility rules.
+- The validation step caught a serialization defect: a literal backslash-n was written after the JSON payload, causing `JSONDecodeError: Extra data`. No generated feed was committed.
+- Fixing the writer to append an actual newline, then rerunning validation. This is not yet a completed/approved UCL scorer feed.
+- Test branch only; no changes to `main`, production, saved results, penalties, or archive data.
