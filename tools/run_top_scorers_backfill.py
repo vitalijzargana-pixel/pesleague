@@ -46,6 +46,9 @@ def main():
                               max_new_matches=args.max_new_matches)
         summaries = []
         for competition, tournament in TOURNAMENTS.items():
+            # UCL awaits the reviewed PESLEAGUE-specific 26-club / five-round mapping.
+            if competition == "ucl":
+                continue
             summary = collector.collect_competition(competition, tournament)
             summaries.append(summary)
             print(json.dumps(summary, ensure_ascii=False))
@@ -54,6 +57,7 @@ def main():
             "season": args.season,
             "max_new_matches_per_competition": args.max_new_matches,
             "competitions": summaries,
+            "excluded_competitions": {"ucl": "awaiting reviewed 26-club / five-round PESLEAGUE fixture mapping"},
             "processed_total": sum(x.get("processed", 0) for x in summaries),
             "remaining_candidates_total": sum(x.get("remaining_candidates", 0) for x in summaries),
             "quarantined_total": sum(x.get("quarantined", 0) for x in summaries),
