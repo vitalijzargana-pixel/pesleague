@@ -784,3 +784,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 
 - Latest regression workflow passed: [49493751221](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493751221) and [49493758815](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49493758815). JS calendar/UI/read-only checks and Python scorer importer unit tests passed.
 - The live Flashscore data-build workflow has not yet been dispatched. Therefore no match-level Flashscore UCL feed is claimed as generated or verified. The data builder remains fail-closed and its manual workflow is available on the test branch.
+
+
+## Scorer V2 UCL match-level importer — verification update (2026-12-15)
+
+- The custom-calendar importer now reads the JavaScript single-quoted `UCL_FIXTURES` array safely with `ast.literal_eval`; its five importer unit tests pass.
+- GitHub Actions run [49494411221](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49494411221) successfully contacted the Flashscore scraper and reported 3 verified match candidates and 62 skipped custom fixtures.
+- The workflow then failed its output validation because the writer appended the two literal characters `\\n` after the JSON document instead of a newline. The generated file was therefore not committed.
+- Correcting the JSON terminator to a real newline. No claim is made that the feed is ready until the next workflow validates the file, and all scorer/UI regression checks pass.
+- Work remains on `test/scorer-v2-inline-tabs-ucl-filter`; PR #11 remains unmerged. `main`, production, manual match data, penalties, and the 2025/2026 archive remain untouched.
