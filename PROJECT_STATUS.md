@@ -1009,3 +1009,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The diagnostic's `MAX_SAMPLES_PER_TOURNAMENT=10` and collector smoke `max_new_matches=1` are explicit test limits. The existing collector can fetch bounded batches, but the workflow does not yet persist a resumable full-season backfill between runs. No claim of full-season coverage is made.
 - Next: design a resumable, artifact-preserving backfill workflow that processes all eligible completed matches in controlled batches, validates per-round coverage and score reconciliation, and preserves immutable raw revisions. Separately resolve PSG–Rennes against the complete results feed. Only after that should screenshot identities be reviewed and round snapshots built.
 - `main`, published site, Open-Matchday, match results, standings, discipline, custom UCL fixtures/results and 2025/26 archive remain untouched.
+
+## Resumable Flashscore scorer backfill workflow (2026-12-15)
+
+- Added `tools/run_top_scorers_backfill.py` to run one controlled incremental collection batch across the five configured competitions (EPL, La Liga, Serie A, Ligue 1, UCL). Default is 25 new matches per competition per run; accepted range 1–100.
+- Added manually dispatched workflow `.github/workflows/backfill-top-scorers.yml`. It runs scorer unit tests, starts the Flashscore scraper, processes the next batch, commits immutable raw snapshots and per-competition indexes to this feature branch, and uploads a batch report. Subsequent runs resume from committed indexes and do not refetch already validated matches.
+- The collector's existing pagination safety cap remains 10 pages per competition. The batch workflow fails closed when any match is quarantined; inspect the report and resolve source/schema issues before continuing.
+- This workflow has been created but not yet dispatched or runtime-validated. No claim of successful data collection is made. The default branch and published site remain unchanged.
+- Next: dispatch the workflow with default batch size, inspect unit-test and scraper results, verify the committed index/raw snapshot counts and remaining candidates, then repeat batches until all eligible fixtures are covered. Build cumulative round tables only after completeness and screenshot replacement review.
