@@ -511,3 +511,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - This is not yet the reconciled domestic season leaderboard. Flashscore per-match contributions and appearances still require subtraction/verification before screenshot records can replace them in the aggregate.
 - UCL remains paused until Nikitin supplies the approved custom calendar. No UCL, Open-Matchday, results, discipline, production/main or archive data changed.
 - Test branch only; PR #11 remains unmerged.
+
+
+## 2026-12-15 — Round 1 screenshot results added to test standings
+
+- Fixed the missing-results defect in the scorer preview: the same 8 screenshot-confirmed first-round results are now merged into the test branch's local season database at preview startup.
+- All 8 results are checked against the approved domestic round 1 fixture list; manual source records are preserved on repeat loads. Existing non-manual entries for these exact controlled fixtures are replaced by the confirmed manual scores.
+- Standings and round-result views now calculate matches played, goals, goal difference, points, wins/draws/losses from those 8 records. No Open-Matchday feed data, UCL, penalties, production/main, or archive is modified.
+- Scorer tables remain explicitly source-separated from Flashscore until appearance reconciliation is complete.
