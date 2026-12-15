@@ -8,6 +8,34 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 class UCLMatchStatsTests(unittest.TestCase):
+
+    def test_fetch_all_results_reads_nested_pagination_and_collects_every_page(self):
+        class Response:
+            def __init__(self, payload):
+                self.payload = payload
+            def raise_for_status(self):
+                pass
+            def json(self):
+                return self.payload
+
+        class Session:
+            def __init__(self):
+                self.pages = []
+            def get(self, url, params, timeout):
+                page = params["page"]
+                self.pages.append(page)
+                return Response({
+                    "season": MODULE.SEASON,
+                    "matches": [{"id": f"match-{page}"}],
+                    "pagination": {"total_pages": 3, "current_page": page},
+                })
+
+        session = Session()
+        identity, matches = MODULE.fetch_all_results(session)
+        self.assertEqual(session.pages, [1, 2, 3])
+        self.assertEqual([m["id"] for m in matches], ["match-1", "match-2", "match-3"])
+        self.assertEqual(identity["season"], MODULE.SEASON)
+
     def test_fixture_identity_matches_browser_scoring_module_format(self):
         self.assertEqual(
             MODULE.fixture_key(2, "Реал", "Ливерпуль"),
