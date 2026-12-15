@@ -644,3 +644,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Kept all eight records pending exact match-ID and canonical team/player-ID review. They are not marked `manual_verified`, not included in round aggregates, and do not override Flashscore yet.
 - No Open-Matchday feed/importer, production website, match results, standings, discipline, custom UCL fixtures/results or archive data was changed.
 - Next: resolve exact raw match IDs and reviewed stable identities, then run the builder tests and generate cumulative snapshots without duplicate Flashscore contributions.
+
+## Top scorers — diagnostic artifact inspection (2026-12-15)
+
+- Inspected run `49651888530` artifact. The read-only diagnostic scans paginated results but samples at most 10 detailed player-statistics matches per competition; the live collector smoke writes only one raw match per competition. This is not a full historical season import.
+- Results-feed rows observed: EPL 159/159 completed; La Liga 167/167; Serie A 159/159; Ligue 1 131/131; UCL 206 total with 116 completed League phase rows. Counts describe feed rows, not a verified PESLEAGUE season fixture census.
+- All five smoke raw snapshots contain normalized scorer rows, stable Flashscore player/team IDs and `score_reconciled` validation. They remain in the temporary Actions artifact and were not committed or used by the site.
+- Seven of eight screenshot fixture pairs resolve to exact Flashscore Round 1 pairings; PSG–Rennes remains unresolved. Existing resolver aliases already include Paris Saint-Germain / PSG / Paris SG. Screenshot records remain pending; no manual replacement or additive merge occurred.
+- Next: implement controlled resumable backfill with durable batch artifacts and completeness checks; resolve the remaining fixture using the full paginated results set; then review player/team identity mappings. No site/Open-Matchday data changes.
+- Production `main`, website, standings, discipline, UCL custom calendar/results and archive are unchanged.
