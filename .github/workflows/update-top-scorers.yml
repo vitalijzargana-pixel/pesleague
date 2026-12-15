@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/top-scorers-2026-27
+      - test/scorer-v2-complete-flashscore-stats
     paths:
       - 'tools/update_flashscore_top_scorers.py'
       - '.github/workflows/update-top-scorers.yml'
