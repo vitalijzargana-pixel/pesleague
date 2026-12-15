@@ -765,3 +765,6 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - No changes to match results, penalty records, Open-Matchday feed/import, localStorage, archive season 2025/2026, or the production `main` branch.
 - Verification: pending GitHub Actions run and browser review. The UCL view will remain empty until confirmed per-match scorer data is present; aggregate Flashscore season totals are not a valid substitute.
 - Next step: run automated checks, fix any failures, then provide a test preview for user review. Do not merge to `main` without explicit approval.
+
+- Automated verification completed successfully: GitHub Actions run [49492910477](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49492910477) — UCL calendar filter tests, inline-tab wiring/round-control smoke tests, read-only preview safety test, and Flashscore feed validation all passed.
+- Draft PR #11 is open for review: https://github.com/vitalijzargana-pixel/pesleague/pull/11. No merge or production deployment has occurred. A live browser visual review of the PR branch is still outstanding.
