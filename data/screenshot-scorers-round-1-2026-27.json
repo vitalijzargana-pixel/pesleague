@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "season": "2026/2027",
+  "round": 1,
+  "source": "user-provided eFootball match-result screenshots",
+  "status": "screenshot-confirmed-round-only; not merged into Flashscore season aggregate",
+  "note": "Only goal scorers are listed. appearances=1 means the player is confirmed to have appeared by scoring; non-scoring player appearances are not represented. Keep separate from Flashscore aggregate until controlled-match subtraction and full appearance coverage are verified.",
+  "competitions": {
+    "EPL": [
+      {
+        "home": "Newcastle",
+        "away": "Liverpool",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "scorers": [
+          {
+            "player": "Joelinton",
+            "team": "Newcastle",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Anthony Elanga",
+            "team": "Newcastle",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Alexander Isak",
+            "team": "Liverpool",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      },
+      {
+        "home": "Manchester City",
+        "away": "Bournemouth",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "scorers": [
+          {
+            "player": "Erling Haaland",
+            "team": "Manchester City",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Tyler Adams",
+            "team": "Bournemouth",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "La Liga": [
+      {
+        "home": "Barcelona",
+        "away": "Athletic Club",
+        "homeGoals": 3,
+        "awayGoals": 0,
+        "scorers": [
+          {
+            "player": "Lamine Yamal",
+            "team": "Barcelona",
+            "appearances": 1,
+            "goals": 2
+          },
+          {
+            "player": "Rodrigo",
+            "team": "Barcelona",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      },
+      {
+        "home": "Real Madrid",
+        "away": "Real Sociedad",
+        "homeGoals": 4,
+        "awayGoals": 1,
+        "scorers": [
+          {
+            "player": "Endrick",
+            "team": "Real Madrid",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Vinícius Júnior",
+            "team": "Real Madrid",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Federico Valverde",
+            "team": "Real Madrid",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Arda Güler",
+            "team": "Real Madrid",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Mikel Oyarzabal",
+            "team": "Real Sociedad",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "Serie A": [
+      {
+        "home": "Torino",
+        "away": "Milan",
+        "homeGoals": 1,
+        "awayGoals": 3,
+        "scorers": [
+          {
+            "player": "Giovanni Simeone",
+            "team": "Torino",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Diego Moreira",
+            "team": "Milan",
+            "appearances": 1,
+            "goals": 2
+          },
+          {
+            "player": "Samuel Chukwueze",
+            "team": "Milan",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      },
+      {
+        "home": "Inter",
+        "away": "Monza",
+        "homeGoals": 3,
+        "awayGoals": 2,
+        "scorers": [
+          {
+            "player": "Marcus Thuram",
+            "team": "Inter",
+            "appearances": 1,
+            "goals": 2
+          },
+          {
+            "player": "Lautaro Martínez",
+            "team": "Inter",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Andrea Colpani",
+            "team": "Monza",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Cyril Ngonge",
+            "team": "Monza",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "Ligue 1": [
+      {
+        "home": "Toulouse",
+        "away": "Lyon",
+        "homeGoals": 0,
+        "awayGoals": 5,
+        "scorers": [
+          {
+            "player": "Mads Bidstrup",
+            "team": "Lyon",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Loïs Openda",
+            "team": "Lyon",
+            "appearances": 1,
+            "goals": 3
+          },
+          {
+            "player": "Noah Nartey",
+            "team": "Lyon",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      },
+      {
+        "home": "Paris Saint-Germain",
+        "away": "Rennes",
+        "homeGoals": 3,
+        "awayGoals": 1,
+        "scorers": [
+          {
+            "player": "Ousmane Dembélé",
+            "team": "Paris Saint-Germain",
+            "appearances": 1,
+            "goals": 2
+          },
+          {
+            "player": "João Neves",
+            "team": "Paris Saint-Germain",
+            "appearances": 1,
+            "goals": 1
+          },
+          {
+            "player": "Esteban Lepaul",
+            "team": "Rennes",
+            "appearances": 1,
+            "goals": 1
+          }
+        ]
+      }
+    ]
+  }
+}
