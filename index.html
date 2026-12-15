@@ -468,14 +468,29 @@ async function loadTopScorers(){
  }
  renderUCLScorers();renderScorerRoundControls();
 }
-function renderUCLScorers(){
+let uclFlashscoreScorerMatches = null;
+let uclFlashscoreScorerLoadPromise = null;
+async function renderUCLScorers(){
  const root=document.getElementById('scorers-ucl');if(!root)return;
  if(!window.PESLEAGUEScorersV2){root.innerHTML='<div class="empty">Модуль проверки статистики недоступен.</div>';return;}
- const matches=(db.ucl.matches||[]).map(m=>({...m,league:'UCL'}));
+ if(uclFlashscoreScorerMatches===null){
+  if(!uclFlashscoreScorerLoadPromise){
+   uclFlashscoreScorerLoadPromise=fetch('./data/ucl-scorer-match-stats-2026-27.json?v=20261215-match-feed',{cache:'no-store'})
+    .then(response=>{if(!response.ok)throw new Error('UCL match scorer feed is not published');return response.json();})
+    .then(data=>{
+     if(data.season!=='2026/2027'||!Array.isArray(data.matches))throw new Error('UCL match scorer feed has an invalid schema');
+     uclFlashscoreScorerMatches=data.matches;
+     return uclFlashscoreScorerMatches;
+    }).catch(error=>{uclFlashscoreScorerMatches=[];console.info('UCL Flashscore match feed:',error.message);return [];});
+  }
+  await uclFlashscoreScorerLoadPromise;
+ }
+ const screenshots=(db.ucl.matches||[]).map(m=>({...m,league:'UCL'}));
+ const combined=screenshots.concat(uclFlashscoreScorerMatches||[]);
  const controlled=UCL_TEAMS.filter(team=>!!uclOwner(team));
- const rows=PESLEAGUEScorersV2.uclScorerRows(matches,UCL_FIXTURES,selectedUCLRound||1,PESLEAGUEScorersV2,{season:'2026/2027',controlledTeams:controlled});
- renderScorerTable(root,rows,'Накопительно по '+(selectedUCLRound||1)+' туру','Только подтверждённые данные матчей календаря · скриншоты для контролируемых команд');
- if(!rows.length)root.innerHTML='<div class="empty">Нет подтверждённых построчных данных бомбардиров по сыгранным матчам нашей стадии лиги. Сезонная таблица Flashscore не используется, поскольку включает посторонние стадии и клубы.</div>';
+ const rows=window.PESLEAGUEScorersV2.uclScorerRows(combined,UCL_FIXTURES,selectedUCLRound||1,window.PESLEAGUEScorersV2,{season:'2026/2027',controlledTeams:controlled});
+ renderScorerTable(root,rows,'Накопительно по '+(selectedUCLRound||1)+' туру','Календарь из 26 команд · скриншоты заменяют Flashscore по своим матчам');
+ if(!rows.length)root.innerHTML='<div class="empty">Нет подтверждённых построчных данных бомбардиров по сыгранным матчам нашей стадии лиги. Flashscore учитывается только по совпадающим парам календаря; матчи наших команд — только по скриншотам.</div>';
 }
 document.addEventListener('click',function(event){
  const button=event.target.closest('[data-scorer-mode][data-league]');
