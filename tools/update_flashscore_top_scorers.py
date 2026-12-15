@@ -126,7 +126,7 @@ def build_competition_rows(top_payload, aliases, competition):
             appearances = item.get("matches_played")
             goals = item.get("goals")
             # Squad pages may include a coach row without a player ID or stats.
-            if not player_id and appearances is None and goals is None:
+            if appearances is None and goals is None:
                 continue
             if not is_english_display_name(name):
                 raise RuntimeError(f"{competition}: invalid squad player name {name!r} at {club}")
