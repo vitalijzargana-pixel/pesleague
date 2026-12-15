@@ -200,7 +200,7 @@ body:has(#home.active)>nav{display:none}
 </main>
 <footer>PESLEAGUE HUB · 2026/2027 · независимое хранилище сезона · Данные: <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener noreferrer">Open-Matchday</a></footer>
 
-<script>
+<script src="scorers-v2.js?v=20261215-inline-tabs"></script>\n<script>
 /* Browser history-aware single-page navigation. */
 let currentView=location.hash&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):'home';
 function showView(view){
@@ -244,7 +244,7 @@ document.addEventListener('change',function(event){
  const target=event.target;
  if(target&&target.id==='uclRoundFilter'){
   selectedUCLRound=Math.max(1,Math.min(5,Number(target.value)||1));
-  renderUCL();
+  renderUCL();renderUCLScorers();
   return;
  }
  if(target&&target.id&&target.id.startsWith('roundFilter-')){
@@ -423,26 +423,50 @@ function renderPenalties(){
  root.querySelectorAll('[data-penalty-field]').forEach(input=>input.addEventListener('change',()=>{const row=db.penalties[input.dataset.penaltyOwner][Number(input.dataset.penaltyIndex)],field=input.dataset.penaltyField;if(field==='player')row.player=input.value.trim();else row[field]=Math.max(0,Math.floor(Number(input.value)||0));save();}));
 }
 
+function renderScorerTable(root, rows, updated, sourceLabel) {
+ if(!root)return;
+ if(!rows.length){root.innerHTML='<div class="empty">Пока нет подтверждённых данных для отображения.</div>';return;}
+ const sorted=rows.slice().sort((a,b)=>Number(b.goals)-Number(a.goals)||Number(b.appearances)-Number(a.appearances)||String(a.player).localeCompare(String(b.player)));
+ root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>#</th><th>Клуб</th><th>Игрок</th><th>И</th><th>Г</th></tr></thead><tbody>'+
+ sorted.map((row,i)=>'<tr><td>'+(i+1)+'</td><td><span class="club-cell">'+(row.team_logo?'<img class="club-logo" src="'+safe(row.team_logo)+'" alt="">':'')+'<span>'+safe(row.team)+'</span></span></td><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td>'+Number(row.appearances)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
+ '</tbody></table></div><div class="scorers-updated">'+safe(updated||'')+' · '+safe(sourceLabel)+'</div>';
+}
 async function loadTopScorers(){
- const targets={EPL:'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1','UEFA Champions League':'scorers-ucl'};
+ const targets={EPL:'scorers-epl','La Liga':'scorers-laliga','Serie A':'scorers-seriea','Ligue 1':'scorers-ligue1'};
  try{
-  const response=await fetch('./data/top-scorers-2026-27.json?v=20261214',{cache:'no-store'});
+  const response=await fetch('./data/top-scorers-2026-27.json?v=20261215-inline-tabs',{cache:'no-store'});
   if(!response.ok)throw new Error('Top-scorers data is not available');
   const data=await response.json();
   if(data.season!=='2026/2027'||!data.competitions)throw new Error('Top-scorers data has an unexpected season or format');
   Object.entries(targets).forEach(([key,id])=>{
-   const root=document.getElementById(id);if(!root)return;
-   const competition=data.competitions[key],rows=competition&&Array.isArray(competition.scorers)?competition.scorers:[];
-   if(!rows.length){root.innerHTML='<div class="empty">No scorer data available yet.</div>';return;}
-   root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>Player</th><th>Goals</th></tr></thead><tbody>'+
-    rows.map(row=>'<tr><td title="'+safe(row.player)+'">'+safe(row.player)+'</td><td><b>'+Number(row.goals)+'</b></td></tr>').join('')+
-    '</tbody></table></div><div class="scorers-updated">Updated: '+safe(data.updated_at||'—')+' · Source: Flashscore</div>';
+   const section=data.competitions[key],rows=section&&Array.isArray(section.scorers)?section.scorers:[];
+   renderScorerTable(document.getElementById(id),rows,data.updated_at,'Flashscore · сезонная статистика');
   });
  }catch(error){
-  Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Top scorers are temporarily unavailable.</div>';});
+  Object.values(targets).forEach(id=>{const root=document.getElementById(id);if(root)root.innerHTML='<div class="empty">Статистика временно недоступна.</div>';});
   console.warn('PESLEAGUE top scorers:',error);
  }
+ renderUCLScorers();
 }
+function renderUCLScorers(){
+ const root=document.getElementById('scorers-ucl');if(!root)return;
+ if(!window.PESLEAGUEScorersV2){root.innerHTML='<div class="empty">Модуль проверки статистики недоступен.</div>';return;}
+ const matches=(db.ucl.matches||[]).map(m=>({...m,league:'UCL'}));
+ const controlled=UCL_TEAMS.filter(team=>!!uclOwner(team));
+ const rows=PESLEAGUEScorersV2.uclScorerRows(matches,UCL_FIXTURES,selectedUCLRound||1,PESLEAGUEScorersV2,{season:'2026/2027',controlledTeams:controlled});
+ renderScorerTable(root,rows,'Накопительно по '+(selectedUCLRound||1)+' туру','Только подтверждённые данные матчей календаря · скриншоты для контролируемых команд');
+ if(!rows.length)root.innerHTML='<div class="empty">Нет подтверждённых построчных данных бомбардиров по сыгранным матчам нашей стадии лиги. Сезонная таблица Flashscore не используется, поскольку включает посторонние стадии и клубы.</div>';
+}
+document.addEventListener('click',function(event){
+ const button=event.target.closest('[data-scorer-mode][data-league]');
+ if(!button)return;
+ const league=button.dataset.league,mode=button.dataset.scorerMode;
+ document.querySelectorAll('[data-scorer-mode][data-league="'+league+'"]').forEach(node=>node.setAttribute('aria-pressed',String(node===button)));
+ const table=document.getElementById('table-view-'+league),scorers=document.getElementById('scorers-view-'+league);
+ if(table)table.hidden=mode!=='table';
+ if(scorers)scorers.hidden=mode!=='scorers';
+ if(league==='ucl'&&mode==='scorers')renderUCLScorers();
+});
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
 renderUCL();renderAll();loadTopScorers();
 </script>
