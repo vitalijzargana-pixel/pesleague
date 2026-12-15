@@ -77,7 +77,7 @@ def fetch_all_results(session: requests.Session) -> tuple[dict, list[dict]]:
     if str(payload.get("season") or "") != SEASON:
         raise RuntimeError(f"Wrong Flashscore season: {payload.get('season')!r}")
     matches = list(payload.get("matches") or [])
-    pages = int(payload.get("total_pages") or 1)
+    pages = int(payload.get("total_pages") or 1)  # hosted scraper flattens pagination metadata
     for page in range(2, pages + 1):
         response = session.get(API + "/tournaments/results",
                                params={"tournament": TOURNAMENT, "page": page}, timeout=60)
