@@ -61,6 +61,18 @@ def load_competition(comp):
 def main():
     evidence = json.loads(EVIDENCE.read_text("utf-8"))
     loaded = {c: load_competition(c) for c in COMPETITIONS}
+    global_player_index = defaultdict(lambda: {"ids": set(), "names": set(), "teams": set(), "matches": set()})
+    for _, snapshots in loaded.values():
+        for mid, raw in snapshots.items():
+            for player_row in (raw.get("raw_player_statistics") or {}).get("players") or []:
+                player = player_row.get("player") or {}
+                team = player_row.get("team") or {}
+                if player.get("id") and player.get("name"):
+                    item = global_player_index[tokens(player["name"])]
+                    item["ids"].add(str(player["id"]))
+                    item["names"].add(str(player["name"]))
+                    item["teams"].add(str(team.get("name") or ""))
+                    item["matches"].add(mid)
     report = {
         "schema_version": 1,
         "method": "exact fixture orientation; exact order-independent player-name tokens across committed competition snapshots",
@@ -124,21 +136,14 @@ def main():
         scorer_checks = []
         for scorer in item.get("scorers", []):
             key = tokens(scorer["player_name"])
-            found = player_ids.get(key, {"names": set(), "teams": set(), "matches": set()})
-            ids = sorted(found.get("ids", set()))
-            # Build player IDs from matching rows (the key is unique by exact tokens).
-            matching_ids = set()
-            for raw in snapshots.values():
-                for player_row in (raw.get("raw_player_statistics") or {}).get("players") or []:
-                    player = player_row.get("player") or {}
-                    if player.get("id") and tokens(player.get("name")) == key:
-                        matching_ids.add(str(player["id"]))
+            found = global_player_index.get(key, {"ids": set(), "names": set(), "teams": set(), "matches": set()})
+            matching_ids = sorted(found["ids"])
             scorer_checks.append({
                 "screenshot_player": scorer["player_name"],
                 "screenshot_team": scorer["team"],
-                "player_id_candidates": sorted(matching_ids),
-                "observed_names": sorted(found.get("names", set())),
-                "observed_teams": sorted(found.get("teams", set())),
+                "player_id_candidates": matching_ids,
+                "observed_names": sorted(found["names"]),
+                "observed_teams": sorted(found["teams"]),
                 "status": "unique_exact_player_id" if len(matching_ids) == 1 else
                           "ambiguous_player_id" if len(matching_ids) > 1 else "player_id_not_found",
             })
