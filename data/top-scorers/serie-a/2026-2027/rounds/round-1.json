@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "competition": "serie-a",
+  "season": "2026-2027",
+  "selected_round": {
+    "stage": "regular",
+    "round_number": 1
+  },
+  "generated_at": "2026-12-16T09:13:09.343593+00:00",
+  "aggregation": "cumulative_through_selected_round",
+  "completed_matches_in_scope": 10,
+  "selected_round_completed_matches": 10,
+  "goals_total": 25,
+  "scorers": [
+    {
+      "player_id": "KOdKXsao",
+      "player_name": "Malen Donyell",
+      "goals": 3,
+      "team_ids": [
+        "zVqqL0ma"
+      ],
+      "teams": [
+        {
+          "team_id": "zVqqL0ma",
+          "team_name": "AS Roma",
+          "goals": 3
+        }
+      ],
+      "team_name": "AS Roma"
+    },
+    {
+      "player_id": "0QNoKs1B",
+      "player_name": "Diego Moreira",
+      "goals": 2,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 2
+        }
+      ],
+      "team_name": "Milan"
+    },
+    {
+      "player_id": "hMMX02Fm",
+      "player_name": "Marcus Thuram",
+      "goals": 2,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 2
+        }
+      ],
+      "team_name": "Inter"
+    },
+    {
+      "player_id": "d2DTOQlc",
+      "player_name": "Andrea Colpani",
+      "goals": 1,
+      "team_ids": [
+        "4YSMlwj7"
+      ],
+      "teams": [
+        {
+          "team_id": "4YSMlwj7",
+          "team_name": "Monza",
+          "goals": 1
+        }
+      ],
+      "team_name": "Monza"
+    },
+    {
+      "player_id": "INWVBb0R",
+      "player_name": "Bremer",
+      "goals": 1,
+      "team_ids": [
+        "C06aJvIB"
+      ],
+      "teams": [
+        {
+          "team_id": "C06aJvIB",
+          "team_name": "Juventus",
+          "goals": 1
+        }
+      ],
+      "team_name": "Juventus"
+    },
+    {
+      "player_id": "URgTM07o",
+      "player_name": "Cyril Ngonge",
+      "goals": 1,
+      "team_ids": [
+        "4YSMlwj7"
+      ],
+      "teams": [
+        {
+          "team_id": "4YSMlwj7",
+          "team_name": "Monza",
+          "goals": 1
+        }
+      ],
+      "team_name": "Monza"
+    },
+    {
+      "player_id": "MsPs6OI5",
+      "player_name": "De Bruyne Kevin",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "team_name": "Napoli"
+    },
+    {
+      "player_id": "YgPGkQYi",
+      "player_name": "Douvikas Anastasios",
+      "goals": 1,
+      "team_ids": [
+        "ttyLthOA"
+      ],
+      "teams": [
+        {
+          "team_id": "ttyLthOA",
+          "team_name": "Como",
+          "goals": 1
+        }
+      ],
+      "team_name": "Como"
+    },
+    {
+      "player_id": "WlVuvCqU",
+      "player_name": "Frattesi Davide",
+      "goals": 1,
+      "team_ids": [
+        "URcSl02h"
+      ],
+      "teams": [
+        {
+          "team_id": "URcSl02h",
+          "team_name": "Lazio",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lazio"
+    },
+    {
+      "player_id": "6m566fII",
+      "player_name": "Giovanni Simeone",
+      "goals": 1,
+      "team_ids": [
+        "MZFZnvX4"
+      ],
+      "teams": [
+        {
+          "team_id": "MZFZnvX4",
+          "team_name": "Torino",
+          "goals": 1
+        }
+      ],
+      "team_name": "Torino"
+    },
+    {
+      "player_id": "YiuofZDK",
+      "player_name": "Gorter Olaf",
+      "goals": 1,
+      "team_ids": [
+        "G8lYsMgU"
+      ],
+      "teams": [
+        {
+          "team_id": "G8lYsMgU",
+          "team_name": "Lecce",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lecce"
+    },
+    {
+      "player_id": "KEZVn6fB",
+      "player_name": "Kamara Hassane",
+      "goals": 1,
+      "team_ids": [
+        "rXw8YKDE"
+      ],
+      "teams": [
+        {
+          "team_id": "rXw8YKDE",
+          "team_name": "Udinese",
+          "goals": 1
+        }
+      ],
+      "team_name": "Udinese"
+    },
+    {
+      "player_id": "4CvqRml2",
+      "player_name": "Krstovic Nikola",
+      "goals": 1,
+      "team_ids": [
+        "8C9JjMXu"
+      ],
+      "teams": [
+        {
+          "team_id": "8C9JjMXu",
+          "team_name": "Atalanta",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atalanta"
+    },
+    {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
+      "goals": 1,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "team_name": "Inter"
+    },
+    {
+      "player_id": "M5l0hplp",
+      "player_name": "Odenthal Cas",
+      "goals": 1,
+      "team_ids": [
+        "QDdvI0zl"
+      ],
+      "teams": [
+        {
+          "team_id": "QDdvI0zl",
+          "team_name": "Sassuolo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sassuolo"
+    },
+    {
+      "player_id": "YLr5aabU",
+      "player_name": "Oliveira Tiago",
+      "goals": 1,
+      "team_ids": [
+        "G8lYsMgU"
+      ],
+      "teams": [
+        {
+          "team_id": "G8lYsMgU",
+          "team_name": "Lecce",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lecce"
+    },
+    {
+      "player_id": "8nDLItn7",
+      "player_name": "Pisilli Niccolo",
+      "goals": 1,
+      "team_ids": [
+        "zVqqL0ma"
+      ],
+      "teams": [
+        {
+          "team_id": "zVqqL0ma",
+          "team_name": "AS Roma",
+          "goals": 1
+        }
+      ],
+      "team_name": "AS Roma"
+    },
+    {
+      "player_id": "GlZEnTQr",
+      "player_name": "Raspadori Giacomo",
+      "goals": 1,
+      "team_ids": [
+        "8C9JjMXu"
+      ],
+      "teams": [
+        {
+          "team_id": "8C9JjMXu",
+          "team_name": "Atalanta",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atalanta"
+    },
+    {
+      "player_id": "bqU5rclh",
+      "player_name": "Romano Alessandro",
+      "goals": 1,
+      "team_ids": [
+        "SCGVmKHb"
+      ],
+      "teams": [
+        {
+          "team_id": "SCGVmKHb",
+          "team_name": "Cagliari",
+          "goals": 1
+        }
+      ],
+      "team_name": "Cagliari"
+    },
+    {
+      "player_id": "niW1cP0k",
+      "player_name": "Samuel Chukwueze",
+      "goals": 1,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "team_name": "Milan"
+    },
+    {
+      "player_id": "0bwMG5SF",
+      "player_name": "Vergara Antonio",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "team_name": "Napoli"
+    }
+  ],
+  "screenshot_replaced_match_ids": [
+    "8Mn7Y8Zh",
+    "dQiVS43U"
+  ],
+  "match_sources": [
+    {
+      "match_id": "8Mn7Y8Zh",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "6acba2132db7acf38de829d854bd422500166345d0fad9c9bffcd3cb89ac9d76",
+      "home_score": 4,
+      "away_score": 1
+    },
+    {
+      "match_id": "GnjFWn45",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "bc19aaa7e934a68728404eacab47e0c4bec0d40ad4e4b63649073c4cec85b590",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "QuSvm8ln",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "b405ebd5555c9087d8b6e673f2cf073dd31da7afef1e6ca3d7c10e443e2bd982",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "z9lazV4t",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "82515a0d5cbd9e9fb2f919587451a7414c147382e69c16c24933cc07dcc05128",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "6Z7ZJ9Ka",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "4f114967100df052b56f493c3d32d838de4041918562a684d10284b726f0e93a",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "Y5VnonJb",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "9aea1a1d5a0c7c4698316a903222124da0f6fb88b67ed6c65789ffc43adf0a63",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "dQiVS43U",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "3e69d381a273efb925015e7b3f9ebf7239aa1a761d3f6bcdbb999f06dc1f2da4",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "nD9kGRJO",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "58b4599875c25063fa0834b47862d5bd667abc77bc54f95dc3aee32429e74180",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "OCgNUQYH",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "80f876efe44df99eaf8279de20dfefabd959840b64bb4f40e3f601f92a5a6e85",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "vm6sImkC",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "db8aa3f1ee3ffe9d8e6c46c6227f12c390915f73cf0a41ab4a352561fadc0a32",
+      "home_score": 0,
+      "away_score": 1
+    }
+  ],
+  "games": null,
+  "games_note": "Omitted until appearance validation is formally approved."
+}

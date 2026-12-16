@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "competition": "ligue-1",
+  "season": "2026-2027",
+  "selected_round": {
+    "stage": "regular",
+    "round_number": 1
+  },
+  "generated_at": "2026-12-16T09:13:09.370562+00:00",
+  "aggregation": "cumulative_through_selected_round",
+  "completed_matches_in_scope": 9,
+  "selected_round_completed_matches": 9,
+  "goals_total": 27,
+  "scorers": [
+    {
+      "player_id": "IN2MK7Jo",
+      "player_name": "Lois Openda",
+      "goals": 3,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 3
+        }
+      ],
+      "team_name": "Lyon"
+    },
+    {
+      "player_id": "K0zFVdU8",
+      "player_name": "Gouiri Amine",
+      "goals": 2,
+      "team_ids": [
+        "SblU3Hee"
+      ],
+      "teams": [
+        {
+          "team_id": "SblU3Hee",
+          "team_name": "Marseille",
+          "goals": 2
+        }
+      ],
+      "team_name": "Marseille"
+    },
+    {
+      "player_id": "zsMC2Ec0",
+      "player_name": "Ousmane Dembélé",
+      "goals": 2,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 2
+        }
+      ],
+      "team_name": "Paris Saint-Germain"
+    },
+    {
+      "player_id": "SMbMSc26",
+      "player_name": "Thauvin Florian",
+      "goals": 2,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 2
+        }
+      ],
+      "team_name": "Lens"
+    },
+    {
+      "player_id": "YisRM9NA",
+      "player_name": "Abdallah Keyliane",
+      "goals": 1,
+      "team_ids": [
+        "SblU3Hee"
+      ],
+      "teams": [
+        {
+          "team_id": "SblU3Hee",
+          "team_name": "Marseille",
+          "goals": 1
+        }
+      ],
+      "team_name": "Marseille"
+    },
+    {
+      "player_id": "OOentN4R",
+      "player_name": "Abdulhamid Saud",
+      "goals": 1,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lens"
+    },
+    {
+      "player_id": "hnER3xyT",
+      "player_name": "Del Castillo Romain",
+      "goals": 1,
+      "team_ids": [
+        "Cr4VGaUl"
+      ],
+      "teams": [
+        {
+          "team_id": "Cr4VGaUl",
+          "team_name": "Brest",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brest"
+    },
+    {
+      "player_id": "MXQtjBQt",
+      "player_name": "Dier Eric",
+      "goals": 1,
+      "team_ids": [
+        "2PIvr8o4"
+      ],
+      "teams": [
+        {
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
+          "goals": 1
+        }
+      ],
+      "team_name": "Monaco"
+    },
+    {
+      "player_id": "be0ej409",
+      "player_name": "Doumbia Kamory",
+      "goals": 1,
+      "team_ids": [
+        "Cr4VGaUl"
+      ],
+      "teams": [
+        {
+          "team_id": "Cr4VGaUl",
+          "team_name": "Brest",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brest"
+    },
+    {
+      "player_id": "GGw2OEMr",
+      "player_name": "Esteban Lepaul",
+      "goals": 1,
+      "team_ids": [
+        "d2nnj1IE"
+      ],
+      "teams": [
+        {
+          "team_id": "d2nnj1IE",
+          "team_name": "Rennes",
+          "goals": 1
+        }
+      ],
+      "team_name": "Rennes"
+    },
+    {
+      "player_id": "zmYn0a9a",
+      "player_name": "Ganiou Ismaelo",
+      "goals": 1,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lens"
+    },
+    {
+      "player_id": "AJPBp2as",
+      "player_name": "Giroud Olivier",
+      "goals": 1,
+      "team_ids": [
+        "pfDZL71o"
+      ],
+      "teams": [
+        {
+          "team_id": "pfDZL71o",
+          "team_name": "Lille",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lille"
+    },
+    {
+      "player_id": "p0ByzzI7",
+      "player_name": "Gueye Dame",
+      "goals": 1,
+      "team_ids": [
+        "ER0NeOOp"
+      ],
+      "teams": [
+        {
+          "team_id": "ER0NeOOp",
+          "team_name": "Le Mans",
+          "goals": 1
+        }
+      ],
+      "team_name": "Le Mans"
+    },
+    {
+      "player_id": "ITwS8wMo",
+      "player_name": "Hojbjerg Pierre-Emile",
+      "goals": 1,
+      "team_ids": [
+        "SblU3Hee"
+      ],
+      "teams": [
+        {
+          "team_id": "SblU3Hee",
+          "team_name": "Marseille",
+          "goals": 1
+        }
+      ],
+      "team_name": "Marseille"
+    },
+    {
+      "player_id": "ldJFtfPD",
+      "player_name": "Ivanovic Franjo",
+      "goals": 1,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lens"
+    },
+    {
+      "player_id": "hCbYVsXQ",
+      "player_name": "João Neves",
+      "goals": 1,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain"
+    },
+    {
+      "player_id": "xbhlstRe",
+      "player_name": "Mads Bidstrup",
+      "goals": 1,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon"
+    },
+    {
+      "player_id": "MFLAEEaI",
+      "player_name": "Mafouta Louis",
+      "goals": 1,
+      "team_ids": [
+        "ER0NeOOp"
+      ],
+      "teams": [
+        {
+          "team_id": "ER0NeOOp",
+          "team_name": "Le Mans",
+          "goals": 1
+        }
+      ],
+      "team_name": "Le Mans"
+    },
+    {
+      "player_id": "hCFyjZam",
+      "player_name": "Namaso Danny",
+      "goals": 1,
+      "team_ids": [
+        "MTLr36WA"
+      ],
+      "teams": [
+        {
+          "team_id": "MTLr36WA",
+          "team_name": "Auxerre",
+          "goals": 1
+        }
+      ],
+      "team_name": "Auxerre"
+    },
+    {
+      "player_id": "ENIcNoqj",
+      "player_name": "Noah Nartey",
+      "goals": 1,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon"
+    },
+    {
+      "player_id": "vBypn8GA",
+      "player_name": "Santos Tiago",
+      "goals": 1,
+      "team_ids": [
+        "pfDZL71o"
+      ],
+      "teams": [
+        {
+          "team_id": "pfDZL71o",
+          "team_name": "Lille",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lille"
+    },
+    {
+      "player_id": "8vZE0ZJC",
+      "player_name": "Sy Lamine",
+      "goals": 1,
+      "team_ids": [
+        "MTLr36WA"
+      ],
+      "teams": [
+        {
+          "team_id": "MTLr36WA",
+          "team_name": "Auxerre",
+          "goals": 1
+        }
+      ],
+      "team_name": "Auxerre"
+    }
+  ],
+  "screenshot_replaced_match_ids": [
+    "C82JQZdK",
+    "p2AX2W4D"
+  ],
+  "match_sources": [
+    {
+      "match_id": "6i9H6E5l",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "057382e0d8fe271595d61559a180363c6168e22eba8a3d7a3ea508c104c5446b",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "2eKwEdDE",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "98ddce71a2f12bed6106ffb78f255890df3ef76e8e5b96bf19329cf88dce5904",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "C82JQZdK",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "b67e56abd87a6869426b1fca106bc10320c9b548f481c84f3cdf4629884e94ef",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "ClCP4hz1",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "2453f4aabadba4472c32042349aa513954129fc18418a597a4a2b9151178b972",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "rigkLDKs",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "a3db216a8c72718f022b114b4b44420a64d52fc96d54961dcc956cd74a10d5e1",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "z9IoCzrR",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "13d6d2ee5ccde7ea3c710e53ce6bc34a62ff2084622a271ef3846af4fa5e6839",
+      "home_score": 5,
+      "away_score": 2
+    },
+    {
+      "match_id": "lYTqhFje",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "b6246d7a006b7f900700b123a9392e56f5184072da2a9eb4d93430cc548ddd18",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "p2AX2W4D",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "2ad3a518051bbb2714c34994e0907fff81beb519d1d6a5abf3865b1a8fc89d50",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "zkSijgL7",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "b0320db86c0f470d41ec0b41418ea2c9e476c0c816f73ea7fa66847146b472fb",
+      "home_score": 0,
+      "away_score": 1
+    }
+  ],
+  "games": null,
+  "games_note": "Omitted until appearance validation is formally approved."
+}
