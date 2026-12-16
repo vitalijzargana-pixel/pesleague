@@ -747,3 +747,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Workflow trigger commit: 01727823a134f9e877c9fc744ea302f01d239a93. A rerun of the previous backfill job was requested. At journal update time, GitHub had not returned a new job record/result; therefore this is a request only, not a verified new collection batch. No new match rows or aggregate values are claimed.
 - No Open-Matchday results, standings, discipline, manual records, production site, or 2025/26 archive changed. Scorer data remains isolated to the feature branch; screenshot evidence batch 01 remains pending identity review.
 - Next: inspect the rerun, verify all 38 scorer tests and the complete batch report, confirm immutable snapshots/indexes were pushed, then proceed with the next bounded batch. Resolve UCL unmatched pairings using Flashscore only.
+
+
+## 2026-12-16 — Flashscore scorer continuation batch #49753730381 verified
+
+- Workflow run #7 / ID `49753730381` completed **SUCCESS** on feature-branch trigger commit `01727823a134f9e877c9fc744ea302f01d239a93`. All workflow steps completed, including the scorer unit-test step, bounded collection, commit/push and artifact upload.
+- Verified persisted index manifests on the feature branch: EPL **146**, LaLiga **150**, Serie A **146**, Ligue 1 **126** unique indexed matches. Compared with the prior documented batch baseline, this run added **25 matches per domestic league (100 total)**. Immutable raw snapshots and indexes are present in the branch.
+- UCL index remains **12** unique eligible neutral fixtures; this run did not increase UCL coverage. The unresolved 20 of 32 approved neutral pairings remain open; do not claim full UCL coverage or include unmatched fixtures.
+- Batch artifact `top-scorers-backfill-batch` uploaded (artifact ID `16978061239`). No scorer aggregate/UI has been published. Screenshot batch 01 remains pending exact match/player/team identity verification and is excluded from totals.
+- No production/main, published site, Open-Matchday results/standings/discipline, custom UCL results, or 2025/26 archive changed.
+- Next: continue domestic bounded batches from the persisted indexes; separately resolve UCL unmatched fixtures through Flashscore only and review screenshot identities before building scorer aggregates.
