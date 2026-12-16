@@ -758,3 +758,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The schedule uses the site's canonical team names and existing UCL rendering/standings logic. Structural checks: 5 rounds; 13 fixtures and all 26 unique clubs in each round; no repeated opponent pairings across the five rounds.
 - No scores or results were entered or changed. Existing UCL result storage, national-league data, scorer data, discipline records, Open-Matchday feeds and the 2025/2026 archive were left untouched.
 - Production commit: `3c05eafae6f9bb0a5123a168ea128e5b77a13ee2`. GitHub Pages publication follows the repository's normal deployment workflow; live page visibility must be confirmed after deployment completes.
+
+
+## 2026-12-16 — Isolated preparation of Round 1 top-scorers publication
+
+- Created integration branch `deploy/scorers-round1-2026-27` from the current `main` to avoid merging the divergent scorer-development branch wholesale.
+- Ported only the verified domestic scorer renderer and round-snapshot loader into `index.html`; added cumulative Round 1 snapshot files for EPL, LaLiga, Serie A and Ligue 1.
+- The four tables show place, player, club/crest, confirmed matches played (М) and goals (Г). Unknown appearances remain a dash. The scorer loader follows the selected domestic round; later rounds show a not-yet-built message until their snapshots exist.
+- Champions League scorer panel is explicitly marked as a later stage; UCL data is not included in this domestic-only publication.
+- No match results, standings, penalties, Open-Matchday feed/data, localStorage schema or 2025/2026 archive were changed.
+- Validation and production publication are pending. This branch is isolated for review; `main` has not been modified by this work.
