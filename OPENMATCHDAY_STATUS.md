@@ -477,3 +477,22 @@ The push-triggered test workflow is working now. A future release step must deci
 - GitHub Pages build and deployment run #49769583155 completed successfully for the main branch head after the feed update.
 - Programmatic checks: all eight screenshot fixtures match the canonical Round 1 schedule; the screenshot importer adds eight once and adds zero on a repeat run; every club in the four scorer tables resolves to an existing crest; inline and client JavaScript syntax checks pass.
 - External page inspection from the assistant environment is unavailable, so final visual confirmation on the user's phone remains pending. No 2025/2026 archive, UCL scorer feed, discipline or unrelated manual records were changed.
+
+
+## 2026-12-16 — Cumulative scorer snapshot pipeline repair
+
+- Confirmed why selecting rounds beyond Round 1 showed no scorer statistics: the live loader requests `round-N.json`, but only `round-1.json` existed in production for each domestic competition.
+- Added a cumulative builder based on validated per-match Flashscore snapshots plus the verified screenshot ledgers. For a screenshot-replaced fixture, screenshot scorer rows replace the complete Flashscore contribution for both teams; neutral matches remain Flashscore-sourced. No additive merge or double counting is allowed.
+- Added regression tests for cumulative round coverage and the existing screenshot replacement/appearance rules. Added a coverage gate that stops at the first incomplete round instead of publishing partial statistics as complete.
+- Added a release-branch workflow to build snapshots from the verified feature-branch evidence and copy only generated round JSON files into the release branch. Manual and daily rebuild triggers are configured; source evidence, Open-Matchday results, standings, penalties and 2025/26 archive are not modified by this workflow.
+- Current change is isolated to `fix/cumulative-scorers-rounds-2026-27`; workflow run, generated snapshot coverage and PR review remain pending.
+
+
+## 2026-12-16 — Owner-controlled fixture protection and cumulative round build verified
+
+- Fixture audit confirmed the exact owner-controlled club IDs for all four domestic competitions. Flashscore scorer rows are now excluded for both teams in any fixture involving an owner-controlled club until a user screenshot verifies that gameplay match. A verified screenshot replaces the full Flashscore contribution for both teams, with no double counting.
+- Regression coverage now explicitly checks that an unverified owner-controlled fixture contributes zero players/goals from either side, and that screenshot verification restores both sides. Focused test suite: **15/15 passed**.
+- Generated and validated 55 cumulative round snapshots: EPL 1–15, LaLiga 1–16, Serie A 1–15, Ligue 1 1–9. Round 2 contains 18 eligible matches for EPL/LaLiga/Serie A and 16 for Ligue 1; the owner-controlled matches are deliberately withheld pending screenshots. Existing Round 1 screenshot totals and provenance remain intact.
+- Ligue 1 Round 10 has 8/9 validated match-stat fixtures. Cumulative generation therefore stops at Round 9 for Ligue 1; no partial Round 10+ tables are presented as complete.
+- Added a daily/manual GitHub Actions refresh: fetch the next bounded Flashscore match-stat batch into the isolated evidence branch, rebuild cumulative snapshots, copy only the validated JSON outputs to the release branch. Run #49772577519 completed SUCCESS. No Open-Matchday results, standings, penalties, UCL records, or 2025/26 archive were changed.
+- Work is on `fix/cumulative-scorers-rounds-2026-27`; production main and the published Pages site remain unchanged until PR review/merge.
