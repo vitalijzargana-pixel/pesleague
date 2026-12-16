@@ -779,3 +779,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated the four Round 1 scorer snapshot `match_sources` score/provenance fields to the corresponding verified screenshot scores for all eight screenshot replacements.
 - Added the screenshot-result sync status to the backup area. Import changes use the existing season store and refresh the standings/calendar after successful additions.
 - No production merge/deployment has occurred on this fix branch. Regression and browser verification are pending.
+
+
+## 2026-12-16 — Validation update for scorer UI and match reconciliation
+
+- Integration branch checks: inline application JavaScript syntax passed; both external client scripts passed syntax parsing.
+- Verified all eight screenshot-backed fixtures against the canonical first-round fixture calendar; all eight exact/unordered fixture checks passed, including the documented PSG/Rennes orientation exception.
+- Simulated the screenshot-results importer against an empty season store: it added exactly 8 results, saved once and refreshed the UI. A second run added 0 duplicates and protected all 8 existing manual records.
+- Verified club-name alias resolution for every club appearing in the four Round 1 scorer tables: no unresolved crest mappings remain.
+- Verified the four scorer snapshots retain their validated totals (EPL 27 goals/26 scorers; LaLiga 29/27; Serie A 25/21; Ligue 1 27/22) while screenshot match scores now match the user's evidence.
+- Updated the scorer snapshot builder and screenshot ledgers on the scorer feature branch. GitHub Actions run #17 completed successfully: regression tests, inline JavaScript syntax, snapshot build/validation and commit steps all passed.
+- Still pending: review/merge of the isolated fix branch, GitHub Pages publication, and live browser confirmation on the user's device. Existing manual records with conflicting scores are deliberately not overwritten; the importer reports such conflicts.
