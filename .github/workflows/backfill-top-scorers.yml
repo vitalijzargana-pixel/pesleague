@@ -1,5 +1,6 @@
 name: Flashscore top scorers resumable backfill
 # Bounded continuation batch; domestic collections resume from committed indexes.
+# Continue the next verified 25-match-per-league batch after run 49753730381.
 
 on:
   push:
