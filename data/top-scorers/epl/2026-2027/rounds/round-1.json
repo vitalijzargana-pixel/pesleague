@@ -540,15 +540,25 @@
       "source": "screenshot",
       "snapshot_sha256": "4330809cd7bfe35aa1b3a6de628d50f7b9db0f9495a2e44f1cbdc74e5f1ba6c4",
       "home_score": 2,
-      "away_score": 2
+      "away_score": 1,
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "lId4TMwf",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "ILLvry8r",
       "round_number": 1,
       "source": "screenshot",
       "snapshot_sha256": "e82e33228e4491fbd4b51420a625b131ecd582cd854fc570a92495d0308113be",
-      "home_score": 2,
-      "away_score": 1
+      "home_score": 1,
+      "away_score": 1,
+      "home": "Manchester City",
+      "away": "Bournemouth",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "OtpNdwrc",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "Mkz9mcpL",
