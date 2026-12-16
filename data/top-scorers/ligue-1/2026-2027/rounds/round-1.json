@@ -436,7 +436,12 @@
       "source": "screenshot",
       "snapshot_sha256": "b67e56abd87a6869426b1fca106bc10320c9b548f481c84f3cdf4629884e94ef",
       "home_score": 0,
-      "away_score": 2
+      "away_score": 5,
+      "home": "Toulouse",
+      "away": "Lyon",
+      "home_team_id": "MLmY2yB1",
+      "away_team_id": "2akflumR",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "ClCP4hz1",
@@ -475,8 +480,13 @@
       "round_number": 1,
       "source": "screenshot",
       "snapshot_sha256": "2ad3a518051bbb2714c34994e0907fff81beb519d1d6a5abf3865b1a8fc89d50",
-      "home_score": 2,
-      "away_score": 2
+      "home_score": 3,
+      "away_score": 1,
+      "home": "Paris Saint-Germain",
+      "away": "Rennes",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "d2nnj1IE",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "zkSijgL7",
