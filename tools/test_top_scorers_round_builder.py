@@ -7,13 +7,16 @@ def goal(pid, name, team, goals=1):
             "team_name":"Home" if team=="H" else "Away", "goals":goals}
 
 
-def raw(mid, rnd, goals, comp="epl", stage="regular"):
-    return {"competition":comp, "season":"2026-2027", "match_id":mid,
-            "snapshot_sha256":"sha-"+mid, "normalized":{
-                "validation":"score_reconciled", "home_team_id":"H", "away_team_id":"A",
-                "home_score":2, "away_score":1, "date":f"2026-08-{rnd:02d}",
-                "player_goals":goals},
-            "round":{"stage":stage,"round_number":rnd}}
+def raw(mid, rnd, goals, comp="epl", stage="regular", appearances=None):
+    result = {"competition":comp, "season":"2026-2027", "match_id":mid,
+              "snapshot_sha256":"sha-"+mid, "normalized":{
+                  "validation":"score_reconciled", "home_team_id":"H", "away_team_id":"A",
+                  "home_score":2, "away_score":1, "date":f"2026-08-{rnd:02d}",
+                  "player_goals":goals},
+              "round":{"stage":stage,"round_number":rnd}}
+    if appearances is not None:
+        result["appearances"] = appearances
+    return result
 
 
 def index(rows, comp="epl"):
@@ -48,6 +51,48 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertEqual(out["goals_total"],3)
         self.assertEqual({x["player_id"] for x in out["scorers"]},{"new-h","new-a"})
         self.assertEqual(out["screenshot_replaced_match_ids"],["m1"])
+
+    def test_matches_played_uses_positive_minutes_zero_and_unknown_correctly(self):
+        idx=index([("m1",1,"validated","regular")])
+        appearances=[
+            {"player_id":"played","minutes":90,"appearance":"yes"},
+            {"player_id":"bench","minutes":0,"appearance":"no"},
+        ]
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":raw("m1",1,[
+                goal("played","Played","H"),goal("bench","Bench","H"),
+                goal("unknown","Unknown","A")],appearances=appearances)})
+        rows={row["player_id"]:row for row in out["scorers"]}
+        self.assertEqual(rows["played"]["matches_played"],1)
+        self.assertTrue(rows["played"]["matches_played_complete"])
+        self.assertEqual(rows["bench"]["matches_played"],0)
+        self.assertTrue(rows["bench"]["matches_played_complete"])
+        self.assertIsNone(rows["unknown"]["matches_played"])
+        self.assertFalse(rows["unknown"]["matches_played_complete"])
+
+    def test_screenshot_scorers_count_as_played_without_flashscore_minutes(self):
+        idx=index([("m1",1,"validated","regular")])
+        manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
+            "status":"manual_verified","covered_team_ids":["H","A"],
+            "player_goals":[goal("new-h","New H","H"),goal("new-a","New A","A")]}}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":raw("m1",1,[goal("old-h","Old H","H")],
+                appearances=[{"player_id":"new-h","minutes":90}])},
+            screenshot_records=manual)
+        rows={row["player_id"]:row for row in out["scorers"]}
+        self.assertEqual(rows["new-h"]["matches_played"],1)
+        self.assertEqual(rows["new-a"]["matches_played"],1)
+        self.assertNotIn("old-h",rows)
+
+    def test_missing_appearance_data_is_not_treated_as_zero(self):
+        idx=index([("m1",1,"validated","regular")])
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":raw("m1",1,[goal("p1","Alpha","H")])})
+        self.assertIsNone(out["scorers"][0]["matches_played"])
+        self.assertFalse(out["scorers"][0]["matches_played_complete"])
 
     def test_pending_screenshot_does_not_replace(self):
         idx=index([("m1",1,"validated","regular")])
