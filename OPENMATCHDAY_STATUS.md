@@ -906,3 +906,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Goals totals, scorer identities, match provenance and screenshot replacement rules are unchanged. Other scorer rows retain the previous evidence-based appearance fallback.
 - Added regression tests for controlled-club fixture totals, opponent multi-goal matches, and one-count-per-fixture behavior. CI verification is pending; do not treat the rule as fully validated until Actions passes.
 - Scope is the scorer snapshot builder on this feature branch only. No main/deployment, Open-Matchday results, standings, discipline, UCL, manual result ledger, or 2025/26 archive changes.
+
+
+## 2026-12-16 — Scorer table UI verification
+
+- Checked `index.html`: domestic scorer tables display `matches_played` in column `М`; the table already consumed the correct field, so no data-binding change was needed.
+- Corrected the explanatory note under the four domestic scorer tables to match the simplified controlled-club/opponent rule.
+- Inspected generated Round 1 snapshots for EPL, La Liga, Serie A and Ligue 1: all contain `matches_played`; affected rows are marked with `owned_team_fixture_count` or `opponent_scored_against_owned_team` as applicable.
+- No UCL changes. No main/deployment, standings, manual results, discipline, or 2025/26 archive changes. UI confirmation remains limited to source/data inspection; a live browser visual check is still outstanding.
