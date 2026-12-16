@@ -1,0 +1,47 @@
+name: Build verified PESLEAGUE top scorers Round 1
+
+on:
+  push:
+    branches:
+      - feature/flashscore-scorer-snapshots-2026-27
+    paths:
+      - 'data/top-scorers/*/2026-2027/manual.json'
+      - 'tools/build_verified_top_scorers.py'
+      - 'tools/top_scorers_round_builder.py'
+      - '.github/workflows/build-top-scorers-round1.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-verified-top-scorers-round1
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out scorer feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flashscore-scorer-snapshots-2026-27
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run scorer regression tests
+        run: python -m unittest discover -s tools -p 'test_top_scorers_*.py' -v
+      - name: Build and validate cumulative Round 1 snapshots
+        run: python tools/build_verified_top_scorers.py
+      - name: Commit validated Round 1 snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/top-scorers/epl/2026-2027/rounds/round-1.json data/top-scorers/laliga/2026-2027/rounds/round-1.json data/top-scorers/serie-a/2026-2027/rounds/round-1.json data/top-scorers/ligue-1/2026-2027/rounds/round-1.json
+          if git diff --cached --quiet; then
+            echo "No Round 1 snapshot changes to commit."
+          else
+            git commit -m "Build verified Round 1 top scorer snapshots"
+            git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
+          fi
