@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-15 06:13 UTC",
+  "updated_at": "2026-12-16 00:33 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -1141,7 +1141,7 @@
       "competition": "Serie A",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 71,
+      "scorer_count": 61,
       "scorers": [
         {
           "player": "Malen Donyell",
@@ -1324,15 +1324,6 @@
           "goals": 3
         },
         {
-          "player": "Bernardeschi Federico",
-          "player_id": "Ghmdi8ej",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 15,
-          "goals": 3
-        },
-        {
           "player": "De Ketelaere Charles",
           "player_id": "2eOa3r1T",
           "team": "Atalanta",
@@ -1383,15 +1374,6 @@
           "team": "AS Roma",
           "team_id": "zVqqL0ma",
           "team_logo": "https://static.flashscore.com/res/image/data/QPgsexZA-GtNb9h2q.png",
-          "appearances": 14,
-          "goals": 3
-        },
-        {
-          "player": "Pobega Tommaso",
-          "player_id": "06IMJkrL",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
           "appearances": 14,
           "goals": 3
         },
@@ -1531,15 +1513,6 @@
           "goals": 2
         },
         {
-          "player": "Orsolini Riccardo",
-          "player_id": "bRV808wb",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 9,
-          "goals": 2
-        },
-        {
           "player": "Politano Matteo",
           "player_id": "lxWZKRDD",
           "team": "Napoli",
@@ -1585,15 +1558,6 @@
           "goals": 1
         },
         {
-          "player": "Casale Nicolo",
-          "player_id": "WAb3qgda",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 10,
-          "goals": 1
-        },
-        {
           "player": "Cichella Matteo",
           "player_id": "lAAgG4hD",
           "team": "Frosinone",
@@ -1618,33 +1582,6 @@
           "team_id": "zVqqL0ma",
           "team_logo": "https://static.flashscore.com/res/image/data/QPgsexZA-GtNb9h2q.png",
           "appearances": 13,
-          "goals": 1
-        },
-        {
-          "player": "Dovbyk Artem",
-          "player_id": "C63L6vqA",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 5,
-          "goals": 1
-        },
-        {
-          "player": "Enem Jay",
-          "player_id": "KlijO2H4",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 3,
-          "goals": 1
-        },
-        {
-          "player": "Ferguson Lewis",
-          "player_id": "Q995M7Dt",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 15,
           "goals": 1
         },
         {
@@ -1693,15 +1630,6 @@
           "goals": 1
         },
         {
-          "player": "Piccoli Roberto",
-          "player_id": "CK8QgVjh",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 11,
-          "goals": 1
-        },
-        {
           "player": "Raspadori Giacomo",
           "player_id": "GlZEnTQr",
           "team": "Atalanta",
@@ -1738,15 +1666,6 @@
           "goals": 1
         },
         {
-          "player": "Theate Arthur",
-          "player_id": "2NA43UrT",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 12,
-          "goals": 1
-        },
-        {
           "player": "Vasquez Johan",
           "player_id": "Qydfoeer",
           "team": "Genoa",
@@ -1771,15 +1690,6 @@
           "team_id": "MkPmVv50",
           "team_logo": "https://static.flashscore.com/res/image/data/WxiS2Wkl-fJvicxVf.png",
           "appearances": 15,
-          "goals": 1
-        },
-        {
-          "player": "Zortea Nadir",
-          "player_id": "2csPLGHO",
-          "team": "Bologna",
-          "team_id": "0M9xNN8N",
-          "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 13,
           "goals": 1
         }
       ]
