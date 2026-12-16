@@ -57,5 +57,6 @@ jobs:
             echo "No Round 1 snapshot changes to commit."
           else
             git commit -m "Build verified Round 1 top scorer snapshots"
+            git pull --rebase origin feature/flashscore-scorer-snapshots-2026-27
             git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
           fi
