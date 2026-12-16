@@ -505,3 +505,6 @@ The push-triggered test workflow is working now. A future release step must deci
 - Round 2 appearance audit found records with `matches_played: null` in each domestic competition (EPL 4, LaLiga 1, Serie A 4, Ligue 1 6). The snapshot builder intentionally marks matches played unknown unless appearance records are complete; `—` is safer than fabricating a count. A separate data-coverage task is required to validate those players' appearances.
 - No match results, scorer goal totals, manual screenshot records, standings, penalties, UCL data or 2025/26 archive were modified.
 - Code and both project logs are updated on `fix/cumulative-scorers-rounds-2026-27`. Main branch and live site are unchanged pending PR review, checks and deployment.
+
+- Extended the logo audit to every distinct club label in all four Round 2 domestic snapshots: **65/65 labels** resolve through the shared canonical-name alias map to an existing ESPN crest ID or through an explicit verified override (`Le Mans`).
+- Checked the scorer-table adapter: `matches_played` is correctly passed to the `М` column. The remaining dashes are source-data unknowns (`null`), not a rendering mismatch. No replacement values were guessed; validated appearance-level evidence is needed for exact match counts.
