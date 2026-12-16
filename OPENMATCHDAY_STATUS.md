@@ -728,3 +728,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - The backfill workflow supports `workflow_dispatch` (default 25 new matches per competition) and push-triggered execution when its workflow file or runner changes. No workflow-dispatch connector action is available in this session, so a minimal workflow-file update will be used to trigger the same bounded 25-per-competition backfill on the feature branch.
 - Next verification: confirm backfill run completion, 38/38 tests, per-competition processed/remaining counts, UCL exact 32-pair coverage and duplicate-row diagnostics, then verify pushed index counts and update this record with actual results.
 - No scorer UI/aggregates, production/main, published site, Open-Matchday results/standings/discipline, custom UCL results or 2025/26 archive changes.
+
+
+## 2026-12-16 — Flashscore scorer backfill run #49747636161 verified
+
+- Actions run #49747636161 completed SUCCESS on `feature/flashscore-scorer-snapshots-2026-27`; all 38/38 scorer tests passed.
+- Collector saved 25 new matches each for EPL, LaLiga, Serie A and Ligue 1 (100 total). Remaining candidates: 54, 62, 54 and 30 respectively. No errors/quarantines; Ligue 1 skipped one match lacking player-statistics data while attempting 26 to save 25.
+- Duplicate rows excluded: EPL 9, LaLiga 5, Serie A 9, Ligue 1 5; UCL 8.
+- UCL report: 12 eligible unique completed neutral fixture pairs, already present in the index; 0 new UCL matches this run. Of 32 approved neutral pairings, 20 are unmatched in the current Flashscore result feed. A reported 0 remaining *new candidates* is not complete fixture coverage. Keep UCL open and investigate the 20 unmatched pairs via Flashscore only.
+- Immutable snapshots/indexes pushed by data commit `8e2242208043395507569c48c24821b4b85438b4`. Artifact: `top-scorers-backfill-batch` in run #49747636161.
+- No production site/main, Open-Matchday results/standings/discipline, custom UCL results or 2025/26 archive changed. No scorer tables published.
+- Next: continue domestic batches and resolve UCL unmatched fixture coverage; keep pending screenshot identity review as a blocker to final scorer aggregation.
