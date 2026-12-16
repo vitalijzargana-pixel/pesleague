@@ -739,3 +739,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Immutable snapshots/indexes pushed by data commit `8e2242208043395507569c48c24821b4b85438b4`. Artifact: `top-scorers-backfill-batch` in run #49747636161.
 - No production site/main, Open-Matchday results/standings/discipline, custom UCL results or 2025/26 archive changed. No scorer tables published.
 - Next: continue domestic batches and resolve UCL unmatched fixture coverage; keep pending screenshot identity review as a blocker to final scorer aggregation.
+
+
+## 2026-12-16 — Top-scorers continuation batch requested
+
+- Reference baseline: backfill run #49747636161 completed successfully and persisted 25 new matches per domestic league. Remaining Flashscore candidates at that point: EPL 54, LaLiga 62, Serie A 54, Ligue 1 30. UCL: 12 unique eligible neutral fixtures indexed; 20 of the 32 approved neutral pairings were unmatched in the current feed and remain unresolved.
+- Workflow trigger commit: 01727823a134f9e877c9fc744ea302f01d239a93. A rerun of the previous backfill job was requested. At journal update time, GitHub had not returned a new job record/result; therefore this is a request only, not a verified new collection batch. No new match rows or aggregate values are claimed.
+- No Open-Matchday results, standings, discipline, manual records, production site, or 2025/26 archive changed. Scorer data remains isolated to the feature branch; screenshot evidence batch 01 remains pending identity review.
+- Next: inspect the rerun, verify all 38 scorer tests and the complete batch report, confirm immutable snapshots/indexes were pushed, then proceed with the next bounded batch. Resolve UCL unmatched pairings using Flashscore only.
