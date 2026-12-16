@@ -57,6 +57,7 @@ class RoundBuilderTests(unittest.TestCase):
         appearances=[
             {"player_id":"played","minutes":90,"appearance":"yes"},
             {"player_id":"bench","minutes":0,"appearance":"no"},
+            {"player_id":"unknown","minutes":None,"appearance":"unknown"},
         ]
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
