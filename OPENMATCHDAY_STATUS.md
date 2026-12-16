@@ -446,3 +446,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Verified the four scorer snapshots retain their validated totals (EPL 27 goals/26 scorers; LaLiga 29/27; Serie A 25/21; Ligue 1 27/22) while screenshot match scores now match the user's evidence.
 - Updated the scorer snapshot builder and screenshot ledgers on the scorer feature branch. GitHub Actions run #17 completed successfully: regression tests, inline JavaScript syntax, snapshot build/validation and commit steps all passed.
 - Still pending: review/merge of the isolated fix branch, GitHub Pages publication, and live browser confirmation on the user's device. Existing manual records with conflicting scores are deliberately not overwritten; the importer reports such conflicts.
+
+
+## 2026-12-16 — Round-standings regression harness aligned with delegated selector handling
+
+- The first production push after scorer fixes published successfully, but the Open-Matchday feed workflow stopped at the round-standings regression harness. The harness expected a per-select change handler even though the site intentionally uses a delegated document-level change listener.
+- Updated the focused test to apply the selected round state and exercise the existing standings/calendar render functions, instead of expecting a DOM listener that the production code does not register on the select node.
+- No production application logic or match data changed in this test-only correction.
