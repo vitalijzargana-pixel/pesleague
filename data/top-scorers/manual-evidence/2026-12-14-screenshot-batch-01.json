@@ -2,8 +2,8 @@
   "schema_version": 1,
   "season": "2026-2027",
   "recorded_from": "user-provided PESLEAGUE gameplay screenshots and prior-chat transcription supplied in conversation",
-  "status": "pending_match_identity_review",
-  "policy": "Do not feed this evidence into the cumulative scorer builder until each record is matched to an exact competition match_id, both canonical team IDs are confirmed, and every scorer receives a reviewed stable player_id. Once verified, screenshot rows replace the entire Flashscore contribution for both teams in that exact match.",
+  "status": "identity_verified",
+  "policy": "All eight screenshot records have reviewed Flashscore match IDs, canonical team IDs and stable player IDs. They are loaded into per-competition manual.json records as manual_verified; each screenshot replaces the complete Flashscore scorer contribution for both teams in its exact fixture. PSG–Rennes is the single explicit official venue-reversal exception: LFP inverted the Round 1 fixture to Rennes–PSG on 2026-08-23; the screenshot pairing is mapped to that same Round 1 event, without generic reversed-fixture matching.",
   "records": [
     {
       "competition": "serie-a",
@@ -21,7 +21,9 @@
             "3",
             "16"
           ],
-          "goals": 2
+          "goals": 2,
+          "player_id": "hMMX02Fm",
+          "team_id": "Iw7eKK25"
         },
         {
           "player_name": "Lautaro Martínez",
@@ -29,7 +31,9 @@
           "minutes": [
             "77"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "QHk1CXUh",
+          "team_id": "Iw7eKK25"
         },
         {
           "player_name": "Andrea Colpani",
@@ -37,7 +41,9 @@
           "minutes": [
             "30"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "d2DTOQlc",
+          "team_id": "4YSMlwj7"
         },
         {
           "player_name": "Cyril Ngonge",
@@ -45,9 +51,17 @@
           "minutes": [
             "86"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "URgTM07o",
+          "team_id": "4YSMlwj7"
         }
-      ]
+      ],
+      "match_id": "8Mn7Y8Zh",
+      "match_date": "2026-08-22",
+      "round": "Round 1",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "4YSMlwj7",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "serie-a",
@@ -64,7 +78,9 @@
           "minutes": [
             "26"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "6m566fII",
+          "team_id": "MZFZnvX4"
         },
         {
           "player_name": "Diego Moreira",
@@ -73,7 +89,9 @@
             "22",
             "50"
           ],
-          "goals": 2
+          "goals": 2,
+          "player_id": "0QNoKs1B",
+          "team_id": "8Sa8HInO"
         },
         {
           "player_name": "Samuel Chukwueze",
@@ -81,9 +99,17 @@
           "minutes": [
             "56"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "niW1cP0k",
+          "team_id": "8Sa8HInO"
         }
-      ]
+      ],
+      "match_id": "dQiVS43U",
+      "match_date": "2026-08-23",
+      "round": "Round 1",
+      "home_team_id": "MZFZnvX4",
+      "away_team_id": "8Sa8HInO",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "ligue-1",
@@ -102,7 +128,9 @@
             "72",
             "75"
           ],
-          "goals": 3
+          "goals": 3,
+          "player_id": "IN2MK7Jo",
+          "team_id": "2akflumR"
         },
         {
           "player_name": "Mads Bidstrup",
@@ -110,7 +138,9 @@
           "minutes": [
             "19"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "xbhlstRe",
+          "team_id": "2akflumR"
         },
         {
           "player_name": "Noah Nartey",
@@ -118,9 +148,17 @@
           "minutes": [
             "87"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "ENIcNoqj",
+          "team_id": "2akflumR"
         }
-      ]
+      ],
+      "match_id": "C82JQZdK",
+      "match_date": "2026-08-22",
+      "round": "Round 1",
+      "home_team_id": "MLmY2yB1",
+      "away_team_id": "2akflumR",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "ligue-1",
@@ -138,7 +176,9 @@
             "8",
             "57"
           ],
-          "goals": 2
+          "goals": 2,
+          "player_id": "zsMC2Ec0",
+          "team_id": "CjhkPw0k"
         },
         {
           "player_name": "João Neves",
@@ -146,7 +186,9 @@
           "minutes": [
             "16"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "hCbYVsXQ",
+          "team_id": "CjhkPw0k"
         },
         {
           "player_name": "Esteban Lepaul",
@@ -154,9 +196,17 @@
           "minutes": [
             "37"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "GGw2OEMr",
+          "team_id": "d2nnj1IE"
         }
-      ]
+      ],
+      "match_id": "p2AX2W4D",
+      "match_date": "2026-08-23",
+      "round": "Round 1",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "d2nnj1IE",
+      "fixture_identity": "officially_reversed_by_LFP"
     },
     {
       "competition": "epl",
@@ -173,7 +223,9 @@
           "minutes": [
             "51"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "EBZ36WE4",
+          "team_id": "p6ahwuwJ"
         },
         {
           "player_name": "Anthony Elanga",
@@ -181,7 +233,9 @@
           "minutes": [
             "69"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "dOlRWlZ6",
+          "team_id": "p6ahwuwJ"
         },
         {
           "player_name": "Alexander Isak",
@@ -189,9 +243,17 @@
           "minutes": [
             "49"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "p41IV42c",
+          "team_id": "lId4TMwf"
         }
-      ]
+      ],
+      "match_id": "4xKntFxe",
+      "match_date": "2026-08-23",
+      "round": "Round 1",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "lId4TMwf",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "epl",
@@ -208,7 +270,9 @@
           "minutes": [
             "9"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "UmV9iQmE",
+          "team_id": "Wtn9Stg0"
         },
         {
           "player_name": "Tyler Adams",
@@ -216,9 +280,17 @@
           "minutes": [
             "33"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "CWnkAe9t",
+          "team_id": "OtpNdwrc"
         }
-      ]
+      ],
+      "match_id": "ILLvry8r",
+      "match_date": "2026-08-23",
+      "round": "Round 1",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "OtpNdwrc",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "laliga",
@@ -235,7 +307,9 @@
           "minutes": [
             "15"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "bXHrpEJ4",
+          "team_id": "W8mj7MDD"
         },
         {
           "player_name": "Vinícius Júnior",
@@ -243,7 +317,9 @@
           "minutes": [
             "27"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "CbwQ4Mws",
+          "team_id": "W8mj7MDD"
         },
         {
           "player_name": "Federico Valverde",
@@ -251,7 +327,9 @@
           "minutes": [
             "80"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "nscfER6B",
+          "team_id": "W8mj7MDD"
         },
         {
           "player_name": "Arda Güler",
@@ -259,7 +337,9 @@
           "minutes": [
             "90+3"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "CUU9qDpb",
+          "team_id": "W8mj7MDD"
         },
         {
           "player_name": "Mikel Oyarzabal",
@@ -267,9 +347,17 @@
           "minutes": [
             "45+1"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "dQ1P695O",
+          "team_id": "jNvak2f3"
         }
-      ]
+      ],
+      "match_id": "EXneuDoD",
+      "match_date": "2026-08-26",
+      "round": "Round 1",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "fixture_identity": "exact_home_away"
     },
     {
       "competition": "laliga",
@@ -287,7 +375,9 @@
             "51",
             "83"
           ],
-          "goals": 2
+          "goals": 2,
+          "player_id": "lAt3vEub",
+          "team_id": "SKbpVP5K"
         },
         {
           "player_name": "Rodri",
@@ -295,15 +385,25 @@
           "minutes": [
             "44"
           ],
-          "goals": 1
+          "goals": 1,
+          "player_id": "K0G8DB00",
+          "team_id": "SKbpVP5K"
         }
-      ]
+      ],
+      "match_id": "0Atuqenl",
+      "match_date": "2026-08-26",
+      "round": "Round 1",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "fixture_identity": "exact_home_away"
     }
   ],
   "notes": [
     "Eight match results and scorer lists transcribed from the supplied screenshots/chat captures.",
     "The screenshots establish the PESLEAGUE match evidence, but the exact Flashscore match IDs, fixture rounds/dates and canonical player/team IDs are not established by these images alone.",
     "No assumptions were made about player identity where canonical IDs are not yet reviewed.",
-    "This evidence ledger is intentionally excluded from production and from round-builder input until identity review is complete."
+    "This evidence ledger is intentionally excluded from production and from round-builder input until identity review is complete.",
+    "Identity review complete: 8/8 fixtures mapped; 25/25 scorer IDs mapped. Erling Haaland uses the exact Flashscore profile ID UmV9iQmE (Manchester City). Rodri is user-confirmed and mapped to Flashscore ID K0G8DB00 (Barcelona).",
+    "PSG–Rennes exception: LFP officially inverted the scheduled Round 1 pairing to Rennes–PSG at Roazhon Park on 2026-08-23. The PESLEAGUE screenshot is linked to Flashscore match p2AX2W4D for the same pairing/round. This is a documented one-off exception, not permission to match arbitrary reversed fixtures."
   ]
 }
