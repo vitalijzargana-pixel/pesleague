@@ -843,3 +843,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - This is a static, read-only snapshot preview. It contains no application JavaScript, does not read or write localStorage, does not load the user's live PESLEAGUE database, and cannot alter match results or discipline. It is suitable for a quick visual check through an external HTML preview service; the service URL was not independently rendered by the web inspection tool, so treat the external viewer as best-effort. The repository file itself is committed and directly inspectable.
 - Preview file commit: 784371f053422a4031e009105fe5321a4141ea88. It is on `feature/flashscore-scorer-snapshots-2026-27`; no main/production deployment was made.
 - The separate preview page uses the same ESPN club-crest ID map as the main page and the exact generated Round 1 snapshot data. No later rounds or UCL are represented.
+
+
+## Round 1 scorer preview — missing club crests fixed (2026-12-16)
+
+- User reviewed the isolated Round 1 scorer preview and confirmed the table layout is acceptable, but several clubs displayed three-letter fallback circles instead of crests.
+- Replaced all nine fallback club entries in `scorers-round1-preview.html` with crest image sources: Hull City, Ipswich Town, Leeds United, Deportivo La Coruña, Atlético Madrid, Deportivo Alavés, Real Betis, Roma, and Le Mans. ESPN IDs were taken from the existing `ESPN_IDS` mapping in `index.html`; Le Mans uses the existing `LOGO_OVERRIDES` image URL.
+- Updated only the isolated static preview in this feature branch. No scorer data, site application code, production/main, Open-Matchday, standings, discipline, UCL fixtures/results, or archive were changed.
+- Static source check: all nine former fallback club entries replaced; no `.fallback` entries remain in the preview source. Actual image delivery in the user's browser still needs visual confirmation.
+- Next: reload the preview and report any remaining missing crests; if any still fail, replace only those image URLs after checking the exact club source.
