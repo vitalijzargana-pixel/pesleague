@@ -768,3 +768,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Champions League scorer panel is explicitly marked as a later stage; UCL data is not included in this domestic-only publication.
 - No match results, standings, penalties, Open-Matchday feed/data, localStorage schema or 2025/2026 archive were changed.
 - Validation and production publication are pending. This branch is isolated for review; `main` has not been modified by this work.
+
+
+## 2026-12-16 — Scorer navigation, club-name aliases and screenshot-result reconciliation
+
+- Added a dedicated “Бомбардиры” control beside each domestic round selector. The scorer table now opens as a separate panel state; the standings and round calendar are hidden until “К таблице” is pressed.
+- Added explicit Flashscore-to-canonical club aliases for Hull, Ipswich, Leeds, Alaves, Atl. Madrid, Betis, Dep. A Coruna and AS Roma so the scorer table uses the existing verified club crest map instead of fallback abbreviations.
+- Root cause confirmed for Lamine Yamal: the screenshot ledger records Barcelona–Athletic Club 3:0 and Yamal 2 + Rodri 1, but the Round 1 scorer snapshot retained Flashscore’s 2:0 match score while replacing only scorer rows. The same score mismatch was found across all eight screenshot-replaced fixtures.
+- Added a separate screenshot-verified manual-results feed and a guarded client importer. It adds only exact scheduled Round 1 fixtures involving owner-controlled teams, uses screenshot scores, and never overwrites existing manual records or records from other sources. Conflicting existing manual scores are reported, not changed.
+- Updated the four Round 1 scorer snapshot `match_sources` score/provenance fields to the corresponding verified screenshot scores for all eight screenshot replacements.
+- Added the screenshot-result sync status to the backup area. Import changes use the existing season store and refresh the standings/calendar after successful additions.
+- No production merge/deployment has occurred on this fix branch. Regression and browser verification are pending.
