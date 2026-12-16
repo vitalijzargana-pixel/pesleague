@@ -840,3 +840,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Ligue 1 Round 10 currently has only 8 of the expected 9 validated match-stat records. The builder stops at Round 9 rather than publishing incomplete Round 10+ cumulative statistics as complete.
 - The workflow now refreshes the verified Flashscore match index/raw snapshots (bounded 25 new matches per competition), then rebuilds and publishes only validated cumulative JSON snapshots. Manual dispatch and daily schedule are configured. Workflow run #49772577519 completed successfully. On merge to main, the scheduled workflow will keep the published snapshots current without changing match results, standings, discipline or the 2025/26 archive.
 - Changes remain isolated to `fix/cumulative-scorers-rounds-2026-27`; production main is unchanged pending PR merge and Pages deployment.
+
+
+## 2026-12-16 — Scorer club-crest alias repair
+
+- Reviewed the user's Round 2 Premier League scorer screenshot against the published Round 2 scorer snapshots for all four domestic competitions.
+- Identified missing canonical-name aliases in the shared club crest resolver: `Manchester Utd`, `Newcastle`, `Ath Bilbao`, and `Malaga`. These snapshot labels did not match the existing ESPN crest-map keys, so the scorer table displayed fallback abbreviations instead of club badges.
+- Added aliases to the shared `TEAM_NAME_ALIASES` resolver for Manchester United, Newcastle United, Athletic Club and Málaga. The fix applies to scorer tables and all other views using `teamDisplay`/`teamMark`; no team IDs, scorer totals, match results or club assets were changed.
+- Audited Round 2 scorer snapshots: unknown `matches_played` values are present in source data for some players across EPL, LaLiga, Serie A and Ligue 1. The builder deliberately outputs `—` when appearance coverage is incomplete; do not invent a match count. Follow-up requires validated per-player appearance records for the affected fixtures.
+- Change is committed on `fix/cumulative-scorers-rounds-2026-27`; production `main` and GitHub Pages have not been changed. Browser verification and PR review remain pending.
