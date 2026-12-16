@@ -62,3 +62,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger validation after the Round 1 build workflow was added.
