@@ -695,3 +695,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - No production site, manual match results, standings, discipline, Open-Matchday feed/protection or 2025/26 archive was modified.
 - Next: inspect the Actions run for the runner update, validate the 37-test suite and Flashscore UCL counts, inspect skipped/quarantined evidence, then continue bounded collection until coverage is complete.
 
+## 2026-12-16 — Backfill report and push-conflict correction
+
+- Actions run `49734391139` completed collection and uploaded its report: 25 matches each in EPL, LaLiga, Serie A and Ligue 1, and 11 completed fixtures in the neutral UCL allowlist (111 total; 0 quarantined). The UCL feed exposed 206 result rows, but only 11 completed rows matched the exact 32 approved neutral fixture pairs. The planned 26 completed UCL fixtures remain unverified.
+- GitHub rejected the data push (`fetch first`) because the feature branch advanced after the job checkout. The batch's raw snapshots/indexes were created in the ephemeral runner workspace but were not committed; only the report artifact remains. This run checked out SHA `bd245ae...`, before the later regex whitespace fix.
+- Workflow correction: rebase the generated data commit onto the latest feature branch before push; use default batch size 25 for push-triggered runs and explicit input only for workflow dispatch.
+- No production site, `main`, manual results, standings, discipline, Open-Matchday data/protection, or 2025/2026 archive was modified.
+- Next: validate a fresh run on current HEAD and verify the committed data; investigate the UCL 11-vs-26 discrepancy against Flashscore only. Do not publish scorer totals until fixture coverage and screenshot overrides are validated.
