@@ -1042,3 +1042,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The 8 screenshot match records remain pending exact fixture/player/team identity review and are not included in scorer aggregation. The UCL collector remains excluded pending the custom 26-team / five-round mapping.
 - No production `main`, published site, match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive was changed.
 - Next: inspect the automatically triggered retry, confirm the collector's actual run result and preserve any quarantined evidence before considering further batches.
+
+## 2026-12-16 — UCL neutral-fixture scorer scope enabled
+
+- Added `data/top-scorers/ucl/2026-2027/allowed-fixtures.json` from the approved five-round, 65-match PESLEAGUE UCL calendar. The allowlist contains the 32 fixture pairs where neither club is controlled by Nikitin or Zargana; the seven controlled clubs (Real, PSG, Liverpool, Barcelona, Manchester City, Inter, Roma) are excluded.
+- Updated the Flashscore collector to accept an explicit team-pair allowlist and updated the resumable runner to process UCL League-phase matches only when their home/away pair matches this neutral allowlist. Qualification/knockout matches remain excluded. UCL no longer gets skipped wholesale.
+- Added team-name aliases for Flashscore English names and PESLEAGUE Russian display names, plus unit tests for allowlist exclusion and alias matching. Expected scope is 26 completed neutral fixtures from the 32 scheduled neutral pairs; this count is provisional until the live Flashscore run report confirms it.
+- Collection remains append-only under `data/top-scorers`; no site UI, `main`, manual results, standings, discipline, Open-Matchday or 2025/26 archive was changed.
+- Next: inspect the Actions run triggered by the runner update; confirm all 37 tests pass, review the actual UCL candidate/processed counts and every quarantined or skipped record, then continue bounded domestic and UCL batches. Do not build scorer totals until all required fixtures and screenshot replacements are validated.
+
