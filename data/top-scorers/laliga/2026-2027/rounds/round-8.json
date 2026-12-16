@@ -6,84 +6,12 @@
     "stage": "regular",
     "round_number": 8
   },
-  "generated_at": "2026-12-16T10:10:55.480637+00:00",
+  "generated_at": "2026-12-16T10:12:43.497574+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 80,
-  "selected_round_completed_matches": 10,
-  "goals_total": 240,
+  "completed_matches_in_scope": 66,
+  "selected_round_completed_matches": 8,
+  "goals_total": 183,
   "scorers": [
-    {
-      "player_id": "xtBsDPam",
-      "player_name": "Raphinha",
-      "goals": 11,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 11
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "lAt3vEub",
-      "player_name": "Lamine Yamal",
-      "goals": 9,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 9
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": 8,
-      "matches_played_complete": true
-    },
-    {
-      "player_id": "fFlZRkvF",
-      "player_name": "Camello Sergio",
-      "goals": 7,
-      "team_ids": [
-        "8bcjFy6O"
-      ],
-      "teams": [
-        {
-          "team_id": "8bcjFy6O",
-          "team_name": "Rayo Vallecano",
-          "goals": 7
-        }
-      ],
-      "team_name": "Rayo Vallecano",
-      "matches_played": 8,
-      "matches_played_complete": true
-    },
-    {
-      "player_id": "CzE3mWTC",
-      "player_name": "Zabiri Yassir",
-      "goals": 7,
-      "team_ids": [
-        "nVpEwOrl"
-      ],
-      "teams": [
-        {
-          "team_id": "nVpEwOrl",
-          "team_name": "Racing Santander",
-          "goals": 7
-        }
-      ],
-      "team_name": "Racing Santander",
-      "matches_played": 8,
-      "matches_played_complete": true
-    },
     {
       "player_id": "IeVXGQOi",
       "player_name": "Budimir Ante",
@@ -117,7 +45,25 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 8,
+      "matches_played": 7,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CzE3mWTC",
+      "player_name": "Zabiri Yassir",
+      "goals": 6,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 6
+        }
+      ],
+      "team_name": "Racing Santander",
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -157,42 +103,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "pWvRJqSt",
-      "player_name": "Brugue Roger",
-      "goals": 5,
-      "team_ids": [
-        "G8FL0ShI"
-      ],
-      "teams": [
-        {
-          "team_id": "G8FL0ShI",
-          "team_name": "Levante",
-          "goals": 5
-        }
-      ],
-      "team_name": "Levante",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "EPzCN58J",
-      "player_name": "Nino Fer",
-      "goals": 5,
-      "team_ids": [
-        "4jl02tPF"
-      ],
-      "teams": [
-        {
-          "team_id": "4jl02tPF",
-          "team_name": "Elche",
-          "goals": 5
-        }
-      ],
-      "team_name": "Elche",
-      "matches_played": 8,
-      "matches_played_complete": true
-    },
-    {
       "player_id": "bmeQTB92",
       "player_name": "Baena Alex",
       "goals": 4,
@@ -207,44 +117,62 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
-      "player_id": "Wn6E2SED",
-      "player_name": "Mbappe Kylian",
+      "player_id": "pWvRJqSt",
+      "player_name": "Brugue Roger",
       "goals": 4,
       "team_ids": [
-        "W8mj7MDD"
+        "G8FL0ShI"
       ],
       "teams": [
         {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
           "goals": 4
         }
       ],
-      "team_name": "Real Madrid",
+      "team_name": "Levante",
       "matches_played": null,
       "matches_played_complete": false
     },
     {
-      "player_id": "QNvlPm7s",
-      "player_name": "Bellingham Jude",
-      "goals": 3,
+      "player_id": "fFlZRkvF",
+      "player_name": "Camello Sergio",
+      "goals": 4,
       "team_ids": [
-        "W8mj7MDD"
+        "8bcjFy6O"
       ],
       "teams": [
         {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 3
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 4
         }
       ],
-      "team_name": "Real Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
+      "team_name": "Rayo Vallecano",
+      "matches_played": 6,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "EPzCN58J",
+      "player_name": "Nino Fer",
+      "goals": 4,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 4
+        }
+      ],
+      "team_name": "Elche",
+      "matches_played": 6,
+      "matches_played_complete": true
     },
     {
       "player_id": "nuQn903r",
@@ -261,24 +189,6 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "CSvtXj2E",
-      "player_name": "David Jonathan",
-      "goals": 3,
-      "team_ids": [
-        "jaarqpLQ"
-      ],
-      "teams": [
-        {
-          "team_id": "jaarqpLQ",
-          "team_name": "Atl. Madrid",
-          "goals": 3
-        }
-      ],
-      "team_name": "Atl. Madrid",
       "matches_played": null,
       "matches_played_complete": false
     },
@@ -301,24 +211,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "6cAIrW5Q",
-      "player_name": "Grimaldo Alejandro",
-      "goals": 3,
-      "team_ids": [
-        "jaarqpLQ"
-      ],
-      "teams": [
-        {
-          "team_id": "jaarqpLQ",
-          "team_name": "Atl. Madrid",
-          "goals": 3
-        }
-      ],
-      "team_name": "Atl. Madrid",
-      "matches_played": 7,
-      "matches_played_complete": true
-    },
-    {
       "player_id": "p6rsDQvN",
       "player_name": "Gueye Pape",
       "goals": 3,
@@ -333,62 +225,8 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "2c2ipETG",
-      "player_name": "Lopez Fermin",
-      "goals": 3,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 3
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "lbxUqXq3",
-      "player_name": "Romero Ivan",
-      "goals": 3,
-      "team_ids": [
-        "G8FL0ShI"
-      ],
-      "teams": [
-        {
-          "team_id": "G8FL0ShI",
-          "team_name": "Levante",
-          "goals": 3
-        }
-      ],
-      "team_name": "Levante",
-      "matches_played": 8,
-      "matches_played_complete": true
-    },
-    {
-      "player_id": "GvIzwgo8",
-      "player_name": "Adeyemi Karim",
-      "goals": 2,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 2
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
     },
     {
       "player_id": "A3vo4Lf6",
@@ -405,6 +243,24 @@
         }
       ],
       "team_name": "Real Sociedad",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "CSvtXj2E",
+      "player_name": "David Jonathan",
+      "goals": 2,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 2
+        }
+      ],
+      "team_name": "Atl. Madrid",
       "matches_played": null,
       "matches_played_complete": false
     },
@@ -445,24 +301,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "WURwLTen",
-      "player_name": "Espi Carlos",
-      "goals": 2,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 2
-        }
-      ],
-      "team_name": "Real Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
       "player_id": "YRiVcQ3T",
       "player_name": "Ezzalzouli Abde",
       "goals": 2,
@@ -481,24 +319,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "viMb6g9n",
-      "player_name": "Gabriel Jesus",
-      "goals": 2,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 2
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
       "player_id": "OMUGUEla",
       "player_name": "Garcia Alvaro",
       "goals": 2,
@@ -513,7 +333,7 @@
         }
       ],
       "team_name": "Rayo Vallecano",
-      "matches_played": 8,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -541,21 +361,21 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "CUU9qDpb",
-      "player_name": "Guler Arda",
+      "player_id": "6cAIrW5Q",
+      "player_name": "Grimaldo Alejandro",
       "goals": 2,
       "team_ids": [
-        "W8mj7MDD"
+        "jaarqpLQ"
       ],
       "teams": [
         {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
           "goals": 2
         }
       ],
-      "team_name": "Real Madrid",
-      "matches_played": 8,
+      "team_name": "Atl. Madrid",
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -573,7 +393,7 @@
         }
       ],
       "team_name": "Betis",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -591,7 +411,25 @@
         }
       ],
       "team_name": "Betis",
-      "matches_played": 8,
+      "matches_played": 7,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lAt3vEub",
+      "player_name": "Lamine Yamal",
+      "goals": 2,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 2
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -609,7 +447,7 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -627,7 +465,7 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -645,7 +483,7 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -663,7 +501,7 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -717,8 +555,8 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 6,
+      "matches_played_complete": true
     },
     {
       "player_id": "2iQMPvBg",
@@ -735,7 +573,7 @@
         }
       ],
       "team_name": "Betis",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -753,6 +591,24 @@
         }
       ],
       "team_name": "Sevilla",
+      "matches_played": 6,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lbxUqXq3",
+      "player_name": "Romero Ivan",
+      "goals": 2,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 2
+        }
+      ],
+      "team_name": "Levante",
       "matches_played": 7,
       "matches_played_complete": true
     },
@@ -789,7 +645,7 @@
         }
       ],
       "team_name": "Sevilla",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -807,7 +663,7 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -843,7 +699,25 @@
         }
       ],
       "team_name": "Elche",
-      "matches_played": 5,
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CUU9qDpb",
+      "player_name": "Arda Güler",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -933,7 +807,7 @@
         }
       ],
       "team_name": "Betis",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -951,25 +825,7 @@
         }
       ],
       "team_name": "Elche",
-      "matches_played": 5,
-      "matches_played_complete": true
-    },
-    {
-      "player_id": "b13gbSqm",
-      "player_name": "Calatrava Alex",
-      "goals": 1,
-      "team_ids": [
-        "QFfPdh1J"
-      ],
-      "teams": [
-        {
-          "team_id": "QFfPdh1J",
-          "team_name": "Espanyol",
-          "goals": 1
-        }
-      ],
-      "team_name": "Espanyol",
-      "matches_played": 8,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -987,26 +843,8 @@
         }
       ],
       "team_name": "Racing Santander",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "dAyeWYpm",
-      "player_name": "Cancelo Joao",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
     },
     {
       "player_id": "xGvzc36S",
@@ -1023,7 +861,7 @@
         }
       ],
       "team_name": "Malaga",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1063,24 +901,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "0p2ORrJi",
-      "player_name": "Diomande Yan",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
       "player_id": "8plzNuNt",
       "player_name": "Dolan Tyrhys",
       "goals": 1,
@@ -1095,7 +915,7 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1149,7 +969,7 @@
         }
       ],
       "team_name": "Sevilla",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1167,26 +987,8 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "WKtYvkb7",
-      "player_name": "Espart Xavi",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GCAtruQb",
@@ -1221,26 +1023,8 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 8,
+      "matches_played": 1,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "ALGEzlma",
-      "player_name": "Fernandez Carreras Alvaro",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
     },
     {
       "player_id": "GOkrxtHi",
@@ -1277,24 +1061,6 @@
       "team_name": "Espanyol",
       "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "dn3cCK1H",
-      "player_name": "Fofana Youssouf",
-      "goals": 1,
-      "team_ids": [
-        "h8oAv4Ts"
-      ],
-      "teams": [
-        {
-          "team_id": "h8oAv4Ts",
-          "team_name": "Sevilla",
-          "goals": 1
-        }
-      ],
-      "team_name": "Sevilla",
-      "matches_played": null,
-      "matches_played_complete": false
     },
     {
       "player_id": "2HT2pDXL",
@@ -1351,24 +1117,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "EFo95m2P",
-      "player_name": "Gordon Anthony",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
       "player_id": "pORMn6gO",
       "player_name": "Guedes Goncalo",
       "goals": 1,
@@ -1387,24 +1135,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "6Dgp85mc",
-      "player_name": "Gueye Maguette",
-      "goals": 1,
-      "team_ids": [
-        "nVpEwOrl"
-      ],
-      "teams": [
-        {
-          "team_id": "nVpEwOrl",
-          "team_name": "Racing Santander",
-          "goals": 1
-        }
-      ],
-      "team_name": "Racing Santander",
-      "matches_played": 6,
-      "matches_played_complete": true
-    },
-    {
       "player_id": "WhV8JXPD",
       "player_name": "Guridi Jon",
       "goals": 1,
@@ -1419,7 +1149,7 @@
         }
       ],
       "team_name": "Sevilla",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1491,7 +1221,7 @@
         }
       ],
       "team_name": "Sevilla",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1529,24 +1259,6 @@
       "team_name": "Alaves",
       "matches_played": 8,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "v36QVRPu",
-      "player_name": "Kounde Jules",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
     },
     {
       "player_id": "SYnaB65s",
@@ -1617,7 +1329,7 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1779,7 +1491,7 @@
         }
       ],
       "team_name": "Betis",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1833,7 +1545,7 @@
         }
       ],
       "team_name": "Levante",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1873,24 +1585,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "xW6LnP0A",
-      "player_name": "Osorio Abiel",
-      "goals": 1,
-      "team_ids": [
-        "4jl02tPF"
-      ],
-      "teams": [
-        {
-          "team_id": "4jl02tPF",
-          "team_name": "Elche",
-          "goals": 1
-        }
-      ],
-      "team_name": "Elche",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
       "player_id": "UkN5Fwzd",
       "player_name": "Otorbi David",
       "goals": 1,
@@ -1905,7 +1599,7 @@
         }
       ],
       "team_name": "Valencia",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1923,42 +1617,6 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "K6H9Uptn",
-      "player_name": "Parrott Troy",
-      "goals": 1,
-      "team_ids": [
-        "vJbTeCGP"
-      ],
-      "teams": [
-        {
-          "team_id": "vJbTeCGP",
-          "team_name": "Betis",
-          "goals": 1
-        }
-      ],
-      "team_name": "Betis",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "baBG8QuI",
-      "player_name": "Pedri",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
       "matches_played": null,
       "matches_played_complete": false
     },
@@ -1995,7 +1653,7 @@
         }
       ],
       "team_name": "Villarreal",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -2013,7 +1671,7 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -2049,7 +1707,7 @@
         }
       ],
       "team_name": "Rayo Vallecano",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2085,8 +1743,8 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "2gM7pDDS",
@@ -2139,24 +1797,6 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "matches_played": null,
-      "matches_played_complete": false
-    },
-    {
-      "player_id": "rZHXvTho",
-      "player_name": "Rudiger Antonio",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
       "matches_played": null,
       "matches_played_complete": false
     },
@@ -2229,7 +1869,7 @@
         }
       ],
       "team_name": "Getafe",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -2355,8 +1995,8 @@
         }
       ],
       "team_name": "Getafe",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 7,
+      "matches_played_complete": true
     },
     {
       "player_id": "nwv3yIFM",
@@ -2373,7 +2013,7 @@
         }
       ],
       "team_name": "Sevilla",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -2391,7 +2031,7 @@
         }
       ],
       "team_name": "Elche",
-      "matches_played": 8,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2427,7 +2067,7 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 8,
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -2660,19 +2300,6 @@
       "away_score": 0
     },
     {
-      "match_id": "l8fgco7b",
-      "round_number": 2,
-      "date": "2026-08-22",
-      "source": "flashscore",
-      "snapshot_sha256": "7316395e69246e3abeee38d45c28cf6d56000d9e1cea8fe46bedf2c59c9eda90",
-      "home_team_id": "QFfPdh1J",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Espanyol",
-      "away_team_name": "Real Madrid",
-      "home_score": 1,
-      "away_score": 2
-    },
-    {
       "match_id": "pzUKeYVg",
       "round_number": 2,
       "date": "2026-08-22",
@@ -2684,19 +2311,6 @@
       "away_team_name": "Sevilla",
       "home_score": 1,
       "away_score": 3
-    },
-    {
-      "match_id": "Gfdoa7xn",
-      "round_number": 2,
-      "date": "2026-08-23",
-      "source": "flashscore",
-      "snapshot_sha256": "3a042c74653df871d304081571693e968c793403f5c005552f7aae159f37f195",
-      "home_team_id": "4jl02tPF",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Elche",
-      "away_team_name": "Barcelona",
-      "home_score": 0,
-      "away_score": 5
     },
     {
       "match_id": "ImSSgC06",
@@ -2816,19 +2430,6 @@
       "away_score": 1
     },
     {
-      "match_id": "K8SaDccd",
-      "round_number": 3,
-      "date": "2026-08-30",
-      "source": "flashscore",
-      "snapshot_sha256": "e397ff814fd699def4a0db36c9eb608f0cfe4a00b1cfe23698083b1cb9d1eb61",
-      "home_team_id": "W8mj7MDD",
-      "away_team_id": "25tIqYiJ",
-      "home_team_name": "Real Madrid",
-      "away_team_name": "Malaga",
-      "home_score": 4,
-      "away_score": 0
-    },
-    {
       "match_id": "OpVK0KDj",
       "round_number": 3,
       "date": "2026-08-30",
@@ -2864,32 +2465,6 @@
       "away_team_id": "dboeiWOt",
       "home_team_name": "Osasuna",
       "away_team_name": "Getafe",
-      "home_score": 1,
-      "away_score": 0
-    },
-    {
-      "match_id": "GvI6ON5c",
-      "round_number": 3,
-      "date": "2026-08-31",
-      "source": "flashscore",
-      "snapshot_sha256": "469c752ab05abbddda20e32fd137a1bbb0ec3fe33dcedff03d84a46e38d2e6b9",
-      "home_team_id": "SKbpVP5K",
-      "away_team_id": "8bcjFy6O",
-      "home_team_name": "Barcelona",
-      "away_team_name": "Rayo Vallecano",
-      "home_score": 5,
-      "away_score": 2
-    },
-    {
-      "match_id": "Au6uQzs2",
-      "round_number": 4,
-      "date": "2026-09-04",
-      "source": "flashscore",
-      "snapshot_sha256": "62ad4d2fee135cccd1aad94344e8dc011760cf243e28be8dcb33f1f25a5c89a5",
-      "home_team_id": "vJbTeCGP",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Betis",
-      "away_team_name": "Real Madrid",
       "home_score": 1,
       "away_score": 0
     },
@@ -2944,19 +2519,6 @@
       "away_team_name": "Osasuna",
       "home_score": 5,
       "away_score": 2
-    },
-    {
-      "match_id": "MFH8mVvQ",
-      "round_number": 4,
-      "date": "2026-09-06",
-      "source": "flashscore",
-      "snapshot_sha256": "a85c1f6d0052d010eae26c7018289889c6ef052187915d22d5b398924593b2a9",
-      "home_team_id": "CQeaytrD",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Valencia",
-      "away_team_name": "Barcelona",
-      "home_score": 0,
-      "away_score": 5
     },
     {
       "match_id": "MeRERmI6",
@@ -3050,19 +2612,6 @@
       "away_score": 2
     },
     {
-      "match_id": "r37Zj4oI",
-      "round_number": 5,
-      "date": "2026-09-12",
-      "source": "flashscore",
-      "snapshot_sha256": "aa81fd52506a884552dfa6e465474ed9bd884fa78bbb8073308233b936cace4e",
-      "home_team_id": "W8mj7MDD",
-      "away_team_id": "8bcjFy6O",
-      "home_team_name": "Real Madrid",
-      "away_team_name": "Rayo Vallecano",
-      "home_score": 4,
-      "away_score": 1
-    },
-    {
       "match_id": "zw4RhQG5",
       "round_number": 5,
       "date": "2026-09-12",
@@ -3115,19 +2664,6 @@
       "away_score": 1
     },
     {
-      "match_id": "fa2Bd8Ht",
-      "round_number": 5,
-      "date": "2026-09-13",
-      "source": "flashscore",
-      "snapshot_sha256": "1f8abd066953ed332ee98db277552af6ec6c210397324f5008d908de7079b845",
-      "home_team_id": "G8FL0ShI",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Levante",
-      "away_team_name": "Barcelona",
-      "home_score": 2,
-      "away_score": 4
-    },
-    {
       "match_id": "hdqa7PVb",
       "round_number": 5,
       "date": "2026-09-14",
@@ -3167,19 +2703,6 @@
       "away_score": 1
     },
     {
-      "match_id": "jmTy4Bt4",
-      "round_number": 6,
-      "date": "2026-09-15",
-      "source": "flashscore",
-      "snapshot_sha256": "60850368a52fa9d2a82a0d41e4d18ead918b4cff375d358410f4ec5428d2c9e0",
-      "home_team_id": "4jl02tPF",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Elche",
-      "away_team_name": "Real Madrid",
-      "home_score": 2,
-      "away_score": 3
-    },
-    {
       "match_id": "rNqB5OH8",
       "round_number": 6,
       "date": "2026-09-15",
@@ -3204,19 +2727,6 @@
       "away_team_name": "Osasuna",
       "home_score": 4,
       "away_score": 0
-    },
-    {
-      "match_id": "bDWq2kBG",
-      "round_number": 6,
-      "date": "2026-09-16",
-      "source": "flashscore",
-      "snapshot_sha256": "3ca1598d4bd0295b0aefa8e21f8fe8afd8fb0b07ad2a9acc33a981d33262ca49",
-      "home_team_id": "SKbpVP5K",
-      "away_team_id": "nVpEwOrl",
-      "home_team_name": "Barcelona",
-      "away_team_name": "Racing Santander",
-      "home_score": 7,
-      "away_score": 2
     },
     {
       "match_id": "rNPT5XBi",
@@ -3323,19 +2833,6 @@
       "away_score": 0
     },
     {
-      "match_id": "xOXq7ygD",
-      "round_number": 7,
-      "date": "2026-09-19",
-      "source": "flashscore",
-      "snapshot_sha256": "f76d872893e2ea394be6479b837e1ccdc059ab4368395c8b561c880f6bbeee94",
-      "home_team_id": "h8oAv4Ts",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Sevilla",
-      "away_team_name": "Barcelona",
-      "home_score": 1,
-      "away_score": 3
-    },
-    {
       "match_id": "00B1PI8s",
       "round_number": 7,
       "date": "2026-09-20",
@@ -3375,19 +2872,6 @@
       "away_score": 0
     },
     {
-      "match_id": "hGycdKve",
-      "round_number": 7,
-      "date": "2026-09-20",
-      "source": "flashscore",
-      "snapshot_sha256": "fe8b3854952a6c1c88b63dc3386312795a8ad66646f062bd11749191b51d32ef",
-      "home_team_id": "jaarqpLQ",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Atl. Madrid",
-      "away_team_name": "Real Madrid",
-      "home_score": 2,
-      "away_score": 1
-    },
-    {
       "match_id": "hzSjI11E",
       "round_number": 7,
       "date": "2026-09-20",
@@ -3414,19 +2898,6 @@
       "away_score": 1
     },
     {
-      "match_id": "2mAGw9Ti",
-      "round_number": 8,
-      "date": "2026-10-10",
-      "source": "flashscore",
-      "snapshot_sha256": "b80a84ef1266bda722f2874cfb989cdc8df1cdfe1780d729ef7a756bfa965638",
-      "home_team_id": "W8mj7MDD",
-      "away_team_id": "lUatW5jE",
-      "home_team_name": "Real Madrid",
-      "away_team_name": "Villarreal",
-      "home_score": 1,
-      "away_score": 0
-    },
-    {
       "match_id": "6cE9Ndwf",
       "round_number": 8,
       "date": "2026-10-10",
@@ -3438,19 +2909,6 @@
       "away_team_name": "Atl. Madrid",
       "home_score": 1,
       "away_score": 2
-    },
-    {
-      "match_id": "Es8BsIUP",
-      "round_number": 8,
-      "date": "2026-10-10",
-      "source": "flashscore",
-      "snapshot_sha256": "26094ce50e3a7bb4ea58773c2b2fa5b910ee3828228ede20cb9986ede9203f84",
-      "home_team_id": "SKbpVP5K",
-      "away_team_id": "dboeiWOt",
-      "home_team_name": "Barcelona",
-      "away_team_name": "Getafe",
-      "home_score": 3,
-      "away_score": 0
     },
     {
       "match_id": "4fecYDiC",
