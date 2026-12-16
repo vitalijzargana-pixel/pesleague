@@ -1,0 +1,87 @@
+name: Build cumulative domestic scorer rounds
+
+on:
+  push:
+    branches:
+      - fix/cumulative-scorers-rounds-2026-27
+    paths:
+      - '.github/workflows/build-cumulative-scorer-rounds.yml'
+      - 'tools/build_cumulative_scorer_snapshots.py'
+      - 'tools/top_scorers_round_builder.py'
+      - 'tools/test_build_cumulative_scorer_snapshots.py'
+      - 'tools/test_top_scorers_round_builder.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cumulative-domestic-scorer-rounds
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out release branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Check out verified Flashscore evidence branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flashscore-scorer-snapshots-2026-27
+          path: source
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run cumulative builder regression tests
+        run: python -m unittest discover -s tools -p 'test_*scorer*.py' -v
+      - name: Build every contiguous fully covered round from verified source
+        run: |
+          cd source
+          python ../tools/build_cumulative_scorer_snapshots.py --data-root data/top-scorers
+      - name: Copy only validated cumulative snapshots into release workspace
+        run: |
+          set -euo pipefail
+          for competition in epl laliga serie-a ligue-1; do
+            mkdir -p "data/top-scorers/$competition/2026-2027/rounds"
+            cp source/data/top-scorers/"$competition"/2026-2027/rounds/round-*.json "data/top-scorers/$competition/2026-2027/rounds/"
+          done
+      - name: Validate published snapshot files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          expected = {"epl": 10, "laliga": 10, "serie-a": 10, "ligue-1": 9}
+          for competition, per_round in expected.items():
+              folder = Path("data/top-scorers") / competition / "2026-2027" / "rounds"
+              files = sorted(folder.glob("round-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+              if not files:
+                  raise SystemExit(f"{competition}: no snapshots copied")
+              for expected_round, path in enumerate(files, 1):
+                  snapshot = json.loads(path.read_text("utf-8"))
+                  if snapshot.get("selected_round", {}).get("round_number") != expected_round:
+                      raise SystemExit(f"{competition}: non-contiguous snapshot {path.name}")
+                  if snapshot.get("aggregation") != "cumulative_through_selected_round":
+                      raise SystemExit(f"{competition}: wrong aggregation mode in {path.name}")
+                  if snapshot.get("selected_round_completed_matches", 0) > per_round:
+                      raise SystemExit(f"{competition}: impossible match count in {path.name}")
+              print(f"{competition}: rounds 1-{len(files)} validated; latest has {json.loads(files[-1].read_text('utf-8')).get('completed_matches_in_scope')} cumulative matches")
+          PY
+      - name: Commit snapshots to release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/top-scorers/*/2026-2027/rounds/round-*.json
+          if git diff --cached --quiet; then
+            echo "Cumulative scorer snapshots are already current."
+          else
+            git commit -m "Build cumulative domestic scorer snapshots"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
