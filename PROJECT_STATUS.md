@@ -1088,3 +1088,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - The backfill workflow supports `workflow_dispatch` (default 25 new matches per competition) and push-triggered execution when its workflow file or runner changes. No workflow-dispatch connector action is available in this session, so a minimal workflow-file update will be used to trigger the same bounded 25-per-competition backfill on the feature branch.
 - Next verification: confirm backfill run completion, 38/38 tests, per-competition processed/remaining counts, UCL exact 32-pair coverage and duplicate-row diagnostics, then verify pushed index counts and update this record with actual results.
 - No scorer UI/aggregates, production/main, published site, Open-Matchday results/standings/discipline, custom UCL results or 2025/26 archive changes.
+
+
+## 2026-12-16 — Bounded Flashscore backfill run #49747636161 verified
+
+- Resumable backfill completed successfully on feature branch; all 38/38 scorer unit tests passed. Report artifact: `top-scorers-backfill-batch` (Actions run #49747636161).
+- Saved and pushed 25 new immutable match snapshots/index entries each for EPL, LaLiga, Serie A and Ligue 1 (100 total). Remaining new candidates reported: EPL 54, LaLiga 62, Serie A 54, Ligue 1 30. No collection errors or quarantined records. Ligue 1 skipped one candidate with no player-statistics payload; 26 attempts were needed to save 25.
+- Duplicate result rows were deduplicated before processing: EPL 9, LaLiga 5, Serie A 9, Ligue 1 5. UCL feed had 8 duplicate rows.
+- UCL: 32 approved neutral fixture pairs remain the fixed target. The report found 12 unique eligible completed Flashscore fixtures, all already indexed from the previous batch; therefore this run processed 0 new UCL fixtures. It lists 20 allowlist pairs as unmatched in the current Flashscore result feed. Report's `remaining_candidates: 0` means no new matched candidates in this batch, NOT full 32-pair coverage. Do not mark UCL complete; investigate the 20 unmatched pairs using Flashscore only.
+- Data commit: `8e2242208043395507569c48c24821b4b85438b4`; workflow head before collection: `f9f431b1cb12914dee26d8e918cea1ad5e99731a`. The run pushed immutable snapshots/indexes to this feature branch only.
+- Production `main`, published site, Open-Matchday results/standings/discipline, custom UCL results and 2025/26 archive were not changed. No scorer UI or aggregate tables were published.
+- Next: continue bounded domestic batches; separately investigate UCL's 20 unmatched approved pairs on Flashscore, and retain screenshot identity review as a publication blocker.
