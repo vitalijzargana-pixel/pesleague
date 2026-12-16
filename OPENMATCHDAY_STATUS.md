@@ -815,3 +815,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Round selectors now use the existing competition-key mapping so choosing a different round requests that competition's corresponding cumulative snapshot. Only Round 1 snapshots exist at this stage; later rounds show a clear not-yet-built message. UCL scorer panel remains outside this domestic snapshot integration while its approved fixture coverage is incomplete.
 - The updated page and all scorer data remain on `feature/flashscore-scorer-snapshots-2026-27`. No live preview deployment, merge to main, production site update, Open-Matchday data, standings, discipline, custom UCL results, or 2025/26 archive changes were made.
 - Next: validate the page visually in a separate preview environment, then collect/validate appearance data before populating the matches-played column; continue later-round snapshots only after their match-stat coverage is ready.
+
+
+## 2026-12-16 — Scorer table ranking and mobile layout refinement
+
+- Refined domestic scorer table presentation in `index.html`: tied goal totals now share the same competition place (e.g. 1, 1, 3), with ordering inside a tie remaining deterministic by player name.
+- Added a 440px minimum table width inside the existing horizontal-scroll wrapper so long player and club names remain readable on narrow phone screens instead of being squeezed into unreadable columns.
+- Re-ran feature workflow #49762317635 after the UI change. Result: SUCCESS. Regression tests passed, inline application JavaScript syntax check passed, and cumulative Round 1 snapshot validation passed. The four Round 1 JSON snapshots remained unchanged; this was a presentation-only refinement.
+- No preview deployment was made: the repository's available same-origin preview workflow is for the separate Scorer V2 prototype on `main`, not this cumulative Flashscore snapshot UI. Do not use it as though it previews this branch. Do not deploy this feature branch through the production Pages source. A dedicated isolated preview host is still required before asking the user to visually approve the layout.
+- Production/main and published site remain untouched. Next: provide a genuine isolated visual preview, then verify the mobile layout and logos in a browser; separately validate appearance counts before populating matches played.
