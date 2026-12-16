@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "competition": "ucl",
+  "season": "2026-2027",
+  "updated_at": "2026-12-16T06:35:45.926013+00:00",
+  "results_rows_seen": 206,
+  "completed_rows_seen": 13,
+  "matches": {
+    "lGdh9XQ8": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 1,
+        "raw_label": "League phase - Round 1"
+      },
+      "date": "2026-09-08",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/lGdh9XQ8/b8b520fac8634be1d939e71817a82931091b1004c9ffca10c098b1f6cc8daeac.json",
+      "snapshot_sha256": "b8b520fac8634be1d939e71817a82931091b1004c9ffca10c098b1f6cc8daeac",
+      "fetched_at": "2026-12-16T06:35:34.776371+00:00",
+      "home_team_id": "nP1i5US1",
+      "away_team_id": "lUatW5jE",
+      "score": [
+        3,
+        2
+      ]
+    },
+    "QaIiWiUj": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 1,
+        "raw_label": "League phase - Round 1"
+      },
+      "date": "2026-09-09",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/QaIiWiUj/793ac1e965f11af3a6090994d804b3e475551736850c0bf02ffd9cb2de6f0991.json",
+      "snapshot_sha256": "793ac1e965f11af3a6090994d804b3e475551736850c0bf02ffd9cb2de6f0991",
+      "fetched_at": "2026-12-16T06:35:35.671428+00:00",
+      "home_team_id": "tljXuHBC",
+      "away_team_id": "riaqqurF",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "juiAv14K": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 1,
+        "raw_label": "League phase - Round 1"
+      },
+      "date": "2026-09-09",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/juiAv14K/58140a6d2484d0fa920f6571ca6207961e7ba77e29c44dd3ef82af9a7174102b.json",
+      "snapshot_sha256": "58140a6d2484d0fa920f6571ca6207961e7ba77e29c44dd3ef82af9a7174102b",
+      "fetched_at": "2026-12-16T06:35:36.647537+00:00",
+      "home_team_id": "69Dxbc61",
+      "away_team_id": "hA1Zm19f",
+      "score": [
+        0,
+        1
+      ]
+    },
+    "QcgCe8c2": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 2,
+        "raw_label": "League phase - Round 2"
+      },
+      "date": "2026-10-13",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/QcgCe8c2/571c1397be447bb154e90864384bc7beada14491cc532db06060885b38647272.json",
+      "snapshot_sha256": "571c1397be447bb154e90864384bc7beada14491cc532db06060885b38647272",
+      "fetched_at": "2026-12-16T06:35:37.718346+00:00",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "69Dxbc61",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "boMhjDLM": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 2,
+        "raw_label": "League phase - Round 2"
+      },
+      "date": "2026-10-13",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/boMhjDLM/f488aab520878cf69a70f409cdde011c098c1a82d5cb4379d7b2f999b38c4ec9.json",
+      "snapshot_sha256": "f488aab520878cf69a70f409cdde011c098c1a82d5cb4379d7b2f999b38c4ec9",
+      "fetched_at": "2026-12-16T06:35:38.578378+00:00",
+      "home_team_id": "IBmris38",
+      "away_team_id": "tljXuHBC",
+      "score": [
+        0,
+        2
+      ]
+    },
+    "pOc8KuDl": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 2,
+        "raw_label": "League phase - Round 2"
+      },
+      "date": "2026-10-13",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/pOc8KuDl/41eb7382c89733a7691c01001adce9c137147b95d9bc1f5ffa0ec2ff6ac4bebd.json",
+      "snapshot_sha256": "41eb7382c89733a7691c01001adce9c137147b95d9bc1f5ffa0ec2ff6ac4bebd",
+      "fetched_at": "2026-12-16T06:35:39.863609+00:00",
+      "home_team_id": "hA1Zm19f",
+      "away_team_id": "pfDZL71o",
+      "score": [
+        3,
+        0
+      ]
+    },
+    "OhXJC6X0": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 2,
+        "raw_label": "League phase - Round 2"
+      },
+      "date": "2026-10-14",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/OhXJC6X0/f0077de681d8c43a65f6c30632d339f6237a81af9a329623e980aed6288600d2.json",
+      "snapshot_sha256": "f0077de681d8c43a65f6c30632d339f6237a81af9a329623e980aed6288600d2",
+      "fetched_at": "2026-12-16T06:35:40.733716+00:00",
+      "home_team_id": "W00wmLO0",
+      "away_team_id": "MsbmracL",
+      "score": [
+        6,
+        0
+      ]
+    },
+    "rFNyQVP7": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 2,
+        "raw_label": "League phase - Round 2"
+      },
+      "date": "2026-10-14",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/rFNyQVP7/3242efd026d1738895497ccaec06984eef72c948cf6feea0e71525b943158929.json",
+      "snapshot_sha256": "3242efd026d1738895497ccaec06984eef72c948cf6feea0e71525b943158929",
+      "fetched_at": "2026-12-16T06:35:41.853097+00:00",
+      "home_team_id": "8zjySeoN",
+      "away_team_id": "ttyLthOA",
+      "score": [
+        3,
+        2
+      ]
+    },
+    "nRzlASTh": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 3,
+        "raw_label": "League phase - Round 3"
+      },
+      "date": "2026-10-21",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/nRzlASTh/602c3c27ad79ecc0addb6cfd40a5cf456e55a5edcbde036d3efba4dddebd4cca.json",
+      "snapshot_sha256": "602c3c27ad79ecc0addb6cfd40a5cf456e55a5edcbde036d3efba4dddebd4cca",
+      "fetched_at": "2026-12-16T06:35:43.048782+00:00",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "riaqqurF",
+      "score": [
+        2,
+        4
+      ]
+    },
+    "QVtE7T8m": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 4,
+        "raw_label": "League phase - Round 4"
+      },
+      "date": "2026-11-04",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/QVtE7T8m/757385e79354c49f2edd2beea69e5a9ef595a883d4d1416ccae4ae4b93e31e6a.json",
+      "snapshot_sha256": "757385e79354c49f2edd2beea69e5a9ef595a883d4d1416ccae4ae4b93e31e6a",
+      "fetched_at": "2026-12-16T06:35:44.172406+00:00",
+      "home_team_id": "IBmris38",
+      "away_team_id": "ttyLthOA",
+      "score": [
+        1,
+        9
+      ]
+    },
+    "OCNDYmfK": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 5,
+        "raw_label": "League phase - Round 5"
+      },
+      "date": "2026-11-24",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/OCNDYmfK/f6bc591b99cb14c8b3d3fc0108180c42ab958602af536fdf1fcd7f8b2814aeb7.json",
+      "snapshot_sha256": "f6bc591b99cb14c8b3d3fc0108180c42ab958602af536fdf1fcd7f8b2814aeb7",
+      "fetched_at": "2026-12-16T06:35:45.014249+00:00",
+      "home_team_id": "riaqqurF",
+      "away_team_id": "W00wmLO0",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "vPVzwlTF": {
+      "state": "validated",
+      "round": {
+        "stage": "league_phase",
+        "round_number": 5,
+        "raw_label": "League phase - Round 5"
+      },
+      "date": "2026-11-24",
+      "raw_path": "data/top-scorers/ucl/2026-2027/raw/vPVzwlTF/98184a8dac1eb2d75514df2c904fd06bcb9957b0dd66addeb9f213f188a77ecb.json",
+      "snapshot_sha256": "98184a8dac1eb2d75514df2c904fd06bcb9957b0dd66addeb9f213f188a77ecb",
+      "fetched_at": "2026-12-16T06:35:45.898009+00:00",
+      "home_team_id": "hA1Zm19f",
+      "away_team_id": "nP1i5US1",
+      "score": [
+        1,
+        1
+      ]
+    }
+  }
+}
