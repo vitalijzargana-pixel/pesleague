@@ -768,3 +768,25 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Champions League scorer panel is explicitly marked as a later stage; UCL data is not included in this domestic-only publication.
 - No match results, standings, penalties, Open-Matchday feed/data, localStorage schema or 2025/2026 archive were changed.
 - Validation and production publication are pending. This branch is isolated for review; `main` has not been modified by this work.
+
+
+## 2026-12-16 — Scorer navigation, club-name aliases and screenshot-result reconciliation
+
+- Added a dedicated “Бомбардиры” control beside each domestic round selector. The scorer table now opens as a separate panel state; the standings and round calendar are hidden until “К таблице” is pressed.
+- Added explicit Flashscore-to-canonical club aliases for Hull, Ipswich, Leeds, Alaves, Atl. Madrid, Betis, Dep. A Coruna and AS Roma so the scorer table uses the existing verified club crest map instead of fallback abbreviations.
+- Root cause confirmed for Lamine Yamal: the screenshot ledger records Barcelona–Athletic Club 3:0 and Yamal 2 + Rodri 1, but the Round 1 scorer snapshot retained Flashscore’s 2:0 match score while replacing only scorer rows. The same score mismatch was found across all eight screenshot-replaced fixtures.
+- Added a separate screenshot-verified manual-results feed and a guarded client importer. It adds only exact scheduled Round 1 fixtures involving owner-controlled teams, uses screenshot scores, and never overwrites existing manual records or records from other sources. Conflicting existing manual scores are reported, not changed.
+- Updated the four Round 1 scorer snapshot `match_sources` score/provenance fields to the corresponding verified screenshot scores for all eight screenshot replacements.
+- Added the screenshot-result sync status to the backup area. Import changes use the existing season store and refresh the standings/calendar after successful additions.
+- No production merge/deployment has occurred on this fix branch. Regression and browser verification are pending.
+
+
+## 2026-12-16 — Validation update for scorer UI and match reconciliation
+
+- Integration branch checks: inline application JavaScript syntax passed; both external client scripts passed syntax parsing.
+- Verified all eight screenshot-backed fixtures against the canonical first-round fixture calendar; all eight exact/unordered fixture checks passed, including the documented PSG/Rennes orientation exception.
+- Simulated the screenshot-results importer against an empty season store: it added exactly 8 results, saved once and refreshed the UI. A second run added 0 duplicates and protected all 8 existing manual records.
+- Verified club-name alias resolution for every club appearing in the four Round 1 scorer tables: no unresolved crest mappings remain.
+- Verified the four scorer snapshots retain their validated totals (EPL 27 goals/26 scorers; LaLiga 29/27; Serie A 25/21; Ligue 1 27/22) while screenshot match scores now match the user's evidence.
+- Updated the scorer snapshot builder and screenshot ledgers on the scorer feature branch. GitHub Actions run #17 completed successfully: regression tests, inline JavaScript syntax, snapshot build/validation and commit steps all passed.
+- Still pending: review/merge of the isolated fix branch, GitHub Pages publication, and live browser confirmation on the user's device. Existing manual records with conflicting scores are deliberately not overwritten; the importer reports such conflicts.

@@ -1,0 +1,112 @@
+{
+  "schema": "pesleague-manual-match-results-v1",
+  "season": "2026/2027",
+  "source": "user-provided PESLEAGUE gameplay screenshots",
+  "count": 8,
+  "safety": {
+    "screenshot_verified": true,
+    "official_round_required": true,
+    "owner_matches_only": true,
+    "exact_fixture_identity_required": true,
+    "existing_manual_records_never_overwritten": true,
+    "other_sources_never_overwritten": true
+  },
+  "matches": [
+    {
+      "id": "8Mn7Y8Zh",
+      "league": "Serie A",
+      "round": 1,
+      "date": "2026-08-22",
+      "home": "Inter",
+      "away": "Monza",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "dQiVS43U",
+      "league": "Serie A",
+      "round": 1,
+      "date": "2026-08-23",
+      "home": "Torino",
+      "away": "Milan",
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "C82JQZdK",
+      "league": "Ligue 1",
+      "round": 1,
+      "date": "2026-08-22",
+      "home": "Toulouse",
+      "away": "Lyon",
+      "homeGoals": 0,
+      "awayGoals": 5,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "p2AX2W4D",
+      "league": "Ligue 1",
+      "round": 1,
+      "date": "2026-08-23",
+      "home": "Paris Saint-Germain",
+      "away": "Rennes",
+      "homeGoals": 3,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "4xKntFxe",
+      "league": "EPL",
+      "round": 1,
+      "date": "2026-08-23",
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "ILLvry8r",
+      "league": "EPL",
+      "round": 1,
+      "date": "2026-08-23",
+      "home": "Manchester City",
+      "away": "Bournemouth",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "EXneuDoD",
+      "league": "La Liga",
+      "round": 1,
+      "date": "2026-08-26",
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "homeGoals": 4,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "0Atuqenl",
+      "league": "La Liga",
+      "round": 1,
+      "date": "2026-08-26",
+      "home": "Barcelona",
+      "away": "Athletic Club",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    }
+  ]
+}
