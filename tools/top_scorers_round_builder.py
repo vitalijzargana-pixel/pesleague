@@ -81,15 +81,35 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         manual = screenshots.get(str(mid))
         if manual and manual.get("status") == "manual_verified":
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
+            # A confirmed scorer necessarily appeared in the user's gameplay match.
+            # Do not import Flashscore minutes for a fixture replaced by screenshots.
+            appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
+            appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
+            raw_appearances = raw.get("appearances")
+            appearance_minutes = {}
+            appearance_data_complete = isinstance(raw_appearances, list)
+            if appearance_data_complete:
+                for appearance in raw_appearances:
+                    if not isinstance(appearance, dict) or not appearance.get("player_id"):
+                        raise RoundBuildError(f"malformed appearance row for {mid}")
+                    minutes = appearance.get("minutes")
+                    if isinstance(minutes, bool) or not isinstance(minutes, int) or minutes < 0:
+                        raise RoundBuildError(f"invalid MATCH_MINUTES_PLAYED for {mid}")
+                    pid = str(appearance["player_id"])
+                    if pid in appearance_minutes:
+                        raise RoundBuildError(f"duplicate appearance row for {pid} in {mid}")
+                    appearance_minutes[pid] = minutes
         if not isinstance(goals, list):
             raise RoundBuildError(f"scorer rows malformed for {mid}")
         matches.append({"match_id": str(mid), "round_number": rn,
                         "date": norm.get("date") or entry.get("date"), "source": source,
                         "snapshot_sha256": entry.get("snapshot_sha256"),
+                        "home_team_id": home, "away_team_id": away,
                         "home_score": norm.get("home_score"), "away_score": norm.get("away_score"),
-                        "player_goals": goals})
+                        "player_goals": goals, "appearance_minutes": appearance_minutes,
+                        "appearance_data_complete": appearance_data_complete})
     matches.sort(key=lambda m: (m["round_number"], str(m.get("date") or ""), m["match_id"]))
     for match in matches:
         for goal in match["player_goals"]:
@@ -111,6 +131,23 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
+    # Count appearances only where the player's team has a fixture in scope.
+    # Missing rows are unknown, never silently treated as zero minutes.
+    for row in rows:
+        player_teams = set(row["team_ids"])
+        games, complete, relevant = 0, True, 0
+        for match in matches:
+            if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
+                continue
+            relevant += 1
+            minutes_by_player = match.get("appearance_minutes")
+            if not match.get("appearance_data_complete") or row["player_id"] not in minutes_by_player:
+                complete = False
+                continue
+            if minutes_by_player[row["player_id"]] > 0:
+                games += 1
+        row["matches_played"] = games if complete and relevant else None
+        row["matches_played_complete"] = bool(complete and relevant)
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
