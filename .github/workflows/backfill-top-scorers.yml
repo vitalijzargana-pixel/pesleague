@@ -1,4 +1,5 @@
 name: Flashscore top scorers resumable backfill
+# Bounded continuation batch; domestic collections resume from committed indexes.
 
 on:
   push:
