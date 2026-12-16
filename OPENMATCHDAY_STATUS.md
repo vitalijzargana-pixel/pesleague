@@ -775,3 +775,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - No scorer aggregate or UI has been published. Screenshot evidence batch 01 remains pending exact match/team/player ID verification and is excluded from totals.
 - No production/main, published site, Open-Matchday match results/standings/discipline, custom UCL results, or 2025/26 archive changed.
 - Next: investigate the 20 UCL unmatched approved pairs against Flashscore data without expanding the allowlist; then resolve screenshot evidence identities and build/test cumulative scorer aggregates with screenshot replacement and no double counting.
+
+
+## 2026-12-16 — Screenshot evidence identity audit #49757767537
+
+- Added an offline, read-only audit workflow and ran it successfully (run #2 / ID `49757767537`; artifact `screenshot-scorer-identity-audit`, ID `16979882219`). It scanned committed raw player-statistics snapshots across all five competitions; no evidence records were promoted and no scorer aggregates were changed.
+- Exact home/away fixture matches resolved for 7 of 8 screenshot records: Inter–Monza `8Mn7Y8Zh`; Torino–AC Milan `dQiVS43U`; Toulouse–Lyon `C82JQZdK`; Newcastle–Liverpool `4xKntFxe`; Manchester City–Bournemouth `ILLvry8r`; Real Madrid–Real Sociedad `EXneuDoD`; Barcelona–Athletic Bilbao `0Atuqenl`.
+- Paris Saint-Germain–Rennes has only a **reversed-orientation** Flashscore pairing (`Rennes–PSG`, candidate ID not eligible as an exact replacement). It remains unresolved; do not substitute the reversed fixture.
+- Exact, order-independent player-name lookup across all competition snapshots found one unique Flashscore player ID for **23 of 25** screenshot scorer entries. Two remain unresolved: Erling Haaland (not present in the committed player-stat snapshots; Flashscore profile lookup separately identifies `UmV9iQmE`, but this has not yet been promoted into the evidence ledger) and the screenshot name “Rodrigo” for Barcelona (no exact identity found; do not guess Rodri/Rodrygo).
+- Despite the 7 fixture matches and 23 unique player IDs, the entire screenshot batch remains `pending_match_identity_review`: the PSG–Rennes exact fixture is unresolved, and two player IDs require final review. Keep all 8 screenshot records excluded from cumulative aggregates until the policy gates are met; no double counting is permitted.
+- No production/main, published site, Open-Matchday match results/standings/discipline, custom UCL results, or 2025/26 archive changed.
+- Next: resolve the exact PSG–Rennes fixture and confirm the Barcelona scorer label “Rodrigo”; then complete the evidence ledger's reviewed stable IDs and only afterward build cumulative scorer aggregates.
