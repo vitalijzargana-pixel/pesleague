@@ -466,6 +466,6 @@ async function loadTopScorers(){
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m),isKnownFixture:(m)=>(FULL_FIXTURES[m.league]||[]).some(f=>f.round===m.round&&((f.home===m.home&&f.away===m.away)||(f.home===m.away&&f.away===m.home))),refresh:()=>{renderAll();loadTopScorers();}};
 renderUCL();renderAll();loadTopScorers();
 </script>
-<script src="openmatchday-feed-client.js?v=20261213-220500"></script>
+<script src="openmatchday-feed-client.js?v=20261216-02"></script>
 <script src="manual-match-results-client.js?v=20261216-02"></script>
 </body></html>
