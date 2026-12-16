@@ -435,3 +435,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - Audit of all eight screenshot replacements found that the scorer builder replaced scorer rows but left Flashscore scores in match metadata. Verified screenshot scores differ from Flashscore for all eight records. Barcelona–Athletic screenshot is 3:0 (Yamal 2, Rodri 1), while the raw Flashscore match record is 2:0.
 - Added a separate guarded feed for eight screenshot-verified manual results. It validates exact scheduled fixtures and owner-team scope, inserts only missing matches, protects existing manual records and all other sources, and reports score conflicts without overwriting.
 - Both project docs are updated on this branch. No main merge or production deployment yet; tests and live verification remain pending.
+
+
+## 2026-12-16 — Validation update for scorer UI and match reconciliation
+
+- Integration branch checks: inline application JavaScript syntax passed; both external client scripts passed syntax parsing.
+- Verified all eight screenshot-backed fixtures against the canonical first-round fixture calendar; all eight exact/unordered fixture checks passed, including the documented PSG/Rennes orientation exception.
+- Simulated the screenshot-results importer against an empty season store: it added exactly 8 results, saved once and refreshed the UI. A second run added 0 duplicates and protected all 8 existing manual records.
+- Verified club-name alias resolution for every club appearing in the four Round 1 scorer tables: no unresolved crest mappings remain.
+- Verified the four scorer snapshots retain their validated totals (EPL 27 goals/26 scorers; LaLiga 29/27; Serie A 25/21; Ligue 1 27/22) while screenshot match scores now match the user's evidence.
+- Updated the scorer snapshot builder and screenshot ledgers on the scorer feature branch. GitHub Actions run #17 completed successfully: regression tests, inline JavaScript syntax, snapshot build/validation and commit steps all passed.
+- Still pending: review/merge of the isolated fix branch, GitHub Pages publication, and live browser confirmation on the user's device. Existing manual records with conflicting scores are deliberately not overwritten; the importer reports such conflicts.
