@@ -44,8 +44,7 @@ context.renderUCL();
 assert.match(nodes.uclTable.innerHTML, /value="1" selected/,
   'default UCL selector must show latest consecutive completed round');
 // The production UI uses a delegated document-level change handler.
-context.selectedUCLRound = 5;
-context.renderUCL();
+vm.runInContext('selectedUCLRound = 5; renderUCL();', context);
 assert.match(nodes.uclTable.innerHTML, /value="5" selected/,
   'selecting UCL round 5 must update the standings selector');
 assert.match(nodes.uclTable.innerHTML, /Тур 5 ещё не закрыт полностью/,
