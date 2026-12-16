@@ -22,6 +22,29 @@ TOURNAMENTS = {
 }
 MAX_PAGES_PER_COMPETITION = 10
 DEFAULT_MAX_NEW_MATCHES = 10
+
+TEAM_ALIASES = {
+    "lille": "лиль", "losc lille": "лиль", "real betis": "бетис",
+    "borussia dortmund": "боруссия дортмунд", "dortmund": "боруссия дортмунд",
+    "villarreal": "вильярреал", "napoli": "наполи", "arsenal": "арсенал",
+    "sporting cp": "спортинг", "sporting lisbon": "спортинг",
+    "galatasaray": "галатасарай", "feyenoord": "фейеноорд", "como": "комо",
+    "atletico madrid": "атлетико мадрид", "atlético madrid": "атлетико мадрид",
+    "manchester united": "манчестер юнайтед", "psv": "псв эйндховен",
+    "psv eindhoven": "псв эйндховен", "club brugge": "брюгге",
+    "brugge": "брюгге", "aston villa": "астон вилла", "lens": "ланс",
+    "porto": "порту", "fenerbahce": "фенербахче", "fenerbahçe": "фенербахче",
+    "лиль": "лиль", "лille": "лиль",
+}
+
+def canonical_team_name(value: Any) -> str:
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("short_name")
+    name = re.sub(r"\\s+", " ", str(value or "").strip().lower())
+    return TEAM_ALIASES.get(name, name)
+
+def fixture_key(home: Any, away: Any) -> tuple[str, str]:
+    return tuple(sorted((canonical_team_name(home), canonical_team_name(away))))
 FINISHED = {"finished", "ended", "ft", "full time", "after penalties", "after extra time"}
 
 def sha256_json(value: Any) -> str:
@@ -41,11 +64,13 @@ def safe_key(value: str) -> str:
 class Collector:
     def __init__(self, base_url: str, data_root: Path, season: str,
                  max_new_matches: int = DEFAULT_MAX_NEW_MATCHES,
-                 page_cap: int = MAX_PAGES_PER_COMPETITION, session=None):
+                 page_cap: int = MAX_PAGES_PER_COMPETITION, session=None,
+                 allowed_team_pairs: set[tuple[str, str]] | None = None):
         if max_new_matches < 1 or page_cap < 1 or page_cap > MAX_PAGES_PER_COMPETITION:
             raise ValueError("Request limits are outside configured safety bounds")
         self.base_url, self.root, self.season = base_url.rstrip("/"), Path(data_root), season
         self.max_new, self.page_cap = max_new_matches, page_cap
+        self.allowed_team_pairs = allowed_team_pairs
         self.session = session or requests.Session()
 
     def get(self, path: str, **params):
@@ -76,6 +101,7 @@ class Collector:
         manifest = old.get("matches", {})
         matches = self.results(tournament)
         eligible = [m for m in matches if m.get("id") and is_completed(m)
+                    and (self.allowed_team_pairs is None or fixture_key(m.get("home"), m.get("away")) in self.allowed_team_pairs)
                     and (competition != "ucl" or parse_round_label(
                         m.get("round") or m.get("round_name"), competition).get("stage") == "league_phase")]
         eligible.sort(key=lambda m: (str(m.get("date") or ""), str(m.get("id"))))
