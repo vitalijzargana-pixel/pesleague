@@ -1195,3 +1195,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Initial validation found one Flashscore appearance row with null minutes (LaLiga match E75kfwuq); this was correctly retained as unknown rather than treated as zero or rejected. A concurrent branch update also caused one snapshot push rejection; the build workflow now rebases before pushing, and the subsequent build completed successfully.
 - Domestic scorer UI now displays the verified matches-played values in the M column. Table ties share the same place, and narrow mobile widths use horizontal scrolling to keep player/club names readable.
 - Dedicated isolated visual preview remains un-deployed. The existing same-origin preview workflow in `main` belongs to the separate Scorer V2 prototype and was not reused or modified. No production/main deployment, published site changes, Open-Matchday data, UCL data, or 2025/26 archive changes were made.
+
+
+## 2026-12-16 — Isolated static Round 1 visual preview prepared
+
+- Added `scorers-round1-preview.html` to the feature branch. It renders the four domestic Round 1 scorer tables with club crests, players, competition place (ties share a place), confirmed matches played, and goals.
+- This is a static, read-only snapshot preview. It contains no application JavaScript, does not read or write localStorage, does not load the user's live PESLEAGUE database, and cannot alter match results or discipline. It is suitable for a quick visual check through an external HTML preview service; the service URL was not independently rendered by the web inspection tool, so treat the external viewer as best-effort. The repository file itself is committed and directly inspectable.
+- Preview file commit: 784371f053422a4031e009105fe5321a4141ea88. It is on `feature/flashscore-scorer-snapshots-2026-27`; no main/production deployment was made.
+- The separate preview page uses the same ESPN club-crest ID map as the main page and the exact generated Round 1 snapshot data. No later rounds or UCL are represented.
