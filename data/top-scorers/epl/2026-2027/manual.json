@@ -36,7 +36,15 @@
           "team_name": "Liverpool",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "lId4TMwf",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
     },
     "ILLvry8r": {
       "status": "manual_verified",
@@ -64,7 +72,15 @@
           "team_name": "Bournemouth",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Manchester City",
+      "away": "Bournemouth",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "OtpNdwrc",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
     }
   }
 }
