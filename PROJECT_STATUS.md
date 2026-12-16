@@ -852,3 +852,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 
 - Follow-up resolver audit across all Round 2 scorer rows found **65 distinct club labels** across EPL, LaLiga, Serie A and Ligue 1; all 65 now resolve to an existing ESPN crest ID or a verified override. The four aliases added in this change resolve to real existing IDs. `Le Mans` resolves through its explicit override.
 - Inspected the UI adapter: `matches_played` is correctly mapped into the table's `М` field (`games`). The dashes are not caused by the display layer; they reflect `null` in the snapshots where per-player appearance coverage is incomplete. Exact totals must come from validated appearance rows, not assumptions based on goals or round count.
+
+
+## 2026-12-16 — Round-specific appearance recovery: source audit
+
+- Continued the Round 2 `М` investigation. The cumulative snapshot builder counts appearances from match-level `raw.appearances` rows only; it deliberately returns `matches_played: null` if any relevant fixture lacks a complete appearance list or the player's minutes are absent. This is why the UI shows `—`; the UI adapter itself correctly maps `matches_played` to `М`.
+- Reviewed the separate Scorer V2 Flashscore scraper implementation (`test/scorer-v2-complete-flashscore-stats`). It retrieves a player's season career row by exact season + competition + club. Those are season-to-date aggregates and cannot be used to reconstruct the selected-round cumulative count (e.g. after Round 2) without match-by-match appearance evidence.
+- Therefore did not copy V2 season totals into Round 2 snapshots and did not infer participation from goals, team fixtures, squad membership or the selected round. Such shortcuts would overcount substitutes/non-appearing squad members and could show season totals in a round-filtered table.
+- Remaining technical requirement: obtain validated per-fixture player appearance/minute rows for every included fixture, preserving exact match ID, competition, season, club and player ID; then rebuild cumulative snapshots for each round. For screenshot-controlled fixtures, the current manual schema records goal scorers only, so it must be extended with explicit appearance confirmation for both teams before counting non-scorers.
+- No match results, goal totals, team tables, penalties, manual records, UCL data or 2025/26 archive changed. No deployment to `main`.
