@@ -95,7 +95,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     if not isinstance(appearance, dict) or not appearance.get("player_id"):
                         raise RoundBuildError(f"malformed appearance row for {mid}")
                     minutes = appearance.get("minutes")
-                    if isinstance(minutes, bool) or not isinstance(minutes, int) or minutes < 0:
+                    if minutes is not None and (isinstance(minutes, bool) or not isinstance(minutes, int) or minutes < 0):
                         raise RoundBuildError(f"invalid MATCH_MINUTES_PLAYED for {mid}")
                     pid = str(appearance["player_id"])
                     if pid in appearance_minutes:
@@ -141,7 +141,9 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                 continue
             relevant += 1
             minutes_by_player = match.get("appearance_minutes")
-            if not match.get("appearance_data_complete") or row["player_id"] not in minutes_by_player:
+            if (not match.get("appearance_data_complete")
+                    or row["player_id"] not in minutes_by_player
+                    or minutes_by_player[row["player_id"]] is None):
                 complete = False
                 continue
             if minutes_by_player[row["player_id"]] > 0:
