@@ -466,3 +466,14 @@ The push-triggered test workflow is working now. A future release step must deci
 
 - The UCL regression harness was updated for delegated selector behavior, but its selected-round variable is a top-level lexical `let` inside the VM context, not a property on the context object. The first rerun therefore did not update the value used by `renderUCL`.
 - Corrected the test to set `selectedUCLRound` from inside the VM context before rendering. Test-only correction; no application or UCL data changed.
+
+
+## 2026-12-16 — Scorer navigation and screenshot results fix published
+
+- Merged PR #13 (`cf73c1b`) with the dedicated scorer panel, club alias-to-crest mapping, screenshot-backed manual-results importer, corrected screenshot scores in all four Round 1 scorer snapshots, and refresh-after-import behavior.
+- The importer adds the eight exact screenshot-confirmed Round 1 fixtures as manual records. It is idempotent and protects existing manual records and all other data sources; conflicting manual scores are reported and not overwritten.
+- Merged PRs #14–#16 to align the existing domestic and UCL regression harnesses with the application's delegated round-selector handling. These are test-only changes.
+- Open-Matchday workflow run #49769555000 completed successfully, including browser import safety, domestic round standings, UCL round standings and feed build/commit. Latest generated feed contains 470 validated matches.
+- GitHub Pages build and deployment run #49769583155 completed successfully for the main branch head after the feed update.
+- Programmatic checks: all eight screenshot fixtures match the canonical Round 1 schedule; the screenshot importer adds eight once and adds zero on a repeat run; every club in the four scorer tables resolves to an existing crest; inline and client JavaScript syntax checks pass.
+- External page inspection from the assistant environment is unavailable, so final visual confirmation on the user's phone remains pending. No 2025/2026 archive, UCL scorer feed, discipline or unrelated manual records were changed.
