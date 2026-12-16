@@ -1033,3 +1033,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Structural validation passed: 5 rounds, 13 matches per round, all 26 teams appear exactly once in every round, and no unknown team labels remain.
 - Existing UCL standings, selected-round rendering and result records continue to use the same canonical team names and round numbers. No match scores/results were added, edited or deleted; no standings, discipline, Open-Matchday feed, scorer snapshots, domestic competitions, production `main`, published site or 2025/2026 archive were changed.
 - Feature-branch commit: `a95d001571dc86d28119fddf9eb45aa22a3c0d81`. This commit updates the working feature branch only; it is not a production deployment.
+
+
+## 2026-12-16 — Backfill push-trigger default fix
+
+- The first push-triggered backfill run `49656209002` executed all 35 scorer unit tests successfully, then stopped before collection because the workflow passed an empty `inputs.max_new_matches` value on a `push` event. No scraper collection, raw snapshots, indexes, or scorer data were written by that run.
+- Updated the workflow to use the explicit dispatch input when present and fall back to batch size 25 for push-triggered runs. The change is limited to the scorer feature branch.
+- The 8 screenshot match records remain pending exact fixture/player/team identity review and are not included in scorer aggregation. The UCL collector remains excluded pending the custom 26-team / five-round mapping.
+- No production `main`, published site, match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive was changed.
+- Next: inspect the automatically triggered retry, confirm the collector's actual run result and preserve any quarantined evidence before considering further batches.
