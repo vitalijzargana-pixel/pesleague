@@ -43,7 +43,15 @@
           "team_name": "Monza",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Inter",
+      "away": "Monza",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "4YSMlwj7",
+      "home_score": 3,
+      "away_score": 2,
+      "date": "2026-08-22",
+      "round_number": 1
     },
     "dQiVS43U": {
       "status": "manual_verified",
@@ -78,7 +86,15 @@
           "team_name": "Milan",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Torino",
+      "away": "Milan",
+      "home_team_id": "MZFZnvX4",
+      "away_team_id": "8Sa8HInO",
+      "home_score": 1,
+      "away_score": 3,
+      "date": "2026-08-23",
+      "round_number": 1
     }
   }
 }
