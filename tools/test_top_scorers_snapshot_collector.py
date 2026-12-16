@@ -139,6 +139,20 @@ class SnapshotCollectorTests(unittest.TestCase):
             self.assertEqual(result["quarantined"],0)
             self.assertNotIn("neutral-not-allowed", json.loads(Path(result["index_path"]).read_text())["matches"])
 
+    def test_duplicate_result_rows_are_deduplicated_before_processing(self):
+        match, stats = fixtures()
+        mapping = {
+            ("/tournaments/results", (("page",1),("tournament","league"))):
+                {"total_pages":1,"matches":[match,dict(match)]},
+            ("/matches/details", (("match","m-1"),)): match,
+            ("/matches/player-statistics", (("match","m-1"),)): stats,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            result=Collector("http://local",Path(tmp),"2026-2027",session=Session(mapping)).collect_competition("epl","league")
+            self.assertEqual(result["processed"],1)
+            self.assertEqual(result["duplicate_result_rows"],1)
+            self.assertEqual(result["duplicate_result_ids"],["m-1"])
+
     def test_flashscore_club_aliases_match_pesleague_fixture_names(self):
         self.assertEqual(fixture_key("Lille", "Real Betis"), fixture_key("Лилль", "Бетис"))
         self.assertEqual(fixture_key("Borussia Dortmund", "Villarreal"), fixture_key("Боруссия Дортмунд", "Вильярреал"))
