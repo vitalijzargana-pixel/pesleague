@@ -2,7 +2,7 @@
   "schema_version": 1,
   "competition": "laliga",
   "season": "2026-2027",
-  "updated_at": "2026-12-16T08:30:46.079589+00:00",
+  "updated_at": "2026-12-16T08:33:45.012764+00:00",
   "results_rows_seen": 167,
   "completed_rows_seen": 162,
   "matches": {
@@ -2254,6 +2254,456 @@
       "score": [
         0,
         3
+      ]
+    },
+    "Ig1Jxr1l": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 13,
+        "raw_label": "Round 13"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/Ig1Jxr1l/98c6ce495b1699f0f2445f6c671c56ba0b3f8ddb042673e4340b646c8aedfdeb.json",
+      "snapshot_sha256": "98c6ce495b1699f0f2445f6c671c56ba0b3f8ddb042673e4340b646c8aedfdeb",
+      "fetched_at": "2026-12-16T08:33:10.439432+00:00",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "25tIqYiJ",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "QJ4RzMV0": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 13,
+        "raw_label": "Round 13"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/QJ4RzMV0/c768d0a4a7b29e4d04a282713a0460cd893bdd5daa6a931a40c2f2a30095509b.json",
+      "snapshot_sha256": "c768d0a4a7b29e4d04a282713a0460cd893bdd5daa6a931a40c2f2a30095509b",
+      "fetched_at": "2026-12-16T08:33:11.593611+00:00",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "jNvak2f3",
+      "score": [
+        3,
+        2
+      ]
+    },
+    "lKKgMMG7": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 13,
+        "raw_label": "Round 13"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/lKKgMMG7/03cf4c64fcc12889edf40a8ccc2071104450cd37204d2f0d24683cdf88220227.json",
+      "snapshot_sha256": "03cf4c64fcc12889edf40a8ccc2071104450cd37204d2f0d24683cdf88220227",
+      "fetched_at": "2026-12-16T08:33:13.113538+00:00",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "lUatW5jE",
+      "score": [
+        3,
+        2
+      ]
+    },
+    "MNFmr4wR": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 13,
+        "raw_label": "Round 13"
+      },
+      "date": "2026-11-23",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/MNFmr4wR/428db0c9336700a1782344f4aa6735921c201294f6253fd8bdd384db06b27c0d.json",
+      "snapshot_sha256": "428db0c9336700a1782344f4aa6735921c201294f6253fd8bdd384db06b27c0d",
+      "fetched_at": "2026-12-16T08:33:14.732065+00:00",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "4jl02tPF",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "v1sv2bUa": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-27",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/v1sv2bUa/64f22a98f63641ed28a44d8f7ccd51944948dc24bcd29883ab842536555eb8e8.json",
+      "snapshot_sha256": "64f22a98f63641ed28a44d8f7ccd51944948dc24bcd29883ab842536555eb8e8",
+      "fetched_at": "2026-12-16T08:33:16.271318+00:00",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "nVpEwOrl",
+      "score": [
+        1,
+        3
+      ]
+    },
+    "KvqfbGTO": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-28",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/KvqfbGTO/d32d05c958c37d36b48a121b47a40be7220d0c91707ec2fdfff7e1ad5db4a485.json",
+      "snapshot_sha256": "d32d05c958c37d36b48a121b47a40be7220d0c91707ec2fdfff7e1ad5db4a485",
+      "fetched_at": "2026-12-16T08:33:17.572439+00:00",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "hxt57t2q",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "nRpn0xaC": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-28",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/nRpn0xaC/b1377113622c11e56d404c3eb24419573161fae0f7f5c88a078a03f3c5656240.json",
+      "snapshot_sha256": "b1377113622c11e56d404c3eb24419573161fae0f7f5c88a078a03f3c5656240",
+      "fetched_at": "2026-12-16T08:33:19.152338+00:00",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "IP5zl0cJ",
+      "score": [
+        3,
+        4
+      ]
+    },
+    "rwpakLpf": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-28",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/rwpakLpf/b3cb6fb591f7f245a478015ac1868d4c0eb870d6bbfd69e1792bb136311ed722.json",
+      "snapshot_sha256": "b3cb6fb591f7f245a478015ac1868d4c0eb870d6bbfd69e1792bb136311ed722",
+      "fetched_at": "2026-12-16T08:33:20.450637+00:00",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "8bcjFy6O",
+      "score": [
+        0,
+        1
+      ]
+    },
+    "z5h09txQ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-28",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/z5h09txQ/3217ceaeb0a1ad3db21287201b28a0a65b28d21b8dbaa1430b4186aa9f0695b2.json",
+      "snapshot_sha256": "3217ceaeb0a1ad3db21287201b28a0a65b28d21b8dbaa1430b4186aa9f0695b2",
+      "fetched_at": "2026-12-16T08:33:21.877551+00:00",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "jaarqpLQ",
+      "score": [
+        2,
+        3
+      ]
+    },
+    "Gjr7maF6": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-29",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/Gjr7maF6/977ffec3b794f2bbc94168a2697ca39952c069ab07e59be4a6bf3273ecf76529.json",
+      "snapshot_sha256": "977ffec3b794f2bbc94168a2697ca39952c069ab07e59be4a6bf3273ecf76529",
+      "fetched_at": "2026-12-16T08:33:23.166258+00:00",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "lUatW5jE",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "OGoFowpJ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-29",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/OGoFowpJ/d778bf9879e58dc0446fe261146799d5ee56be7e98df3073183df96cbf83c06e.json",
+      "snapshot_sha256": "d778bf9879e58dc0446fe261146799d5ee56be7e98df3073183df96cbf83c06e",
+      "fetched_at": "2026-12-16T08:33:24.808681+00:00",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "SKbpVP5K",
+      "score": [
+        1,
+        5
+      ]
+    },
+    "dKMBGcqg": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-29",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/dKMBGcqg/1f224ef5eb01786853c7c77d8a5362b85ed0a01f32dae74bcf7b498d440539eb.json",
+      "snapshot_sha256": "1f224ef5eb01786853c7c77d8a5362b85ed0a01f32dae74bcf7b498d440539eb",
+      "fetched_at": "2026-12-16T08:33:26.008318+00:00",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "ETdxjU8a",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "lfJ3IJEt": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-29",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/lfJ3IJEt/7e5aa342badc5b8a3079f50b226d5dc46b8612508bcfbb1c5ca21a12221f5db6.json",
+      "snapshot_sha256": "7e5aa342badc5b8a3079f50b226d5dc46b8612508bcfbb1c5ca21a12221f5db6",
+      "fetched_at": "2026-12-16T08:33:27.233598+00:00",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "h8oAv4Ts",
+      "score": [
+        2,
+        4
+      ]
+    },
+    "WzvW3Kam": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 14,
+        "raw_label": "Round 14"
+      },
+      "date": "2026-11-30",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/WzvW3Kam/1c71bca8a2f1dad4f3b83aa0c82987bf4b417799cb9a7d57ce7c984537ac06af.json",
+      "snapshot_sha256": "1c71bca8a2f1dad4f3b83aa0c82987bf4b417799cb9a7d57ce7c984537ac06af",
+      "fetched_at": "2026-12-16T08:33:28.553532+00:00",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "dboeiWOt",
+      "score": [
+        0,
+        0
+      ]
+    },
+    "4v9a9AC6": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 23,
+        "raw_label": "Round 23"
+      },
+      "date": "2026-12-02",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/4v9a9AC6/50dd7669bdea8d3df6e765462640cfb365ca7fc909af0530b6d4ebe2a6f44bd8.json",
+      "snapshot_sha256": "50dd7669bdea8d3df6e765462640cfb365ca7fc909af0530b6d4ebe2a6f44bd8",
+      "fetched_at": "2026-12-16T08:33:29.882288+00:00",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "jaarqpLQ",
+      "score": [
+        2,
+        1
+      ]
+    },
+    "SYXHE5ln": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 23,
+        "raw_label": "Round 23"
+      },
+      "date": "2026-12-02",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/SYXHE5ln/c734785b3e2dd1d8e2642031abe63cb370dc1b1283207d4d4c88511f7b604ffa.json",
+      "snapshot_sha256": "c734785b3e2dd1d8e2642031abe63cb370dc1b1283207d4d4c88511f7b604ffa",
+      "fetched_at": "2026-12-16T08:33:31.393074+00:00",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "W8mj7MDD",
+      "score": [
+        0,
+        4
+      ]
+    },
+    "UXKJEyE5": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-04",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/UXKJEyE5/7d59b81413c45710f96fcac1e8a15cd21a8c5169daef019f2e3e47f0ecb16216.json",
+      "snapshot_sha256": "7d59b81413c45710f96fcac1e8a15cd21a8c5169daef019f2e3e47f0ecb16216",
+      "fetched_at": "2026-12-16T08:33:32.639542+00:00",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "QFfPdh1J",
+      "score": [
+        2,
+        2
+      ]
+    },
+    "IBrv7pCd": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-05",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/IBrv7pCd/a25fbaa291b82d35a8ea6fa2a7650e193b6f942553d00b20b97cc09e43c311cf.json",
+      "snapshot_sha256": "a25fbaa291b82d35a8ea6fa2a7650e193b6f942553d00b20b97cc09e43c311cf",
+      "fetched_at": "2026-12-16T08:33:34.374444+00:00",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "G8FL0ShI",
+      "score": [
+        2,
+        1
+      ]
+    },
+    "IVYXSRYF": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-05",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/IVYXSRYF/29a31990db9730cf621dbca164cbdf47a40e4ee85fca5f2eb2092414b8764f97.json",
+      "snapshot_sha256": "29a31990db9730cf621dbca164cbdf47a40e4ee85fca5f2eb2092414b8764f97",
+      "fetched_at": "2026-12-16T08:33:36.141664+00:00",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "jNvak2f3",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "YNxoIAKc": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-05",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/YNxoIAKc/db982391679e36366256f61f5eafd26c5004a91b19a09ff7d1fa08eeddd864bb.json",
+      "snapshot_sha256": "db982391679e36366256f61f5eafd26c5004a91b19a09ff7d1fa08eeddd864bb",
+      "fetched_at": "2026-12-16T08:33:37.594861+00:00",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "8pvUZFhf",
+      "score": [
+        4,
+        1
+      ]
+    },
+    "ppVW86sp": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-05",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/ppVW86sp/76b9e7355d3679a8db3aa4c22d16b0b814729ae18067fc32f8f77999f7a1f500.json",
+      "snapshot_sha256": "76b9e7355d3679a8db3aa4c22d16b0b814729ae18067fc32f8f77999f7a1f500",
+      "fetched_at": "2026-12-16T08:33:38.780235+00:00",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "Q51ZzMS6",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "lEq1ESJM": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-06",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/lEq1ESJM/5c3e8b66940f01aeb9ab90850ad3a6755e142f008344ced0c1d9ba307a697f50.json",
+      "snapshot_sha256": "5c3e8b66940f01aeb9ab90850ad3a6755e142f008344ced0c1d9ba307a697f50",
+      "fetched_at": "2026-12-16T08:33:40.718805+00:00",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "4jl02tPF",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "tUkaf7Sj": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-06",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/tUkaf7Sj/151a755ceebf053d01bab30a93d0dd1e4d4a643095aca7e81bc313799c7dcf0c.json",
+      "snapshot_sha256": "151a755ceebf053d01bab30a93d0dd1e4d4a643095aca7e81bc313799c7dcf0c",
+      "fetched_at": "2026-12-16T08:33:42.341021+00:00",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "vJbTeCGP",
+      "score": [
+        5,
+        6
+      ]
+    },
+    "tltgGlkA": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-06",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/tltgGlkA/ea0d2da9205d24f2bc3487c715a0b218da7899a97e5f354d4c424cd5abadd3d1.json",
+      "snapshot_sha256": "ea0d2da9205d24f2bc3487c715a0b218da7899a97e5f354d4c424cd5abadd3d1",
+      "fetched_at": "2026-12-16T08:33:43.925192+00:00",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "CQeaytrD",
+      "score": [
+        0,
+        3
+      ]
+    },
+    "xbORCFrI": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-06",
+      "raw_path": "data/top-scorers/laliga/2026-2027/raw/xbORCFrI/b0f25f4bc9877978a6ffec99bfa52e214e9af475b4bf7eef758491274736955c.json",
+      "snapshot_sha256": "b0f25f4bc9877978a6ffec99bfa52e214e9af475b4bf7eef758491274736955c",
+      "fetched_at": "2026-12-16T08:33:44.986092+00:00",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "W8mj7MDD",
+      "score": [
+        1,
+        1
       ]
     }
   }
