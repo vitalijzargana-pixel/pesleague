@@ -496,3 +496,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Ligue 1 Round 10 has 8/9 validated match-stat fixtures. Cumulative generation therefore stops at Round 9 for Ligue 1; no partial Round 10+ tables are presented as complete.
 - Added a daily/manual GitHub Actions refresh: fetch the next bounded Flashscore match-stat batch into the isolated evidence branch, rebuild cumulative snapshots, copy only the validated JSON outputs to the release branch. Run #49772577519 completed SUCCESS. No Open-Matchday results, standings, penalties, UCL records, or 2025/26 archive were changed.
 - Work is on `fix/cumulative-scorers-rounds-2026-27`; production main and the published Pages site remain unchanged until PR review/merge.
+
+
+## 2026-12-16 — Scorer crest alias repair and Round 2 audit
+
+- Audited the user's Round 2 EPL screenshot and the four Round 2 domestic scorer JSON snapshots.
+- Root cause for missing crests: snapshot club labels `Manchester Utd`, `Newcastle`, `Ath Bilbao` and `Malaga` were not normalized to canonical crest-map names. Added four aliases in the shared resolver (`Manchester United`, `Newcastle United`, `Athletic Club`, `Málaga`). This restores use of the existing club crest URLs wherever the shared logo renderer is used.
+- Round 2 appearance audit found records with `matches_played: null` in each domestic competition (EPL 4, LaLiga 1, Serie A 4, Ligue 1 6). The snapshot builder intentionally marks matches played unknown unless appearance records are complete; `—` is safer than fabricating a count. A separate data-coverage task is required to validate those players' appearances.
+- No match results, scorer goal totals, manual screenshot records, standings, penalties, UCL data or 2025/26 archive were modified.
+- Code and both project logs are updated on `fix/cumulative-scorers-rounds-2026-27`. Main branch and live site are unchanged pending PR review, checks and deployment.
