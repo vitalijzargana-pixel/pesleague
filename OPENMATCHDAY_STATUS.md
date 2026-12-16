@@ -786,3 +786,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Despite the 7 fixture matches and 23 unique player IDs, the entire screenshot batch remains `pending_match_identity_review`: the PSG–Rennes exact fixture is unresolved, and two player IDs require final review. Keep all 8 screenshot records excluded from cumulative aggregates until the policy gates are met; no double counting is permitted.
 - No production/main, published site, Open-Matchday match results/standings/discipline, custom UCL results, or 2025/26 archive changed.
 - Next: resolve the exact PSG–Rennes fixture and confirm the Barcelona scorer label “Rodrigo”; then complete the evidence ledger's reviewed stable IDs and only afterward build cumulative scorer aggregates.
+
+
+## 2026-12-16 — Barcelona screenshot scorer label confirmed
+
+- User explicitly confirmed that the Barcelona–Athletic Club screenshot scorer recorded as “Rodrigo” is **Rodri**. The screenshot evidence ledger label was corrected to `Rodri`; no player ID was guessed or inserted by this edit.
+- The corrected evidence record remains pending identity audit. Re-run the read-only cross-competition identity workflow to resolve Rodri's exact stable Flashscore player ID. The complete eight-match screenshot batch remains excluded from scorer aggregates until all match/team/player identity gates pass; PSG–Rennes exact home/away fixture remains unresolved.
+- No scorer aggregates/UI, production/main, published site, Open-Matchday results/standings/discipline, custom UCL results, or 2025/26 archive changed.
