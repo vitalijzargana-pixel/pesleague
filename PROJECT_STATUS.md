@@ -1266,3 +1266,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Goals totals, scorer identities, match provenance and screenshot replacement rules are unchanged. Other scorer rows retain the previous evidence-based appearance fallback.
 - Added regression tests for controlled-club fixture totals, opponent multi-goal matches, and one-count-per-fixture behavior. CI verification is pending; do not treat the rule as fully validated until Actions passes.
 - Scope is the scorer snapshot builder on this feature branch only. No main/deployment, Open-Matchday results, standings, discipline, UCL, manual result ledger, or 2025/26 archive changes.
+
+
+## 2026-12-16 — Scorer table UI rule clarification
+
+- Verified the domestic scorer-table renderer reads `matches_played` from each generated round snapshot and displays it in the `М` column; no field-mapping change was required.
+- Updated the explanatory note below the four domestic scorer tables to describe the simplified rule: controlled-club scorers use their club's completed-fixture count; opponents use distinct fixtures in which they scored against a controlled club. A dash means no value is available.
+- Round 1 snapshots for EPL, La Liga, Serie A and Ligue 1 contain `matches_played` values and the new rule marker on affected rows. UI rendering change is limited to explanatory copy.
+- Verified scope remains feature branch only. No main merge/deployment, Open-Matchday results, standings, discipline, UCL, manual ledger, or 2025/26 archive changes.
