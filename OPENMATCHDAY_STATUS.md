@@ -793,3 +793,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - User explicitly confirmed that the Barcelona–Athletic Club screenshot scorer recorded as “Rodrigo” is **Rodri**. The screenshot evidence ledger label was corrected to `Rodri`; no player ID was guessed or inserted by this edit.
 - The corrected evidence record remains pending identity audit. Re-run the read-only cross-competition identity workflow to resolve Rodri's exact stable Flashscore player ID. The complete eight-match screenshot batch remains excluded from scorer aggregates until all match/team/player identity gates pass; PSG–Rennes exact home/away fixture remains unresolved.
 - No scorer aggregates/UI, production/main, published site, Open-Matchday results/standings/discipline, custom UCL results, or 2025/26 archive changed.
+
+
+## 2026-12-16 — Screenshot identity audit resolved and manual replacements prepared
+
+- Updated the read-only screenshot identity audit with one narrowly scoped fixture exception, backed by the LFP's official notice that the Ligue 1 Round 1 PSG–Rennes pairing was inverted to Rennes–PSG at Roazhon Park on 2026-08-23. The audit still rejects generic reversed-orientation matches. Source: https://ligue1.com/fr/articles/l1_article_5699-j1-psg-rennes-inverse-l1-2627.
+- Latest audit run #49761027006 completed SUCCESS. All 8/8 screenshot fixtures now resolve to a single Flashscore match ID; PSG–Rennes resolves as the documented official venue reversal to p2AX2W4D (Round 1, 2026-08-23).
+- All 25/25 scorer identities now have unique stable Flashscore player IDs. Rodri was confirmed by the user and resolved to K0G8DB00 for Barcelona. Erling Haaland was resolved by his exact Flashscore profile UmV9iQmE, with the profile identifying Manchester City.
+- Added per-competition manual.json ledgers for EPL, LaLiga, Serie A and Ligue 1. Each of the eight screenshot records is marked manual_verified, covers both canonical team IDs, and stores player IDs/team IDs/goals. The screenshot rows replace the complete Flashscore scorer contribution for both teams in that match; they are not additive.
+- The PSG–Rennes PESLEAGUE screenshot score remains the user-provided game result (3–1); the real-world Flashscore fixture identity is linked only by the officially inverted Round 1 pairing. Do not overwrite screenshot score/scorers with the real-world score.
+- No scorer aggregate snapshots or UI have been built yet. Next: complete the diagnostic/unit-test workflow, run the cumulative Round 1 builder for the four domestic competitions, verify that all eight IDs are listed as screenshot replacements and that totals reconcile without duplicates, then proceed to UI preview.
+- Production/main, published site, Open-Matchday results/standings/discipline, custom UCL results, and 2025/26 archive remain untouched.
