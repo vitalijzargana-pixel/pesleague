@@ -1,3 +1,14 @@
+## Flashscore scorer backfill — successful persisted batch (2026-12-16)
+
+- Workflow run #49735931084 **SUCCESS**; head `a6a3cd2d6cd30bd5bfce3dc834d75b2f7a4c6a4b`; resulting data commit `215222b53386186720e7c033ee0a96dd7bd7c169` on `feature/flashscore-scorer-snapshots-2026-27`.
+- All **37/37** unit tests passed. Collector completed with zero errors and zero quarantines. The workflow's fetch/rebase/push sequence succeeded; the data commit is present on the remote feature branch.
+- Run report: EPL 25 processed (109 remaining); LaLiga 25 (117 remaining); Serie A 25 (109 remaining); Ligue 1 25 (81 remaining); UCL 13 processed, 0 remaining among currently matched candidates. Total reported processed 113; domestic remaining 416.
+- Verified committed index manifest counts after push: EPL 46, LaLiga 50, Serie A 46, Ligue 1 45, UCL 12. **UCL discrepancy requires investigation:** report says 13 processed, but the committed UCL index contains 12 unique match IDs. Do not treat this as 13 distinct persisted fixtures until reconciled.
+- UCL allowlist remains 32 exact neutral fixture pairs; only completed Flashscore matches matching this allowlist were eligible. Current UCL index spans League phase Rounds 1–5, but only 12 unique entries are persisted. The report's `remaining_candidates: 0` applies to currently discovered candidates, not proof all 32 planned pairs have been completed or covered.
+- Immutable raw snapshots and indexes are committed under `data/top-scorers/*/2026-2027/`. No scorer aggregate or website/UI integration has been performed.
+- Next: investigate the UCL 13-vs-12 discrepancy and compare persisted fixture identities against the exact 32-pair allowlist; then continue bounded domestic batches. Preserve exact identity matching and Flashscore-only verification.
+- Screenshot batch of eight PESLEAGUE matches remains pending match-identity review; do not include in scorer totals. Production/main, published site, Open-Matchday match results/standings/discipline, custom UCL fixtures/results and 2025/26 archive remain untouched.
+
 ## Scorer round builder CI verification and hardening (2026-12-14)
 
 - Workflow run #25: **SUCCESS** — run ID `49392928813`, commit `94bcb21994e4f45ce668424ba8f7c5313a2d5624`.
