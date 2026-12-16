@@ -1099,3 +1099,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Data commit: `8e2242208043395507569c48c24821b4b85438b4`; workflow head before collection: `f9f431b1cb12914dee26d8e918cea1ad5e99731a`. The run pushed immutable snapshots/indexes to this feature branch only.
 - Production `main`, published site, Open-Matchday results/standings/discipline, custom UCL results and 2025/26 archive were not changed. No scorer UI or aggregate tables were published.
 - Next: continue bounded domestic batches; separately investigate UCL's 20 unmatched approved pairs on Flashscore, and retain screenshot identity review as a publication blocker.
+
+
+## 2026-12-16 — Next bounded domestic scorer batch requested
+
+- Latest verified baseline remains successful backfill run #49747636161: 25 new matches persisted for each domestic league; remaining candidates were EPL 54, LaLiga 62, Serie A 54 and Ligue 1 30. The neutral UCL allowlist still has 20 of 32 approved pairings unmatched in the current Flashscore result feed; UCL coverage is not complete.
+- Updated only the scorer feature-branch workflow file (commit 01727823a134f9e877c9fc744ea302f01d239a93) to request the next bounded batch. A rerun of the prior backfill job was also requested through GitHub Actions; the connector has not yet returned a new job result, so no new collection, test pass, or data persistence is claimed.
+- No scorer aggregates/UI published. Main/production, published site, Open-Matchday results/standings/discipline, custom UCL results, and 2025/26 archive remain untouched.
+- Next: verify the rerun's 38-test result, processed/remaining counts, quarantine/duplicate diagnostics and successful push; then continue bounded domestic batches. Investigate unmatched UCL fixtures through Flashscore only. Keep the eight screenshot records pending until exact match and canonical player/team identity review is complete.
