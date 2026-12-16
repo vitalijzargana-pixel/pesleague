@@ -137,7 +137,7 @@
         }
       }
 
-      if (changed) api.save();
+      if (changed) { api.save(); if (typeof api.refresh === 'function') api.refresh(); }
       const generated = feed.generated_at ? new Date(feed.generated_at).toLocaleString('ru-RU') : 'не указано';
       show('Open-Matchday обновлён: добавлено ' + added + ', обновлено ' + updated +
         '. Защищено ручных записей: ' + protectedManual +
