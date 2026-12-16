@@ -852,3 +852,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Updated only the isolated static preview in this feature branch. No scorer data, site application code, production/main, Open-Matchday, standings, discipline, UCL fixtures/results, or archive were changed.
 - Static source check: all nine former fallback club entries replaced; no `.fallback` entries remain in the preview source. Actual image delivery in the user's browser still needs visual confirmation.
 - Next: reload the preview and report any remaining missing crests; if any still fail, replace only those image URLs after checking the exact club source.
+
+
+## 2026-12-16 — Screenshot result authority added to scorer snapshot builder
+
+- Corrected `tools/top_scorers_round_builder.py`: a verified screenshot replacement now supplies not only the complete scorer list but also its own home/away orientation, final score and match date. Flashscore score values are no longer retained for screenshot-replaced fixtures.
+- Screenshot ledgers now store canonical home/away team IDs and names, home/away score, date and round. The builder rejects a verified screenshot record without both team IDs or a final score.
+- Cumulative snapshot `match_sources` now retains fixture IDs/names, date, score and source provenance so scorer statistics can be reconciled against calendar/results data.
+- Added regression assertions that a screenshot score of 3:0 replaces a conflicting Flashscore score of 2:1. Existing screenshot replacement, appearance and identity rules remain intact.
