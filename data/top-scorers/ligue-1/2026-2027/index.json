@@ -2,7 +2,7 @@
   "schema_version": 1,
   "competition": "ligue-1",
   "season": "2026-2027",
-  "updated_at": "2026-12-16T07:44:50.896428+00:00",
+  "updated_at": "2026-12-16T07:54:53.216924+00:00",
   "results_rows_seen": 131,
   "completed_rows_seen": 126,
   "matches": {
@@ -1263,6 +1263,498 @@
       "away_team_id": "ER0NeOOp",
       "score": [
         1,
+        1
+      ]
+    },
+    "xpqjtez2": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 8,
+        "raw_label": "Round 8"
+      },
+      "date": "2026-10-25",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/xpqjtez2/1abc16d04e4a00b8ca793fd104f309603e749fbc3fe69aa6d9c9f808f206f2c2.json",
+      "snapshot_sha256": "1abc16d04e4a00b8ca793fd104f309603e749fbc3fe69aa6d9c9f808f206f2c2",
+      "fetched_at": "2026-12-16T07:54:17.525351+00:00",
+      "home_team_id": "SblU3Hee",
+      "away_team_id": "CIEe04GT",
+      "score": [
+        4,
+        3
+      ]
+    },
+    "zyZq2xcL": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 8,
+        "raw_label": "Round 8"
+      },
+      "date": "2026-10-26",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/zyZq2xcL/4bea91dcf6afffe7c60f5d196bded021529314b5a182f0bd2b279ba019512bbf.json",
+      "snapshot_sha256": "4bea91dcf6afffe7c60f5d196bded021529314b5a182f0bd2b279ba019512bbf",
+      "fetched_at": "2026-12-16T07:54:18.883239+00:00",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "2akflumR",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "dOOA5B3D": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-10-30",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/dOOA5B3D/bc24a25dcef29e6593feb37e8c9451784c5c13c79ec7fb37852ec7aaed24fce2.json",
+      "snapshot_sha256": "bc24a25dcef29e6593feb37e8c9451784c5c13c79ec7fb37852ec7aaed24fce2",
+      "fetched_at": "2026-12-16T07:54:20.432452+00:00",
+      "home_team_id": "YagoQJpq",
+      "away_team_id": "d2nnj1IE",
+      "score": [
+        5,
+        2
+      ]
+    },
+    "hfEHGyCE": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-10-30",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/hfEHGyCE/9fce408168c32ad28f13b07a3490adf7cd9b4cfab765f68e6d1d84e7eefd894d.json",
+      "snapshot_sha256": "9fce408168c32ad28f13b07a3490adf7cd9b4cfab765f68e6d1d84e7eefd894d",
+      "fetched_at": "2026-12-16T07:54:22.248916+00:00",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "IBmris38",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "ncRVhYJ7": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-10-30",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/ncRVhYJ7/25686d8287612abc4144a1413a83352bf91ec05e2c9860aa1d777b8cd0941306.json",
+      "snapshot_sha256": "25686d8287612abc4144a1413a83352bf91ec05e2c9860aa1d777b8cd0941306",
+      "fetched_at": "2026-12-16T07:54:23.708149+00:00",
+      "home_team_id": "CIEe04GT",
+      "away_team_id": "CjhkPw0k",
+      "score": [
+        1,
+        5
+      ]
+    },
+    "SQ5zMWmf": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-10-31",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/SQ5zMWmf/d30f3fe1497d3016dfc3913efaba61db37c86ba8082b1cc5b75d4545413070e6.json",
+      "snapshot_sha256": "d30f3fe1497d3016dfc3913efaba61db37c86ba8082b1cc5b75d4545413070e6",
+      "fetched_at": "2026-12-16T07:54:25.104229+00:00",
+      "home_team_id": "fsfAHubD",
+      "away_team_id": "ER0NeOOp",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "4G637XY0": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/4G637XY0/8a081c84ea28cec8bfd74d06f7b6d015e67df89f743525ca0eba58bcf19cd8ee.json",
+      "snapshot_sha256": "8a081c84ea28cec8bfd74d06f7b6d015e67df89f743525ca0eba58bcf19cd8ee",
+      "fetched_at": "2026-12-16T07:54:26.734086+00:00",
+      "home_team_id": "SblU3Hee",
+      "away_team_id": "MLmY2yB1",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "K02SNhJs": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/K02SNhJs/aeea69bcdc0e95e3dc7192109585d06f1f2abe599f2f16e02be6e1a3dd7ef80d.json",
+      "snapshot_sha256": "aeea69bcdc0e95e3dc7192109585d06f1f2abe599f2f16e02be6e1a3dd7ef80d",
+      "fetched_at": "2026-12-16T07:54:28.061123+00:00",
+      "home_team_id": "nP6UzIU1",
+      "away_team_id": "MTLr36WA",
+      "score": [
+        5,
+        1
+      ]
+    },
+    "dj3e9g4l": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/dj3e9g4l/c0e42c0baca1a7301d4f559e45314f3e85aa84f67295d8097fe6559c1bf26d0c.json",
+      "snapshot_sha256": "c0e42c0baca1a7301d4f559e45314f3e85aa84f67295d8097fe6559c1bf26d0c",
+      "fetched_at": "2026-12-16T07:54:29.456909+00:00",
+      "home_team_id": "2akflumR",
+      "away_team_id": "SAlF91iL",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "lIBdTEeK": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/lIBdTEeK/2891cf127f309dbb8f42c3108864f0763c3ed73a5849b16299fb0960cbb02b11.json",
+      "snapshot_sha256": "2891cf127f309dbb8f42c3108864f0763c3ed73a5849b16299fb0960cbb02b11",
+      "fetched_at": "2026-12-16T07:54:30.837634+00:00",
+      "home_team_id": "0OEHEprs",
+      "away_team_id": "2PIvr8o4",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "0KHPEFtR": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 9,
+        "raw_label": "Round 9"
+      },
+      "date": "2026-11-02",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/0KHPEFtR/aae79d7f238b299d2ce234b932d6259eb5f0a8b2b40ba4e529b41dc64961714b.json",
+      "snapshot_sha256": "aae79d7f238b299d2ce234b932d6259eb5f0a8b2b40ba4e529b41dc64961714b",
+      "fetched_at": "2026-12-16T07:54:32.328195+00:00",
+      "home_team_id": "jgNAYRGi",
+      "away_team_id": "Cr4VGaUl",
+      "score": [
+        0,
+        2
+      ]
+    },
+    "UD4kzN84": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-06",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/UD4kzN84/9a77e23896489a3fa348e742b14277ab03c79fbbf4bc529842efcfdb7a9f2b29.json",
+      "snapshot_sha256": "9a77e23896489a3fa348e742b14277ab03c79fbbf4bc529842efcfdb7a9f2b29",
+      "fetched_at": "2026-12-16T07:54:33.700582+00:00",
+      "home_team_id": "MLmY2yB1",
+      "away_team_id": "nP6UzIU1",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "fs9eEuno": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/fs9eEuno/64880cd20d4951fafe3fd3d83d75063f24fab5a453663c06f2e7b2bddecdb992.json",
+      "snapshot_sha256": "64880cd20d4951fafe3fd3d83d75063f24fab5a453663c06f2e7b2bddecdb992",
+      "fetched_at": "2026-12-16T07:54:35.009473+00:00",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "fsfAHubD",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "ne2jIlmJ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/ne2jIlmJ/1b9e7be2d1f64adabab73aa50891544c909b283f9b0ff94dac25a3be2c3c468d.json",
+      "snapshot_sha256": "1b9e7be2d1f64adabab73aa50891544c909b283f9b0ff94dac25a3be2c3c468d",
+      "fetched_at": "2026-12-16T07:54:36.513377+00:00",
+      "home_team_id": "MTLr36WA",
+      "away_team_id": "0OEHEprs",
+      "score": [
+        0,
+        1
+      ]
+    },
+    "0v4rKAI6": {
+      "state": "skipped_no_player_statistics",
+      "reason": "Flashscore returned no player-statistics rows for this match",
+      "source_match": {
+        "id": "0v4rKAI6",
+        "link": "https://www.flashscore.com/match/0v4rKAI6/",
+        "status": "finished",
+        "stage": "Finished",
+        "stage_id": 3,
+        "start_time": "2026-11-08T16:15:00Z",
+        "date": "2026-11-08",
+        "end_time": "2026-11-08T18:10:11Z",
+        "round": "Round 10",
+        "note": "Limited statistics available.",
+        "home": {
+          "id": "SAlF91iL",
+          "name": "Angers",
+          "short_name": "ANG",
+          "link": "https://www.flashscore.com/team/angers/SAlF91iL/",
+          "logo": "https://static.flashscore.com/res/image/data/IN9Ib7jT-z9nPuk2r.png"
+        },
+        "away": {
+          "id": "YagoQJpq",
+          "name": "Nice",
+          "short_name": "NIC",
+          "link": "https://www.flashscore.com/team/nice/YagoQJpq/",
+          "logo": "https://static.flashscore.com/res/image/data/bJCGymle-00sqJmg8.png"
+        },
+        "home_score": 0,
+        "away_score": 2,
+        "winner": "away",
+        "periods": [
+          {
+            "name": "2nd Half",
+            "home": 0,
+            "away": 1
+          }
+        ],
+        "has_live_coverage": false
+      },
+      "last_checked_at": "2026-12-16T07:54:37.827630+00:00"
+    },
+    "AXu8zW2m": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/AXu8zW2m/18e9a7d02c8455f683b4e46c63820b521bbe53ba8d600800b6b7ccd89b810258.json",
+      "snapshot_sha256": "18e9a7d02c8455f683b4e46c63820b521bbe53ba8d600800b6b7ccd89b810258",
+      "fetched_at": "2026-12-16T07:54:38.740435+00:00",
+      "home_team_id": "CIEe04GT",
+      "away_team_id": "jgNAYRGi",
+      "score": [
+        0,
+        2
+      ]
+    },
+    "E1fxthuQ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/E1fxthuQ/a678ad1a416d51d1a020d9ba21c4b2a0dd1a1653d009b8dfc76b20100afea95f.json",
+      "snapshot_sha256": "a678ad1a416d51d1a020d9ba21c4b2a0dd1a1653d009b8dfc76b20100afea95f",
+      "fetched_at": "2026-12-16T07:54:40.134047+00:00",
+      "home_team_id": "Cr4VGaUl",
+      "away_team_id": "2akflumR",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "IcqGY9Xa": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/IcqGY9Xa/745e29c279894918cd2f63d537b938ac9e53ee95d01067ff713edfc22bc1136e.json",
+      "snapshot_sha256": "745e29c279894918cd2f63d537b938ac9e53ee95d01067ff713edfc22bc1136e",
+      "fetched_at": "2026-12-16T07:54:41.556775+00:00",
+      "home_team_id": "ER0NeOOp",
+      "away_team_id": "2PIvr8o4",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "Mm1sxqvh": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/Mm1sxqvh/aba619e507e598dd91f7655241ca3c6c1ff1d70e4bd852ec8f890f86cc0fbe61.json",
+      "snapshot_sha256": "aba619e507e598dd91f7655241ca3c6c1ff1d70e4bd852ec8f890f86cc0fbe61",
+      "fetched_at": "2026-12-16T07:54:43.035180+00:00",
+      "home_team_id": "d2nnj1IE",
+      "away_team_id": "pfDZL71o",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "OfnOWm2C": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/OfnOWm2C/c1155fe18d5395019870f4558d6a0660cc1638e3117c56582729618423afdb21.json",
+      "snapshot_sha256": "c1155fe18d5395019870f4558d6a0660cc1638e3117c56582729618423afdb21",
+      "fetched_at": "2026-12-16T07:54:44.443626+00:00",
+      "home_team_id": "IBmris38",
+      "away_team_id": "SblU3Hee",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "pOTao8Y2": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-20",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/pOTao8Y2/6c9c25fb4df0ec33721c53f2afc5fb65574de718c5febbd64f9e034bbdf6889e.json",
+      "snapshot_sha256": "6c9c25fb4df0ec33721c53f2afc5fb65574de718c5febbd64f9e034bbdf6889e",
+      "fetched_at": "2026-12-16T07:54:45.750916+00:00",
+      "home_team_id": "fsfAHubD",
+      "away_team_id": "CIEe04GT",
+      "score": [
+        3,
+        1
+      ]
+    },
+    "2R2cY0wH": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/2R2cY0wH/717367b341ebbc45514f5e37c500acc30ded3ed2da58deda889f2fbd4f995063.json",
+      "snapshot_sha256": "717367b341ebbc45514f5e37c500acc30ded3ed2da58deda889f2fbd4f995063",
+      "fetched_at": "2026-12-16T07:54:47.282672+00:00",
+      "home_team_id": "IBmris38",
+      "away_team_id": "MLmY2yB1",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "6ecUn0hA": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/6ecUn0hA/f57344c9fe2c6f1c7c23c9aa11a3eb4461d4ae984f256b22e4454e2db83daead.json",
+      "snapshot_sha256": "f57344c9fe2c6f1c7c23c9aa11a3eb4461d4ae984f256b22e4454e2db83daead",
+      "fetched_at": "2026-12-16T07:54:48.867282+00:00",
+      "home_team_id": "2PIvr8o4",
+      "away_team_id": "MTLr36WA",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "Ch0xovNM": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/Ch0xovNM/ace76d3c462a1b70d23a34dfe9b9490b430223972bc37e0e221a2a7d7164db3a.json",
+      "snapshot_sha256": "ace76d3c462a1b70d23a34dfe9b9490b430223972bc37e0e221a2a7d7164db3a",
+      "fetched_at": "2026-12-16T07:54:50.228702+00:00",
+      "home_team_id": "YagoQJpq",
+      "away_team_id": "CjhkPw0k",
+      "score": [
+        2,
+        3
+      ]
+    },
+    "GlkGwdFd": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/GlkGwdFd/6296491193a9bb276af4ad65eded368cd7251b92c85e9937b3530798801582a9.json",
+      "snapshot_sha256": "6296491193a9bb276af4ad65eded368cd7251b92c85e9937b3530798801582a9",
+      "fetched_at": "2026-12-16T07:54:51.693720+00:00",
+      "home_team_id": "nP6UzIU1",
+      "away_team_id": "Cr4VGaUl",
+      "score": [
+        0,
+        1
+      ]
+    },
+    "zgG4Wv8T": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/ligue-1/2026-2027/raw/zgG4Wv8T/ed32e690a909ba9ff9f0f54eb7eb9f178da6722334c249f878bad7b58e5be699.json",
+      "snapshot_sha256": "ed32e690a909ba9ff9f0f54eb7eb9f178da6722334c249f878bad7b58e5be699",
+      "fetched_at": "2026-12-16T07:54:53.185980+00:00",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "2akflumR",
+      "score": [
+        0,
         1
       ]
     }
