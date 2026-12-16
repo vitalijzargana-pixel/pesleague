@@ -566,15 +566,25 @@
       "source": "screenshot",
       "snapshot_sha256": "7d3caaf8056d7242f4de931f65a0b9d4855668a22d711e51556f8264e6f3f76b",
       "home_score": 4,
-      "away_score": 1
+      "away_score": 1,
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "0Atuqenl",
       "round_number": 1,
       "source": "screenshot",
       "snapshot_sha256": "6c3c1043bcf8fda8365b012d8597d8db0d0f6795fdb8515d034723c056a59856",
-      "home_score": 2,
-      "away_score": 0
+      "home_score": 3,
+      "away_score": 0,
+      "home": "Barcelona",
+      "away": "Athletic Club",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "fo75jev8",
