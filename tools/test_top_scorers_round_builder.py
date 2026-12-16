@@ -118,20 +118,28 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertTrue(out["scorers"][0]["matches_played_complete"])
 
     def test_missing_player_in_incomplete_roster_is_unknown(self):
-        idx=index([("m1",1,"validated","regular")])
-        snapshot=raw("m1",1,[goal("scorer","Scorer","H")],appearances=[
-            {"player_id":"scorer","minutes":90},
+        idx=index([("m1",1,"validated","regular"),("m2",2,"validated","regular")])
+        first=raw("m1",1,[],appearances=[
+            {"player_id":"other","minutes":90},
+            {"player_id":"away","minutes":90},
         ])
-        snapshot["raw_player_statistics"]={"player_count":3,"players":[
-            {"player":{"id":"scorer"},"team":{"id":"H"}},
+        first["raw_player_statistics"]={"player_count":3,"players":[
             {"player":{"id":"other"},"team":{"id":"H"}},
             {"player":{"id":"away"},"team":{"id":"A"}},
         ]}
+        second=raw("m2",2,[goal("scorer","Scorer","H")],appearances=[
+            {"player_id":"scorer","minutes":90},
+            {"player_id":"away2","minutes":90},
+        ])
+        second["raw_player_statistics"]={"player_count":2,"players":[
+            {"player":{"id":"scorer"},"team":{"id":"H"}},
+            {"player":{"id":"away2"},"team":{"id":"A"}},
+        ]}
         out=build_round_snapshot(competition="epl",season="2026-2027",
-            selected_round={"stage":"regular","round_number":1},index=idx,
-            raw_snapshots={"m1":snapshot})
-        self.assertEqual(out["scorers"][0]["matches_played"],1)
-        self.assertTrue(out["scorers"][0]["matches_played_complete"])
+            selected_round={"stage":"regular","round_number":2},index=idx,
+            raw_snapshots={"m1":first,"m2":second})
+        self.assertIsNone(out["scorers"][0]["matches_played"])
+        self.assertFalse(out["scorers"][0]["matches_played_complete"])
 
     def test_pending_screenshot_does_not_replace(self):
         idx=index([("m1",1,"validated","regular")])
