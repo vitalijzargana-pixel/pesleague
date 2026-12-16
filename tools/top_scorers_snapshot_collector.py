@@ -34,7 +34,7 @@ TEAM_ALIASES = {
     "psv eindhoven": "псв эйндховен", "club brugge": "брюгге",
     "brugge": "брюгге", "aston villa": "астон вилла", "lens": "ланс",
     "porto": "порту", "fenerbahce": "фенербахче", "fenerbahçe": "фенербахче",
-    "лиль": "лиль", "лille": "лиль",
+    "лиль": "лиль", "лилль": "лиль", "лille": "лиль",
 }
 
 def canonical_team_name(value: Any) -> str:
