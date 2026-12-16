@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T09:23:09.505390+00:00",
+  "generated_at": "2026-12-16T09:49:22.496577+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -500,87 +500,137 @@
     }
   ],
   "screenshot_replaced_match_ids": [
-    "EXneuDoD",
-    "0Atuqenl"
+    "0Atuqenl",
+    "EXneuDoD"
   ],
   "match_sources": [
     {
       "match_id": "6RZt3GwK",
       "round_number": 1,
+      "date": "2026-08-15",
       "source": "flashscore",
       "snapshot_sha256": "1fc69a409186817b850beafb6289b582d37df038ac416a5eec448088c89539c9",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Rayo Vallecano",
       "home_score": 2,
       "away_score": 1
     },
     {
       "match_id": "E75kfwuq",
       "round_number": 1,
+      "date": "2026-08-15",
       "source": "flashscore",
       "snapshot_sha256": "b431c5e424651b272f411b4858b7e95982f3df953081b4aff75d3fed69a7207a",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Alaves",
+      "away_team_name": "Getafe",
       "home_score": 3,
       "away_score": 0
     },
     {
       "match_id": "4ve9lHOQ",
       "round_number": 1,
+      "date": "2026-08-16",
       "source": "flashscore",
       "snapshot_sha256": "ec628f589213eac95cc460e83a696bb8ce0411bcc3f2908f87b95a17c36e8d81",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Levante",
       "home_score": 3,
       "away_score": 0
     },
     {
       "match_id": "8zpmsZG0",
       "round_number": 1,
+      "date": "2026-08-16",
       "source": "flashscore",
       "snapshot_sha256": "e8678a5ad037dff400abcb1783aa47e749c1cd2b76baf1c5016c93f36fb28f99",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Villarreal",
       "home_score": 2,
       "away_score": 2
     },
     {
       "match_id": "dEi1jwfE",
       "round_number": 1,
+      "date": "2026-08-17",
       "source": "flashscore",
       "snapshot_sha256": "a828ecc22e94fb40ae0b362b84d02314fd7ccdcb7459b24363f91b8c39af70ea",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Elche",
       "home_score": 1,
       "away_score": 1
     },
     {
       "match_id": "MX8chH9e",
       "round_number": 1,
+      "date": "2026-08-19",
       "source": "flashscore",
       "snapshot_sha256": "f258f6289a25a7d5e5e3fbdf5b749dc7635d1edf06437221ec7b4210bbd9173a",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Malaga",
       "home_score": 2,
       "away_score": 0
     },
     {
       "match_id": "xAQCcf1s",
       "round_number": 1,
+      "date": "2026-08-25",
       "source": "flashscore",
       "snapshot_sha256": "6461d95b6d832cb36f4797c10600098b409297418caf7ce28901ce2a2748a576",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Valencia",
+      "away_team_name": "Betis",
       "home_score": 0,
-      "away_score": 1
-    },
-    {
-      "match_id": "EXneuDoD",
-      "round_number": 1,
-      "source": "screenshot",
-      "snapshot_sha256": "7d3caaf8056d7242f4de931f65a0b9d4855668a22d711e51556f8264e6f3f76b",
-      "home_score": 4,
       "away_score": 1
     },
     {
       "match_id": "0Atuqenl",
       "round_number": 1,
+      "date": "2026-08-26",
       "source": "screenshot",
       "snapshot_sha256": "6c3c1043bcf8fda8365b012d8597d8db0d0f6795fdb8515d034723c056a59856",
-      "home_score": 2,
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Barcelona",
+      "away_team_name": "Athletic Club",
+      "home_score": 3,
       "away_score": 0
+    },
+    {
+      "match_id": "EXneuDoD",
+      "round_number": 1,
+      "date": "2026-08-26",
+      "source": "screenshot",
+      "snapshot_sha256": "7d3caaf8056d7242f4de931f65a0b9d4855668a22d711e51556f8264e6f3f76b",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Real Madrid",
+      "away_team_name": "Real Sociedad",
+      "home_score": 4,
+      "away_score": 1
     },
     {
       "match_id": "fo75jev8",
       "round_number": 1,
+      "date": "2026-08-27",
       "source": "flashscore",
       "snapshot_sha256": "dfdb2b8ce241162218717cff48c8b882c64eae53f16fb52f2aff1d697678a66a",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Osasuna",
       "home_score": 1,
       "away_score": 2
     }
