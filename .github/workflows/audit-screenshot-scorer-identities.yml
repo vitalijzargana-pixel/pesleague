@@ -1,0 +1,35 @@
+name: Audit PESLEAGUE screenshot scorer identities
+
+on:
+  push:
+    branches:
+      - feature/flashscore-scorer-snapshots-2026-27
+    paths:
+      - tools/audit_screenshot_scorer_identities.py
+      - data/top-scorers/manual-evidence/2026-12-14-screenshot-batch-01.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out scorer feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flashscore-scorer-snapshots-2026-27
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit exact fixture and player identities
+        run: python tools/audit_screenshot_scorer_identities.py
+      - name: Upload identity audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-scorer-identity-audit
+          path: screenshot-evidence-identity-audit.json
+          retention-days: 30
