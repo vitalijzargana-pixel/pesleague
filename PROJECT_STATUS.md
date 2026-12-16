@@ -1051,3 +1051,10 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Collection remains append-only under `data/top-scorers`; no site UI, `main`, manual results, standings, discipline, Open-Matchday or 2025/26 archive was changed.
 - Next: inspect the Actions run triggered by the runner update; confirm all 37 tests pass, review the actual UCL candidate/processed counts and every quarantined or skipped record, then continue bounded domestic and UCL batches. Do not build scorer totals until all required fixtures and screenshot replacements are validated.
 
+## 2026-12-16 — Backfill report and push-conflict correction
+
+- Reviewed Actions run `49734391139` and its uploaded report. The collector processed 25 matches each for EPL, LaLiga, Serie A and Ligue 1, plus 11 completed neutral UCL fixtures (111 total); quarantined count was 0. UCL returned 206 result rows, of which 11 matched the exact 32-pair neutral allowlist and were completed. The expected 26 is therefore not confirmed; the remaining UCL schedule needs a Flashscore-only fixture-identity investigation before expanding or changing the allowlist.
+- The run's data commit was rejected because the remote feature branch advanced after checkout. The raw snapshots and indexes from that failed runner workspace were not committed; only the JSON report artifact was retained. The run used an earlier code SHA and did not include the later regex normalization fix.
+- Updating the workflow to rebase the generated data commit onto the latest feature branch before pushing, and to use batch-size 25 on push events while retaining manual dispatch input. This makes the collector data commit resilient to independent journal commits.
+- No `main`, published site, production UI, match results, standings, discipline, Open-Matchday records/protection, or 2025/2026 archive was changed. No scorer totals are published from this batch.
+- Next: inspect a fresh run on the latest feature-branch HEAD, verify tests and committed snapshots/indexes, then investigate why only 11 allowed UCL fixtures appear as completed in Flashscore. Do not infer the other 15 from another source.
