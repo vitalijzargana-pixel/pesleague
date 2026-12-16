@@ -5,6 +5,7 @@ on:
     branches:
       - feature/flashscore-scorer-snapshots-2026-27
     paths:
+      - .github/workflows/audit-screenshot-scorer-identities.yml
       - tools/audit_screenshot_scorer_identities.py
       - data/top-scorers/manual-evidence/2026-12-14-screenshot-batch-01.json
   workflow_dispatch:
