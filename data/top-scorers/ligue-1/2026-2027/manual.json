@@ -36,7 +36,15 @@
           "team_name": "Lyon",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Toulouse",
+      "away": "Lyon",
+      "home_team_id": "MLmY2yB1",
+      "away_team_id": "2akflumR",
+      "home_score": 0,
+      "away_score": 5,
+      "date": "2026-08-22",
+      "round_number": 1
     },
     "p2AX2W4D": {
       "status": "manual_verified",
@@ -71,7 +79,15 @@
           "team_name": "Rennes",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Paris Saint-Germain",
+      "away": "Rennes",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "d2nnj1IE",
+      "home_score": 3,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
     }
   }
 }
