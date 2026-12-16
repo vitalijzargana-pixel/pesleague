@@ -425,3 +425,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Existing Open-Matchday match records, manual results, standings, discipline data and the 2025/2026 archive are explicitly out of scope and untouched.
 - UCL scorers remain excluded pending fixture coverage reconciliation. Later domestic rounds remain unavailable until validated snapshots are built.
 - Regression/build checks and live GitHub Pages verification are pending; no production merge or deployment has occurred.
+
+
+## 2026-12-16 — Scorer UI and screenshot result integrity fix branch
+
+- Isolated work in `fix/scorers-navigation-logos-results-2026-27` from current `main`.
+- Scorer tables are being moved behind a dedicated “Бомбардиры” toggle next to the round selector; table/calendar content remains the default view.
+- Club aliases are being normalized to canonical team names before crest lookup.
+- Audit of all eight screenshot replacements found that the scorer builder replaced scorer rows but left Flashscore scores in match metadata. Verified screenshot scores differ from Flashscore for all eight records. Barcelona–Athletic screenshot is 3:0 (Yamal 2, Rodri 1), while the raw Flashscore match record is 2:0.
+- Added a separate guarded feed for eight screenshot-verified manual results. It validates exact scheduled fixtures and owner-team scope, inserts only missing matches, protects existing manual records and all other sources, and reports score conflicts without overwriting.
+- Both project docs are updated on this branch. No main merge or production deployment yet; tests and live verification remain pending.
