@@ -41,6 +41,23 @@ jobs:
           python-version: '3.12'
       - name: Run cumulative builder regression tests
         run: python -m unittest discover -s tools -p 'test_*scorer*.py' -v
+      - name: Install Flashscore collector dependency
+        run: python -m pip install requests
+      - name: Refresh verified Flashscore match snapshots
+        run: |
+          set -euo pipefail
+          cd source
+          python tools/run_top_scorers_backfill.py --max-new-matches 25
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/top-scorers
+          if git diff --cached --quiet; then
+            echo "Flashscore evidence indexes and immutable snapshots are already current."
+          else
+            git commit -m "Refresh verified Flashscore match snapshots"
+            git pull --rebase origin feature/flashscore-scorer-snapshots-2026-27
+            git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
+          fi
       - name: Build every contiguous fully covered round from verified source
         run: |
           cd source
