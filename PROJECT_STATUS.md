@@ -1079,3 +1079,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updating the workflow to rebase the generated data commit onto the latest feature branch before pushing, and to use batch-size 25 on push events while retaining manual dispatch input. This makes the collector data commit resilient to independent journal commits.
 - No `main`, published site, production UI, match results, standings, discipline, Open-Matchday records/protection, or 2025/2026 archive was changed. No scorer totals are published from this batch.
 - Next: inspect a fresh run on the latest feature-branch HEAD, verify tests and committed snapshots/indexes, then investigate why only 11 allowed UCL fixtures appear as completed in Flashscore. Do not infer the other 15 from another source.
+
+
+## Flashscore scorer backfill — post-deduplication verification queued (2026-12-16)
+
+- Diagnostic workflow run #49746175061 completed **SUCCESS** on feature branch head `116928cf21430f66df559fad10af26a97b82c843`; all **38/38** scorer unit tests passed, including duplicate-result-row deduplication regression.
+- This was the per-match statistics diagnostic workflow, not the resumable backfill. Its disposable smoke inspected one UCL candidate and screenshot fixture resolution; it did not validate the new full backfill coverage report or persist a new scorer batch.
+- The backfill workflow supports `workflow_dispatch` (default 25 new matches per competition) and push-triggered execution when its workflow file or runner changes. No workflow-dispatch connector action is available in this session, so a minimal workflow-file update will be used to trigger the same bounded 25-per-competition backfill on the feature branch.
+- Next verification: confirm backfill run completion, 38/38 tests, per-competition processed/remaining counts, UCL exact 32-pair coverage and duplicate-row diagnostics, then verify pushed index counts and update this record with actual results.
+- No scorer UI/aggregates, production/main, published site, Open-Matchday results/standings/discipline, custom UCL results or 2025/26 archive changes.
