@@ -508,3 +508,12 @@ The push-triggered test workflow is working now. A future release step must deci
 
 - Extended the logo audit to every distinct club label in all four Round 2 domestic snapshots: **65/65 labels** resolve through the shared canonical-name alias map to an existing ESPN crest ID or through an explicit verified override (`Le Mans`).
 - Checked the scorer-table adapter: `matches_played` is correctly passed to the `М` column. The remaining dashes are source-data unknowns (`null`), not a rendering mismatch. No replacement values were guessed; validated appearance-level evidence is needed for exact match counts.
+
+
+## 2026-12-16 — Round 2 appearance recovery source audit
+
+- Confirmed the Round 2 `М` dashes originate in the source coverage, not the HTML renderer: `loadTopScorers()` maps integer `matches_played` to the column and intentionally displays `—` for unknown values.
+- Builder logic is match-scoped: it sums a player's positive minutes across relevant validated fixtures and sets the result to unknown if any relevant match lacks a complete appearance list or that player's minutes.
+- Reviewed the separate Scorer V2 scraper. Its career endpoint yields season-to-date totals by exact season/competition/club, not per-match participation. These values cannot safely populate a selected-round cumulative table (Round 1/2/3 etc.) and must not be substituted.
+- Do not infer an appearance from a goal, roster membership or club fixture. The 15 unknowns remain unknown until match-level appearance evidence is retrieved and validated. Screenshot-controlled fixtures also need explicit appearance confirmation for both teams, beyond the current scorer-only manual rows.
+- Required next implementation: ingest per-fixture player appearance/minute rows keyed to exact match/player IDs, extend manual screenshot evidence to cover both teams' appearances, then rebuild and test every selected-round snapshot. No production deployment or unrelated competition/archive data changes.
