@@ -1255,3 +1255,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Current index scope: 588 domestic matches (EPL 150, LaLiga 162, Serie A 150, Ligue 1 126). Repository tree contains 600 raw JSON files because some matches have multiple stored versions; the audit follows only each index entry's selected `raw_path` and checksum.
 - Audit workflow run: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49851673506 . Result pending at documentation time; do not treat this as a completed full audit until the workflow artifact and summary are reviewed.
 - No source snapshots, manual results, discipline, UCL data, production branch, deployment, or 2025/26 archive were changed.
+
+
+## Scorer table — simplified matches-played rule (2026-12-16)
+
+- Replaced the primary individual-appearance estimate for scorer rows connected to our controlled clubs with the agreed PESLEAGUE proxy for season 2026/27.
+- A player scoring for one of our controlled clubs receives the number of that club's validated completed fixtures in the selected cumulative scope.
+- An opponent who scores against one of our controlled clubs receives one match for each distinct fixture in which they score; a brace/hat-trick still adds only one match for that fixture.
+- Controlled clubs: EPL — Manchester City and Liverpool; La Liga — Barcelona and Real Madrid; Serie A — Inter and Milan; Ligue 1 — PSG and Lyon. UCL is not included.
+- Goals totals, scorer identities, match provenance and screenshot replacement rules are unchanged. Other scorer rows retain the previous evidence-based appearance fallback.
+- Added regression tests for controlled-club fixture totals, opponent multi-goal matches, and one-count-per-fixture behavior. CI verification is pending; do not treat the rule as fully validated until Actions passes.
+- Scope is the scorer snapshot builder on this feature branch only. No main/deployment, Open-Matchday results, standings, discipline, UCL, manual result ledger, or 2025/26 archive changes.
