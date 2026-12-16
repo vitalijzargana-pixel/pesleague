@@ -59,6 +59,10 @@ def main():
             summary = collector.collect_competition(competition, tournament)
             summaries.append(summary)
             print(json.dumps(summary, ensure_ascii=False))
+        # Fixture coverage diagnostics are informational: they never expand the allowlist.
+        ucl_summary = next(x for x in summaries if x["competition"] == "ucl")
+        observed_pairs = {fixture_key(x["home"], x["away"]) for x in ucl_summary["eligible_fixture_pairs"]}
+        unmatched_allowed_pairs = sorted([list(pair) for pair in (ucl_pairs - observed_pairs)])
         report = {
             "mode": "resumable_incremental_backfill",
             "season": args.season,
@@ -68,7 +72,12 @@ def main():
                 "fixture_allowlist": str(ucl_scope_path),
                 "allowed_neutral_fixture_pairs": len(ucl_pairs),
                 "controlled_teams_excluded": ucl_scope.get("teams_excluded", []),
-                "only_completed_flashscore_fixtures_collected": True
+                "only_completed_flashscore_fixtures_collected": True,
+                "eligible_unique_fixture_pairs": len(observed_pairs),
+                "unmatched_allowed_fixture_pairs": unmatched_allowed_pairs,
+                "duplicate_result_rows": ucl_summary["duplicate_result_rows"],
+                "duplicate_result_ids": ucl_summary["duplicate_result_ids"],
+                "eligible_flashscore_fixture_pairs": ucl_summary["eligible_fixture_pairs"]
             },
             "processed_total": sum(x.get("processed", 0) for x in summaries),
             "remaining_candidates_total": sum(x.get("remaining_candidates", 0) for x in summaries),
