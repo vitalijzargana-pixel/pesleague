@@ -79,7 +79,22 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             raise RoundBuildError(f"match {mid} is not score-reconciled")
         home, away = str(norm.get("home_team_id")), str(norm.get("away_team_id"))
         manual = screenshots.get(str(mid))
+        home_score, away_score = norm.get("home_score"), norm.get("away_score")
+        raw_match = raw.get("raw_match") or {}
+        home_name = str((raw_match.get("home") or {}).get("name") or "")
+        away_name = str((raw_match.get("away") or {}).get("name") or "")
+        match_date = norm.get("date") or entry.get("date")
         if manual and manual.get("status") == "manual_verified":
+            manual_home, manual_away = str(manual.get("home_team_id") or ""), str(manual.get("away_team_id") or "")
+            if not manual_home or not manual_away or {manual_home, manual_away} != {home, away}:
+                raise RoundBuildError(f"screenshot home/away team IDs mismatch for {mid}")
+            if manual.get("home_score") is None or manual.get("away_score") is None:
+                raise RoundBuildError(f"verified screenshot is missing its final score for {mid}")
+            home, away = manual_home, manual_away
+            home_score, away_score = _goals(manual.get("home_score")), _goals(manual.get("away_score"))
+            home_name = str(manual.get("home") or home_name)
+            away_name = str(manual.get("away") or away_name)
+            match_date = str(manual.get("date") or match_date)
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
             # A confirmed scorer necessarily appeared in the user's gameplay match.
             # Do not import Flashscore minutes for a fixture replaced by screenshots.
@@ -104,10 +119,11 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         if not isinstance(goals, list):
             raise RoundBuildError(f"scorer rows malformed for {mid}")
         matches.append({"match_id": str(mid), "round_number": rn,
-                        "date": norm.get("date") or entry.get("date"), "source": source,
+                        "date": match_date, "source": source,
                         "snapshot_sha256": entry.get("snapshot_sha256"),
                         "home_team_id": home, "away_team_id": away,
-                        "home_score": norm.get("home_score"), "away_score": norm.get("away_score"),
+                        "home_team_name": home_name, "away_team_name": away_name,
+                        "home_score": home_score, "away_score": away_score,
                         "player_goals": goals, "appearance_minutes": appearance_minutes,
                         "appearance_data_complete": appearance_data_complete})
     matches.sort(key=lambda m: (m["round_number"], str(m.get("date") or ""), m["match_id"]))
@@ -160,7 +176,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         "selected_round_completed_matches": sum(m["round_number"] == number for m in matches),
         "goals_total": sum(x["goals"] for x in rows), "scorers": rows,
         "screenshot_replaced_match_ids": [m["match_id"] for m in matches if m["source"] == "screenshot"],
-        "match_sources": [{k: m[k] for k in ("match_id", "round_number", "source", "snapshot_sha256", "home_score", "away_score")} for m in matches],
+        "match_sources": [{k: m[k] for k in ("match_id", "round_number", "date", "source", "snapshot_sha256", "home_team_id", "away_team_id", "home_team_name", "away_team_name", "home_score", "away_score")} for m in matches],
         "games": None, "games_note": "Omitted until appearance validation is formally approved.",
     }
 
