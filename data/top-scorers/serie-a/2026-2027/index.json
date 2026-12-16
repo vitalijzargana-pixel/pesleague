@@ -2,7 +2,7 @@
   "schema_version": 1,
   "competition": "serie-a",
   "season": "2026-2027",
-  "updated_at": "2026-12-16T08:34:16.972275+00:00",
+  "updated_at": "2026-12-16T08:42:21.119862+00:00",
   "results_rows_seen": 159,
   "completed_rows_seen": 150,
   "matches": {
@@ -2632,6 +2632,78 @@
       "score": [
         2,
         1
+      ]
+    },
+    "Mmc3zZb3": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-13",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/Mmc3zZb3/2f1bf7e179cbd5431f3fe58632b6c2700dd402fdd757ac574e24f6ed0f2ab0cd.json",
+      "snapshot_sha256": "2f1bf7e179cbd5431f3fe58632b6c2700dd402fdd757ac574e24f6ed0f2ab0cd",
+      "fetched_at": "2026-12-16T08:42:18.608934+00:00",
+      "home_team_id": "6DxlaxHN",
+      "away_team_id": "Q3A3IbXH",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "fs5HCV6d": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-13",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/fs5HCV6d/bdee20cb4f3ed508bf333bfa53dd430e618c445ac23ad53fabe37c57e09f0dc3.json",
+      "snapshot_sha256": "bdee20cb4f3ed508bf333bfa53dd430e618c445ac23ad53fabe37c57e09f0dc3",
+      "fetched_at": "2026-12-16T08:42:19.430569+00:00",
+      "home_team_id": "69Dxbc61",
+      "away_team_id": "8Sa8HInO",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "63scKM85": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-14",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/63scKM85/cd28f1d77e81e74cc6a527f47ba420e892a78742c02f1ee553e283a88a2cece0.json",
+      "snapshot_sha256": "cd28f1d77e81e74cc6a527f47ba420e892a78742c02f1ee553e283a88a2cece0",
+      "fetched_at": "2026-12-16T08:42:20.270957+00:00",
+      "home_team_id": "8C9JjMXu",
+      "away_team_id": "d0PJxeie",
+      "score": [
+        3,
+        0
+      ]
+    },
+    "AXyUYLNb": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 15,
+        "raw_label": "Round 15"
+      },
+      "date": "2026-12-14",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/AXyUYLNb/bb78c2b279c4cee281947538192c6bc0daab012dd1466c4155beb7e35c956b84.json",
+      "snapshot_sha256": "bb78c2b279c4cee281947538192c6bc0daab012dd1466c4155beb7e35c956b84",
+      "fetched_at": "2026-12-16T08:42:21.093286+00:00",
+      "home_team_id": "C06aJvIB",
+      "away_team_id": "4YSMlwj7",
+      "score": [
+        1,
+        2
       ]
     }
   }
