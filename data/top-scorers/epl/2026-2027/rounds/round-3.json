@@ -1,0 +1,1440 @@
+{
+  "schema_version": 1,
+  "competition": "epl",
+  "season": "2026-2027",
+  "selected_round": {
+    "stage": "regular",
+    "round_number": 3
+  },
+  "generated_at": "2026-12-16T10:10:50.070102+00:00",
+  "aggregation": "cumulative_through_selected_round",
+  "completed_matches_in_scope": 30,
+  "selected_round_completed_matches": 10,
+  "goals_total": 78,
+  "scorers": [
+    {
+      "player_id": "UmV9iQmE",
+      "player_name": "Haaland Erling Braut",
+      "goals": 4,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 4
+        }
+      ],
+      "team_name": "Manchester City",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "p41IV42c",
+      "player_name": "Isak Alexander",
+      "goals": 4,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 4
+        }
+      ],
+      "team_name": "Liverpool",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "GYvAMDm2",
+      "player_name": "Fernandes Bruno",
+      "goals": 3,
+      "team_ids": [
+        "ppjDR086"
+      ],
+      "teams": [
+        {
+          "team_id": "ppjDR086",
+          "team_name": "Manchester Utd",
+          "goals": 3
+        }
+      ],
+      "team_name": "Manchester Utd",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "vm0eu2V3",
+      "player_name": "Cherki Rayan",
+      "goals": 2,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 2
+        }
+      ],
+      "team_name": "Manchester City",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "dOlRWlZ6",
+      "player_name": "Elanga Anthony",
+      "goals": 2,
+      "team_ids": [
+        "p6ahwuwJ"
+      ],
+      "teams": [
+        {
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle",
+          "goals": 2
+        }
+      ],
+      "team_name": "Newcastle",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "rH8BZWiI",
+      "player_name": "Havertz Kai",
+      "goals": 2,
+      "team_ids": [
+        "hA1Zm19f"
+      ],
+      "teams": [
+        {
+          "team_id": "hA1Zm19f",
+          "team_name": "Arsenal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Arsenal",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "0IBtygvF",
+      "player_name": "Hinshelwood Jack",
+      "goals": 2,
+      "team_ids": [
+        "2XrRecc3"
+      ],
+      "teams": [
+        {
+          "team_id": "2XrRecc3",
+          "team_name": "Brighton",
+          "goals": 2
+        }
+      ],
+      "team_name": "Brighton",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "pSeiTOw5",
+      "player_name": "Janelt Vitaly",
+      "goals": 2,
+      "team_ids": [
+        "xYe7DwID"
+      ],
+      "teams": [
+        {
+          "team_id": "xYe7DwID",
+          "team_name": "Brentford",
+          "goals": 2
+        }
+      ],
+      "team_name": "Brentford",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CAmJERl2",
+      "player_name": "Joao Pedro",
+      "goals": 2,
+      "team_ids": [
+        "4fGZN2oK"
+      ],
+      "teams": [
+        {
+          "team_id": "4fGZN2oK",
+          "team_name": "Chelsea",
+          "goals": 2
+        }
+      ],
+      "team_name": "Chelsea",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "tnnZhru5",
+      "player_name": "King Joshua",
+      "goals": 2,
+      "team_ids": [
+        "69ZiU2Om"
+      ],
+      "teams": [
+        {
+          "team_id": "69ZiU2Om",
+          "team_name": "Fulham",
+          "goals": 2
+        }
+      ],
+      "team_name": "Fulham",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "8KDrOl80",
+      "player_name": "Mbeumo Bryan",
+      "goals": 2,
+      "team_ids": [
+        "ppjDR086"
+      ],
+      "teams": [
+        {
+          "team_id": "ppjDR086",
+          "team_name": "Manchester Utd",
+          "goals": 2
+        }
+      ],
+      "team_name": "Manchester Utd",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "tbyIjQ0h",
+      "player_name": "Mitchell Tyrick",
+      "goals": 2,
+      "team_ids": [
+        "AovF1Mia"
+      ],
+      "teams": [
+        {
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 2
+        }
+      ],
+      "team_name": "Crystal Palace",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "ID32TGhp",
+      "player_name": "Odegaard Martin",
+      "goals": 2,
+      "team_ids": [
+        "hA1Zm19f"
+      ],
+      "teams": [
+        {
+          "team_id": "hA1Zm19f",
+          "team_name": "Arsenal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Arsenal",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "h8agbDt7",
+      "player_name": "Palmer Cole",
+      "goals": 2,
+      "team_ids": [
+        "4fGZN2oK"
+      ],
+      "teams": [
+        {
+          "team_id": "4fGZN2oK",
+          "team_name": "Chelsea",
+          "goals": 2
+        }
+      ],
+      "team_name": "Chelsea",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lp4jm80n",
+      "player_name": "Rogers Morgan",
+      "goals": 2,
+      "team_ids": [
+        "4fGZN2oK"
+      ],
+      "teams": [
+        {
+          "team_id": "4fGZN2oK",
+          "team_name": "Chelsea",
+          "goals": 2
+        }
+      ],
+      "team_name": "Chelsea",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "08NLEo06",
+      "player_name": "Saka Bukayo",
+      "goals": 2,
+      "team_ids": [
+        "hA1Zm19f"
+      ],
+      "teams": [
+        {
+          "team_id": "hA1Zm19f",
+          "team_name": "Arsenal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Arsenal",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "2qbYQ9um",
+      "player_name": "Ajayi Semi",
+      "goals": 1,
+      "team_ids": [
+        "S66R0t75"
+      ],
+      "teams": [
+        {
+          "team_id": "S66R0t75",
+          "team_name": "Hull",
+          "goals": 1
+        }
+      ],
+      "team_name": "Hull",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "r3FhGWO6",
+      "player_name": "Akpom Chuba",
+      "goals": 1,
+      "team_ids": [
+        "thqhB2MB"
+      ],
+      "teams": [
+        {
+          "team_id": "thqhB2MB",
+          "team_name": "Ipswich",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ipswich",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "GtWYwr5H",
+      "player_name": "Angulo Nilson",
+      "goals": 1,
+      "team_ids": [
+        "WSzc94ws"
+      ],
+      "teams": [
+        {
+          "team_id": "WSzc94ws",
+          "team_name": "Sunderland",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sunderland",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "Wjj9WTTi",
+      "player_name": "Barnes Harvey",
+      "goals": 1,
+      "team_ids": [
+        "p6ahwuwJ"
+      ],
+      "teams": [
+        {
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle",
+          "goals": 1
+        }
+      ],
+      "team_name": "Newcastle",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "KYQuxWEL",
+      "player_name": "Barry Thierno",
+      "goals": 1,
+      "team_ids": [
+        "KluSTr9s"
+      ],
+      "teams": [
+        {
+          "team_id": "KluSTr9s",
+          "team_name": "Everton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Everton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "xAdjsHZG",
+      "player_name": "Bogle Jayden",
+      "goals": 1,
+      "team_ids": [
+        "tUxUbLR2"
+      ],
+      "teams": [
+        {
+          "team_id": "tUxUbLR2",
+          "team_name": "Leeds",
+          "goals": 1
+        }
+      ],
+      "team_name": "Leeds",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "0WmBe6U2",
+      "player_name": "Calvert-Lewin Dominic",
+      "goals": 1,
+      "team_ids": [
+        "tUxUbLR2"
+      ],
+      "teams": [
+        {
+          "team_id": "tUxUbLR2",
+          "team_name": "Leeds",
+          "goals": 1
+        }
+      ],
+      "team_name": "Leeds",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "txvuTaNB",
+      "player_name": "Chilwell Ben",
+      "goals": 1,
+      "team_ids": [
+        "AovF1Mia"
+      ],
+      "teams": [
+        {
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 1
+        }
+      ],
+      "team_name": "Crystal Palace",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "fTyETuhb",
+      "player_name": "Clarke Jack",
+      "goals": 1,
+      "team_ids": [
+        "thqhB2MB"
+      ],
+      "teams": [
+        {
+          "team_id": "thqhB2MB",
+          "team_name": "Ipswich",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ipswich",
+      "matches_played": 2,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "rRuHW6a0",
+      "player_name": "Davis Leif",
+      "goals": 1,
+      "team_ids": [
+        "thqhB2MB"
+      ],
+      "teams": [
+        {
+          "team_id": "thqhB2MB",
+          "team_name": "Ipswich",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ipswich",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "GGc6kPWT",
+      "player_name": "De Cuyper Maxim",
+      "goals": 1,
+      "team_ids": [
+        "2XrRecc3"
+      ],
+      "teams": [
+        {
+          "team_id": "2XrRecc3",
+          "team_name": "Brighton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brighton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "p2OLMO3D",
+      "player_name": "Dewsbury-Hall Kiernan",
+      "goals": 1,
+      "team_ids": [
+        "KluSTr9s"
+      ],
+      "teams": [
+        {
+          "team_id": "KluSTr9s",
+          "team_name": "Everton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Everton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "48J66oWK",
+      "player_name": "Emersonn",
+      "goals": 1,
+      "team_ids": [
+        "thqhB2MB"
+      ],
+      "teams": [
+        {
+          "team_id": "thqhB2MB",
+          "team_name": "Ipswich",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ipswich",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "pWxyEyDA",
+      "player_name": "Garcia Gonzalo",
+      "goals": 1,
+      "team_ids": [
+        "69ZiU2Om"
+      ],
+      "teams": [
+        {
+          "team_id": "69ZiU2Om",
+          "team_name": "Fulham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Fulham",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "QPjr5Otn",
+      "player_name": "George Tyrique",
+      "goals": 1,
+      "team_ids": [
+        "KluSTr9s"
+      ],
+      "teams": [
+        {
+          "team_id": "KluSTr9s",
+          "team_name": "Everton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Everton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "beZNT1bB",
+      "player_name": "Gibbs-White Morgan",
+      "goals": 1,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Nottingham",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "trpxfbO3",
+      "player_name": "Gross Pascal",
+      "goals": 1,
+      "team_ids": [
+        "2XrRecc3"
+      ],
+      "teams": [
+        {
+          "team_id": "2XrRecc3",
+          "team_name": "Brighton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brighton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "veOg2tx3",
+      "player_name": "Isidor Wilson",
+      "goals": 1,
+      "team_ids": [
+        "WSzc94ws"
+      ],
+      "teams": [
+        {
+          "team_id": "WSzc94ws",
+          "team_name": "Sunderland",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sunderland",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "EBZ36WE4",
+      "player_name": "Joelinton",
+      "goals": 1,
+      "team_ids": [
+        "p6ahwuwJ"
+      ],
+      "teams": [
+        {
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle United",
+          "goals": 1
+        }
+      ],
+      "team_name": "Newcastle United",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "CrxJQ1Q8",
+      "player_name": "Kayode Michael",
+      "goals": 1,
+      "team_ids": [
+        "xYe7DwID"
+      ],
+      "teams": [
+        {
+          "team_id": "xYe7DwID",
+          "team_name": "Brentford",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brentford",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "UepSPHBj",
+      "player_name": "Lavia Romeo",
+      "goals": 1,
+      "team_ids": [
+        "4fGZN2oK"
+      ],
+      "teams": [
+        {
+          "team_id": "4fGZN2oK",
+          "team_name": "Chelsea",
+          "goals": 1
+        }
+      ],
+      "team_name": "Chelsea",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "hC5yfF2A",
+      "player_name": "Le Fee Enzo",
+      "goals": 1,
+      "team_ids": [
+        "WSzc94ws"
+      ],
+      "teams": [
+        {
+          "team_id": "WSzc94ws",
+          "team_name": "Sunderland",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sunderland",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "UyeRftbc",
+      "player_name": "Lewis-Potter Keane",
+      "goals": 1,
+      "team_ids": [
+        "xYe7DwID"
+      ],
+      "teams": [
+        {
+          "team_id": "xYe7DwID",
+          "team_name": "Brentford",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brentford",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CnBQp2sj",
+      "player_name": "Maitland-Niles Ainsley",
+      "goals": 1,
+      "team_ids": [
+        "KluSTr9s"
+      ],
+      "teams": [
+        {
+          "team_id": "KluSTr9s",
+          "team_name": "Everton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Everton",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "by4YfNNK",
+      "player_name": "Mendy Nobel",
+      "goals": 1,
+      "team_ids": [
+        "S66R0t75"
+      ],
+      "teams": [
+        {
+          "team_id": "S66R0t75",
+          "team_name": "Hull",
+          "goals": 1
+        }
+      ],
+      "team_name": "Hull",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "fLLzagpo",
+      "player_name": "Millar Liam",
+      "goals": 1,
+      "team_ids": [
+        "S66R0t75"
+      ],
+      "teams": [
+        {
+          "team_id": "S66R0t75",
+          "team_name": "Hull",
+          "goals": 1
+        }
+      ],
+      "team_name": "Hull",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "EBMXXrd3",
+      "player_name": "Munoz Victor",
+      "goals": 1,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "team_name": "Liverpool",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "EmmpFCXN",
+      "player_name": "Ndoye Dan",
+      "goals": 1,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Nottingham",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lxtnUkIP",
+      "player_name": "Neto Pedro",
+      "goals": 1,
+      "team_ids": [
+        "4fGZN2oK"
+      ],
+      "teams": [
+        {
+          "team_id": "4fGZN2oK",
+          "team_name": "Chelsea",
+          "goals": 1
+        }
+      ],
+      "team_name": "Chelsea",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "8d2U9MPp",
+      "player_name": "Palacios Cesar",
+      "goals": 1,
+      "team_ids": [
+        "69ZiU2Om"
+      ],
+      "teams": [
+        {
+          "team_id": "69ZiU2Om",
+          "team_name": "Fulham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Fulham",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "URZH6b4K",
+      "player_name": "Ramsey Jacob",
+      "goals": 1,
+      "team_ids": [
+        "p6ahwuwJ"
+      ],
+      "teams": [
+        {
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle",
+          "goals": 1
+        }
+      ],
+      "team_name": "Newcastle",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "GOPUXXvG",
+      "player_name": "Schade Kevin",
+      "goals": 1,
+      "team_ids": [
+        "xYe7DwID"
+      ],
+      "teams": [
+        {
+          "team_id": "xYe7DwID",
+          "team_name": "Brentford",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brentford",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "boFdbMyt",
+      "player_name": "Scott Alex",
+      "goals": 1,
+      "team_ids": [
+        "OtpNdwrc"
+      ],
+      "teams": [
+        {
+          "team_id": "OtpNdwrc",
+          "team_name": "Bournemouth",
+          "goals": 1
+        }
+      ],
+      "team_name": "Bournemouth",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "QDozP4IN",
+      "player_name": "Sesko Benjamin",
+      "goals": 1,
+      "team_ids": [
+        "ppjDR086"
+      ],
+      "teams": [
+        {
+          "team_id": "ppjDR086",
+          "team_name": "Manchester Utd",
+          "goals": 1
+        }
+      ],
+      "team_name": "Manchester Utd",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "h8i6ur8L",
+      "player_name": "Stach Anton",
+      "goals": 1,
+      "team_ids": [
+        "tUxUbLR2"
+      ],
+      "teams": [
+        {
+          "team_id": "tUxUbLR2",
+          "team_name": "Leeds",
+          "goals": 1
+        }
+      ],
+      "team_name": "Leeds",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "Mu9cCtLo",
+      "player_name": "Tarkowski James",
+      "goals": 1,
+      "team_ids": [
+        "KluSTr9s"
+      ],
+      "teams": [
+        {
+          "team_id": "KluSTr9s",
+          "team_name": "Everton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Everton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "jFqXIRZj",
+      "player_name": "Tavernier Marcus",
+      "goals": 1,
+      "team_ids": [
+        "OtpNdwrc"
+      ],
+      "teams": [
+        {
+          "team_id": "OtpNdwrc",
+          "team_name": "Bournemouth",
+          "goals": 1
+        }
+      ],
+      "team_name": "Bournemouth",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "CWnkAe9t",
+      "player_name": "Tyler Adams",
+      "goals": 1,
+      "team_ids": [
+        "OtpNdwrc"
+      ],
+      "teams": [
+        {
+          "team_id": "OtpNdwrc",
+          "team_name": "Bournemouth",
+          "goals": 1
+        }
+      ],
+      "team_name": "Bournemouth",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "QLMh9ouh",
+      "player_name": "Vuskovic Luka",
+      "goals": 1,
+      "team_ids": [
+        "2XrRecc3"
+      ],
+      "teams": [
+        {
+          "team_id": "2XrRecc3",
+          "team_name": "Brighton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brighton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "b35gWzB2",
+      "player_name": "Wissa Yoane",
+      "goals": 1,
+      "team_ids": [
+        "p6ahwuwJ"
+      ],
+      "teams": [
+        {
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle",
+          "goals": 1
+        }
+      ],
+      "team_name": "Newcastle",
+      "matches_played": null,
+      "matches_played_complete": false
+    },
+    {
+      "player_id": "jq2xC9XI",
+      "player_name": "Yalcouye Malick",
+      "goals": 1,
+      "team_ids": [
+        "2XrRecc3"
+      ],
+      "teams": [
+        {
+          "team_id": "2XrRecc3",
+          "team_name": "Brighton",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brighton",
+      "matches_played": 3,
+      "matches_played_complete": true
+    }
+  ],
+  "screenshot_replaced_match_ids": [
+    "4xKntFxe",
+    "ILLvry8r"
+  ],
+  "match_sources": [
+    {
+      "match_id": "2q2NhX43",
+      "round_number": 1,
+      "date": "2026-08-21",
+      "source": "flashscore",
+      "snapshot_sha256": "5072b547789ccd1546026c72b127c296790737b400963e8da0c46d6e5b4f39d5",
+      "home_team_id": "hA1Zm19f",
+      "away_team_id": "GOvB22xg",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Coventry",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "Cxf9qTRk",
+      "round_number": 1,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "32f7e7dfbe206e3fedd3f981e73c5c38552df18615f027f7b7cb4cb9643d30f1",
+      "home_team_id": "thqhB2MB",
+      "away_team_id": "WSzc94ws",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Sunderland",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "EPW0kJF8",
+      "round_number": 1,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "3027ea88deccc98ec6c0f26c8232449d2a5b075e9112e3f3850d276605692de1",
+      "home_team_id": "xYe7DwID",
+      "away_team_id": "UDg08Ohm",
+      "home_team_name": "Brentford",
+      "away_team_name": "Tottenham",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "pjhHs7d2",
+      "round_number": 1,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "d64da8812a6eed9ef75e4cc7916201697748d6512a4250f22b24f45acf3c363b",
+      "home_team_id": "UsushcZr",
+      "away_team_id": "tUxUbLR2",
+      "home_team_name": "Nottingham",
+      "away_team_name": "Leeds",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "rN3wkk4S",
+      "round_number": 1,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "a64164dacb4de7c9e8b0279baa1bcd3d2cfd99922cab09013e4278408d92f1bd",
+      "home_team_id": "KluSTr9s",
+      "away_team_id": "AovF1Mia",
+      "home_team_name": "Everton",
+      "away_team_name": "Crystal Palace",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "zc0VjBZF",
+      "round_number": 1,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "bba1bf74add1f45aee930d935921ca8bbf2b332e2194827b3c77d7279cd82b4e",
+      "home_team_id": "S66R0t75",
+      "away_team_id": "ppjDR086",
+      "home_team_name": "Hull",
+      "away_team_name": "Manchester Utd",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "4xKntFxe",
+      "round_number": 1,
+      "date": "2026-08-23",
+      "source": "screenshot",
+      "snapshot_sha256": "4330809cd7bfe35aa1b3a6de628d50f7b9db0f9495a2e44f1cbdc74e5f1ba6c4",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "lId4TMwf",
+      "home_team_name": "Newcastle United",
+      "away_team_name": "Liverpool",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "ILLvry8r",
+      "round_number": 1,
+      "date": "2026-08-23",
+      "source": "screenshot",
+      "snapshot_sha256": "e82e33228e4491fbd4b51420a625b131ecd582cd854fc570a92495d0308113be",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "OtpNdwrc",
+      "home_team_name": "Manchester City",
+      "away_team_name": "Bournemouth",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "Mkz9mcpL",
+      "round_number": 1,
+      "date": "2026-08-23",
+      "source": "flashscore",
+      "snapshot_sha256": "0c01cb07e92dd39fdbbda4e5fe77df42802d1a46b85aaad63a2800fe91521112",
+      "home_team_id": "2XrRecc3",
+      "away_team_id": "W00wmLO0",
+      "home_team_name": "Brighton",
+      "away_team_name": "Aston Villa",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "C2Nfvg77",
+      "round_number": 1,
+      "date": "2026-08-24",
+      "source": "flashscore",
+      "snapshot_sha256": "423c1ca389e0a6ab083b5236312e94c9080be8a6c4a5a104184a38fa47b6ccbc",
+      "home_team_id": "69ZiU2Om",
+      "away_team_id": "4fGZN2oK",
+      "home_team_name": "Fulham",
+      "away_team_name": "Chelsea",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "C0b6Sk9l",
+      "round_number": 2,
+      "date": "2026-08-28",
+      "source": "flashscore",
+      "snapshot_sha256": "f3ccc686ab3c0622bcb90bf58d4406789904173d8f022492e941b7f73eb48365",
+      "home_team_id": "AovF1Mia",
+      "away_team_id": "Wtn9Stg0",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Manchester City",
+      "home_score": 1,
+      "away_score": 4
+    },
+    {
+      "match_id": "CYJLO78D",
+      "round_number": 2,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "311edbee7c942b1a7687f2db11b3be5b07cea36196c21ddd91f869ee77531e87",
+      "home_team_id": "lId4TMwf",
+      "away_team_id": "UsushcZr",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Nottingham",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "GUCzYBoR",
+      "round_number": 2,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "2d2a12736c5c61064cf7fee97030dac1ff952021d69af6cc27c83cb068681be7",
+      "home_team_id": "GOvB22xg",
+      "away_team_id": "S66R0t75",
+      "home_team_name": "Coventry",
+      "away_team_name": "Hull",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "UgOYDjfe",
+      "round_number": 2,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "310e59e7ca4a1c9c9d34a1fbe51531fb8ed35dd06d4305c193afedc6b12b0449",
+      "home_team_id": "OtpNdwrc",
+      "away_team_id": "KluSTr9s",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Everton",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "ry1ouThf",
+      "round_number": 2,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "c4b3aea35950c51e370407bf8bf31a71ff093fbc79e127e7dc3ecf86128d9da4",
+      "home_team_id": "UDg08Ohm",
+      "away_team_id": "p6ahwuwJ",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Newcastle",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "4S67nB0K",
+      "round_number": 2,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "394f54197358933f33103e224f9223920d95dd2cdbcff976cd4f2bb7b4eb4123",
+      "home_team_id": "ppjDR086",
+      "away_team_id": "thqhB2MB",
+      "home_team_name": "Manchester Utd",
+      "away_team_name": "Ipswich",
+      "home_score": 5,
+      "away_score": 2
+    },
+    {
+      "match_id": "849SZXGE",
+      "round_number": 2,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "7637b653a8bb140db6956a4a05ca35d7ec01a135aebca005b2ea2b70f4b866e8",
+      "home_team_id": "4fGZN2oK",
+      "away_team_id": "2XrRecc3",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Brighton",
+      "home_score": 4,
+      "away_score": 3
+    },
+    {
+      "match_id": "KQ1EQTw1",
+      "round_number": 2,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "c198eec1212c31f701aa49374987a469b640f903c860e88a6437c0639493fe71",
+      "home_team_id": "tUxUbLR2",
+      "away_team_id": "xYe7DwID",
+      "home_team_name": "Leeds",
+      "away_team_name": "Brentford",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "zBcwskOs",
+      "round_number": 2,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "c0fae25196f5d64e54f78109bed4db01d449dd29b8eb88207cb338ff1f3c1fe7",
+      "home_team_id": "WSzc94ws",
+      "away_team_id": "69ZiU2Om",
+      "home_team_name": "Sunderland",
+      "away_team_name": "Fulham",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "27MtCUO7",
+      "round_number": 2,
+      "date": "2026-08-31",
+      "source": "flashscore",
+      "snapshot_sha256": "773e1e6d56e2cfd8f3066fde60e92b24fef2664b3b617bd3a8f700cdf9d5e464",
+      "home_team_id": "W00wmLO0",
+      "away_team_id": "hA1Zm19f",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Arsenal",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "CIuslOyP",
+      "round_number": 3,
+      "date": "2026-09-04",
+      "source": "flashscore",
+      "snapshot_sha256": "30dba8c3c417c4e911eb0814cd9013299ab6645d94598fd88f39df5baafed998",
+      "home_team_id": "thqhB2MB",
+      "away_team_id": "lId4TMwf",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Liverpool",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "25c1yohJ",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "aca369698b14df257b5b95cc16f0e56d7d7b88346a6484dd445571c7b103cba1",
+      "home_team_id": "xYe7DwID",
+      "away_team_id": "WSzc94ws",
+      "home_team_name": "Brentford",
+      "away_team_name": "Sunderland",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "2sLj8RMt",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "c47780347e19703b520ae4b242b55ace2e1e1cd074b6fb22779a9bbff0bedcc5",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "GOvB22xg",
+      "home_team_name": "Manchester City",
+      "away_team_name": "Coventry",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "A7Ob65ig",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "e9ba9ddf89c32f52535b86cf79fc096289f2d697f2f70a13520b0e4f61b5925f",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "OtpNdwrc",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Bournemouth",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "UBkmalpQ",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "f396fa5fc288d479b69dabc599bb701ab94d70a449d9fd6990bb7f7e8a4c03ab",
+      "home_team_id": "2XrRecc3",
+      "away_team_id": "tUxUbLR2",
+      "home_team_name": "Brighton",
+      "away_team_name": "Leeds",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "Y7vRi6x0",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "939282b93500ef7578bd62215fd58c4f4c2d4c55e92bd647d99d76c000387b44",
+      "home_team_id": "69ZiU2Om",
+      "away_team_id": "AovF1Mia",
+      "home_team_name": "Fulham",
+      "away_team_name": "Crystal Palace",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "rLM64qM5",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "dbf47fde903e7ed97dbbb40a3909a04ad4a260cfc7a77b37b449cce6f62b47c7",
+      "home_team_id": "UsushcZr",
+      "away_team_id": "UDg08Ohm",
+      "home_team_name": "Nottingham",
+      "away_team_name": "Tottenham",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "v5sZkp7C",
+      "round_number": 3,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "88343b818456cfcbc10addf3e72470d7710139f86db978990b0636cfe184a224",
+      "home_team_id": "S66R0t75",
+      "away_team_id": "W00wmLO0",
+      "home_team_name": "Hull",
+      "away_team_name": "Aston Villa",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "Glagw7N6",
+      "round_number": 3,
+      "date": "2026-09-06",
+      "source": "flashscore",
+      "snapshot_sha256": "5ce6329078a15254e9ec38964ad2eaa3834bef094910801c75f9a99ea3b96172",
+      "home_team_id": "hA1Zm19f",
+      "away_team_id": "4fGZN2oK",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Chelsea",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "QsyJgS7m",
+      "round_number": 3,
+      "date": "2026-09-06",
+      "source": "flashscore",
+      "snapshot_sha256": "f44465b83c038033e382cfc7ec0613721b07f6978ae5cb536108c02c4c37d2bb",
+      "home_team_id": "KluSTr9s",
+      "away_team_id": "ppjDR086",
+      "home_team_name": "Everton",
+      "away_team_name": "Manchester Utd",
+      "home_score": 2,
+      "away_score": 2
+    }
+  ],
+  "games": null,
+  "games_note": "Omitted until appearance validation is formally approved."
+}
