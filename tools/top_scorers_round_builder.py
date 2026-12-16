@@ -3,6 +3,19 @@ import argparse, json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import re
+
+
+OWNED_TEAMS = {
+    "epl": {"Manchester City", "Liverpool"},
+    "laliga": {"Barcelona", "Real Madrid"},
+    "serie-a": {"Inter", "Inter Milan", "Milan"},
+    "ligue-1": {"Paris Saint-Germain", "Paris SG", "PSG", "Lyon", "Olympique Lyonnais"},
+}
+
+
+def _team_key(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
 class RoundBuildError(ValueError):
@@ -96,10 +109,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             away_name = str(manual.get("away") or away_name)
             match_date = str(manual.get("date") or match_date)
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
-            # A confirmed scorer necessarily appeared in the user's gameplay match.
-            # Do not import Flashscore minutes for a fixture replaced by screenshots.
             appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
-            # Scorer participation is confirmed, but scorer screenshots are not a full lineup.
             appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
@@ -162,30 +172,65 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
-    # Count appearances only where the player's team has a fixture in scope.
-    # Missing rows are unknown, never silently treated as zero minutes.
+    # PESLEAGUE proxy: owned-club scorers get that club's completed fixture
+    # count; opponents scoring against an owned club get one per distinct match.
+    owned_names = {_team_key(x) for x in OWNED_TEAMS.get(competition, set())}
+    owned_ids = set()
+    for match in matches:
+        for goal in match["player_goals"]:
+            if _team_key(goal.get("team_name")) in owned_names:
+                owned_ids.add(str(goal.get("team_id")))
+        if _team_key(match.get("home_team_name")) in owned_names:
+            owned_ids.add(match["home_team_id"])
+        if _team_key(match.get("away_team_name")) in owned_names:
+            owned_ids.add(match["away_team_id"])
+    owned_fixture_counts = {
+        team_id: sum(team_id in {m["home_team_id"], m["away_team_id"]} for m in matches)
+        for team_id in owned_ids
+    }
     for row in rows:
-        player_teams = set(row["team_ids"])
-        games, complete, relevant = 0, True, 0
-        for match in matches:
-            if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
-                continue
-            relevant += 1
-            minutes_by_player = match.get("appearance_minutes")
-            player_id = row["player_id"]
-            if player_id in minutes_by_player:
-                minutes = minutes_by_player[player_id]
-                if minutes is None:
+        player_id = row["player_id"]
+        owned_scoring_teams = {
+            str(goal.get("team_id")) for match in matches for goal in match["player_goals"]
+            if str(goal.get("player_id")) == player_id and str(goal.get("team_id")) in owned_ids
+        }
+        if owned_scoring_teams:
+            row["matches_played"] = max(owned_fixture_counts.get(team_id, 0) for team_id in owned_scoring_teams)
+            row["matches_played_complete"] = True
+            row["matches_played_rule"] = "owned_team_fixture_count"
+            continue
+        opponent_fixture_ids = {
+            match["match_id"] for match in matches
+            if owned_ids.intersection({match["home_team_id"], match["away_team_id"]})
+            and any(str(goal.get("player_id")) == player_id
+                    and str(goal.get("team_id")) not in owned_ids
+                    for goal in match["player_goals"])
+        }
+        if opponent_fixture_ids:
+            row["matches_played"] = len(opponent_fixture_ids)
+            row["matches_played_complete"] = True
+            row["matches_played_rule"] = "opponent_scored_against_owned_team"
+        else:
+            # Retain evidence-based fallback for other scorer rows.
+            player_teams = set(row["team_ids"])
+            games, complete, relevant = 0, True, 0
+            for match in matches:
+                if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
+                    continue
+                relevant += 1
+                minutes_by_player = match.get("appearance_minutes")
+                if player_id in minutes_by_player:
+                    minutes = minutes_by_player[player_id]
+                    if minutes is None:
+                        complete = False
+                    elif minutes > 0:
+                        games += 1
+                elif match.get("appearance_data_complete"):
+                    continue
+                else:
                     complete = False
-                elif minutes > 0:
-                    games += 1
-            elif match.get("appearance_data_complete"):
-                # A validated complete roster omits players who did not appear.
-                continue
-            else:
-                complete = False
-        row["matches_played"] = games if complete and relevant else None
-        row["matches_played_complete"] = bool(complete and relevant)
+            row["matches_played"] = games if complete and relevant else None
+            row["matches_played_complete"] = bool(complete and relevant)
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
