@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T09:18:27.910415+00:00",
+  "generated_at": "2026-12-16T09:22:56.736743+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -26,7 +26,9 @@
           "goals": 3
         }
       ],
-      "team_name": "AS Roma"
+      "team_name": "AS Roma",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "0QNoKs1B",
@@ -42,7 +44,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Milan"
+      "team_name": "Milan",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "hMMX02Fm",
@@ -58,7 +62,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Inter"
+      "team_name": "Inter",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "d2DTOQlc",
@@ -74,7 +80,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Monza"
+      "team_name": "Monza",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "INWVBb0R",
@@ -90,7 +98,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Juventus"
+      "team_name": "Juventus",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "URgTM07o",
@@ -106,7 +116,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Monza"
+      "team_name": "Monza",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "MsPs6OI5",
@@ -122,7 +134,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Napoli"
+      "team_name": "Napoli",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "YgPGkQYi",
@@ -138,7 +152,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Como"
+      "team_name": "Como",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "WlVuvCqU",
@@ -154,7 +170,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lazio"
+      "team_name": "Lazio",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "6m566fII",
@@ -170,7 +188,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Torino"
+      "team_name": "Torino",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "YiuofZDK",
@@ -186,7 +206,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lecce"
+      "team_name": "Lecce",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "KEZVn6fB",
@@ -202,7 +224,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Udinese"
+      "team_name": "Udinese",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "4CvqRml2",
@@ -218,7 +242,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Atalanta"
+      "team_name": "Atalanta",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "QHk1CXUh",
@@ -234,7 +260,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Inter"
+      "team_name": "Inter",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "M5l0hplp",
@@ -250,7 +278,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Sassuolo"
+      "team_name": "Sassuolo",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "YLr5aabU",
@@ -266,7 +296,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lecce"
+      "team_name": "Lecce",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "8nDLItn7",
@@ -282,7 +314,9 @@
           "goals": 1
         }
       ],
-      "team_name": "AS Roma"
+      "team_name": "AS Roma",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GlZEnTQr",
@@ -298,7 +332,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Atalanta"
+      "team_name": "Atalanta",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "bqU5rclh",
@@ -314,7 +350,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Cagliari"
+      "team_name": "Cagliari",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "niW1cP0k",
@@ -330,7 +368,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Milan"
+      "team_name": "Milan",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "0bwMG5SF",
@@ -346,7 +386,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Napoli"
+      "team_name": "Napoli",
+      "matches_played": 1,
+      "matches_played_complete": true
     }
   ],
   "screenshot_replaced_match_ids": [

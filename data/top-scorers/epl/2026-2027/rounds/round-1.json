@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T09:18:27.802974+00:00",
+  "generated_at": "2026-12-16T09:22:56.632184+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -26,7 +26,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Brighton"
+      "team_name": "Brighton",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "2qbYQ9um",
@@ -42,7 +44,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Hull"
+      "team_name": "Hull",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "p41IV42c",
@@ -58,7 +62,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Liverpool"
+      "team_name": "Liverpool",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GtWYwr5H",
@@ -74,7 +80,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Sunderland"
+      "team_name": "Sunderland",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "dOlRWlZ6",
@@ -90,7 +98,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Newcastle United"
+      "team_name": "Newcastle United",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "KYQuxWEL",
@@ -106,7 +116,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Everton"
+      "team_name": "Everton",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "fTyETuhb",
@@ -122,7 +134,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Ipswich"
+      "team_name": "Ipswich",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GGc6kPWT",
@@ -138,7 +152,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brighton"
+      "team_name": "Brighton",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "p2OLMO3D",
@@ -154,7 +170,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Everton"
+      "team_name": "Everton",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "48J66oWK",
@@ -170,7 +188,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Ipswich"
+      "team_name": "Ipswich",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "UmV9iQmE",
@@ -186,7 +206,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Manchester City"
+      "team_name": "Manchester City",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "pWxyEyDA",
@@ -202,7 +224,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Fulham"
+      "team_name": "Fulham",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "rH8BZWiI",
@@ -218,7 +242,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Arsenal"
+      "team_name": "Arsenal",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "pSeiTOw5",
@@ -234,7 +260,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brentford"
+      "team_name": "Brentford",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "CAmJERl2",
@@ -250,7 +278,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Chelsea"
+      "team_name": "Chelsea",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "EBZ36WE4",
@@ -266,7 +296,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Newcastle United"
+      "team_name": "Newcastle United",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "CrxJQ1Q8",
@@ -282,7 +314,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brentford"
+      "team_name": "Brentford",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "tnnZhru5",
@@ -298,7 +332,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Fulham"
+      "team_name": "Fulham",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "UyeRftbc",
@@ -314,7 +350,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brentford"
+      "team_name": "Brentford",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "by4YfNNK",
@@ -330,7 +368,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Hull"
+      "team_name": "Hull",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "ID32TGhp",
@@ -346,7 +386,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Arsenal"
+      "team_name": "Arsenal",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "h8agbDt7",
@@ -362,7 +404,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Chelsea"
+      "team_name": "Chelsea",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "lp4jm80n",
@@ -378,7 +422,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Chelsea"
+      "team_name": "Chelsea",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "08NLEo06",
@@ -394,7 +440,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Arsenal"
+      "team_name": "Arsenal",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "h8i6ur8L",
@@ -410,7 +458,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Leeds"
+      "team_name": "Leeds",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "CWnkAe9t",
@@ -426,7 +476,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Bournemouth"
+      "team_name": "Bournemouth",
+      "matches_played": 1,
+      "matches_played_complete": true
     }
   ],
   "screenshot_replaced_match_ids": [

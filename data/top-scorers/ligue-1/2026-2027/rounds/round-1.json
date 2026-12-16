@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T09:18:27.951079+00:00",
+  "generated_at": "2026-12-16T09:22:56.780806+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 9,
   "selected_round_completed_matches": 9,
@@ -26,7 +26,9 @@
           "goals": 3
         }
       ],
-      "team_name": "Lyon"
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "K0zFVdU8",
@@ -42,7 +44,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Marseille"
+      "team_name": "Marseille",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "zsMC2Ec0",
@@ -58,7 +62,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Paris Saint-Germain"
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "SMbMSc26",
@@ -74,7 +80,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Lens"
+      "team_name": "Lens",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "YisRM9NA",
@@ -90,7 +98,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Marseille"
+      "team_name": "Marseille",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "OOentN4R",
@@ -106,7 +116,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lens"
+      "team_name": "Lens",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "hnER3xyT",
@@ -122,7 +134,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brest"
+      "team_name": "Brest",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "MXQtjBQt",
@@ -138,7 +152,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Monaco"
+      "team_name": "Monaco",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "be0ej409",
@@ -154,7 +170,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Brest"
+      "team_name": "Brest",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GGw2OEMr",
@@ -170,7 +188,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Rennes"
+      "team_name": "Rennes",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "zmYn0a9a",
@@ -186,7 +206,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lens"
+      "team_name": "Lens",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "AJPBp2as",
@@ -202,7 +224,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lille"
+      "team_name": "Lille",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "p0ByzzI7",
@@ -218,7 +242,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Le Mans"
+      "team_name": "Le Mans",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "ITwS8wMo",
@@ -234,7 +260,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Marseille"
+      "team_name": "Marseille",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "ldJFtfPD",
@@ -250,7 +278,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lens"
+      "team_name": "Lens",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "hCbYVsXQ",
@@ -266,7 +296,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Paris Saint-Germain"
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "xbhlstRe",
@@ -282,7 +314,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lyon"
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "MFLAEEaI",
@@ -298,7 +332,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Le Mans"
+      "team_name": "Le Mans",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "hCFyjZam",
@@ -314,7 +350,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Auxerre"
+      "team_name": "Auxerre",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "ENIcNoqj",
@@ -330,7 +368,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lyon"
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "vBypn8GA",
@@ -346,7 +386,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Lille"
+      "team_name": "Lille",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "8vZE0ZJC",
@@ -362,7 +404,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Auxerre"
+      "team_name": "Auxerre",
+      "matches_played": 1,
+      "matches_played_complete": true
     }
   ],
   "screenshot_replaced_match_ids": [

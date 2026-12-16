@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T09:18:27.856980+00:00",
+  "generated_at": "2026-12-16T09:22:56.684342+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -26,7 +26,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Espanyol"
+      "team_name": "Espanyol",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "lAt3vEub",
@@ -42,7 +44,9 @@
           "goals": 2
         }
       ],
-      "team_name": "Barcelona"
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "KQYMzB7t",
@@ -58,7 +62,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Elche"
+      "team_name": "Elche",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "CUU9qDpb",
@@ -74,7 +80,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Real Madrid"
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "rVBGggAd",
@@ -90,7 +98,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Celta Vigo"
+      "team_name": "Celta Vigo",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "Wl4EyKZk",
@@ -106,7 +116,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Dep. A Coruna"
+      "team_name": "Dep. A Coruna",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "bmeQTB92",
@@ -122,7 +134,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Atl. Madrid"
+      "team_name": "Atl. Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "KxtC5I27",
@@ -138,7 +152,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Osasuna"
+      "team_name": "Osasuna",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "IeVXGQOi",
@@ -154,7 +170,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Osasuna"
+      "team_name": "Osasuna",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "OQ6UIbu1",
@@ -170,7 +188,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Alaves"
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "8plzNuNt",
@@ -186,7 +206,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Espanyol"
+      "team_name": "Espanyol",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "bXHrpEJ4",
@@ -202,7 +224,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Real Madrid"
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "nscfER6B",
@@ -218,7 +242,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Real Madrid"
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GOkrxtHi",
@@ -234,7 +260,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Sevilla"
+      "team_name": "Sevilla",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "OMUGUEla",
@@ -250,7 +278,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Rayo Vallecano"
+      "team_name": "Rayo Vallecano",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "Ysjxkies",
@@ -266,7 +296,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Betis"
+      "team_name": "Betis",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "p6rsDQvN",
@@ -282,7 +314,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Villarreal"
+      "team_name": "Villarreal",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "WhV8JXPD",
@@ -298,7 +332,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Sevilla"
+      "team_name": "Sevilla",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "YTVIJfxO",
@@ -314,7 +350,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Atl. Madrid"
+      "team_name": "Atl. Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "jm3RjZt2",
@@ -330,7 +368,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Racing Santander"
+      "team_name": "Racing Santander",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "GQDFpVh3",
@@ -346,7 +386,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Racing Santander"
+      "team_name": "Racing Santander",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "dQ1P695O",
@@ -362,7 +404,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Real Sociedad"
+      "team_name": "Real Sociedad",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "j3Hk0qEj",
@@ -378,7 +422,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Villarreal"
+      "team_name": "Villarreal",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "K0G8DB00",
@@ -394,7 +440,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Barcelona"
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "2gM7pDDS",
@@ -410,7 +458,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Alaves"
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "WAG63va3",
@@ -426,7 +476,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Alaves"
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
     },
     {
       "player_id": "CbwQ4Mws",
@@ -442,7 +494,9 @@
           "goals": 1
         }
       ],
-      "team_name": "Real Madrid"
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
     }
   ],
   "screenshot_replaced_match_ids": [
