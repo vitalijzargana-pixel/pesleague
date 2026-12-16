@@ -473,9 +473,9 @@ async function loadTopScorers(){
     const clubHtml=clubs.length>1?clubs.map(c=>teamDisplay(c.team_name)).join('<span class="muted"> / </span>'):null;
     const place=item.goals===previousGoals?previousPlace:index+1;
     previousGoals=item.goals;previousPlace=place;
-    return {place,player:item.player_name,team:item.team_name,games:null,goals:item.goals,clubHtml};
+    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · матчей с подтверждённым временем участия: пока нет в выгрузке.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» учитывает только подтверждённые минуты; прочерк — данные неизвестны.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
