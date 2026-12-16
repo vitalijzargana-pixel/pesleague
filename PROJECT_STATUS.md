@@ -821,3 +821,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - GitHub Pages build and deployment run #49769583155 completed successfully for the main branch head after the feed update.
 - Programmatic checks: all eight screenshot fixtures match the canonical Round 1 schedule; the screenshot importer adds eight once and adds zero on a repeat run; every club in the four scorer tables resolves to an existing crest; inline and client JavaScript syntax checks pass.
 - External page inspection from the assistant environment is unavailable, so final visual confirmation on the user's phone remains pending. No 2025/2026 archive, UCL scorer feed, discipline or unrelated manual records were changed.
+
+
+## 2026-12-16 — Cumulative domestic scorer rounds repair
+
+- Audited the production round selector and confirmed it already requests the snapshot for the selected round; the production repository contained only Round 1 snapshots. This was a data-pipeline gap, not a selector/rendering defect.
+- Added the provenance-preserving cumulative snapshot builder and regression tests to the release branch. The builder sums all validated matches through the selected round, uses Flashscore for neutral fixtures, and fully replaces both teams' Flashscore scorer rows with user-verified screenshot rows for exact controlled-team fixtures.
+- Added a coverage gate: only contiguous rounds with the full expected fixture count are generated (10 matches for EPL, LaLiga and Serie A; 9 for Ligue 1). Incomplete later rounds are not published as complete snapshots. Existing manual evidence is checked for inclusion in every applicable cumulative snapshot.
+- Added a GitHub Actions workflow that reads the verified raw evidence and screenshot ledgers from `feature/flashscore-scorer-snapshots-2026-27`, copies only validated round JSON snapshots into the release branch, and supports manual and daily rebuilds. It does not copy raw evidence or mutate the 2025/26 archive, match results, standings, discipline, or Open-Matchday records.
+- Work is isolated to `fix/cumulative-scorers-rounds-2026-27`; production `main` is unchanged pending workflow validation and PR review.
