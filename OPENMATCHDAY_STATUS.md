@@ -686,3 +686,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The 8 screenshot match records remain pending exact fixture/player/team identity review and are not included in scorer aggregation. The UCL collector remains excluded pending the custom 26-team / five-round mapping.
 - No production `main`, published site, match scores, standings, discipline, Open-Matchday feed/protection, or 2025/2026 archive was changed.
 - Next: inspect the automatically triggered retry, confirm the collector's actual run result and preserve any quarantined evidence before considering further batches.
+
+## 2026-12-16 — UCL neutral-fixture scorer scope enabled
+
+- Added a UCL scorer fixture allowlist derived from the approved five-round / 65-match PESLEAGUE calendar. It contains 32 neutral (non-owner) pairings; all seven Nikitin/Zargana controlled clubs are excluded from this Flashscore path.
+- The backfill runner now includes UCL and passes the allowlist to the collector. Only completed Flashscore League-phase fixtures matching an allowed home/away pair can be snapshotted; qualification/knockout fixtures and all owner-team fixtures are excluded.
+- Added English-to-canonical team aliases and tests for exact allowlist filtering. The expected completed neutral scope is 26 matches, pending confirmation from the next live Flashscore run. No UEFA or other source is used for scorer verification.
+- No production site, manual match results, standings, discipline, Open-Matchday feed/protection or 2025/26 archive was modified.
+- Next: inspect the Actions run for the runner update, validate the 37-test suite and Flashscore UCL counts, inspect skipped/quarantined evidence, then continue bounded collection until coverage is complete.
+
