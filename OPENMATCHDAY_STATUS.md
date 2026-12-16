@@ -460,3 +460,9 @@ The push-triggered test workflow is working now. A future release step must deci
 - The next Open-Matchday workflow run passed the domestic round regression after the previous harness correction, then exposed the same stale per-select-handler assumption in the UCL round regression.
 - Updated the UCL focused test to set the selected-round state and rerender through the production `renderUCL` function, matching the site's delegated document-level change handling.
 - Test-only change; no UCL fixtures, results, scorer data or production UI logic changed.
+
+
+## 2026-12-16 — UCL regression harness lexical-state correction
+
+- The UCL regression harness was updated for delegated selector behavior, but its selected-round variable is a top-level lexical `let` inside the VM context, not a property on the context object. The first rerun therefore did not update the value used by `renderUCL`.
+- Corrected the test to set `selectedUCLRound` from inside the VM context before rendering. Test-only correction; no application or UCL data changed.
