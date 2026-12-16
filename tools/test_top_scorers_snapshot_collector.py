@@ -1,6 +1,6 @@
 import json, tempfile, unittest
 from pathlib import Path
-from top_scorers_snapshot_collector import Collector, is_completed, sha256_json
+from top_scorers_snapshot_collector import Collector, is_completed, sha256_json, fixture_key
 
 class Response:
     def __init__(self, payload): self.payload = payload
@@ -118,6 +118,31 @@ class SnapshotCollectorTests(unittest.TestCase):
             self.assertEqual(result["quarantined"],0)
             self.assertEqual(result["skipped_no_player_statistics"],0)
 
+    def test_ucl_allowlist_excludes_controlled_and_unlisted_fixtures(self):
+        allowed, stats = fixtures()
+        allowed["id"] = "neutral-allowed"
+        allowed["round"] = "League phase - Round 1"
+        excluded = {**allowed, "id": "neutral-not-allowed",
+                    "home": {"id": "X", "name": "Other"}}
+        mapping = {
+            ("/tournaments/results",(("page",1),("tournament","ucl"))):
+                {"total_pages":1,"matches":[allowed,excluded]},
+            ("/matches/details",(("match","neutral-allowed"),)): allowed,
+            ("/matches/player-statistics",(("match","neutral-allowed"),)): stats,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            session = Session(mapping)
+            result = Collector("http://local",Path(tmp),"2026-2027",
+                allowed_team_pairs={fixture_key("Home","Away")}, session=session).collect_competition("ucl","ucl")
+            self.assertEqual(result["completed_rows_seen"],1)
+            self.assertEqual(result["processed"],1)
+            self.assertEqual(result["quarantined"],0)
+            self.assertNotIn("neutral-not-allowed", json.loads(Path(result["index_path"]).read_text())["matches"])
+
+    def test_flashscore_club_aliases_match_pesleague_fixture_names(self):
+        self.assertEqual(fixture_key("Lille", "Real Betis"), fixture_key("Лилль", "Бетис"))
+        self.assertEqual(fixture_key("Borussia Dortmund", "Villarreal"), fixture_key("Боруссия Дортмунд", "Вильярреал"))
+        self.assertEqual(fixture_key("PSV Eindhoven", "Club Brugge"), fixture_key("ПСВ Эйндховен", "Брюгге"))
     def test_score_mismatch_is_quarantined(self):
         match, stats=fixtures(); stats["players"][0]["statistics"][0]["numeric_value"]=0
         mapping={
