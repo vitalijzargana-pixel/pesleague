@@ -1,3 +1,13 @@
+## UCL Flashscore coverage diagnostics and duplicate-row fix (2026-12-16)
+
+- Investigation found a concrete cause for the prior UCL processed/index discrepancy: the collector built its pending queue directly from result rows without deduplicating repeated match IDs. Duplicate rows could be counted as multiple processed candidates while overwriting one manifest key.
+- Updated `tools/top_scorers_snapshot_collector.py` to deduplicate result rows by exact Flashscore match ID before eligibility and processing. It now reports duplicate row count/IDs and the eligible fixture pairs with round and match ID.
+- Updated `tools/run_top_scorers_backfill.py` to report coverage against the existing exact 32-pair neutral UCL allowlist: unique eligible pairs, unmatched allowed pairs, duplicate IDs and the eligible Flashscore fixture list. This diagnostic does not expand or alter the allowlist.
+- Added a regression test proving duplicate result rows are processed only once. New test suite expected 38 tests (previously 37).
+- Triggered workflow run #49746175061 from the runner update; pending at documentation time. Must verify all tests, diagnostic report, persisted UCL manifest and push before accepting this fix.
+- Prior confirmed baseline before this fix: UCL index 12 unique match IDs; previous run report claimed 13 processed. The 32 allowed pairs are an intended PESLEAGUE scope, not a claim that Flashscore currently reports all 32 as completed.
+- No scorer aggregates or UI changes. Production/main, published site, Open-Matchday results/standings/discipline, user-supplied custom UCL results, and 2025/26 archive remain untouched.
+
 ## Flashscore scorer backfill — successful persisted batch (2026-12-16)
 
 - Workflow run #49735931084 **SUCCESS**; head `a6a3cd2d6cd30bd5bfce3dc834d75b2f7a4c6a4b`; resulting data commit `215222b53386186720e7c033ee0a96dd7bd7c169` on `feature/flashscore-scorer-snapshots-2026-27`.
