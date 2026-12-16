@@ -401,8 +401,13 @@
       "round_number": 1,
       "source": "screenshot",
       "snapshot_sha256": "6acba2132db7acf38de829d854bd422500166345d0fad9c9bffcd3cb89ac9d76",
-      "home_score": 4,
-      "away_score": 1
+      "home_score": 3,
+      "away_score": 2,
+      "home": "Inter",
+      "away": "Monza",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "4YSMlwj7",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "GnjFWn45",
@@ -450,7 +455,12 @@
       "source": "screenshot",
       "snapshot_sha256": "3e69d381a273efb925015e7b3f9ebf7239aa1a761d3f6bcdbb999f06dc1f2da4",
       "home_score": 1,
-      "away_score": 2
+      "away_score": 3,
+      "home": "Torino",
+      "away": "Milan",
+      "home_team_id": "MZFZnvX4",
+      "away_team_id": "8Sa8HInO",
+      "result_source": "verified_user_screenshot"
     },
     {
       "match_id": "nD9kGRJO",
