@@ -47,7 +47,7 @@ class RoundBuilderTests(unittest.TestCase):
             "player_goals":[goal("new-h","New H","H"),goal("new-a","New A","A",2)]}}
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
-            raw_snapshots=raws,screenshot_records=manual)
+            raw_snapshots=raws,screenshot_records=manual,controlled_team_ids={"H"})
         self.assertEqual(out["goals_total"],3)
         self.assertEqual({x["player_id"] for x in out["scorers"]},{"new-h","new-a"})
         self.assertEqual(out["screenshot_replaced_match_ids"],["m1"])
@@ -97,6 +97,19 @@ class RoundBuilderTests(unittest.TestCase):
             raw_snapshots={"m1":raw("m1",1,[goal("p1","Alpha","H")])})
         self.assertIsNone(out["scorers"][0]["matches_played"])
         self.assertFalse(out["scorers"][0]["matches_played_complete"])
+
+    def test_unverified_controlled_fixture_excludes_both_teams(self):
+        idx=index([("m1",1,"validated","regular")])
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":raw("m1",1,[
+                goal("owner","Owner player","H",2),
+                goal("opponent","Opponent player","A",1)])},
+            controlled_team_ids={"H"})
+        self.assertEqual(out["completed_matches_in_scope"],0)
+        self.assertEqual(out["selected_round_completed_matches"],0)
+        self.assertEqual(out["goals_total"],0)
+        self.assertEqual(out["scorers"],[])
 
     def test_pending_screenshot_does_not_replace(self):
         idx=index([("m1",1,"validated","regular")])
