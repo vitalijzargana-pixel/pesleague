@@ -2,7 +2,7 @@
   "schema_version": 1,
   "competition": "serie-a",
   "season": "2026-2027",
-  "updated_at": "2026-12-16T07:54:15.367253+00:00",
+  "updated_at": "2026-12-16T08:31:26.020509+00:00",
   "results_rows_seen": 159,
   "completed_rows_seen": 150,
   "matches": {
@@ -1732,6 +1732,456 @@
       "score": [
         1,
         2
+      ]
+    },
+    "zLEaa6Ek": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/zLEaa6Ek/eeffcbf2b356c9d70bbe57bc13d5ec18b1e8b4ebbeece35bf529fd0e3d69c94e.json",
+      "snapshot_sha256": "eeffcbf2b356c9d70bbe57bc13d5ec18b1e8b4ebbeece35bf529fd0e3d69c94e",
+      "fetched_at": "2026-12-16T08:30:48.644527+00:00",
+      "home_team_id": "ttyLthOA",
+      "away_team_id": "MkPmVv50",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "zu5gLmy9": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-01",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/zu5gLmy9/6dd96837ebc78a33b8f17da0c7597e63bb8a8d504bdbb7efdafc9e4e5d6e1cde.json",
+      "snapshot_sha256": "6dd96837ebc78a33b8f17da0c7597e63bb8a8d504bdbb7efdafc9e4e5d6e1cde",
+      "fetched_at": "2026-12-16T08:30:50.330236+00:00",
+      "home_team_id": "C06aJvIB",
+      "away_team_id": "69Dxbc61",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "YHemANS7": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-02",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/YHemANS7/ec101db6ea2dac1bc831688d1d6542601366456bb1f38f95547d9df2214d996e.json",
+      "snapshot_sha256": "ec101db6ea2dac1bc831688d1d6542601366456bb1f38f95547d9df2214d996e",
+      "fetched_at": "2026-12-16T08:30:52.003230+00:00",
+      "home_team_id": "QDdvI0zl",
+      "away_team_id": "Q3A3IbXH",
+      "score": [
+        2,
+        4
+      ]
+    },
+    "buLL6lMF": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 10,
+        "raw_label": "Round 10"
+      },
+      "date": "2026-11-02",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/buLL6lMF/f9d14ee62c3d70a6b26bc866195d907a604594cbbabfc7645debe43c3d19829c.json",
+      "snapshot_sha256": "f9d14ee62c3d70a6b26bc866195d907a604594cbbabfc7645debe43c3d19829c",
+      "fetched_at": "2026-12-16T08:30:53.531600+00:00",
+      "home_team_id": "8C9JjMXu",
+      "away_team_id": "6DxlaxHN",
+      "score": [
+        0,
+        3
+      ]
+    },
+    "phmJte3n": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-06",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/phmJte3n/ee0c9dc96dbe1a7418dcfb98bc827a2dcb39eff1d840c115495517dfc45ce437.json",
+      "snapshot_sha256": "ee0c9dc96dbe1a7418dcfb98bc827a2dcb39eff1d840c115495517dfc45ce437",
+      "fetched_at": "2026-12-16T08:30:55.081502+00:00",
+      "home_team_id": "MkPmVv50",
+      "away_team_id": "rXw8YKDE",
+      "score": [
+        2,
+        1
+      ]
+    },
+    "Ek6gQZI5": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/Ek6gQZI5/662653b6935f4db668f192e9e30643289f57ea35bee5e23a32fb9e03fcbb0a6a.json",
+      "snapshot_sha256": "662653b6935f4db668f192e9e30643289f57ea35bee5e23a32fb9e03fcbb0a6a",
+      "fetched_at": "2026-12-16T08:30:56.601407+00:00",
+      "home_team_id": "6DxlaxHN",
+      "away_team_id": "0M9xNN8N",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "MF91ODmI": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/MF91ODmI/b2312007136bf08db0e005a1e85960c0f51f2afcfb14b08298d32e05c4ab60a3.json",
+      "snapshot_sha256": "b2312007136bf08db0e005a1e85960c0f51f2afcfb14b08298d32e05c4ab60a3",
+      "fetched_at": "2026-12-16T08:30:58.002207+00:00",
+      "home_team_id": "zVqqL0ma",
+      "away_team_id": "QDdvI0zl",
+      "score": [
+        3,
+        0
+      ]
+    },
+    "YynsW4kR": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/YynsW4kR/3e2947af4711ba801824e6661d265f40627540d9a3d9c4c94c9c959baa2c7677.json",
+      "snapshot_sha256": "3e2947af4711ba801824e6661d265f40627540d9a3d9c4c94c9c959baa2c7677",
+      "fetched_at": "2026-12-16T08:30:59.487919+00:00",
+      "home_team_id": "SCGVmKHb",
+      "away_team_id": "pfo9H1Wp",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "fT79MiIU": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-07",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/fT79MiIU/f643c0df2e08bde7e896799c2e43a881314c25f7c6fde784f4b01b940c8a578e.json",
+      "snapshot_sha256": "f643c0df2e08bde7e896799c2e43a881314c25f7c6fde784f4b01b940c8a578e",
+      "fetched_at": "2026-12-16T08:31:00.967441+00:00",
+      "home_team_id": "MZFZnvX4",
+      "away_team_id": "G8lYsMgU",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "MFkKOMs1": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/MFkKOMs1/b2cfdd425eb91feaa1230eb0df0faa8ee7f4cce59416d5bd88bb10e1c0753bcf.json",
+      "snapshot_sha256": "b2cfdd425eb91feaa1230eb0df0faa8ee7f4cce59416d5bd88bb10e1c0753bcf",
+      "fetched_at": "2026-12-16T08:31:02.221363+00:00",
+      "home_team_id": "d0PJxeie",
+      "away_team_id": "8Sa8HInO",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "SY7oSelg": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/SY7oSelg/0918e93cd02dd6ca12ed9e3eed0213316fcc7c4e3e3737beeb6bbcd610e8db21.json",
+      "snapshot_sha256": "0918e93cd02dd6ca12ed9e3eed0213316fcc7c4e3e3737beeb6bbcd610e8db21",
+      "fetched_at": "2026-12-16T08:31:03.705463+00:00",
+      "home_team_id": "69Dxbc61",
+      "away_team_id": "URcSl02h",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "UugSM0CD": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/UugSM0CD/2d40d00d2f7bc81484e59147b943c9181b1800cac654df766b794afc2199c9d7.json",
+      "snapshot_sha256": "2d40d00d2f7bc81484e59147b943c9181b1800cac654df766b794afc2199c9d7",
+      "fetched_at": "2026-12-16T08:31:05.400751+00:00",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "ttyLthOA",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "fL9wUHJt": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/fL9wUHJt/17d3efb13ba2738e23a6009840ce3530a404f889abd33dd8efd11836fa592b23.json",
+      "snapshot_sha256": "17d3efb13ba2738e23a6009840ce3530a404f889abd33dd8efd11836fa592b23",
+      "fetched_at": "2026-12-16T08:31:06.907730+00:00",
+      "home_team_id": "4YSMlwj7",
+      "away_team_id": "8C9JjMXu",
+      "score": [
+        0,
+        1
+      ]
+    },
+    "l2iCQrDl": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 11,
+        "raw_label": "Round 11"
+      },
+      "date": "2026-11-08",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/l2iCQrDl/1c75839e59894757743aac739cf949172c7e8e01630ec81bcfea152e6220bef6.json",
+      "snapshot_sha256": "1c75839e59894757743aac739cf949172c7e8e01630ec81bcfea152e6220bef6",
+      "fetched_at": "2026-12-16T08:31:08.540493+00:00",
+      "home_team_id": "Q3A3IbXH",
+      "away_team_id": "C06aJvIB",
+      "score": [
+        2,
+        2
+      ]
+    },
+    "AwXJXxrT": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/AwXJXxrT/a888deb430362151dea1e6a0b3bb2a4af8ab055325ae90c573156f755fe4effc.json",
+      "snapshot_sha256": "a888deb430362151dea1e6a0b3bb2a4af8ab055325ae90c573156f755fe4effc",
+      "fetched_at": "2026-12-16T08:31:09.981619+00:00",
+      "home_team_id": "69Dxbc61",
+      "away_team_id": "MZFZnvX4",
+      "score": [
+        1,
+        0
+      ]
+    },
+    "WSisyiXN": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/WSisyiXN/12e62a6c181a8424dcbe9b23b0e9ad577ccd9ad19b6292ead89a5e3b7ddf1525.json",
+      "snapshot_sha256": "12e62a6c181a8424dcbe9b23b0e9ad577ccd9ad19b6292ead89a5e3b7ddf1525",
+      "fetched_at": "2026-12-16T08:31:11.546080+00:00",
+      "home_team_id": "ttyLthOA",
+      "away_team_id": "SCGVmKHb",
+      "score": [
+        2,
+        0
+      ]
+    },
+    "dYHdwsEi": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/dYHdwsEi/ca352fc8ff5a8311f6f4d6db64795d9551b9eff1dbe225f0626a298f92b29517.json",
+      "snapshot_sha256": "ca352fc8ff5a8311f6f4d6db64795d9551b9eff1dbe225f0626a298f92b29517",
+      "fetched_at": "2026-12-16T08:31:13.091142+00:00",
+      "home_team_id": "URcSl02h",
+      "away_team_id": "G8lYsMgU",
+      "score": [
+        3,
+        0
+      ]
+    },
+    "tMNkSG5j": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-21",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/tMNkSG5j/aa58f4dfcd7bd8c8d989c3c156e83dc7862cedffdcd23e92f065f854116ac6ec.json",
+      "snapshot_sha256": "aa58f4dfcd7bd8c8d989c3c156e83dc7862cedffdcd23e92f065f854116ac6ec",
+      "fetched_at": "2026-12-16T08:31:14.625035+00:00",
+      "home_team_id": "6DxlaxHN",
+      "away_team_id": "zVqqL0ma",
+      "score": [
+        1,
+        5
+      ]
+    },
+    "2BrDVUfo": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/2BrDVUfo/dc080f8efc7e8065deb373b9e169e8e984fb3db880fb5d3982869e26f71e547d.json",
+      "snapshot_sha256": "dc080f8efc7e8065deb373b9e169e8e984fb3db880fb5d3982869e26f71e547d",
+      "fetched_at": "2026-12-16T08:31:15.893522+00:00",
+      "home_team_id": "C06aJvIB",
+      "away_team_id": "MkPmVv50",
+      "score": [
+        4,
+        0
+      ]
+    },
+    "6aFyjKcc": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/6aFyjKcc/c2b7264e70f412c1118639e9f7fa2a326cd944746c7352a639743deb8ac513c4.json",
+      "snapshot_sha256": "c2b7264e70f412c1118639e9f7fa2a326cd944746c7352a639743deb8ac513c4",
+      "fetched_at": "2026-12-16T08:31:17.413423+00:00",
+      "home_team_id": "QDdvI0zl",
+      "away_team_id": "d0PJxeie",
+      "score": [
+        0,
+        2
+      ]
+    },
+    "O2lZxD2B": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/O2lZxD2B/dfb692b7cefc189bfdd28ad1cd9ad313bfa31f34277910777775fad07e42d2f4.json",
+      "snapshot_sha256": "dfb692b7cefc189bfdd28ad1cd9ad313bfa31f34277910777775fad07e42d2f4",
+      "fetched_at": "2026-12-16T08:31:19.057182+00:00",
+      "home_team_id": "0M9xNN8N",
+      "away_team_id": "rXw8YKDE",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "UaV3yLr4": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/UaV3yLr4/bf4ab5804109742d22f07ff748777dc148adcc32170067874e8c286080626c7e.json",
+      "snapshot_sha256": "bf4ab5804109742d22f07ff748777dc148adcc32170067874e8c286080626c7e",
+      "fetched_at": "2026-12-16T08:31:20.634770+00:00",
+      "home_team_id": "8Sa8HInO",
+      "away_team_id": "pfo9H1Wp",
+      "score": [
+        5,
+        1
+      ]
+    },
+    "jkjRvZXb": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-22",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/jkjRvZXb/8a4a640a578d945b707529a3defcf6535c2765118a4ef1fd39db68cd09d4fd1b.json",
+      "snapshot_sha256": "8a4a640a578d945b707529a3defcf6535c2765118a4ef1fd39db68cd09d4fd1b",
+      "fetched_at": "2026-12-16T08:31:22.607212+00:00",
+      "home_team_id": "8C9JjMXu",
+      "away_team_id": "Iw7eKK25",
+      "score": [
+        4,
+        4
+      ]
+    },
+    "xQYBZbDG": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 12,
+        "raw_label": "Round 12"
+      },
+      "date": "2026-11-23",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/xQYBZbDG/3bedd086c98b7eada5b6b1c9281ad1fdf0ff1fcc02715d0a3ec857ec3628f186.json",
+      "snapshot_sha256": "3bedd086c98b7eada5b6b1c9281ad1fdf0ff1fcc02715d0a3ec857ec3628f186",
+      "fetched_at": "2026-12-16T08:31:24.000561+00:00",
+      "home_team_id": "4YSMlwj7",
+      "away_team_id": "Q3A3IbXH",
+      "score": [
+        3,
+        0
+      ]
+    },
+    "SARc2lmK": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 13,
+        "raw_label": "Round 13"
+      },
+      "date": "2026-11-27",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/SARc2lmK/50d91d3175ad93b6e342a126b97ab7a48563a5082472ef4d2f18c927fa31b595.json",
+      "snapshot_sha256": "50d91d3175ad93b6e342a126b97ab7a48563a5082472ef4d2f18c927fa31b595",
+      "fetched_at": "2026-12-16T08:31:25.983465+00:00",
+      "home_team_id": "MkPmVv50",
+      "away_team_id": "0M9xNN8N",
+      "score": [
+        0,
+        0
       ]
     }
   }
