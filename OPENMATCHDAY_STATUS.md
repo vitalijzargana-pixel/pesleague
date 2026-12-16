@@ -757,3 +757,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Batch artifact `top-scorers-backfill-batch` uploaded (artifact ID `16978061239`). No scorer aggregate/UI has been published. Screenshot batch 01 remains pending exact match/player/team identity verification and is excluded from totals.
 - No production/main, published site, Open-Matchday results/standings/discipline, custom UCL results, or 2025/26 archive changed.
 - Next: continue domestic bounded batches from the persisted indexes; separately resolve UCL unmatched fixtures through Flashscore only and review screenshot identities before building scorer aggregates.
+
+
+## 2026-12-16 — Next bounded domestic scorer batch triggered
+
+- Added a workflow-only trigger commit `bcc7744f93b3b67cd8e80e32358214b8bab9c1fd` on the scorer feature branch to request the next default batch (25 new matches per domestic competition), resuming from committed indexes.
+- The commit is confirmed, but GitHub had not yet returned a workflow run for this SHA at documentation time. Collection is **not** claimed to have started or completed. Check for the new Actions run before attempting another trigger.
+- No production/main, published site, Open-Matchday data, manual results, discipline, or 2025/26 archive changed.
