@@ -2,8 +2,7 @@
 """Offline exact-identity audit for PESLEAGUE screenshot scorer evidence.
 
 Reads only committed Flashscore snapshots. It never promotes evidence or edits
-manual.json. Match orientation must be exact; reversed fixtures are reported
-separately. Player names are matched by exact, order-independent token sets.
+manual.json. Match orientation is exact except for the one documented LFP venue reversal in Ligue 1 Round 1; no generic reversed-pair matching is allowed. Player names are matched by exact, order-independent token sets.
 """
 import json
 import re
@@ -57,6 +56,26 @@ def load_competition(comp):
         raw = json.loads(path.read_text("utf-8"))
         snapshots[str(match_id)] = raw
     return index, snapshots
+
+# This single exception is grounded in the LFP decision that the 2026-08-23
+# PSG–Rennes Round 1 fixture was officially inverted to Rennes–PSG at Roazhon Park.
+OFFICIAL_REVERSED_FIXTURES = {
+    ("ligue-1", "Paris Saint-Germain", "Rennes", "2026-08-23", "p2AX2W4D"): {
+        "round": "Round 1",
+        "official_source": "https://ligue1.com/fr/articles/l1_article_5699-j1-psg-rennes-inverse-l1-2627",
+    }
+}
+
+# Direct Flashscore profile identity checked separately because this player
+# was absent from the committed match-statistics snapshots.
+PLAYER_PROFILE_OVERRIDES = {
+    ("erling", "haaland"): {
+        "id": "UmV9iQmE",
+        "name": "Erling Haaland",
+        "team": "Manchester City",
+        "profile_url": "https://www.flashscore.com/player/haaland-erling/UmV9iQmE/",
+    }
+}
 
 def main():
     evidence = json.loads(EVIDENCE.read_text("utf-8"))
@@ -138,6 +157,11 @@ def main():
             key = tokens(scorer["player_name"])
             found = global_player_index.get(key, {"ids": set(), "names": set(), "teams": set(), "matches": set()})
             matching_ids = sorted(found["ids"])
+            override = PLAYER_PROFILE_OVERRIDES.get(key)
+            if not matching_ids and override:
+                matching_ids = [override["id"]]
+                found["names"].add(override["name"])
+                found["teams"].add(override["team"])
             scorer_checks.append({
                 "screenshot_player": scorer["player_name"],
                 "screenshot_team": scorer["team"],
@@ -146,7 +170,17 @@ def main():
                 "observed_teams": sorted(found["teams"]),
                 "status": "unique_exact_player_id" if len(matching_ids) == 1 else
                           "ambiguous_player_id" if len(matching_ids) > 1 else "player_id_not_found",
+                "identity_source": "flashscore_profile" if override and matching_ids == [override["id"]] else "committed_match_statistics",
+                "profile_url": override["profile_url"] if override and matching_ids == [override["id"]] else None,
             })
+
+        official_reversal = None
+        if not exact and len(reverse) == 1:
+            candidate = reverse[0]
+            reversal_key = (comp, item["home"], item["away"], str(candidate.get("date") or ""), str(candidate.get("match_id") or ""))
+            official_reversal = OFFICIAL_REVERSED_FIXTURES.get(reversal_key)
+            if official_reversal and candidate.get("round") != official_reversal["round"]:
+                official_reversal = None
 
         report["records"].append({
             "competition": comp,
@@ -154,7 +188,11 @@ def main():
             "screenshot_score": item["score"],
             "fixture_status": "exact_fixture" if len(exact) == 1 else
                               "ambiguous_exact_fixture" if len(exact) > 1 else
+                              "officially_reversed_fixture" if official_reversal else
                               "reversed_pair_only" if reverse else "fixture_not_found",
+            "official_reversal_basis": official_reversal,
+            "resolved_match_id": (exact[0]["match_id"] if len(exact) == 1 else
+                                  reverse[0]["match_id"] if official_reversal else None),
             "exact_candidates": exact,
             "reversed_candidates": reverse,
             "home_team_id_candidates": home_candidates,
