@@ -100,7 +100,17 @@ class Collector:
         old = json.loads(index_path.read_text("utf-8")) if index_path.exists() else {"matches": {}}
         manifest = old.get("matches", {})
         matches = self.results(tournament)
-        eligible = [m for m in matches if m.get("id") and is_completed(m)
+        seen_ids, duplicate_result_ids, unique_matches = set(), [], []
+        for row in matches:
+            match_id = str(row.get("id") or "")
+            if not match_id:
+                continue
+            if match_id in seen_ids:
+                duplicate_result_ids.append(match_id)
+                continue
+            seen_ids.add(match_id)
+            unique_matches.append(row)
+        eligible = [m for m in unique_matches if is_completed(m)
                     and (self.allowed_team_pairs is None or fixture_key(m.get("home"), m.get("away")) in self.allowed_team_pairs)
                     and (competition != "ucl" or parse_round_label(
                         m.get("round") or m.get("round_name"), competition).get("stage") == "league_phase")]
@@ -197,7 +207,13 @@ class Collector:
         temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", "utf-8")
         temp.replace(index_path)
         return {"competition": competition, "results_rows_seen": len(matches),
-                "completed_rows_seen": len(eligible), "new_candidates": len(pending),
+                "duplicate_result_rows": len(duplicate_result_ids),
+                "duplicate_result_ids": sorted(set(duplicate_result_ids)),
+                "completed_rows_seen": len(eligible),
+                "eligible_fixture_pairs": [{"home": m.get("home"), "away": m.get("away"),
+                                            "round": m.get("round") or m.get("round_name"),
+                                            "match_id": str(m.get("id"))} for m in eligible],
+                "new_candidates": len(pending),
                 "processed": processed, "quarantined": len(errors),
                 "skipped_no_player_statistics": skipped_no_stats, "attempted": attempts, "errors": errors,
                 "remaining_candidates": max(0, len(pending) - attempts),
