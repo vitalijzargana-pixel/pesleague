@@ -453,3 +453,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - The first production push after scorer fixes published successfully, but the Open-Matchday feed workflow stopped at the round-standings regression harness. The harness expected a per-select change handler even though the site intentionally uses a delegated document-level change listener.
 - Updated the focused test to apply the selected round state and exercise the existing standings/calendar render functions, instead of expecting a DOM listener that the production code does not register on the select node.
 - No production application logic or match data changed in this test-only correction.
+
+
+## 2026-12-16 — UCL standings regression harness aligned with delegated selector handling
+
+- The next Open-Matchday workflow run passed the domestic round regression after the previous harness correction, then exposed the same stale per-select-handler assumption in the UCL round regression.
+- Updated the UCL focused test to set the selected-round state and rerender through the production `renderUCL` function, matching the site's delegated document-level change handling.
+- Test-only change; no UCL fixtures, results, scorer data or production UI logic changed.
