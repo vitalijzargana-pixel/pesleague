@@ -99,13 +99,14 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             # A confirmed scorer necessarily appeared in the user's gameplay match.
             # Do not import Flashscore minutes for a fixture replaced by screenshots.
             appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
-            appearance_data_complete = True
+            # Scorer participation is confirmed, but scorer screenshots are not a full lineup.
+            appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
             raw_appearances = raw.get("appearances")
             appearance_minutes = {}
-            appearance_data_complete = isinstance(raw_appearances, list)
-            if appearance_data_complete:
+            appearance_data_complete = False
+            if isinstance(raw_appearances, list):
                 for appearance in raw_appearances:
                     if not isinstance(appearance, dict) or not appearance.get("player_id"):
                         raise RoundBuildError(f"malformed appearance row for {mid}")
@@ -116,6 +117,20 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     if pid in appearance_minutes:
                         raise RoundBuildError(f"duplicate appearance row for {pid} in {mid}")
                     appearance_minutes[pid] = minutes
+                stats = raw.get("raw_player_statistics") or {}
+                source_players = stats.get("players") or []
+                player_ids = [str(((p.get("player") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)]
+                source_team_ids = {str(((p.get("team") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)}
+                expected_count = stats.get("player_count")
+                home_id, away_id = str(norm.get("home_team_id")), str(norm.get("away_team_id"))
+                appearance_data_complete = (
+                    isinstance(expected_count, int) and not isinstance(expected_count, bool)
+                    and expected_count == len(source_players) == len(appearance_minutes)
+                    and len(player_ids) == len(source_players)
+                    and all(player_ids) and len(set(player_ids)) == len(player_ids)
+                    and source_team_ids == {home_id, away_id}
+                    and all(minutes is not None for minutes in appearance_minutes.values())
+                )
         if not isinstance(goals, list):
             raise RoundBuildError(f"scorer rows malformed for {mid}")
         matches.append({"match_id": str(mid), "round_number": rn,
@@ -157,13 +172,18 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                 continue
             relevant += 1
             minutes_by_player = match.get("appearance_minutes")
-            if (not match.get("appearance_data_complete")
-                    or row["player_id"] not in minutes_by_player
-                    or minutes_by_player[row["player_id"]] is None):
-                complete = False
+            player_id = row["player_id"]
+            if player_id in minutes_by_player:
+                minutes = minutes_by_player[player_id]
+                if minutes is None:
+                    complete = False
+                elif minutes > 0:
+                    games += 1
+            elif match.get("appearance_data_complete"):
+                # A validated complete roster omits players who did not appear.
                 continue
-            if minutes_by_player[row["player_id"]] > 0:
-                games += 1
+            else:
+                complete = False
         row["matches_played"] = games if complete and relevant else None
         row["matches_played_complete"] = bool(complete and relevant)
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
