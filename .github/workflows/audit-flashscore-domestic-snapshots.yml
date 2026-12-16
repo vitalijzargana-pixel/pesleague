@@ -1,0 +1,34 @@
+name: Full read-only Flashscore domestic snapshot audit
+
+on:
+  push:
+    branches:
+      - feature/flashscore-scorer-snapshots-2026-27
+    paths:
+      - 'tools/audit_flashscore_domestic_snapshots.py'
+      - '.github/workflows/audit-flashscore-domestic-snapshots.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flashscore-scorer-snapshots-2026-27
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit all indexed domestic snapshots (read-only)
+        run: python tools/audit_flashscore_domestic_snapshots.py
+      - name: Upload full audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: flashscore-full-domestic-snapshot-audit
+          path: flashscore-full-domestic-snapshot-audit.json
+          if-no-files-found: error
