@@ -9,6 +9,17 @@ class RoundBuildError(ValueError):
     pass
 
 
+# Exact Flashscore team IDs for the eight PESLEAGUE owner-controlled clubs.
+# Until a gameplay screenshot verifies a fixture, neither side contributes
+# Flashscore scorer rows for that match.
+CONTROLLED_TEAM_IDS = {
+    "epl": {"Wtn9Stg0", "lId4TMwf"},       # Manchester City, Liverpool
+    "laliga": {"SKbpVP5K", "W8mj7MDD"},    # Barcelona, Real Madrid
+    "serie-a": {"Iw7eKK25", "8Sa8HInO"},   # Inter, Milan
+    "ligue-1": {"2akflumR", "CjhkPw0k"},   # Lyon, Paris Saint-Germain
+}
+
+
 def _goals(value):
     if isinstance(value, bool) or value is None:
         raise RoundBuildError("goal count must be a non-negative integer")
@@ -47,7 +58,7 @@ def _screenshot_rows(record, competition, season, match_id, home_id, away_id):
 
 
 def build_round_snapshot(*, competition, season, selected_round, index,
-                         raw_snapshots, screenshot_records=None):
+                         raw_snapshots, screenshot_records=None, controlled_team_ids=None):
     if index.get("competition") != competition or index.get("season") != season:
         raise RoundBuildError("index competition/season mismatch")
     stage, number = selected_round.get("stage"), selected_round.get("round_number")
@@ -79,6 +90,12 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             raise RoundBuildError(f"match {mid} is not score-reconciled")
         home, away = str(norm.get("home_team_id")), str(norm.get("away_team_id"))
         manual = screenshots.get(str(mid))
+        controlled_ids = set(controlled_team_ids if controlled_team_ids is not None
+                             else CONTROLLED_TEAM_IDS.get(competition, set()))
+        if ({home, away} & controlled_ids) and not (manual and manual.get("status") == "manual_verified"):
+            # Protect both the owner-controlled player and the opponent from
+            # real-world Flashscore rows until the exact gameplay match is verified.
+            continue
         home_score, away_score = norm.get("home_score"), norm.get("away_score")
         raw_match = raw.get("raw_match") or {}
         home_name = str((raw_match.get("home") or {}).get("name") or "")
@@ -199,7 +216,7 @@ def build_from_directory(data_root, competition, season, selected_round):
     stage = "league_phase" if competition == "ucl" else "regular"
     snapshot = build_round_snapshot(competition=competition, season=season,
         selected_round={"stage": stage, "round_number": selected_round},
-        index=index, raw_snapshots=raw, screenshot_records=manual)
+        index=index, raw_snapshots=raw, screenshot_records=manual, controlled_team_ids=CONTROLLED_TEAM_IDS.get(competition, set()))
     key = f"league-phase-round-{selected_round}" if competition == "ucl" else f"round-{selected_round}"
     out = root / "rounds" / f"{key}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
