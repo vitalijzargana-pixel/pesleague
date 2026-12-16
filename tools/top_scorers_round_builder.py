@@ -84,7 +84,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             # A confirmed scorer necessarily appeared in the user's gameplay match.
             # Do not import Flashscore minutes for a fixture replaced by screenshots.
             appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
-            appearance_data_complete = False
+            appearance_data_complete = True
         else:
             goals, source = norm.get("player_goals"), "flashscore"
             raw_appearances = raw.get("appearances")
