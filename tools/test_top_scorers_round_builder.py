@@ -87,7 +87,9 @@ class RoundBuilderTests(unittest.TestCase):
             screenshot_records=manual)
         rows={row["player_id"]:row for row in out["scorers"]}
         self.assertEqual(rows["new-h"]["matches_played"],1)
+        self.assertTrue(rows["new-h"]["matches_played_complete"])
         self.assertEqual(rows["new-a"]["matches_played"],1)
+        self.assertTrue(rows["new-a"]["matches_played_complete"])
         self.assertNotIn("old-h",rows)
 
     def test_missing_appearance_data_is_not_treated_as_zero(self):
@@ -97,6 +99,39 @@ class RoundBuilderTests(unittest.TestCase):
             raw_snapshots={"m1":raw("m1",1,[goal("p1","Alpha","H")])})
         self.assertIsNone(out["scorers"][0]["matches_played"])
         self.assertFalse(out["scorers"][0]["matches_played_complete"])
+
+
+    def test_complete_roster_absence_means_no_appearance(self):
+        idx=index([("m1",1,"validated","regular")])
+        snapshot=raw("m1",1,[goal("scorer","Scorer","H")],appearances=[
+            {"player_id":"scorer","minutes":90},
+            {"player_id":"keeper","minutes":90},
+        ])
+        snapshot["raw_player_statistics"]={"player_count":2,"players":[
+            {"player":{"id":"scorer"},"team":{"id":"H"}},
+            {"player":{"id":"keeper"},"team":{"id":"A"}},
+        ]}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":snapshot})
+        self.assertEqual(out["scorers"][0]["matches_played"],1)
+        self.assertTrue(out["scorers"][0]["matches_played_complete"])
+
+    def test_missing_player_in_incomplete_roster_is_unknown(self):
+        idx=index([("m1",1,"validated","regular")])
+        snapshot=raw("m1",1,[goal("scorer","Scorer","H")],appearances=[
+            {"player_id":"scorer","minutes":90},
+        ])
+        snapshot["raw_player_statistics"]={"player_count":3,"players":[
+            {"player":{"id":"scorer"},"team":{"id":"H"}},
+            {"player":{"id":"other"},"team":{"id":"H"}},
+            {"player":{"id":"away"},"team":{"id":"A"}},
+        ]}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":snapshot})
+        self.assertEqual(out["scorers"][0]["matches_played"],1)
+        self.assertTrue(out["scorers"][0]["matches_played_complete"])
 
     def test_pending_screenshot_does_not_replace(self):
         idx=index([("m1",1,"validated","regular")])
