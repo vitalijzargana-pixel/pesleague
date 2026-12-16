@@ -64,3 +64,5 @@ if __name__ == "__main__":
     main()
 
 # Trigger validation after the Round 1 build workflow was added.
+
+# Rebuild after adding verified appearance counts to scorer snapshots.
