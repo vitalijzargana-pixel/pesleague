@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "competition": "serie-a",
+  "season": "2026-2027",
+  "matches": {
+    "8Mn7Y8Zh": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "8Mn7Y8Zh",
+      "covered_team_ids": [
+        "Iw7eKK25",
+        "4YSMlwj7"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "hMMX02Fm",
+          "player_name": "Marcus Thuram",
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 2
+        },
+        {
+          "player_id": "QHk1CXUh",
+          "player_name": "Lautaro Martínez",
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        },
+        {
+          "player_id": "d2DTOQlc",
+          "player_name": "Andrea Colpani",
+          "team_id": "4YSMlwj7",
+          "team_name": "Monza",
+          "goals": 1
+        },
+        {
+          "player_id": "URgTM07o",
+          "player_name": "Cyril Ngonge",
+          "team_id": "4YSMlwj7",
+          "team_name": "Monza",
+          "goals": 1
+        }
+      ]
+    },
+    "dQiVS43U": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "dQiVS43U",
+      "covered_team_ids": [
+        "MZFZnvX4",
+        "8Sa8HInO"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "6m566fII",
+          "player_name": "Giovanni Simeone",
+          "team_id": "MZFZnvX4",
+          "team_name": "Torino",
+          "goals": 1
+        },
+        {
+          "player_id": "0QNoKs1B",
+          "player_name": "Diego Moreira",
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 2
+        },
+        {
+          "player_id": "niW1cP0k",
+          "player_name": "Samuel Chukwueze",
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ]
+    }
+  }
+}
