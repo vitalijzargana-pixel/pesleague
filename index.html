@@ -475,7 +475,7 @@ async function loadTopScorers(){
     previousGoals=item.goals;previousPlace=place;
     return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» учитывает только подтверждённые минуты; прочерк — данные неизвестны.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» для наших клубов — число сыгранных командой матчей; для соперников — число матчей, в которых игрок забивал против наших клубов. Прочерк — данных нет.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
