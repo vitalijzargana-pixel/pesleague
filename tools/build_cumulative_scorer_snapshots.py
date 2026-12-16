@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from top_scorers_round_builder import build_from_directory
+from top_scorers_round_builder import CONTROLLED_TEAM_IDS, build_from_directory
 
 
 EXPECTED_MATCHES_PER_ROUND = {
@@ -46,11 +46,32 @@ def build_all(data_root, season="2026-2027"):
         for number in rounds:
             output = build_from_directory(data_root, competition, season, number)
             snapshot = json.loads(output.read_text("utf-8"))
-            expected_matches = sum(counts.get(r, 0) for r in range(1, number + 1))
+            verified_manual_ids = {
+                str(mid) for mid, record in manual.items()
+                if record.get("status") == "manual_verified"
+                and isinstance(record.get("round_number"), int)
+                and record["round_number"] <= number
+            }
+            controlled_ids = CONTROLLED_TEAM_IDS.get(competition, set())
+            expected_matches = 0
+            expected_round_matches = 0
+            for mid, entry in (index.get("matches") or {}).items():
+                round_info = entry.get("round") or {}
+                rn = round_info.get("round_number")
+                if entry.get("state") != "validated" or round_info.get("stage") != "regular" or not isinstance(rn, int) or rn > number:
+                    continue
+                controlled_fixture = bool({str(entry.get("home_team_id") or ""), str(entry.get("away_team_id") or "")} & controlled_ids)
+                if controlled_fixture and str(mid) not in verified_manual_ids:
+                    continue
+                expected_matches += 1
+                if rn == number:
+                    expected_round_matches += 1
             if snapshot.get("aggregation") != "cumulative_through_selected_round":
                 raise RuntimeError(f"{competition} R{number}: aggregation mode mismatch")
             if snapshot.get("completed_matches_in_scope") != expected_matches:
-                raise RuntimeError(f"{competition} R{number}: expected {expected_matches} cumulative matches, got {snapshot.get('completed_matches_in_scope')}")
+                raise RuntimeError(f"{competition} R{number}: expected {expected_matches} eligible cumulative matches, got {snapshot.get('completed_matches_in_scope')}")
+            if snapshot.get("selected_round_completed_matches") != expected_round_matches:
+                raise RuntimeError(f"{competition} R{number}: expected {expected_round_matches} eligible matches in selected round, got {snapshot.get('selected_round_completed_matches')}")
             expected_screenshots = {
                 str(mid) for mid, record in manual.items()
                 if record.get("status") == "manual_verified"
