@@ -1247,3 +1247,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Reviewed every sampled score-reconciliation discrepancy from the diagnostic artifact. All 11 domestic mismatches (3 EPL, 4 Serie A, 4 Ligue 1) are explained by own-goal records: the personal scorer-goal sum excludes own goals, while personal goals plus own goals reconcile to the final score. The two sampled UCL qualifying discrepancies likewise include own-goal attribution / event-feed differences. This is not evidence that scorer totals should be increased: own goals must remain excluded from individual top-scorer totals.
 - The diagnostic's player-identity misses for screenshot fixtures remain unresolved identity lookup results; candidate fixture matching by exact home/away club names is not sufficient to approve player aliases or merge evidence. Manual screenshot records remain authoritative only under the existing verified-evidence rules.
 - Latest diagnostic commit dd4292bcc38c303c4ee313e87437465e7ff49ea0 passed all 43 tests, including both new regressions: complete-roster absence means no appearance, while absence from an incomplete roster remains unknown. No deployment or merge.
+
+
+## 2026-12-16 — Full domestic Flashscore snapshot audit added
+
+- Added `tools/audit_flashscore_domestic_snapshots.py` and workflow `.github/workflows/audit-flashscore-domestic-snapshots.yml` on the scorer feature branch. The workflow is read-only: it checks every current index-referenced snapshot for file presence, JSON validity, SHA-256 agreement, match ID agreement, player_count versus rows, player ID uniqueness/presence, both-team coverage, and minutes-statistic completeness/validity while counting explicit zero-minute rows separately.
+- Current index scope: 588 domestic matches (EPL 150, LaLiga 162, Serie A 150, Ligue 1 126). Repository tree contains 600 raw JSON files because some matches have multiple stored versions; the audit follows only each index entry's selected `raw_path` and checksum.
+- Audit workflow run: https://github.com/vitalijzargana-pixel/pesleague/actions/runs/49851673506 . Result pending at documentation time; do not treat this as a completed full audit until the workflow artifact and summary are reviewed.
+- No source snapshots, manual results, discipline, UCL data, production branch, deployment, or 2025/26 archive were changed.
