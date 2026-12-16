@@ -43,7 +43,7 @@ class RoundBuilderTests(unittest.TestCase):
         raws={"m1":raw("m1",1,[goal("old-h","Old H","H",2),goal("old-a","Old A","A")])}
         idx=index([("m1",1,"validated","regular")])
         manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
-            "status":"manual_verified","covered_team_ids":["H","A"],
+            "status":"manual_verified","covered_team_ids":["H","A"],"home_team_id":"H","away_team_id":"A","home_score":3,"away_score":0,
             "player_goals":[goal("new-h","New H","H"),goal("new-a","New A","A",2)]}}
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
@@ -51,6 +51,9 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertEqual(out["goals_total"],3)
         self.assertEqual({x["player_id"] for x in out["scorers"]},{"new-h","new-a"})
         self.assertEqual(out["screenshot_replaced_match_ids"],["m1"])
+        self.assertEqual(out["match_sources"][0]["home_score"],3)
+        self.assertEqual(out["match_sources"][0]["away_score"],0)
+        self.assertEqual(out["match_sources"][0]["source"],"screenshot")
 
     def test_matches_played_uses_positive_minutes_zero_and_unknown_correctly(self):
         idx=index([("m1",1,"validated","regular")])
@@ -75,7 +78,7 @@ class RoundBuilderTests(unittest.TestCase):
     def test_screenshot_scorers_count_as_played_without_flashscore_minutes(self):
         idx=index([("m1",1,"validated","regular")])
         manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
-            "status":"manual_verified","covered_team_ids":["H","A"],
+            "status":"manual_verified","covered_team_ids":["H","A"],"home_team_id":"H","away_team_id":"A","home_score":3,"away_score":0,
             "player_goals":[goal("new-h","New H","H"),goal("new-a","New A","A")]}}
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
@@ -117,7 +120,7 @@ class RoundBuilderTests(unittest.TestCase):
         idx=index([("m1",1,"validated","regular")])
         for bad_row in (None, goal("p1","Alpha","H",1.5), goal("", "No ID", "H", 1)):
             manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
-                "status":"manual_verified","covered_team_ids":["H","A"],"player_goals":[bad_row]}}
+                "status":"manual_verified","covered_team_ids":["H","A"],"home_team_id":"H","away_team_id":"A","home_score":3,"away_score":0,"player_goals":[bad_row]}}
             with self.subTest(row=bad_row), self.assertRaises(RoundBuildError):
                 build_round_snapshot(competition="epl",season="2026-2027",
                     selected_round={"stage":"regular","round_number":1},index=idx,
