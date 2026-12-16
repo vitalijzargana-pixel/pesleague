@@ -50,7 +50,15 @@
           "team_name": "Real Sociedad",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "home_score": 4,
+      "away_score": 1,
+      "date": "2026-08-26",
+      "round_number": 1
     },
     "0Atuqenl": {
       "status": "manual_verified",
@@ -78,7 +86,15 @@
           "team_name": "Barcelona",
           "goals": 1
         }
-      ]
+      ],
+      "home": "Barcelona",
+      "away": "Athletic Club",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "home_score": 3,
+      "away_score": 0,
+      "date": "2026-08-26",
+      "round_number": 1
     }
   }
 }
