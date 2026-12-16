@@ -40,7 +40,7 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tools -p 'test_top_scorers_*.py' -v
       - name: Collect next bounded batch
-        run: python tools/run_top_scorers_backfill.py --max-new-matches "${{ github.event.inputs.max_new_matches || '25' }}"
+        run: python tools/run_top_scorers_backfill.py --max-new-matches "${{ github.event_name == 'workflow_dispatch' && inputs.max_new_matches || '25' }}"
       - name: Commit immutable snapshots and indexes
         run: |
           git config user.name "github-actions[bot]"
@@ -50,6 +50,8 @@ jobs:
             echo "No new scorer snapshots or index changes in this batch."
           else
             git commit -m "Add Flashscore scorer backfill batch"
+            git fetch origin feature/flashscore-scorer-snapshots-2026-27
+            git rebase origin/feature/flashscore-scorer-snapshots-2026-27
             git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
           fi
       - name: Upload batch report
