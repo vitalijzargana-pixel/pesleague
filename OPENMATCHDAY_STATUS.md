@@ -764,3 +764,14 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added a workflow-only trigger commit `bcc7744f93b3b67cd8e80e32358214b8bab9c1fd` on the scorer feature branch to request the next default batch (25 new matches per domestic competition), resuming from committed indexes.
 - The commit is confirmed, but GitHub had not yet returned a workflow run for this SHA at documentation time. Collection is **not** claimed to have started or completed. Check for the new Actions run before attempting another trigger.
 - No production/main, published site, Open-Matchday data, manual results, discipline, or 2025/26 archive changed.
+
+
+## 2026-12-16 — Backfill run #49755838416 completed and audited
+
+- GitHub Actions run #8 / ID `49755838416` completed **SUCCESS**. Unit tests, collection, immutable snapshot/index commit and artifact upload all succeeded.
+- Audited artifact `top-scorers-backfill-batch` (ID `16979091134`). It reports **20** newly processed matches: EPL 4, LaLiga 12, Serie A 4, Ligue 1 0; UCL 0. No errors, quarantines, or matches skipped for missing player statistics. Current feed candidates remaining: 0 in all competition scopes.
+- Verified persisted index counts after this run: EPL **150**, LaLiga **162**, Serie A **150**, Ligue 1 **126**, UCL **12**. Compared with the prior committed baseline (146 / 150 / 146 / 126 / 12), this run added exactly 20 domestic match snapshots. This is not 100 new matches; do not describe it as such.
+- UCL remains incomplete against the approved 32 neutral-pair allowlist: 12 eligible fixture pairs found, **20 unmatched**. A zero remaining-candidate counter means the current Flashscore feed has no further candidates, not that the UCL allowlist is fully covered.
+- No scorer aggregate or UI has been published. Screenshot evidence batch 01 remains pending exact match/team/player ID verification and is excluded from totals.
+- No production/main, published site, Open-Matchday match results/standings/discipline, custom UCL results, or 2025/26 archive changed.
+- Next: investigate the 20 UCL unmatched approved pairs against Flashscore data without expanding the allowlist; then resolve screenshot evidence identities and build/test cumulative scorer aggregates with screenshot replacement and no double counting.
