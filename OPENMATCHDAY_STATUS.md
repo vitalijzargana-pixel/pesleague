@@ -1,3 +1,11 @@
+## UCL Flashscore fixture diagnostics and duplicate-row fix (2026-12-16)
+
+- Found a collector defect behind the earlier UCL count mismatch: duplicate Flashscore result rows with the same match ID could enter the pending queue more than once and inflate processed count while writing only one index entry.
+- Collector now deduplicates by exact match ID and emits duplicate IDs/count plus the exact eligible fixture pairs. Backfill report now lists the neutral allowlist pairs not currently matched by completed Flashscore rows. Allowlist remains unchanged at 32 pairs.
+- Added a duplicate-row regression test; expected suite size is now 38 tests.
+- Actions run #49746175061 triggered by runner change; pending when this note was written. Verify result/report/index/push before marking complete.
+- Prior baseline: 12 unique UCL match IDs in committed index vs 13 reported processed. No aggregate scorer tables or site changes. Existing 8 screenshot matches remain pending identity review. Production/main, published site, Open-Matchday results/standings/discipline, custom UCL results and archive remain untouched.
+
 ## Flashscore scorer backfill — successful persisted batch (2026-12-16)
 
 - Actions run `49735931084` **SUCCESS**. All **37/37** scorer tests passed; live collector completed with zero errors and zero quarantines.
