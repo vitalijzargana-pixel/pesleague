@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-13T20:26:33.764579+00:00",
+  "generated_at": "2026-12-16T09:57:56.924928+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,47 +15,47 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 147,
-      "mapped_completed_matches": 147,
-      "importable_matches": 118,
+      "source_rows": 150,
+      "mapped_completed_matches": 150,
+      "importable_matches": 121,
       "excluded_for_manual_entry": 29,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 147
+        "fixturedl": 150
       }
     },
     "La Liga": {
-      "source_rows": 159,
-      "mapped_completed_matches": 159,
-      "importable_matches": 127,
-      "excluded_for_manual_entry": 32,
+      "source_rows": 162,
+      "mapped_completed_matches": 162,
+      "importable_matches": 129,
+      "excluded_for_manual_entry": 33,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 159
+        "fixturedl": 162
       }
     },
     "Serie A": {
-      "source_rows": 146,
-      "mapped_completed_matches": 146,
-      "importable_matches": 118,
-      "excluded_for_manual_entry": 28,
+      "source_rows": 150,
+      "mapped_completed_matches": 150,
+      "importable_matches": 121,
+      "excluded_for_manual_entry": 29,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 146
+        "fixturedl": 150
       }
     },
     "Ligue 1": {
-      "source_rows": 124,
-      "mapped_completed_matches": 124,
-      "importable_matches": 98,
-      "excluded_for_manual_entry": 26,
+      "source_rows": 126,
+      "mapped_completed_matches": 126,
+      "importable_matches": 99,
+      "excluded_for_manual_entry": 27,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 124
+        "fixturedl": 126
       }
     }
   },
-  "count": 461,
+  "count": 470,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1462,6 +1462,30 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-epl-2026-12-13-coventry-city-aston-villa",
+      "league": "EPL",
+      "round": 15,
+      "date": "2026-12-13",
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "homeGoals": 0,
+      "awayGoals": 6,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-13-crystal-palace-manchester-united",
+      "league": "EPL",
+      "round": 15,
+      "date": "2026-12-13",
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-epl-2026-12-13-sunderland-nottingham-forest",
       "league": "EPL",
       "round": 15,
@@ -1470,6 +1494,18 @@
       "away": "Nottingham Forest",
       "homeGoals": 2,
       "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-14-hull-city-tottenham-hotspur",
+      "league": "EPL",
+      "round": 15,
+      "date": "2026-12-14",
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "homeGoals": 2,
+      "awayGoals": 0,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -2998,6 +3034,30 @@
       "sourceProvider": "fixturedl"
     },
     {
+      "id": "OM-la-liga-2026-12-13-real-sociedad-getafe",
+      "league": "La Liga",
+      "round": 16,
+      "date": "2026-12-13",
+      "home": "Real Sociedad",
+      "away": "Getafe",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-14-espanyol-celta-vigo",
+      "league": "La Liga",
+      "round": 16,
+      "date": "2026-12-14",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
       "id": "OM-ligue-1-2026-08-21-marseille-strasbourg",
       "league": "Ligue 1",
       "round": 1,
@@ -4170,6 +4230,18 @@
       "away": "Lille",
       "homeGoals": 2,
       "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-ligue-1-2026-12-13-rennes-monaco",
+      "league": "Ligue 1",
+      "round": 14,
+      "date": "2026-12-13",
+      "home": "Rennes",
+      "away": "Monaco",
+      "homeGoals": 4,
+      "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -5586,6 +5658,42 @@
       "away": "Roma",
       "homeGoals": 2,
       "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-13-parma-fiorentina",
+      "league": "Serie A",
+      "round": 15,
+      "date": "2026-12-13",
+      "home": "Parma",
+      "away": "Fiorentina",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-14-atalanta-genoa",
+      "league": "Serie A",
+      "round": 15,
+      "date": "2026-12-14",
+      "home": "Atalanta",
+      "away": "Genoa",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-14-juventus-monza",
+      "league": "Serie A",
+      "round": 15,
+      "date": "2026-12-14",
+      "home": "Juventus",
+      "away": "Monza",
+      "homeGoals": 1,
+      "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     }
