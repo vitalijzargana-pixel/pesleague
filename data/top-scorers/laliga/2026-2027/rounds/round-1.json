@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "competition": "laliga",
+  "season": "2026-2027",
+  "selected_round": {
+    "stage": "regular",
+    "round_number": 1
+  },
+  "generated_at": "2026-12-16T09:23:09.505390+00:00",
+  "aggregation": "cumulative_through_selected_round",
+  "completed_matches_in_scope": 10,
+  "selected_round_completed_matches": 10,
+  "goals_total": 29,
+  "scorers": [
+    {
+      "player_id": "l2dekgrS",
+      "player_name": "Fernandez Jaen Roberto",
+      "goals": 2,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 2
+        }
+      ],
+      "team_name": "Espanyol",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lAt3vEub",
+      "player_name": "Lamine Yamal",
+      "goals": 2,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 2
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "KQYMzB7t",
+      "player_name": "Aguado Marc",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CUU9qDpb",
+      "player_name": "Arda Güler",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "rVBGggAd",
+      "player_name": "Aspas Iago",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "Wl4EyKZk",
+      "player_name": "Aubameyang Pierre-Emerick",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "bmeQTB92",
+      "player_name": "Baena Alex",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "KxtC5I27",
+      "player_name": "Barja Kike",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "IeVXGQOi",
+      "player_name": "Budimir Ante",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "OQ6UIbu1",
+      "player_name": "Diaz Mariano",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "8plzNuNt",
+      "player_name": "Dolan Tyrhys",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "bXHrpEJ4",
+      "player_name": "Endrick",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "nscfER6B",
+      "player_name": "Federico Valverde",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "GOkrxtHi",
+      "player_name": "Fernandez Castellano Gerard",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "OMUGUEla",
+      "player_name": "Garcia Alvaro",
+      "goals": 1,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 1
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "Ysjxkies",
+      "player_name": "Garcia Pablo",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "p6rsDQvN",
+      "player_name": "Gueye Pape",
+      "goals": 1,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 1
+        }
+      ],
+      "team_name": "Villarreal",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "WhV8JXPD",
+      "player_name": "Guridi Jon",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "YTVIJfxO",
+      "player_name": "Lee Kang-In",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "jm3RjZt2",
+      "player_name": "Martin Andres",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "GQDFpVh3",
+      "player_name": "Martinez Sergio",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "dQ1P695O",
+      "player_name": "Mikel Oyarzabal",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "j3Hk0qEj",
+      "player_name": "Pepe Nicolas",
+      "goals": 1,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 1
+        }
+      ],
+      "team_name": "Villarreal",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "K0G8DB00",
+      "player_name": "Rodri",
+      "goals": 1,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "2gM7pDDS",
+      "player_name": "Rodriguez Mikel",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "WAG63va3",
+      "player_name": "Tenaglia Nahuel",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "matches_played": 1,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "CbwQ4Mws",
+      "player_name": "Vinícius Júnior",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_complete": true
+    }
+  ],
+  "screenshot_replaced_match_ids": [
+    "EXneuDoD",
+    "0Atuqenl"
+  ],
+  "match_sources": [
+    {
+      "match_id": "6RZt3GwK",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "1fc69a409186817b850beafb6289b582d37df038ac416a5eec448088c89539c9",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "E75kfwuq",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "b431c5e424651b272f411b4858b7e95982f3df953081b4aff75d3fed69a7207a",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "4ve9lHOQ",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "ec628f589213eac95cc460e83a696bb8ce0411bcc3f2908f87b95a17c36e8d81",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "8zpmsZG0",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "e8678a5ad037dff400abcb1783aa47e749c1cd2b76baf1c5016c93f36fb28f99",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "dEi1jwfE",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "a828ecc22e94fb40ae0b362b84d02314fd7ccdcb7459b24363f91b8c39af70ea",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "MX8chH9e",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "f258f6289a25a7d5e5e3fbdf5b749dc7635d1edf06437221ec7b4210bbd9173a",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "xAQCcf1s",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "6461d95b6d832cb36f4797c10600098b409297418caf7ce28901ce2a2748a576",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "EXneuDoD",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "7d3caaf8056d7242f4de931f65a0b9d4855668a22d711e51556f8264e6f3f76b",
+      "home_score": 4,
+      "away_score": 1
+    },
+    {
+      "match_id": "0Atuqenl",
+      "round_number": 1,
+      "source": "screenshot",
+      "snapshot_sha256": "6c3c1043bcf8fda8365b012d8597d8db0d0f6795fdb8515d034723c056a59856",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "fo75jev8",
+      "round_number": 1,
+      "source": "flashscore",
+      "snapshot_sha256": "dfdb2b8ce241162218717cff48c8b882c64eae53f16fb52f2aff1d697678a66a",
+      "home_score": 1,
+      "away_score": 2
+    }
+  ],
+  "games": null,
+  "games_note": "Omitted until appearance validation is formally approved."
+}
