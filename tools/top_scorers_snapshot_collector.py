@@ -40,7 +40,7 @@ TEAM_ALIASES = {
 def canonical_team_name(value: Any) -> str:
     if isinstance(value, dict):
         value = value.get("name") or value.get("short_name")
-    name = re.sub(r"\\s+", " ", str(value or "").strip().lower())
+    name = re.sub(r"\s+", " ", str(value or "").strip().lower())
     return TEAM_ALIASES.get(name, name)
 
 def fixture_key(home: Any, away: Any) -> tuple[str, str]:
