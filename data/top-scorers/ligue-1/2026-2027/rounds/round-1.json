@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T16:29:50.408484+00:00",
+  "generated_at": "2026-12-16T17:19:35.469762+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 9,
   "selected_round_completed_matches": 9,
@@ -28,7 +28,8 @@
       ],
       "team_name": "Lyon",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "K0zFVdU8",
@@ -64,7 +65,8 @@
       ],
       "team_name": "Paris Saint-Germain",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "SMbMSc26",
@@ -190,7 +192,8 @@
       ],
       "team_name": "Rennes",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "zmYn0a9a",
@@ -298,7 +301,8 @@
       ],
       "team_name": "Paris Saint-Germain",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "xbhlstRe",
@@ -316,7 +320,8 @@
       ],
       "team_name": "Lyon",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "MFLAEEaI",
@@ -370,7 +375,8 @@
       ],
       "team_name": "Lyon",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "vBypn8GA",

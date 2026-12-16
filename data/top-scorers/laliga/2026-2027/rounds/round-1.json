@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-16T16:29:50.315777+00:00",
+  "generated_at": "2026-12-16T17:19:35.387534+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -46,7 +46,8 @@
       ],
       "team_name": "Barcelona",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "KQYMzB7t",
@@ -82,7 +83,8 @@
       ],
       "team_name": "Real Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "rVBGggAd",
@@ -226,7 +228,8 @@
       ],
       "team_name": "Real Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "nscfER6B",
@@ -244,7 +247,8 @@
       ],
       "team_name": "Real Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "GOkrxtHi",
@@ -406,7 +410,8 @@
       ],
       "team_name": "Real Sociedad",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "j3Hk0qEj",
@@ -442,7 +447,8 @@
       ],
       "team_name": "Barcelona",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "2gM7pDDS",
@@ -496,7 +502,8 @@
       ],
       "team_name": "Real Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     }
   ],
   "screenshot_replaced_match_ids": [
