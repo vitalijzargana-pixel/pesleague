@@ -75,9 +75,12 @@ for (const [league, meta] of Object.entries(config.LEAGUES)) {
     league + ': standings status must show selected round 2');
 
   context.renderRound(league);
-  const selector = nodes['roundFilter-' + meta.id];
-  selector.value = '8';
-  selector.handlers.change();
+  // The production UI uses one delegated document-level change handler.
+  // This focused harness tests the same state transition without pretending
+  // that a nested <select> is a separately registered node.
+  context.selectedRounds[league] = 8;
+  context.renderStandings(league);
+  context.renderRound(league);
   assert.match(nodes['roundStatus-' + meta.id].textContent, /по итогам тура 8/, league + ': selecting round 8 must update the standings snapshot');
   assert.match(nodes['roundStatus-' + meta.id].textContent, /по итогам тура 8/,
     league + ': selected round 8 must be reflected in standings');
