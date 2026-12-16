@@ -1,3 +1,12 @@
+## Flashscore scorer backfill — successful persisted batch (2026-12-16)
+
+- Actions run `49735931084` **SUCCESS**. All **37/37** scorer tests passed; live collector completed with zero errors and zero quarantines.
+- Workflow rebase and push succeeded. Data commit `215222b53386186720e7c033ee0a96dd7bd7c169` is on `feature/flashscore-scorer-snapshots-2026-27`. Committed raw snapshots and index manifests are present on the remote branch.
+- Reported batch: EPL 25 (109 remaining), LaLiga 25 (117), Serie A 25 (109), Ligue 1 25 (81), UCL 13 processed / 0 currently discovered remaining; reported total 113 processed and 416 domestic candidates remaining.
+- Manifest check: EPL 46, LaLiga 50, Serie A 46, Ligue 1 45, UCL 12 unique match IDs. **UCL report/index mismatch (13 processed vs 12 indexed) is unresolved**; do not count 13 distinct UCL fixtures as persisted. Allowlist is still 32 exact neutral pairs. Zero remaining means no more currently discovered candidates matched the feed, not that all 32 planned fixtures are complete.
+- No aggregate scorer tables or site changes. Eight screenshot matches remain pending identity review. Production/main, published site, Open-Matchday results/standings/discipline, custom UCL fixture/results and archive were not changed.
+- Next: investigate the UCL index discrepancy and fixture coverage against the allowlist; continue the next bounded domestic backfill batch after diagnosis.
+
 ## Scorer round builder — CI result and latest hardening (2026-12-14)
 
 - Run #25 **SUCCESS** (`49392928813`): 34/34 scorer tests passed; read-only diagnostic passed; bounded disposable smoke validated one match per each of the five competitions with zero quarantines.
