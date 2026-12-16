@@ -416,3 +416,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - The schedule uses the site's canonical team names and existing UCL rendering/standings logic. Structural checks: 5 rounds; 13 fixtures and all 26 unique clubs in each round; no repeated opponent pairings across the five rounds.
 - No scores or results were entered or changed. Existing UCL result storage, national-league data, scorer data, discipline records, Open-Matchday feeds and the 2025/2026 archive were left untouched.
 - Production commit: `3c05eafae6f9bb0a5123a168ea128e5b77a13ee2`. GitHub Pages publication follows the repository's normal deployment workflow; live page visibility must be confirmed after deployment completes.
+
+
+## 2026-12-16 — Isolated Round 1 top-scorers integration branch
+
+- Prepared `deploy/scorers-round1-2026-27` from the current `main` rather than merging the divergent development branch.
+- Scope is limited to the domestic scorer UI/loader in `index.html` plus Round 1 cumulative snapshots for EPL, LaLiga, Serie A and Ligue 1.
+- Existing Open-Matchday match records, manual results, standings, discipline data and the 2025/2026 archive are explicitly out of scope and untouched.
+- UCL scorers remain excluded pending fixture coverage reconciliation. Later domestic rounds remain unavailable until validated snapshots are built.
+- Regression/build checks and live GitHub Pages verification are pending; no production merge or deployment has occurred.
