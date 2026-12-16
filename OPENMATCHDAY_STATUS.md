@@ -860,3 +860,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Screenshot ledgers now store canonical home/away team IDs and names, home/away score, date and round. The builder rejects a verified screenshot record without both team IDs or a final score.
 - Cumulative snapshot `match_sources` now retains fixture IDs/names, date, score and source provenance so scorer statistics can be reconciled against calendar/results data.
 - Added regression assertions that a screenshot score of 3:0 replaces a conflicting Flashscore score of 2:1. Existing screenshot replacement, appearance and identity rules remain intact.
+
+
+## 2026-12-16 — Matches-played completeness correction (validation pending)
+
+- Corrected manual screenshot semantics in `tools/top_scorers_round_builder.py`: screenshot scorer IDs are confirmed appearances, but the screenshot replacement is not marked as a complete lineup. Players absent from screenshot scorer rows remain unknown.
+- Flashscore roster completeness is trusted only when `raw_player_statistics.player_count` matches both source player rows and appearance rows, player IDs are present and unique, both fixture teams are represented, and every appearance has non-null minutes. Explicit positive and zero minutes remain usable even when another player's minutes are unknown.
+- For a player absent from a fully validated complete roster, the match is counted as a non-appearance; absence from an incomplete roster remains unknown. Screenshot scorer rows still count as one confirmed appearance without importing Flashscore minutes.
+- Added regression tests for screenshot scorer and roster completeness rules. Tests and cumulative snapshot rebuild have not yet been verified; inspect the latest Actions run before relying on generated output.
+- Changes are confined to the scorer feature branch. No main/production deployment, Open-Matchday results, standings, discipline, UCL results, or 2025/26 archive were changed.
