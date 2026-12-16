@@ -144,7 +144,7 @@ body:has(#home.active)>nav{display:none}
 #home a.home-tile{color:#fff}
 
 
-.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}\n</style>
+.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;min-width:440px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}\n</style>
 </head>
 <body>
 <header hidden></header>
@@ -450,7 +450,7 @@ function renderScorers(id,rows,meta={}){
  const root=document.getElementById(id);if(!root)return;
  if(!rows.length){root.innerHTML='<div class="empty">'+safe(meta.emptyText||'Пока нет подтверждённых данных по бомбардирам.')+'</div>';return;}
  root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>№</th><th>Игрок</th><th>Клуб</th><th>М</th><th>Г</th></tr></thead><tbody>'+
- rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td style="text-align:left">'+safe(r.player)+'</td><td>'+(r.clubHtml||teamDisplay(r.team))+'</td><td>'+(Number.isInteger(r.games)?r.games:'—')+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
+ rows.map((r,i)=>'<tr><td>'+(r.place||i+1)+'</td><td style="text-align:left">'+safe(r.player)+'</td><td>'+(r.clubHtml||teamDisplay(r.team))+'</td><td>'+(Number.isInteger(r.games)?r.games:'—')+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
  '</tbody></table></div>'+
  (meta.note?'<div class="scorers-updated">'+safe(meta.note)+'</div>':'');
 }
@@ -466,10 +466,14 @@ async function loadTopScorers(){
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
-   const rows=(snapshot.scorers||[]).map(item=>{
+   const sorted=(snapshot.scorers||[]).slice().sort((a,b)=>b.goals-a.goals||String(a.player_name).localeCompare(String(b.player_name)));
+   let previousGoals=null,previousPlace=0;
+   const rows=sorted.map((item,index)=>{
     const clubs=item.teams||[];
     const clubHtml=clubs.length>1?clubs.map(c=>teamDisplay(c.team_name)).join('<span class="muted"> / </span>'):null;
-    return {player:item.player_name,team:item.team_name,games:null,goals:item.goals,clubHtml};
+    const place=item.goals===previousGoals?previousPlace:index+1;
+    previousGoals=item.goals;previousPlace=place;
+    return {place,player:item.player_name,team:item.team_name,games:null,goals:item.goals,clubHtml};
    });
    renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · матчей с подтверждённым временем участия: пока нет в выгрузке.'});
   }catch(error){
