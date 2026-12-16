@@ -477,3 +477,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - GitHub Pages build and deployment run #49769583155 completed successfully for the main branch head after the feed update.
 - Programmatic checks: all eight screenshot fixtures match the canonical Round 1 schedule; the screenshot importer adds eight once and adds zero on a repeat run; every club in the four scorer tables resolves to an existing crest; inline and client JavaScript syntax checks pass.
 - External page inspection from the assistant environment is unavailable, so final visual confirmation on the user's phone remains pending. No 2025/2026 archive, UCL scorer feed, discipline or unrelated manual records were changed.
+
+
+## 2026-12-16 — Cumulative scorer snapshot pipeline repair
+
+- Confirmed why selecting rounds beyond Round 1 showed no scorer statistics: the live loader requests `round-N.json`, but only `round-1.json` existed in production for each domestic competition.
+- Added a cumulative builder based on validated per-match Flashscore snapshots plus the verified screenshot ledgers. For a screenshot-replaced fixture, screenshot scorer rows replace the complete Flashscore contribution for both teams; neutral matches remain Flashscore-sourced. No additive merge or double counting is allowed.
+- Added regression tests for cumulative round coverage and the existing screenshot replacement/appearance rules. Added a coverage gate that stops at the first incomplete round instead of publishing partial statistics as complete.
+- Added a release-branch workflow to build snapshots from the verified feature-branch evidence and copy only generated round JSON files into the release branch. Manual and daily rebuild triggers are configured; source evidence, Open-Matchday results, standings, penalties and 2025/26 archive are not modified by this workflow.
+- Current change is isolated to `fix/cumulative-scorers-rounds-2026-27`; workflow run, generated snapshot coverage and PR review remain pending.
