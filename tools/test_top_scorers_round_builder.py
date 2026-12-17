@@ -196,6 +196,18 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertTrue(row["matches_played_complete"])
         self.assertEqual(row["matches_played_rule"],"validated_match_minutes")
 
+    def test_incomplete_minutes_fall_back_to_distinct_scoring_matches_not_goal_count(self):
+        idx=index([("m1",1,"validated","regular"),("m2",2,"validated","regular")])
+        raws={"m1":raw("m1",1,[goal("p1","Alpha","H",3)]),
+              "m2":raw("m2",2,[goal("p1","Alpha","H",2)])}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":2},index=idx,raw_snapshots=raws)
+        row=out["scorers"][0]
+        self.assertEqual(row["goals"],5)
+        self.assertEqual(row["matches_played"],2)
+        self.assertFalse(row["matches_played_complete"])
+        self.assertEqual(row["matches_played_rule"],"scored_match_minimum")
+
     def test_opponent_hat_trick_against_controlled_club_counts_one_appearance(self):
         idx=index([("m1",1,"validated","regular")])
         fixture=raw("m1",1,[])
