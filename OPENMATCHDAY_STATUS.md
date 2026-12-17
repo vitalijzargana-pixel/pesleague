@@ -930,3 +930,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Added ESPN logo aliases for common fixture/provider team-name variants so club crests resolve when names differ from canonical competition team names.
 - No changes to the scorer “М” calculation, goal totals, scorer provenance, screenshot replacement logic, UCL, standings, manual results, discipline, or 2025/26 archive. Fresh browser preview remains required before considering the UI issue resolved.
 - Feature branch only; no main merge or deployment.
+
+
+## 2026-12-17 — Controlled-club fixture isolation
+
+- Preserve the approved competition interface with three tabs: Table, Round fixtures, Top scorers. No visual redesign requested.
+- Domestic Flashscore scorer aggregation now excludes every fixture involving a controlled club unless a verified manual screenshot replaces the entire fixture for both teams. This prevents Haaland/other controlled-club players and opponents from receiving automatic goals or matches-played credit for fixtures not played by the users.
+- Table and round views continue to use only records saved in PESLEAGUE. Our clubs' fixtures remain pending until manual results are entered; zero played matches is correct until that happens.
+- Updated round-builder regression tests to assert that an unverified Manchester City–Bournemouth Flashscore fixture contributes zero matches/goals/scorers, while a verified screenshot replacement includes both teams' manual data.
+- No existing localStorage/manual match records are removed. Feature branch only; no main merge/deploy. CI/build validation pending.
