@@ -1,3 +1,10 @@
+## 2026-12-17 — Изолированная доработка таблицы бомбардиров
+
+Исправляется расчет матчей (`М`) по подтвержденным минутам и минимуму матчей с голом. Неопределенные данные остаются явно нижней границей (`≥N`), а противоречие в полной ведомости блокирует сборку. Старые прокси на основе матчей контролируемых клубов удалены.
+
+Изменение и последующая пересборка выполняются только в `test/scorer-validated-minutes-2026-12-17`. Workflow больше не отправляет результат тестовой сборки в ветку релиза. Ручные результаты матчей, календарь, таблица команд, дисциплина, UCL и архив не изменялись. Результаты Actions будут добавлены в журнал после завершения проверки.
+
+
 ## UCL Flashscore fixture diagnostics and duplicate-row fix (2026-12-16)
 
 - Found a collector defect behind the earlier UCL count mismatch: duplicate Flashscore result rows with the same match ID could enter the pending queue more than once and inflate processed count while writing only one index entry.
