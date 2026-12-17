@@ -65,15 +65,24 @@ class RoundBuilderTests(unittest.TestCase):
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
             raw_snapshots={"m1":raw("m1",1,[
-                goal("played","Played","H"),goal("bench","Bench","H"),
+                goal("played","Played","H"),
                 goal("unknown","Unknown","A")],appearances=appearances)})
         rows={row["player_id"]:row for row in out["scorers"]}
         self.assertEqual(rows["played"]["matches_played"],1)
         self.assertTrue(rows["played"]["matches_played_complete"])
-        self.assertEqual(rows["bench"]["matches_played"],1)
-        self.assertFalse(rows["bench"]["matches_played_complete"])
+        self.assertNotIn("bench",rows)
         self.assertEqual(rows["unknown"]["matches_played"],1)
         self.assertFalse(rows["unknown"]["matches_played_complete"])
+
+    def test_same_match_scorer_with_zero_minutes_is_rejected(self):
+        idx=index([("m1",1,"validated","regular")])
+        snapshot=raw("m1",1,[goal("scorer","Scorer","H")],appearances=[
+            {"player_id":"scorer","minutes":0},
+        ])
+        with self.assertRaises(RoundBuildError):
+            build_round_snapshot(competition="epl",season="2026-2027",
+                selected_round={"stage":"regular","round_number":1},index=idx,
+                raw_snapshots={"m1":snapshot})
 
     def test_screenshot_scorers_count_as_played_without_flashscore_minutes(self):
         idx=index([("m1",1,"validated","regular")])
