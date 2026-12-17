@@ -91,6 +91,7 @@ class RoundBuilderTests(unittest.TestCase):
                 "status":"manual_verified","covered_team_ids":["H","A"],
                 "home_team_id":"H","away_team_id":"A","home_score":1,"away_score":0,
                 "round_number":rnd,"player_goals":goals,
+                "home_score":0 if rnd==2 else 1,"away_score":1 if rnd==2 else 0,
                 "player_appearances":appearances}
         manual={
             "m1":verified("m1",1,[goal("p1","Scorer","H")],[]),
