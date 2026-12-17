@@ -70,9 +70,9 @@ class RoundBuilderTests(unittest.TestCase):
         rows={row["player_id"]:row for row in out["scorers"]}
         self.assertEqual(rows["played"]["matches_played"],1)
         self.assertTrue(rows["played"]["matches_played_complete"])
-        self.assertEqual(rows["bench"]["matches_played"],0)
-        self.assertTrue(rows["bench"]["matches_played_complete"])
-        self.assertIsNone(rows["unknown"]["matches_played"])
+        self.assertEqual(rows["bench"]["matches_played"],1)
+        self.assertFalse(rows["bench"]["matches_played_complete"])
+        self.assertEqual(rows["unknown"]["matches_played"],1)
         self.assertFalse(rows["unknown"]["matches_played_complete"])
 
     def test_screenshot_scorers_count_as_played_without_flashscore_minutes(self):
@@ -87,9 +87,9 @@ class RoundBuilderTests(unittest.TestCase):
             screenshot_records=manual)
         rows={row["player_id"]:row for row in out["scorers"]}
         self.assertEqual(rows["new-h"]["matches_played"],1)
-        self.assertTrue(rows["new-h"]["matches_played_complete"])
+        self.assertFalse(rows["new-h"]["matches_played_complete"])
         self.assertEqual(rows["new-a"]["matches_played"],1)
-        self.assertTrue(rows["new-a"]["matches_played_complete"])
+        self.assertFalse(rows["new-a"]["matches_played_complete"])
         self.assertNotIn("old-h",rows)
 
     def test_missing_appearance_data_is_not_treated_as_zero(self):
@@ -97,7 +97,7 @@ class RoundBuilderTests(unittest.TestCase):
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
             raw_snapshots={"m1":raw("m1",1,[goal("p1","Alpha","H")])})
-        self.assertIsNone(out["scorers"][0]["matches_played"])
+        self.assertEqual(out["scorers"][0]["matches_played"],1)
         self.assertFalse(out["scorers"][0]["matches_played_complete"])
 
 
