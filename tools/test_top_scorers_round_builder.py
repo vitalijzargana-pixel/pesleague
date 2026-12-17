@@ -206,46 +206,35 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertEqual(out["scorers"][0]["goals"],1)
 
 
-    def test_owned_team_scorer_uses_team_fixture_count(self):
-        idx=index([("m1",1,"validated","regular"),("m2",2,"validated","regular")])
-        first=raw("m1",1,[{"player_id":"star","player_name":"Star","team_id":"H","team_name":"Manchester City","goals":1}])
-        second=raw("m2",2,[])
-        first["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Opponent 1"}}
-        second["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Opponent 2"}}
-        out=build_round_snapshot(competition="epl",season="2026-2027",
-            selected_round={"stage":"regular","round_number":2},index=idx,
-            raw_snapshots={"m1":first,"m2":second})
-        row=out["scorers"][0]
-        self.assertEqual(row["matches_played"],2)
-        self.assertEqual(row["matches_played_rule"],"owned_team_fixture_count")
-        self.assertEqual(row["goals"],1)
-
-    def test_opponent_hat_trick_adds_only_one_match_per_fixture(self):
-        idx=index([("m1",1,"validated","regular"),("m2",2,"validated","regular"),("m3",3,"validated","regular")])
-        first=raw("m1",1,[{"player_id":"rival","player_name":"Rival","team_id":"A","team_name":"Opponent","goals":3}])
-        second=raw("m2",2,[{"player_id":"rival","player_name":"Rival","team_id":"A","team_name":"Opponent","goals":2}])
-        third=raw("m3",3,[{"player_id":"other","player_name":"Other","team_id":"H","team_name":"Other","goals":1}])
-        for item in (first,second,third):
-            item["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Opponent"}}
-        out=build_round_snapshot(competition="epl",season="2026-2027",
-            selected_round={"stage":"regular","round_number":3},index=idx,
-            raw_snapshots={"m1":first,"m2":second,"m3":third})
-        rows={row["player_id"]:row for row in out["scorers"]}
-        self.assertEqual(rows["rival"]["matches_played"],2)
-        self.assertEqual(rows["rival"]["goals"],5)
-        self.assertEqual(rows["rival"]["matches_played_rule"],"opponent_scored_against_owned_team")
-
-    def test_opponent_scoring_in_same_fixture_is_counted_once(self):
+    def test_flashscore_fixture_involving_owned_team_is_excluded(self):
         idx=index([("m1",1,"validated","regular")])
-        fixture=raw("m1",1,[
-            {"player_id":"rival","player_name":"Rival","team_id":"A","team_name":"Opponent","goals":1},
-            {"player_id":"rival","player_name":"Rival","team_id":"A","team_name":"Opponent","goals":2}])
-        fixture["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Opponent"}}
+        fixture=raw("m1",1,[{"player_id":"star","player_name":"Erling Haaland","team_id":"H","team_name":"Manchester City","goals":2},
+                            {"player_id":"rival","player_name":"Rival","team_id":"A","team_name":"Bournemouth","goals":1}])
+        fixture["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Bournemouth"}}
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,raw_snapshots={"m1":fixture})
-        row=out["scorers"][0]
-        self.assertEqual(row["matches_played"],1)
-        self.assertEqual(row["goals"],3)
+        self.assertEqual(out["completed_matches_in_scope"],0)
+        self.assertEqual(out["goals_total"],0)
+        self.assertEqual(out["scorers"],[])
+        self.assertEqual(out["match_sources"],[])
+
+    def test_manual_screenshot_keeps_controlled_fixture_for_both_teams(self):
+        idx=index([("m1",1,"validated","regular")])
+        fixture=raw("m1",1,[goal("old-h","Old H","H",2),goal("old-a","Old A","A")])
+        fixture["raw_match"]={"home":{"name":"Manchester City"},"away":{"name":"Bournemouth"}}
+        manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
+            "status":"manual_verified","covered_team_ids":["H","A"],"home_team_id":"H","away_team_id":"A",
+            "home_score":1,"away_score":1,
+            "player_goals":[
+                {"player_id":"manual-city","player_name":"Manual City","team_id":"H","team_name":"Manchester City","goals":1},
+                {"player_id":"manual-rival","player_name":"Manual Rival","team_id":"A","team_name":"Bournemouth","goals":1}]}}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,
+            raw_snapshots={"m1":fixture},screenshot_records=manual)
+        self.assertEqual(out["completed_matches_in_scope"],1)
+        self.assertEqual(out["goals_total"],2)
+        self.assertEqual({x["player_id"] for x in out["scorers"]},{"manual-city","manual-rival"})
+        self.assertEqual(out["match_sources"][0]["source"],"screenshot")
 
 if __name__ == "__main__":
     unittest.main()
