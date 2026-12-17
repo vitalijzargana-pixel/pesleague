@@ -1,4 +1,11 @@
 
+## 2026-12-17 — UCL fixture-count audit and scorer-rule documentation reconciliation
+
+- Static audit of `index.html` on `fix/cumulative-scorers-rounds-2026-27` confirms 5 UCL rounds, exactly 13 fixtures in each round, and 13 unique home/away pairs per round. The earlier suspected 13-vs-12 fixture discrepancy could not be reproduced. No fixture/result data was edited.
+- Existing `tools/ucl-round-standings-regression.js` expects 13 fixtures per round and covers incomplete-round protection, cumulative standings, and synchronized selected-round rendering. No fresh Actions run or browser validation is claimed by this static audit.
+- The older journal note describing the controlled-club selected-round appearance shortcut is superseded by the newer evidence-based implementation recorded above: exact appearances require validated match-minute evidence; otherwise the UI can show only the number of distinct verified scoring fixtures as a lower bound.
+- No code, snapshots, manual evidence, match results, standings, penalties, UCL data, or archive data were changed. `main` and GitHub Pages remain untouched.
+
 ## 2026-12-17 — Scorer appearance evidence correction
 
 - Removed the selected-round-number shortcut for controlled-club scorers. The `М` column now uses validated match-minute evidence for exact counts. If minutes are incomplete, it uses the number of distinct verified matches in which the player scored as a lower bound; several goals in one fixture count as one match. Goal evidence prevents a contradictory zero-appearance result.
