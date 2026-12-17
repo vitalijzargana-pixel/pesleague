@@ -1,4 +1,18 @@
 
+## 2026-12-17 — Scorer appearance evidence correction
+
+- Removed the selected-round-number shortcut for controlled-club scorers. The `М` column now uses validated match-minute evidence for exact counts. If minutes are incomplete, it uses the number of distinct verified matches in which the player scored as a lower bound; several goals in one fixture count as one match. Goal evidence prevents a contradictory zero-appearance result.
+- Added regression tests for controlled-club screenshot scorers, missing minutes, zero-minute conflicts, and distinct-match counting. Actions run #11 / ID `50035787776`: **SUCCESS**, 18/18 tests passed. Rebuilt 60 cumulative snapshots: EPL 1–15, LaLiga 1–16, Serie A 1–15, Ligue 1 1–14.
+- User-round spot checks:
+  - EPL R6: Haaland 1 match / 1 goal; Guimarães 2*, Henderson 1*, Hinshelwood 1*, Jackson 2*, Tavernier 2*, Evanilson 1*. Asterisk = minimum distinct scoring fixtures, because full minutes are incomplete.
+  - LaLiga R7: Güler 1 / 1, Yamal 1 / 2; Boyé 2* / 4, Brugué 2* / 4.
+  - Serie A R6: Moreira 1 / 2. Verified controlled-team rows are only screenshot-backed; Rabiot and Sissè are absent from this rebuilt verified snapshot.
+  - Ligue 1 R9: Dembélé 1 / 2; Lepaul 7 goals in at least 4 scoring fixtures; Tengstedt 5 goals in at least 4 scoring fixtures. Exact appearances are not fully known.
+- Updated `index.html`: lower-bound counts receive `*` and a tooltip/footnote; scorer JSON request cache key changed to `v=20261217-02`.
+- Existing manual evidence, goals and match scores were not altered. Manual match records do not currently contain full appearance rosters; do not substitute real-world lineups for the user's gameplay lineups. Exact appearances for players who did not score in screenshot-replaced fixtures require verified lineup/appearance evidence.
+- Test branch only. No publication to `main`.
+
+
 ## 2026-12-17 — Cumulative scorer rebuild verified
 
 - Workflow `Build cumulative domestic scorer rounds` run #7 / ID `50029333319` completed **SUCCESS**. All 17 builder regression tests passed; evidence refresh, snapshot generation, copy, validation and commit passed.
