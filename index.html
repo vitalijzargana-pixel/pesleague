@@ -430,7 +430,7 @@ function renderScorers(id,rows,meta={}){
  const root=document.getElementById(id);if(!root)return;
  if(!rows.length){root.innerHTML='<div class="empty">'+safe(meta.emptyText||'Пока нет подтверждённых данных по бомбардирам.')+'</div>';return;}
  root.innerHTML='<div class="table-wrap"><table class="scorers-table"><thead><tr><th>№</th><th>Игрок</th><th>Клуб</th><th>М</th><th>Г</th></tr></thead><tbody>'+
- rows.map((r,i)=>'<tr><td>'+(r.place||i+1)+'</td><td style="text-align:left">'+safe(r.player)+'</td><td>'+(r.clubHtml||teamDisplay(r.team))+'</td><td>'+(Number.isInteger(r.games)?r.games:'—')+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
+ rows.map((r,i)=>'<tr><td>'+(r.place||i+1)+'</td><td style="text-align:left">'+safe(r.player)+'</td><td>'+(r.clubHtml||teamDisplay(r.team))+'</td><td>'+(Number.isInteger(r.games)?r.games+(r.gamesComplete?'':'*'):'—')+'</td><td><b>'+r.goals+'</b></td></tr>').join('')+
  '</tbody></table></div>'+
  (meta.note?'<div class="scorers-updated">'+safe(meta.note)+'</div>':'');
 }
@@ -442,7 +442,7 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261216-01',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261217-02',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
@@ -453,9 +453,9 @@ async function loadTopScorers(){
     const clubHtml=clubs.length>1?clubs.map(c=>teamDisplay(c.team_name)).join('<span class="muted"> / </span>'):null;
     const place=item.goals===previousGoals?previousPlace:index+1;
     previousGoals=item.goals;previousPlace=place;
-    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,goals:item.goals,clubHtml};
+    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,gamesComplete:item.matches_played_complete===true,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» — подтверждённые матчи; при неполных минутах считается минимум матчей с голами.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» — подтверждённые матчи; * — минимум матчей, в которых игрок забивал (полные минуты не получены).'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
