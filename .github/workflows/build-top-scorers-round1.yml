@@ -1,4 +1,4 @@
-name: Build verified PESLEAGUE top scorers Round 1
+name: Build verified PESLEAGUE top scorers all available rounds
 
 on:
   push:
@@ -9,13 +9,13 @@ on:
       - 'tools/build_verified_top_scorers.py'
       - 'tools/top_scorers_round_builder.py'
       - 'index.html'
-      - '.github/workflows/build-top-scorers-round1.yml'
+      - '.github/workflows/build-top-scorers-all-rounds.yml'
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-verified-top-scorers-round1
+  group: build-verified-top-scorers-all-rounds
   cancel-in-progress: false
 
 jobs:
@@ -46,17 +46,17 @@ jobs:
           open("/tmp/pesleague-inline.js", "w", encoding="utf-8").write(scripts[0])
           PY
           node --check /tmp/pesleague-inline.js
-      - name: Build and validate cumulative Round 1 snapshots
+      - name: Build and validate cumulative snapshots for all available rounds
         run: python tools/build_verified_top_scorers.py
-      - name: Commit validated Round 1 snapshots
+      - name: Commit validated cumulative scorer snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/top-scorers/epl/2026-2027/rounds/round-1.json data/top-scorers/laliga/2026-2027/rounds/round-1.json data/top-scorers/serie-a/2026-2027/rounds/round-1.json data/top-scorers/ligue-1/2026-2027/rounds/round-1.json
+          git add data/top-scorers/*/2026-2027/rounds/round-*.json
           if git diff --cached --quiet; then
-            echo "No Round 1 snapshot changes to commit."
+            echo "No all available rounds snapshot changes to commit."
           else
-            git commit -m "Build verified Round 1 top scorer snapshots"
+            git commit -m "Build verified cumulative top scorer snapshots"
             git pull --rebase origin feature/flashscore-scorer-snapshots-2026-27
             git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
           fi
