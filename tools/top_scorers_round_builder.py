@@ -97,6 +97,15 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         home_name = str((raw_match.get("home") or {}).get("name") or "")
         away_name = str((raw_match.get("away") or {}).get("name") or "")
         match_date = norm.get("date") or entry.get("date")
+        # Fixtures involving a user-controlled club are not public-data fixtures.
+        # Keep them out of Flashscore scorer totals until a verified manual
+        # screenshot replaces the complete match for both teams.
+        owned_names = {_team_key(x) for x in OWNED_TEAMS.get(competition, set())}
+        fixture_has_owned_team = (
+            _team_key(home_name) in owned_names or _team_key(away_name) in owned_names
+        )
+        if fixture_has_owned_team and not (manual and manual.get("status") == "manual_verified"):
+            continue
         if manual and manual.get("status") == "manual_verified":
             manual_home, manual_away = str(manual.get("home_team_id") or ""), str(manual.get("away_team_id") or "")
             if not manual_home or not manual_away or {manual_home, manual_away} != {home, away}:
