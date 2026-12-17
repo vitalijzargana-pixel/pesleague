@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-17T10:18:57.499034+00:00",
+  "generated_at": "2026-12-17T10:52:22.475076+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 30,
   "selected_round_completed_matches": 7,
@@ -28,7 +28,8 @@
       ],
       "team_name": "Brest",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "K0zFVdU8",
@@ -46,7 +47,8 @@
       ],
       "team_name": "Marseille",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ALL2QBYu",
@@ -64,7 +66,8 @@
       ],
       "team_name": "Paris FC",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "roRHXioT",
@@ -82,7 +85,8 @@
       ],
       "team_name": "Monaco",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GGw2OEMr",
@@ -99,9 +103,9 @@
         }
       ],
       "team_name": "Rennes",
-      "matches_played": 1,
+      "matches_played": 4,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "IN2MK7Jo",
@@ -118,9 +122,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 4,
+      "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "MFLAEEaI",
@@ -138,7 +142,8 @@
       ],
       "team_name": "Le Mans",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "SMbMSc26",
@@ -156,7 +161,8 @@
       ],
       "team_name": "Lens",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "r5sXtFbR",
@@ -174,7 +180,8 @@
       ],
       "team_name": "Strasbourg",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CjOLQg4D",
@@ -192,7 +199,8 @@
       ],
       "team_name": "Le Mans",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ldJFtfPD",
@@ -210,7 +218,8 @@
       ],
       "team_name": "Lens",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "zsMC2Ec0",
@@ -227,9 +236,9 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 4,
+      "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "vBypn8GA",
@@ -247,7 +256,8 @@
       ],
       "team_name": "Lille",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2o4NnnE9",
@@ -265,7 +275,8 @@
       ],
       "team_name": "Strasbourg",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YisRM9NA",
@@ -283,7 +294,8 @@
       ],
       "team_name": "Marseille",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OOentN4R",
@@ -300,8 +312,9 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "MPlU0iTh",
@@ -319,7 +332,8 @@
       ],
       "team_name": "Brest",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "xG9YLmop",
@@ -336,8 +350,9 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "lvXo8mgi",
@@ -355,7 +370,8 @@
       ],
       "team_name": "Angers",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bokMNZhk",
@@ -372,8 +388,9 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "YJ7Qm7qE",
@@ -391,7 +408,8 @@
       ],
       "team_name": "Le Mans",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "C4Q8WADc",
@@ -409,7 +427,8 @@
       ],
       "team_name": "Paris FC",
       "matches_played": 2,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hnER3xyT",
@@ -426,8 +445,9 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "MXQtjBQt",
@@ -445,7 +465,8 @@
       ],
       "team_name": "Monaco",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2yoUyLGt",
@@ -463,7 +484,8 @@
       ],
       "team_name": "Angers",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2muhBh6C",
@@ -481,7 +503,8 @@
       ],
       "team_name": "Angers",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "z9gPzOPu",
@@ -498,8 +521,9 @@
         }
       ],
       "team_name": "Le Havre",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "jwOj3L3C",
@@ -516,8 +540,9 @@
         }
       ],
       "team_name": "Rennes",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "zmYn0a9a",
@@ -534,8 +559,9 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "AJPBp2as",
@@ -553,7 +579,8 @@
       ],
       "team_name": "Lille",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "p0ByzzI7",
@@ -571,7 +598,8 @@
       ],
       "team_name": "Le Mans",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KWNBSZBE",
@@ -588,8 +616,9 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "ITwS8wMo",
@@ -607,7 +636,8 @@
       ],
       "team_name": "Marseille",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hWjX3KN6",
@@ -624,8 +654,9 @@
         }
       ],
       "team_name": "Toulouse",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "hCbYVsXQ",
@@ -642,9 +673,9 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 4,
+      "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hn7q2wRi",
@@ -662,7 +693,8 @@
       ],
       "team_name": "Lorient",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "00OiLLms",
@@ -679,8 +711,9 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "MZLNAdYj",
@@ -697,8 +730,9 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "xbhlstRe",
@@ -715,9 +749,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 4,
+      "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KShf9Z3h",
@@ -735,7 +769,8 @@
       ],
       "team_name": "Lorient",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "6Ze5jFyJ",
@@ -753,7 +788,8 @@
       ],
       "team_name": "Paris FC",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8IfBwmXp",
@@ -770,8 +806,9 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "IgzqNpaO",
@@ -789,7 +826,8 @@
       ],
       "team_name": "Lorient",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OADlCrGQ",
@@ -807,7 +845,8 @@
       ],
       "team_name": "Lille",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GjoN5Ete",
@@ -825,7 +864,8 @@
       ],
       "team_name": "Troyes",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hCFyjZam",
@@ -843,7 +883,8 @@
       ],
       "team_name": "Auxerre",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ENIcNoqj",
@@ -860,9 +901,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 4,
+      "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "xzNOKcz0",
@@ -880,7 +921,8 @@
       ],
       "team_name": "Strasbourg",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "zF5Q2DOk",
@@ -898,7 +940,8 @@
       ],
       "team_name": "Strasbourg",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "IHXHPyfp",
@@ -916,7 +959,8 @@
       ],
       "team_name": "Troyes",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "pQEvn0aK",
@@ -933,8 +977,9 @@
         }
       ],
       "team_name": "Rennes",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "dzTXj2Mu",
@@ -951,8 +996,9 @@
         }
       ],
       "team_name": "Toulouse",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "xzssoNnp",
@@ -970,7 +1016,8 @@
       ],
       "team_name": "Lens",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "x61m92UJ",
@@ -988,7 +1035,8 @@
       ],
       "team_name": "Strasbourg",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8vZE0ZJC",
@@ -1006,7 +1054,8 @@
       ],
       "team_name": "Auxerre",
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "K2jcA1Lk",
@@ -1023,8 +1072,9 @@
         }
       ],
       "team_name": "Toulouse",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "2gNPfEXb",
@@ -1041,8 +1091,9 @@
         }
       ],
       "team_name": "Toulouse",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "4bTqh1H2",
@@ -1059,8 +1110,9 @@
         }
       ],
       "team_name": "Rennes",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "8Ssd0upn",
@@ -1077,8 +1129,9 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "nmGmcgb6",
@@ -1096,7 +1149,8 @@
       ],
       "team_name": "Angers",
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8jdHWf50",
@@ -1113,8 +1167,9 @@
         }
       ],
       "team_name": "Nice",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     }
   ],
   "screenshot_replaced_match_ids": [

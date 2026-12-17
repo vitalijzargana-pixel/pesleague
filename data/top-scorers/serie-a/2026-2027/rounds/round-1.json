@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-17T10:18:52.408501+00:00",
+  "generated_at": "2026-12-17T10:52:17.272392+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -28,7 +28,8 @@
       ],
       "team_name": "AS Roma",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "0QNoKs1B",
@@ -47,7 +48,7 @@
       "team_name": "Milan",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hMMX02Fm",
@@ -66,7 +67,7 @@
       "team_name": "Inter",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "d2DTOQlc",
@@ -85,7 +86,7 @@
       "team_name": "Monza",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "INWVBb0R",
@@ -103,7 +104,8 @@
       ],
       "team_name": "Juventus",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "URgTM07o",
@@ -122,7 +124,7 @@
       "team_name": "Monza",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "MsPs6OI5",
@@ -140,7 +142,8 @@
       ],
       "team_name": "Napoli",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YgPGkQYi",
@@ -158,7 +161,8 @@
       ],
       "team_name": "Como",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WlVuvCqU",
@@ -176,7 +180,8 @@
       ],
       "team_name": "Lazio",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "6m566fII",
@@ -195,7 +200,7 @@
       "team_name": "Torino",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YiuofZDK",
@@ -213,7 +218,8 @@
       ],
       "team_name": "Lecce",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KEZVn6fB",
@@ -231,7 +237,8 @@
       ],
       "team_name": "Udinese",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "4CvqRml2",
@@ -249,7 +256,8 @@
       ],
       "team_name": "Atalanta",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "QHk1CXUh",
@@ -268,7 +276,7 @@
       "team_name": "Inter",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "M5l0hplp",
@@ -286,7 +294,8 @@
       ],
       "team_name": "Sassuolo",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YLr5aabU",
@@ -304,7 +313,8 @@
       ],
       "team_name": "Lecce",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8nDLItn7",
@@ -322,7 +332,8 @@
       ],
       "team_name": "AS Roma",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GlZEnTQr",
@@ -340,7 +351,8 @@
       ],
       "team_name": "Atalanta",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bqU5rclh",
@@ -358,7 +370,8 @@
       ],
       "team_name": "Cagliari",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "niW1cP0k",
@@ -377,7 +390,7 @@
       "team_name": "Milan",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "0bwMG5SF",
@@ -395,7 +408,8 @@
       ],
       "team_name": "Napoli",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     }
   ],
   "screenshot_replaced_match_ids": [

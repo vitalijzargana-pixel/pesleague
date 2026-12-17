@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-17T10:18:42.438386+00:00",
+  "generated_at": "2026-12-17T10:52:07.159544+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -28,7 +28,8 @@
       ],
       "team_name": "Brighton",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2qbYQ9um",
@@ -46,7 +47,8 @@
       ],
       "team_name": "Hull",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "p41IV42c",
@@ -65,7 +67,7 @@
       "team_name": "Liverpool",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GtWYwr5H",
@@ -83,7 +85,8 @@
       ],
       "team_name": "Sunderland",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "dOlRWlZ6",
@@ -102,7 +105,7 @@
       "team_name": "Newcastle United",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KYQuxWEL",
@@ -120,7 +123,8 @@
       ],
       "team_name": "Everton",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "fTyETuhb",
@@ -138,7 +142,8 @@
       ],
       "team_name": "Ipswich",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GGc6kPWT",
@@ -156,7 +161,8 @@
       ],
       "team_name": "Brighton",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "p2OLMO3D",
@@ -174,7 +180,8 @@
       ],
       "team_name": "Everton",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "48J66oWK",
@@ -192,7 +199,8 @@
       ],
       "team_name": "Ipswich",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "UmV9iQmE",
@@ -211,7 +219,7 @@
       "team_name": "Manchester City",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "pWxyEyDA",
@@ -229,7 +237,8 @@
       ],
       "team_name": "Fulham",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "rH8BZWiI",
@@ -247,7 +256,8 @@
       ],
       "team_name": "Arsenal",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "pSeiTOw5",
@@ -265,7 +275,8 @@
       ],
       "team_name": "Brentford",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CAmJERl2",
@@ -283,7 +294,8 @@
       ],
       "team_name": "Chelsea",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "EBZ36WE4",
@@ -302,7 +314,7 @@
       "team_name": "Newcastle United",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CrxJQ1Q8",
@@ -320,7 +332,8 @@
       ],
       "team_name": "Brentford",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "tnnZhru5",
@@ -338,7 +351,8 @@
       ],
       "team_name": "Fulham",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "UyeRftbc",
@@ -356,7 +370,8 @@
       ],
       "team_name": "Brentford",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "by4YfNNK",
@@ -374,7 +389,8 @@
       ],
       "team_name": "Hull",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ID32TGhp",
@@ -392,7 +408,8 @@
       ],
       "team_name": "Arsenal",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "h8agbDt7",
@@ -410,7 +427,8 @@
       ],
       "team_name": "Chelsea",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "lp4jm80n",
@@ -428,7 +446,8 @@
       ],
       "team_name": "Chelsea",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "08NLEo06",
@@ -446,7 +465,8 @@
       ],
       "team_name": "Arsenal",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "h8i6ur8L",
@@ -464,7 +484,8 @@
       ],
       "team_name": "Leeds",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CWnkAe9t",
@@ -483,7 +504,7 @@
       "team_name": "Bournemouth",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     }
   ],
   "screenshot_replaced_match_ids": [

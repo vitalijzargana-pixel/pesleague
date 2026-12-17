@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-17T10:18:47.108267+00:00",
+  "generated_at": "2026-12-17T10:52:11.839686+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -28,7 +28,8 @@
       ],
       "team_name": "Espanyol",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "lAt3vEub",
@@ -47,7 +48,7 @@
       "team_name": "Barcelona",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KQYMzB7t",
@@ -65,7 +66,8 @@
       ],
       "team_name": "Elche",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CUU9qDpb",
@@ -84,7 +86,7 @@
       "team_name": "Real Madrid",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "rVBGggAd",
@@ -102,7 +104,8 @@
       ],
       "team_name": "Celta Vigo",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "Wl4EyKZk",
@@ -120,7 +123,8 @@
       ],
       "team_name": "Dep. A Coruna",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bmeQTB92",
@@ -138,7 +142,8 @@
       ],
       "team_name": "Atl. Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KxtC5I27",
@@ -156,7 +161,8 @@
       ],
       "team_name": "Osasuna",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "IeVXGQOi",
@@ -174,7 +180,8 @@
       ],
       "team_name": "Osasuna",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OQ6UIbu1",
@@ -192,7 +199,8 @@
       ],
       "team_name": "Alaves",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8plzNuNt",
@@ -210,7 +218,8 @@
       ],
       "team_name": "Espanyol",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bXHrpEJ4",
@@ -229,7 +238,7 @@
       "team_name": "Real Madrid",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "nscfER6B",
@@ -248,7 +257,7 @@
       "team_name": "Real Madrid",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GOkrxtHi",
@@ -266,7 +275,8 @@
       ],
       "team_name": "Sevilla",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OMUGUEla",
@@ -284,7 +294,8 @@
       ],
       "team_name": "Rayo Vallecano",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "Ysjxkies",
@@ -302,7 +313,8 @@
       ],
       "team_name": "Betis",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "p6rsDQvN",
@@ -320,7 +332,8 @@
       ],
       "team_name": "Villarreal",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WhV8JXPD",
@@ -338,7 +351,8 @@
       ],
       "team_name": "Sevilla",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YTVIJfxO",
@@ -356,7 +370,8 @@
       ],
       "team_name": "Atl. Madrid",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "jm3RjZt2",
@@ -374,7 +389,8 @@
       ],
       "team_name": "Racing Santander",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GQDFpVh3",
@@ -392,7 +408,8 @@
       ],
       "team_name": "Racing Santander",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "dQ1P695O",
@@ -411,7 +428,7 @@
       "team_name": "Real Sociedad",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_controlled_club"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "j3Hk0qEj",
@@ -429,7 +446,8 @@
       ],
       "team_name": "Villarreal",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "K0G8DB00",
@@ -448,7 +466,7 @@
       "team_name": "Barcelona",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2gM7pDDS",
@@ -466,7 +484,8 @@
       ],
       "team_name": "Alaves",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WAG63va3",
@@ -484,7 +503,8 @@
       ],
       "team_name": "Alaves",
       "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CbwQ4Mws",
@@ -503,7 +523,7 @@
       "team_name": "Real Madrid",
       "matches_played": 1,
       "matches_played_complete": true,
-      "matches_played_rule": "controlled_team_round_count"
+      "matches_played_rule": "validated_match_minutes"
     }
   ],
   "screenshot_replaced_match_ids": [
