@@ -1,3 +1,14 @@
+
+## 2026-12-17 — Controlled-club scorer appearances correction
+
+- Updated `tools/top_scorers_round_builder.py` so the `М` column follows the user's approved rule for controlled clubs: controlled-club scorers count through the selected round; opponent scorers against controlled clubs receive one appearance per distinct verified gameplay match, not one per goal. Neutral-club scorers still require validated match-level appearance/minute evidence.
+- Added tests for a controlled-club scorer at Round 5 and an opponent hat-trick counting as one match. Goal totals remain sourced only from validated snapshots or user-verified screenshots; exact controlled-team IDs continue to block unverified Flashscore contributions.
+- Audited Serie A Round 1–5 snapshots: Diego Moreira's release-branch goal total is 2 from verified screenshot evidence and is not to be increased with real-world Milan data. The appearance correction should make the Round 5 `М` value 5 once the cumulative rebuild completes.
+- Builder commit: `affae131d629bcad9d065b6a4e98ea7099e6ed66`; test commit: `d17d8cb13823bbf4ce5122c93978a7b252715d5f`.
+- Actions run #7 / ID `50029333319` for `Build cumulative domestic scorer rounds` is pending. Verify regenerated snapshots and CI before asking the user to review the preview.
+- Existing crest alias resolver retained; browser check still required for Manchester United, Athletic Club and other previously reported fallback badges.
+- Test branch only. `main`, match results, manual evidence, standings, penalties, UCL data and the 2025/26 archive remain unchanged.
+
 ## Champions League selector journal entry (2026-12-13)
 
 - Added a 5-round selector to the UCL page. The selector is shared by the standings snapshot and selected-round fixtures list.
