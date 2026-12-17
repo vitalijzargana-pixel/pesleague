@@ -10,6 +10,8 @@ class RoundBuildError(ValueError):
 
 
 # Exact Flashscore team IDs for the eight PESLEAGUE owner-controlled clubs.
+# Use IDs, not display-name aliases (for example, Flashscore says AC Milan while
+# the UI's canonical name is Milan), so spelling differences cannot bypass this.
 # Until a gameplay screenshot verifies a fixture, neither side contributes
 # Flashscore scorer rows for that match.
 CONTROLLED_TEAM_IDS = {
