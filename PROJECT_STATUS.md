@@ -1,4 +1,18 @@
 
+## 2026-12-17 — Scorer appearances corrected from match evidence
+
+- Replaced the incorrect controlled-club rule that assigned the selected round number as appearances. The builder now counts exact appearances only where validated match-minute evidence exists; otherwise it displays the number of distinct verified scoring fixtures as a lower bound. Multiple goals in one match count as one appearance. A credited goal can no longer coexist with a displayed zero-minute appearance.
+- Added regression coverage for controlled-team screenshot scorers, missing/incomplete minute data, zero-minute conflicts, and multiple goals across distinct fixtures. GitHub Actions run #11 / ID `50035787776` completed **SUCCESS**; all 18 tests passed. Cumulative snapshots rebuilt and validated: EPL R1–15 (123 matches), LaLiga R1–16 (131), Serie A R1–15 (123), Ligue 1 R1–14 (100).
+- Verified snapshots against the user's reported rounds:
+  - EPL R6: Haaland 1 match / 1 goal; Bruno Guimarães 2 minimum matches, Henderson 1, Hinshelwood 1, Jackson 2, Tavernier 2, Evanilson 1. Rows marked with `*` are lower bounds because full minute evidence is incomplete.
+  - LaLiga R7: Arda Güler 1 / 1 and Lamine Yamal 1 / 2; Lucas Boyé 2 minimum matches / 4 goals and Roger Brugué 2 minimum matches / 4 goals.
+  - Serie A R6: Diego Moreira 1 / 2; Inter/Milan scorer rows are limited to the two verified Round 1 screenshots. Rabiot and Sissè do not occur in the rebuilt verified snapshot.
+  - Ligue 1 R9: Ousmane Dembélé 1 / 2; Esteban Lepaul 7 goals across at least 4 distinct scoring fixtures; Casper Tengstedt 5 goals across at least 4 distinct scoring fixtures. Their exact appearance totals remain incomplete, so the displayed counts are minima, not full appearance totals.
+- Updated the scorer table to mark lower-bound appearance counts with `*` and explain the marker. Changed the snapshot fetch cache key to `v=20261217-02` so the preview fetches the rebuilt JSON rather than an older cached copy.
+- Manual screenshot evidence and match scores were not changed. Full lineups for non-scoring players in screenshot-replaced matches are not present in the current manual records; do not import real-world lineups as if they were the user's gameplay lineups. To count those appearances exactly, add verified player-appearance/lineup evidence.
+- All changes remain on `fix/cumulative-scorers-rounds-2026-27`; `main` and the published site remain untouched.
+
+
 ## 2026-12-17 — Cumulative scorer rebuild verified
 
 - Retry of workflow `Build cumulative domestic scorer rounds`, run #7 / ID `50029333319`: **SUCCESS**. All 17 builder regression tests passed; evidence refresh, cumulative generation, snapshot copy, validation and commit all succeeded.
