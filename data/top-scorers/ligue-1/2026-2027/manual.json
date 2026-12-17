@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "competition": "ligue-1",
+  "season": "2026-2027",
+  "matches": {
+    "C82JQZdK": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "C82JQZdK",
+      "covered_team_ids": [
+        "MLmY2yB1",
+        "2akflumR"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "IN2MK7Jo",
+          "player_name": "Lois Openda",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 3
+        },
+        {
+          "player_id": "xbhlstRe",
+          "player_name": "Mads Bidstrup",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        },
+        {
+          "player_id": "ENIcNoqj",
+          "player_name": "Noah Nartey",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "home": "Toulouse",
+      "away": "Lyon",
+      "home_team_id": "MLmY2yB1",
+      "away_team_id": "2akflumR",
+      "home_score": 0,
+      "away_score": 5,
+      "date": "2026-08-22",
+      "round_number": 1
+    },
+    "p2AX2W4D": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "p2AX2W4D",
+      "covered_team_ids": [
+        "CjhkPw0k",
+        "d2nnj1IE"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "officially_reversed_by_LFP",
+      "player_goals": [
+        {
+          "player_id": "zsMC2Ec0",
+          "player_name": "Ousmane Dembélé",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 2
+        },
+        {
+          "player_id": "hCbYVsXQ",
+          "player_name": "João Neves",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "GGw2OEMr",
+          "player_name": "Esteban Lepaul",
+          "team_id": "d2nnj1IE",
+          "team_name": "Rennes",
+          "goals": 1
+        }
+      ],
+      "home": "Paris Saint-Germain",
+      "away": "Rennes",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "d2nnj1IE",
+      "home_score": 3,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
+    }
+  }
+}
