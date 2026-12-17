@@ -918,3 +918,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Automated/browser verification of the new controls and responsive layout is still pending; user preview review is required before release.
 
 - Follow-up UI safety fix commit: `f224f2dcfc98c9e29c90177501936f1f41dd6eec` keeps the toolbar itself visible while either alternate view is active; only the standings/status or fixture content is hidden. Browser verification remains pending.
+
+- Added the same **Главная** navigation button to the Champions League page header (commit `5b6df4307a82da68f0ff02f2917ce888e400d1e2`); UCL fixtures, standings, and scorer data remain unchanged.
