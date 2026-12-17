@@ -48,12 +48,14 @@ def main():
             for scorer in snapshot.get("scorers", []):
                 if "matches_played_rule" in scorer:
                     raise SystemExit(f"{competition} round {round_number}: legacy appearance proxy remains")
-                validated = scorer.get("validated_match_minutes")
-                scored_minimum = scorer.get("scored_match_minimum")
                 count = scorer.get("matches_played")
-                if (not isinstance(validated, int) or not isinstance(scored_minimum, int)
-                        or count != max(validated, scored_minimum)):
-                    raise SystemExit(f"{competition} round {round_number}: appearance evidence formula failed")
+                ids = scorer.get("matches_played_match_ids")
+                scored = scorer.get("scored_match_minimum")
+                if (not isinstance(count, int) or isinstance(count, bool) or count < 1
+                        or not isinstance(ids, list) or len(ids) != count or len(set(ids)) != count
+                        or not isinstance(scored, int) or isinstance(scored, bool)
+                        or count < scored):
+                    raise SystemExit(f"{competition} round {round_number}: distinct-match appearance count failed")
             match_ids = [row["match_id"] for row in snapshot.get("match_sources", [])]
             if len(match_ids) != len(set(match_ids)):
                 raise SystemExit(f"{competition} round {round_number}: duplicate match IDs")
