@@ -9,7 +9,7 @@ import re
 OWNED_TEAMS = {
     "epl": {"Manchester City", "Liverpool"},
     "laliga": {"Barcelona", "Real Madrid"},
-    "serie-a": {"Inter", "Inter Milan", "Milan"},
+    "serie-a": {"Inter", "Inter Milan", "Milan", "AC Milan", "A.C. Milan", "Internazionale"},
     "ligue-1": {"Paris Saint-Germain", "Paris SG", "PSG", "Lyon", "Olympique Lyonnais"},
 }
 

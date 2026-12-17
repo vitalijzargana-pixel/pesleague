@@ -260,6 +260,18 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertEqual(out["scorers"],[])
         self.assertEqual(out["match_sources"],[])
 
+    def test_ac_milan_alias_is_screenshot_only(self):
+        idx=index([("m1",1,"validated","regular")],comp="serie-a")
+        fixture=raw("m1",1,[{"player_id":"ramos","player_name":"Goncalo Ramos",
+            "team_id":"H","team_name":"AC Milan","goals":1}],comp="serie-a")
+        fixture["raw_match"]={"home":{"name":"AC Milan"},"away":{"name":"Bologna"}}
+        out=build_round_snapshot(competition="serie-a",season="2026-2027",
+            selected_round={"stage":"regular","round_number":1},index=idx,raw_snapshots={"m1":fixture})
+        self.assertEqual(out["completed_matches_in_scope"],0)
+        self.assertEqual(out["goals_total"],0)
+        self.assertEqual(out["scorers"],[])
+        self.assertEqual(out["match_sources"],[])
+
     def test_manual_screenshot_keeps_controlled_fixture_for_both_teams(self):
         idx=index([("m1",1,"validated","regular")])
         fixture=raw("m1",1,[goal("old-h","Old H","H",2),goal("old-a","Old A","A")])
