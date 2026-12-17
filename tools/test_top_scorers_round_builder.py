@@ -138,7 +138,7 @@ class RoundBuilderTests(unittest.TestCase):
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":2},index=idx,
             raw_snapshots={"m1":first,"m2":second})
-        self.assertIsNone(out["scorers"][0]["matches_played"])
+        self.assertEqual(out["scorers"][0]["matches_played"],1)
         self.assertFalse(out["scorers"][0]["matches_played_complete"])
 
     def test_pending_screenshot_does_not_replace(self):
