@@ -215,6 +215,23 @@ class RoundBuilderTests(unittest.TestCase):
         self.assertEqual(out["scorers"][0]["goals"],1)
 
 
+    def test_excluded_owned_fixture_marks_appearance_count_incomplete(self):
+        idx=index([("m1",1,"validated","regular"),("m2",2,"validated","regular")])
+        first=raw("m1",1,[goal("p1","Scorer","H")],appearances=[
+            {"player_id":"p1","minutes":90},
+        ])
+        first["raw_match"]={"home":{"id":"H","name":"Everton"},"away":{"id":"A","name":"Watford"}}
+        excluded=raw("m2",2,[])
+        excluded["normalized"]["home_team_id"]="OWNED"
+        excluded["normalized"]["away_team_id"]="H"
+        excluded["raw_match"]={"home":{"id":"OWNED","name":"Manchester City"},"away":{"id":"H","name":"Everton"}}
+        out=build_round_snapshot(competition="epl",season="2026-2027",
+            selected_round={"stage":"regular","round_number":2},index=idx,
+            raw_snapshots={"m1":first,"m2":excluded})
+        scorer=out["scorers"][0]
+        self.assertEqual(scorer["matches_played"],1)
+        self.assertFalse(scorer["matches_played_complete"])
+
     def test_flashscore_fixture_involving_owned_team_is_excluded(self):
         idx=index([("m1",1,"validated","regular")])
         fixture=raw("m1",1,[{"player_id":"star","player_name":"Erling Haaland","team_id":"H","team_name":"Manchester City","goals":2},
