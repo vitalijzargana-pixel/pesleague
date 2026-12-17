@@ -311,7 +311,16 @@ const LOGO_OVERRIDES={
  'Venezia':'https://www.veneziaairport.it/media/wysiwyg/VCE/Shop-and-food/Negozi/VFC_Logo.webp',
  'Le Mans':'https://s3.eu-west-1.amazonaws.com/image.mpg/4201b154-511d-4128-ab82-9b619ecc6083'
 };
-const TEAM_NAME_ALIASES={'Hull':'Hull City','Ipswich':'Ipswich Town','Leeds':'Leeds United','Alaves':'Deportivo Alavés','Atl. Madrid':'Atlético Madrid','Betis':'Real Betis','Dep. A Coruna':'Deportivo La Coruña','AS Roma':'Roma'};
+const TEAM_NAME_ALIASES={
+ 'Manchester Utd':'Manchester United','Man Utd':'Manchester United',
+ 'Coventry':'Coventry City','Hull':'Hull City','Ipswich':'Ipswich Town',
+ 'Leeds':'Leeds United','Newcastle':'Newcastle United',
+ 'Nottingham':'Nottingham Forest','Tottenham':'Tottenham Hotspur',
+ 'Atl. Madrid':'Atlético Madrid','Atletico Madrid':'Atlético Madrid',
+ 'Alaves':'Deportivo Alavés','Betis':'Real Betis',
+ 'Dep. A Coruna':'Deportivo La Coruña','Ath Bilbao':'Athletic Club',
+ 'Malaga':'Málaga','AC Milan':'Milan','AS Roma':'Roma'
+};
 function canonicalTeamName(team){return TEAM_NAME_ALIASES[String(team)]||String(team);}
 function teamMark(team){team=canonicalTeamName(team);const url=LOGO_OVERRIDES[team]||TEAM_LOGOS[team],abbr=SHORT_NAMES[team]||String(team).replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return url?`<img class="teamlogo" src="${url}" alt="${safe(team)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'teamfallback',textContent:'${safe(abbr)}'}))">`:`<span class="teamfallback">${safe(abbr)}</span>`;}
 function teamDisplay(team){team=canonicalTeamName(team);return `<span class="teamcell">${teamMark(team)}<span class="teamname" title="${safe(team)}">${safe(team)}</span></span>`;}
@@ -442,7 +451,7 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261216-01',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261217-05',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
@@ -453,9 +462,9 @@ async function loadTopScorers(){
     const clubHtml=clubs.length>1?clubs.map(c=>teamDisplay(c.team_name)).join('<span class="muted"> / </span>'):null;
     const place=item.goals===previousGoals?previousPlace:index+1;
     previousGoals=item.goals;previousPlace=place;
-    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,goals:item.goals,clubHtml};
+    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:Math.max(1,Number(item.scored_match_minimum)||0),goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» учитывает только подтверждённые минуты; прочерк — данные неизвестны.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · М — число матчей: подтверждённый выход или гол дают 1 матч независимо от минут. Для наших клубов учитываются только скриншоты; матч с нашим клубом заменяется скриншотной статистикой обеих команд.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
