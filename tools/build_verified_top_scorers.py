@@ -45,6 +45,15 @@ def main():
                     f"{competition} round {round_number}: screenshot replacements mismatch; "
                     f"expected={sorted(expected)} actual={sorted(actual)}"
                 )
+            for scorer in snapshot.get("scorers", []):
+                if "matches_played_rule" in scorer:
+                    raise SystemExit(f"{competition} round {round_number}: legacy appearance proxy remains")
+                validated = scorer.get("validated_match_minutes")
+                scored_minimum = scorer.get("scored_match_minimum")
+                count = scorer.get("matches_played")
+                if (not isinstance(validated, int) or not isinstance(scored_minimum, int)
+                        or count != max(validated, scored_minimum)):
+                    raise SystemExit(f"{competition} round {round_number}: appearance evidence formula failed")
             match_ids = [row["match_id"] for row in snapshot.get("match_sources", [])]
             if len(match_ids) != len(set(match_ids)):
                 raise SystemExit(f"{competition} round {round_number}: duplicate match IDs")
