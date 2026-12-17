@@ -88,7 +88,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
     if isinstance(number, bool) or not isinstance(number, int) or number < 1:
         raise RoundBuildError("selected round must be a positive integer")
     screenshots = screenshot_records or {}
-    matches, scorers, excluded_team_fixtures = [], {}, []
+    matches, scorers = [], {}
     for mid, entry in (index.get("matches") or {}).items():
         ri = entry.get("round") or {}
         if entry.get("state") != "validated" or ri.get("stage") != stage:
@@ -124,7 +124,6 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             _team_key(home_name) in owned_names or _team_key(away_name) in owned_names
         )
         if fixture_has_owned_team and not (manual and manual.get("status") == "manual_verified"):
-            excluded_team_fixtures.append({home, away})
             continue
         if manual and manual.get("status") == "manual_verified":
             manual_home, manual_away = str(manual.get("home_team_id") or ""), str(manual.get("away_team_id") or "")
@@ -140,13 +139,11 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
             appearance_minutes = {}
             appearance_team_ids = _screenshot_appearance_teams(manual, home, away, goals)
-            appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
             raw_appearances = raw.get("appearances")
             appearance_minutes = {}
             appearance_team_ids = {}
-            appearance_data_complete = False
             if isinstance(raw_appearances, list):
                 for appearance in raw_appearances:
                     if not isinstance(appearance, dict) or not appearance.get("player_id"):
@@ -165,18 +162,6 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     for p in source_players if isinstance(p, dict)
                     and (p.get("player") or {}).get("id") and (p.get("team") or {}).get("id")
                 }
-                player_ids = [str(((p.get("player") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)]
-                source_team_ids = {str(((p.get("team") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)}
-                expected_count = stats.get("player_count")
-                home_id, away_id = str(norm.get("home_team_id")), str(norm.get("away_team_id"))
-                appearance_data_complete = (
-                    isinstance(expected_count, int) and not isinstance(expected_count, bool)
-                    and expected_count == len(source_players) == len(appearance_minutes)
-                    and len(player_ids) == len(source_players)
-                    and all(player_ids) and len(set(player_ids)) == len(player_ids)
-                    and source_team_ids == {home_id, away_id}
-                    and all(minutes is not None for minutes in appearance_minutes.values())
-                )
         if not isinstance(goals, list):
             raise RoundBuildError(f"scorer rows malformed for {mid}")
         matches.append({"match_id": str(mid), "round_number": rn,
@@ -187,7 +172,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                         "home_score": home_score, "away_score": away_score,
                         "player_goals": goals, "appearance_minutes": appearance_minutes,
                         "appearance_team_ids": appearance_team_ids,
-                        "appearance_data_complete": appearance_data_complete})
+                        })
     matches.sort(key=lambda m: (m["round_number"], str(m.get("date") or ""), m["match_id"]))
     for match in matches:
         for goal in match["player_goals"]:
