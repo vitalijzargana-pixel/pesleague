@@ -81,6 +81,16 @@ jobs:
               files = sorted(folder.glob("round-*.json"), key=lambda p: int(p.stem.split("-")[1]))
               if not files:
                   raise SystemExit(f"{competition}: no snapshots copied")
+              # The builder may emit a future-round placeholder with zero matches.
+              # Do not publish empty trailing rounds as cumulative snapshots.
+              while files:
+                  last = json.loads(files[-1].read_text("utf-8"))
+                  if last.get("selected_round_completed_matches", 0) != 0:
+                      break
+                  files[-1].unlink()
+                  files.pop()
+              if not files:
+                  raise SystemExit(f"{competition}: no completed-round snapshots copied")
               for expected_round, path in enumerate(files, 1):
                   snapshot = json.loads(path.read_text("utf-8"))
                   if snapshot.get("selected_round", {}).get("round_number") != expected_round:
