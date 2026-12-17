@@ -950,3 +950,10 @@ The push-triggered test workflow is working now. A future release step must deci
 - Current checked ledger files contain two EPL Round 1 screenshots (Manchester City–Bournemouth 1:1; Newcastle United–Liverpool 2:1) and two LaLiga Round 1 screenshots (Real Madrid–Real Sociedad 4:1; Barcelona–Athletic Club 3:0). No Serie A or Ligue 1 manual ledger file was present at this branch path; those competitions are skipped if no ledger exists.
 - The Open-Matchday feed builder/client were inspected: controlled-club fixtures are excluded upstream and rejected by the client, so they cannot overwrite or bypass the screenshot/manual-only rule.
 - Feature branch only. No main merge, production deployment, visual redesign, or changes to the approved three-tab UI. Browser and automated workflow validation are still pending; do not treat the fix as visually verified until a fresh isolated preview is checked.
+
+
+## 2026-12-17 — Inline JavaScript syntax correction
+
+- Latest scorer workflow run failed after all 45 unit tests passed because `index.html` contained a literal `\\n` token between the startup calls and verified-screenshot import promise. Node reported a syntax error at that token; cumulative snapshot generation was skipped.
+- Corrected the source to use real line breaks. The correction does not alter the three-tab competition UI, scorer aggregation, match sources, screenshot ledger, or “М” rules.
+- Next validation: rerun the feature-branch workflow, confirm inline JS check and cumulative round snapshot validation pass, then user checks the preview on mobile/desktop. No main merge or production deployment.
