@@ -485,7 +485,7 @@ async function importVerifiedScreenshotResults(){
  for(const [league,folder] of ledgers){
   let ledger;
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/manual.json?v=20261217-01',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/manual.json?v=20261217-02',{cache:'no-store'});
    if(response.status===404)continue;
    if(!response.ok)throw new Error('HTTP '+response.status+' при загрузке '+folder);
    ledger=await response.json();
@@ -507,16 +507,37 @@ async function importVerifiedScreenshotResults(){
     ((m.home===home&&m.away===away)||(m.home===away&&m.away===home)));
    // Existing user/local records always win; this import is additive only.
    if(duplicate){skipped++;continue;}
-   const playerStats=[];
+   const statsByIdentity=new Map();
    let validGoals=true;
    for(const goal of (Array.isArray(record.player_goals)?record.player_goals:[])){
-    if(!goal||typeof goal.player_name!=='string'||!goal.player_name.trim()||
-       ![home,away].includes(goal.team_name)||!Number.isInteger(goal.goals)||goal.goals<1){
+    if(!goal||!goal.player_id||!goal.player_name?.trim()||
+       ![home,away].includes(goal.team_name)||
+       ![record.home_team_id,record.away_team_id].includes(goal.team_id)||
+       !Number.isInteger(goal.goals)||goal.goals<1){
      validGoals=false;break;
     }
-    playerStats.push({player:goal.player_name.trim(),team:goal.team_name,appearances:1,goals:goal.goals});
+    const key=String(goal.team_id)+'|'+String(goal.player_id);
+    if(statsByIdentity.has(key)){validGoals=false;break;}
+    statsByIdentity.set(key,{player:goal.player_name.trim(),team:goal.team_name,appearances:1,goals:goal.goals});
+   }
+   for(const player of (Array.isArray(record.player_appearances)?record.player_appearances:[])){
+    if(!player||!player.player_id||!player.player_name?.trim()||
+       ![record.home_team_id,record.away_team_id].includes(player.team_id)){
+     validGoals=false;break;
+    }
+    const key=String(player.team_id)+'|'+String(player.player_id);
+    const team=String(player.team_id)===String(record.home_team_id)?home:away;
+    const current=statsByIdentity.get(key);
+    if(current){
+     if(current.team!==team||current.player.toLowerCase()!==player.player_name.trim().toLowerCase()){
+      validGoals=false;break;
+     }
+    }else{
+     statsByIdentity.set(key,{player:player.player_name.trim(),team,appearances:1,goals:0});
+    }
    }
    if(!validGoals)continue;
+   const playerStats=[...statsByIdentity.values()];
    const match={id:'SCREENSHOT-'+matchId,league,round,date:String(record.date||''),home,away,
     homeGoals,awayGoals,source:'manual',statSource:'screenshot',screenshotMatchId:matchId,playerStats};
    try{validate(match);}catch(error){console.warn('Ручной матч пропущен после проверки:',matchId,error);continue;}
