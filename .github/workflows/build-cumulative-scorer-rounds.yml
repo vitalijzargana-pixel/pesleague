@@ -67,6 +67,7 @@ jobs:
           set -euo pipefail
           for competition in epl laliga serie-a ligue-1; do
             mkdir -p "data/top-scorers/$competition/2026-2027/rounds"
+            rm -f "data/top-scorers/$competition/2026-2027/rounds"/round-*.json
             cp source/data/top-scorers/"$competition"/2026-2027/rounds/round-*.json "data/top-scorers/$competition/2026-2027/rounds/"
           done
       - name: Validate published snapshot files
