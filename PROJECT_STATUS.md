@@ -6,7 +6,7 @@
 
 В снимках были названия клубов без сопоставленной эмблемы (`Manchester Utd`, `Coventry`, `Ath Bilbao`, `AC Milan` и др.). Восстановлена нормализация сокращений, а quality gate проверяет, что у клубов в таблицах бомбардиров есть эмблема или подтвержденный алиас. Таблица всегда показывает числовое `М` у бомбардира с голом.
 
-Работа и пересборка — только в `test/scorer-validated-minutes-2026-12-17`. Workflow checkout/pull/push идет в ветку запуска. PR остается draft; релизная ветка и `main` не менялись. Результат CI будет добавлен ниже после завершения этой итерации.
+Работа и пересборка — только в `test/scorer-validated-minutes-2026-12-17`. Workflow checkout/pull/push идет в ветку запуска. PR остается draft; релизная ветка и `main` не менялись. GitHub Actions [#38](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/50091519684) успешно выполнил тесты, проверку JavaScript и пересобрал доступные туры. В последних снимках нет бомбардиров без числового `М`, а quality gate проверил сопоставление эмблем всех клубов. Сводки: EPL — тур 15 (163 игрока), La Liga — тур 23 (169), Serie A — тур 15 (180), Ligue 1 — тур 14 (135). У игроков управляемых клубов нет участия из Flashscore. PR остается draft; `main` и ветка релиза не менялись.
 
 
 ## UCL Flashscore coverage diagnostics and duplicate-row fix (2026-12-16)
