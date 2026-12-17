@@ -920,3 +920,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Follow-up UI safety fix commit: `f224f2dcfc98c9e29c90177501936f1f41dd6eec` keeps the toolbar itself visible while either alternate view is active; only the standings/status or fixture content is hidden. Browser verification remains pending.
 
 - Added the same **Главная** navigation button to the Champions League page header (commit `5b6df4307a82da68f0ff02f2917ce888e400d1e2`); UCL fixtures, standings, and scorer data remain unchanged.
+
+
+## 2026-12-17 — Ligue 1 scorer display cache-bust
+
+- Investigated the reported Ligue 1 display regression (Ousmane Dembélé and Lois Openda showing 9 appearances instead of 1). The committed cumulative JSON snapshots for Ligue 1 rounds 1–14 were inspected: both players have `matches_played": 1` and the expected goals in every snapshot; e.g. round 1 Dembélé 2 goals/1 match and Openda 3 goals/1 match. This indicates the displayed 9-match values do not originate in the current validated snapshot files.
+- Updated the client snapshot URL cache-buster from `20261217-02` to `20261217-03` and added runtime validation that each fetched snapshot's competition and selected round match the requested competition/round. This targets a stale CDN/browser response and prevents silently rendering a snapshot for the wrong round.
+- Code commit: `dc27a618b28214402bf78e7197e2ddda0ccbc5b2`. No scorer JSON, match results, standings, screenshots, or localStorage records were modified. `main` and production remain untouched.
+- Pending: reopen the updated test preview and verify Ligue 1 at round 1 and another selected round; browser/CDN behavior cannot be fully confirmed from repository inspection alone.
