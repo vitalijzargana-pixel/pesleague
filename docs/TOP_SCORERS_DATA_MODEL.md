@@ -1,3 +1,18 @@
+## Правило числа матчей бомбардира (2026-12-17)
+
+Для каждого бомбардира сборщик рассчитывает нижнюю границу матчей как
+`max(validated_match_minutes, scored_match_minimum)`:
+
+- `validated_match_minutes` — количество матчей клуба игрока, где за игроком зафиксировано больше нуля минут в проверенной статистике матча;
+- `scored_match_minimum` — число разных матчей, в которых за игроком записан гол;
+- при неполных данных отображается нижняя граница с префиксом `≥`; прочерк остается только для отсутствующего числа;
+- нулевые минуты для игрока, которому записан гол при полной ведомости состава, считаются противоречием данных и блокируют сборку.
+
+Удалены специальные подстановки по числу матчей контролируемого клуба и по числу голов против него. Они завышали/занижали индивидуальный показатель и не являлись статистикой участия.
+
+Изменение подготовлено в изолированной ветке `test/scorer-validated-minutes-2026-12-17`; рабочая ветка релиза и `main` не менялись. Проверка GitHub Actions и пересборка сводок выполняются в этой ветке.
+
+
 ## Cumulative round snapshot builder — first implementation (2026-12-14)
 
 - Added `tools/top_scorers_round_builder.py`, a pure aggregation layer and explicit CLI. It reads validated immutable match revisions from the per-competition index and writes a derived cumulative snapshot for one selected round. It does not fetch source data or touch the site.
