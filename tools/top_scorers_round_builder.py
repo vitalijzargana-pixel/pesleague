@@ -234,7 +234,9 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         row["flashscore_match_appearances"] = len(flashscore_match_ids)
         row["screenshot_match_appearances"] = len(screenshot_match_ids)
         row["scored_match_minimum"] = len(scored_match_ids)
-        row["matches_played"] = len(flashscore_match_ids | screenshot_match_ids | scored_match_ids)
+        appearance_match_ids = flashscore_match_ids | screenshot_match_ids | scored_match_ids
+        row["matches_played_match_ids"] = sorted(appearance_match_ids)
+        row["matches_played"] = len(appearance_match_ids)
         row["matches_played_method"] = (
             "distinct matches with verified participation or a credited goal"
         )
