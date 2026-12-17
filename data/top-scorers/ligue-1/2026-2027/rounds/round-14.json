@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 14
   },
-  "generated_at": "2026-12-17T08:04:22.594187+00:00",
+  "generated_at": "2026-12-17T08:13:37.766808+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 125,
-  "selected_round_completed_matches": 9,
-  "goals_total": 357,
+  "completed_matches_in_scope": 100,
+  "selected_round_completed_matches": 7,
+  "goals_total": 288,
   "scorers": [
     {
       "player_id": "GGw2OEMr",
@@ -34,7 +34,7 @@
     {
       "player_id": "K0zFVdU8",
       "player_name": "Gouiri Amine",
-      "goals": 11,
+      "goals": 9,
       "team_ids": [
         "SblU3Hee"
       ],
@@ -42,13 +42,12 @@
         {
           "team_id": "SblU3Hee",
           "team_name": "Marseille",
-          "goals": 11
+          "goals": 9
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "matches_played": 12,
+      "matches_played_complete": true
     },
     {
       "player_id": "ALL2QBYu",
@@ -65,13 +64,13 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
       "player_id": "8jdHWf50",
       "player_name": "Wahi Elye",
-      "goals": 9,
+      "goals": 8,
       "team_ids": [
         "YagoQJpq"
       ],
@@ -79,32 +78,12 @@
         {
           "team_id": "YagoQJpq",
           "team_name": "Nice",
-          "goals": 9
+          "goals": 8
         }
       ],
       "team_name": "Nice",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "xG9YLmop",
-      "player_name": "Archer Cameron",
-      "goals": 7,
-      "team_ids": [
-        "MTLr36WA"
-      ],
-      "teams": [
-        {
-          "team_id": "MTLr36WA",
-          "team_name": "Auxerre",
-          "goals": 7
-        }
-      ],
-      "team_name": "Auxerre",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "matches_played": 10,
+      "matches_played_complete": true
     },
     {
       "player_id": "zk0Q52W2",
@@ -125,61 +104,22 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "MPlU0iTh",
-      "player_name": "Ajorque Ludovic",
+      "player_id": "xG9YLmop",
+      "player_name": "Archer Cameron",
       "goals": 6,
       "team_ids": [
-        "Cr4VGaUl"
+        "MTLr36WA"
       ],
       "teams": [
         {
-          "team_id": "Cr4VGaUl",
-          "team_name": "Brest",
+          "team_id": "MTLr36WA",
+          "team_name": "Auxerre",
           "goals": 6
         }
       ],
-      "team_name": "Brest",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "MFLAEEaI",
-      "player_name": "Mafouta Louis",
-      "goals": 6,
-      "team_ids": [
-        "ER0NeOOp"
-      ],
-      "teams": [
-        {
-          "team_id": "ER0NeOOp",
-          "team_name": "Le Mans",
-          "goals": 6
-        }
-      ],
-      "team_name": "Le Mans",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "8GTKm3hc",
-      "player_name": "Maja Josh",
-      "goals": 6,
-      "team_ids": [
-        "CIEe04GT"
-      ],
-      "teams": [
-        {
-          "team_id": "CIEe04GT",
-          "team_name": "Le Havre",
-          "goals": 6
-        }
-      ],
-      "team_name": "Le Havre",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "team_name": "Auxerre",
+      "matches_played": 11,
+      "matches_played_complete": true
     },
     {
       "player_id": "xzssoNnp",
@@ -218,6 +158,24 @@
       "matches_played_complete": false
     },
     {
+      "player_id": "MPlU0iTh",
+      "player_name": "Ajorque Ludovic",
+      "goals": 5,
+      "team_ids": [
+        "Cr4VGaUl"
+      ],
+      "teams": [
+        {
+          "team_id": "Cr4VGaUl",
+          "team_name": "Brest",
+          "goals": 5
+        }
+      ],
+      "team_name": "Brest",
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
       "player_id": "2muhBh6C",
       "player_name": "El Ouazzani Amine",
       "goals": 5,
@@ -236,6 +194,42 @@
       "matches_played_complete": true
     },
     {
+      "player_id": "MFLAEEaI",
+      "player_name": "Mafouta Louis",
+      "goals": 5,
+      "team_ids": [
+        "ER0NeOOp"
+      ],
+      "teams": [
+        {
+          "team_id": "ER0NeOOp",
+          "team_name": "Le Mans",
+          "goals": 5
+        }
+      ],
+      "team_name": "Le Mans",
+      "matches_played": 13,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "8GTKm3hc",
+      "player_name": "Maja Josh",
+      "goals": 5,
+      "team_ids": [
+        "CIEe04GT"
+      ],
+      "teams": [
+        {
+          "team_id": "CIEe04GT",
+          "team_name": "Le Havre",
+          "goals": 5
+        }
+      ],
+      "team_name": "Le Havre",
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
       "player_id": "SMbMSc26",
       "player_name": "Thauvin Florian",
       "goals": 5,
@@ -250,46 +244,8 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "4pCFSl1P",
-      "player_name": "Abline Matthis",
-      "goals": 4,
-      "team_ids": [
-        "2PIvr8o4"
-      ],
-      "teams": [
-        {
-          "team_id": "2PIvr8o4",
-          "team_name": "Monaco",
-          "goals": 4
-        }
-      ],
-      "team_name": "Monaco",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "rVZLmUsU",
-      "player_name": "Balogun Folarin",
-      "goals": 4,
-      "team_ids": [
-        "2PIvr8o4"
-      ],
-      "teams": [
-        {
-          "team_id": "2PIvr8o4",
-          "team_name": "Monaco",
-          "goals": 4
-        }
-      ],
-      "team_name": "Monaco",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "roRHXioT",
@@ -306,27 +262,8 @@
         }
       ],
       "team_name": "Monaco",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "zsMC2Ec0",
-      "player_name": "Dembele Ousmane",
-      "goals": 4,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 4
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "be0ej409",
@@ -343,7 +280,7 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -365,63 +302,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "za4zLeYc",
-      "player_name": "Mayulu Senny",
-      "goals": 4,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 4
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "rsiloRPO",
-      "player_name": "Nuamah Ernest",
-      "goals": 4,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 4
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "IN2MK7Jo",
-      "player_name": "Openda Lois",
-      "goals": 4,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 4
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "EuBBEVVq",
       "player_name": "Paixao Igor",
       "goals": 4,
@@ -436,27 +316,8 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "AVAVLaLt",
-      "player_name": "Torres Ferran",
-      "goals": 4,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 4
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "8Ssd0upn",
@@ -473,7 +334,7 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -491,7 +352,7 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
     },
     {
@@ -509,46 +370,44 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
-      "player_id": "lla8DJW0",
-      "player_name": "Amoura Mohamed",
+      "player_id": "4pCFSl1P",
+      "player_name": "Abline Matthis",
       "goals": 3,
       "team_ids": [
-        "YagoQJpq"
+        "2PIvr8o4"
       ],
       "teams": [
         {
-          "team_id": "YagoQJpq",
-          "team_name": "Nice",
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
           "goals": 3
         }
       ],
-      "team_name": "Nice",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "team_name": "Monaco",
+      "matches_played": 11,
+      "matches_played_complete": true
     },
     {
-      "player_id": "SKo5ZCrQ",
-      "player_name": "Athekame Zachary",
+      "player_id": "rVZLmUsU",
+      "player_name": "Balogun Folarin",
       "goals": 3,
       "team_ids": [
-        "2akflumR"
+        "2PIvr8o4"
       ],
       "teams": [
         {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
           "goals": 3
         }
       ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "team_name": "Monaco",
+      "matches_played": 9,
+      "matches_played_complete": true
     },
     {
       "player_id": "CjOLQg4D",
@@ -583,7 +442,7 @@
         }
       ],
       "team_name": "Nice",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -601,27 +460,8 @@
         }
       ],
       "team_name": "Monaco",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "GCMm6ijH",
-      "player_name": "Edjouma Noah",
-      "goals": 3,
-      "team_ids": [
-        "Cr4VGaUl"
-      ],
-      "teams": [
-        {
-          "team_id": "Cr4VGaUl",
-          "team_name": "Brest",
-          "goals": 3
-        }
-      ],
-      "team_name": "Brest",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "AJPBp2as",
@@ -638,27 +478,8 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "MqFBkBsp",
-      "player_name": "Hakimi Achraf",
-      "goals": 3,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 3
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "KWNBSZBE",
@@ -675,7 +496,7 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -693,7 +514,7 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -711,8 +532,27 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
+    },
+    {
+      "player_id": "IN2MK7Jo",
+      "player_name": "Lois Openda",
+      "goals": 3,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 3
+        }
+      ],
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "4QFT6q49",
@@ -729,27 +569,8 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "UFfev8HP",
-      "player_name": "Marquinhos",
-      "goals": 3,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 3
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "GjoN5Ete",
@@ -766,7 +587,7 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -784,27 +605,8 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "zF5Q2DOk",
-      "player_name": "Reyna Giovanni",
-      "goals": 3,
-      "team_ids": [
-        "nP6UzIU1"
-      ],
-      "teams": [
-        {
-          "team_id": "nP6UzIU1",
-          "team_name": "Strasbourg",
-          "goals": 3
-        }
-      ],
-      "team_name": "Strasbourg",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "dzTXj2Mu",
@@ -857,7 +659,7 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -875,27 +677,26 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
-      "player_id": "x4JfNzq1",
-      "player_name": "Bakwa Dilane",
+      "player_id": "lla8DJW0",
+      "player_name": "Amoura Mohamed",
       "goals": 2,
       "team_ids": [
-        "pfDZL71o"
+        "YagoQJpq"
       ],
       "teams": [
         {
-          "team_id": "pfDZL71o",
-          "team_name": "Lille",
+          "team_id": "YagoQJpq",
+          "team_name": "Nice",
           "goals": 2
         }
       ],
-      "team_name": "Lille",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "team_name": "Nice",
+      "matches_played": 9,
+      "matches_played_complete": true
     },
     {
       "player_id": "2c931iLK",
@@ -912,7 +713,7 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -930,27 +731,8 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "xbhlstRe",
-      "player_name": "Bidstrup Mads",
-      "goals": 2,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 2
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "dlLtFMkJ",
@@ -985,27 +767,26 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
-      "player_id": "KIUWH2Jq",
-      "player_name": "Doue Desire",
+      "player_id": "GCMm6ijH",
+      "player_name": "Edjouma Noah",
       "goals": 2,
       "team_ids": [
-        "CjhkPw0k"
+        "Cr4VGaUl"
       ],
       "teams": [
         {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
+          "team_id": "Cr4VGaUl",
+          "team_name": "Brest",
           "goals": 2
         }
       ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "team_name": "Brest",
+      "matches_played": 8,
+      "matches_played_complete": true
     },
     {
       "player_id": "djA5LwVQ",
@@ -1022,7 +803,7 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -1040,7 +821,7 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -1058,27 +839,8 @@
         }
       ],
       "team_name": "Le Havre",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "CIrbY1Ml",
-      "player_name": "Godts Mika",
-      "goals": 2,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 2
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "ITwS8wMo",
@@ -1095,7 +857,7 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 11,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -1113,7 +875,7 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -1131,7 +893,7 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 12,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -1149,27 +911,8 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "8IfBwmXp",
-      "player_name": "Maronnier Lucas",
-      "goals": 2,
-      "team_ids": [
-        "fsfAHubD"
-      ],
-      "teams": [
-        {
-          "team_id": "fsfAHubD",
-          "team_name": "Troyes",
-          "goals": 2
-        }
-      ],
-      "team_name": "Troyes",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "bufbUZ9r",
@@ -1204,7 +947,7 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1222,7 +965,7 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 12,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -1240,7 +983,7 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1280,6 +1023,25 @@
       "matches_played_complete": false
     },
     {
+      "player_id": "zsMC2Ec0",
+      "player_name": "Ousmane Dembélé",
+      "goals": 2,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 2
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
+    },
+    {
       "player_id": "pOt3Q6yb",
       "player_name": "Pagis Pablo",
       "goals": 2,
@@ -1294,7 +1056,7 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1312,6 +1074,24 @@
         }
       ],
       "team_name": "Angers",
+      "matches_played": 11,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "zF5Q2DOk",
+      "player_name": "Reyna Giovanni",
+      "goals": 2,
+      "team_ids": [
+        "nP6UzIU1"
+      ],
+      "teams": [
+        {
+          "team_id": "nP6UzIU1",
+          "team_name": "Strasbourg",
+          "goals": 2
+        }
+      ],
+      "team_name": "Strasbourg",
       "matches_played": 12,
       "matches_played_complete": true
     },
@@ -1330,27 +1110,8 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "lIT1msOF",
-      "player_name": "Samatta Mbwana",
-      "goals": 2,
-      "team_ids": [
-        "CIEe04GT"
-      ],
-      "teams": [
-        {
-          "team_id": "CIEe04GT",
-          "team_name": "Le Havre",
-          "goals": 2
-        }
-      ],
-      "team_name": "Le Havre",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "vBypn8GA",
@@ -1367,27 +1128,8 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "AgROGWlt",
-      "player_name": "Sotoca Florian",
-      "goals": 2,
-      "team_ids": [
-        "IBmris38"
-      ],
-      "teams": [
-        {
-          "team_id": "IBmris38",
-          "team_name": "Lens",
-          "goals": 2
-        }
-      ],
-      "team_name": "Lens",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "4bTqh1H2",
@@ -1406,101 +1148,6 @@
       "team_name": "Rennes",
       "matches_played": null,
       "matches_played_complete": false
-    },
-    {
-      "player_id": "hQOIoFOs",
-      "player_name": "Tolisso Corentin",
-      "goals": 2,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 2
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "AuzyopRB",
-      "player_name": "Udol Matthieu",
-      "goals": 2,
-      "team_ids": [
-        "IBmris38"
-      ],
-      "teams": [
-        {
-          "team_id": "IBmris38",
-          "team_name": "Lens",
-          "goals": 2
-        }
-      ],
-      "team_name": "Lens",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "Sz9SH7zj",
-      "player_name": "Vitinha",
-      "goals": 2,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 2
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "8SehvaqF",
-      "player_name": "Zabarnyi Ilya",
-      "goals": 2,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 2
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "h4HteEDA",
-      "player_name": "Abdi Ali",
-      "goals": 1,
-      "team_ids": [
-        "YagoQJpq"
-      ],
-      "teams": [
-        {
-          "team_id": "YagoQJpq",
-          "team_name": "Nice",
-          "goals": 1
-        }
-      ],
-      "team_name": "Nice",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "OOentN4R",
@@ -1535,27 +1182,8 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "0UP6MLGJ",
-      "player_name": "Akliouche Maghnes",
-      "goals": 1,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 1
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "lvXo8mgi",
@@ -1572,27 +1200,8 @@
         }
       ],
       "team_name": "Angers",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "vuf4XsB5",
-      "player_name": "Bacher Felix",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "WbgAhsgO",
@@ -1609,7 +1218,25 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 8,
+      "matches_played": 7,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "x4JfNzq1",
+      "player_name": "Bakwa Dilane",
+      "goals": 1,
+      "team_ids": [
+        "pfDZL71o"
+      ],
+      "teams": [
+        {
+          "team_id": "pfDZL71o",
+          "team_name": "Lille",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lille",
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -1627,27 +1254,8 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "Y1UU1rz7",
-      "player_name": "Beraldo Lucas",
-      "goals": 1,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 1
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "4pLzmm2C",
@@ -1682,7 +1290,7 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 5,
+      "matches_played": 3,
       "matches_played_complete": true
     },
     {
@@ -1700,7 +1308,7 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
     },
     {
@@ -1718,7 +1326,7 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
     },
     {
@@ -1736,7 +1344,7 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -1754,7 +1362,7 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1772,7 +1380,7 @@
         }
       ],
       "team_name": "Monaco",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1790,7 +1398,7 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -1826,7 +1434,7 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1862,7 +1470,7 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -1880,7 +1488,7 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1898,7 +1506,7 @@
         }
       ],
       "team_name": "Monaco",
-      "matches_played": 12,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -1916,7 +1524,7 @@
         }
       ],
       "team_name": "Nice",
-      "matches_played": 11,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -1934,7 +1542,7 @@
         }
       ],
       "team_name": "Angers",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -1970,7 +1578,7 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1988,7 +1596,7 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2006,7 +1614,7 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2042,7 +1650,7 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2064,44 +1672,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "AmAtkgFg",
-      "player_name": "Gomes Angel",
-      "goals": 1,
-      "team_ids": [
-        "SblU3Hee"
-      ],
-      "teams": [
-        {
-          "team_id": "SblU3Hee",
-          "team_name": "Marseille",
-          "goals": 1
-        }
-      ],
-      "team_name": "Marseille",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "rB26JfI8",
-      "player_name": "Gomes Rodriguez Alejandro",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "p0ByzzI7",
       "player_name": "Gueye Dame",
       "goals": 1,
@@ -2116,27 +1686,8 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "UZDgIuNN",
-      "player_name": "Haraldsson Hakon",
-      "goals": 1,
-      "team_ids": [
-        "pfDZL71o"
-      ],
-      "teams": [
-        {
-          "team_id": "pfDZL71o",
-          "team_name": "Lille",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lille",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "KOq0yhLo",
@@ -2175,44 +1726,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "Ye5mVEh2",
-      "player_name": "Himbert Remi",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "zRYlzwwb",
-      "player_name": "Idumbo Stanis",
-      "goals": 1,
-      "team_ids": [
-        "2PIvr8o4"
-      ],
-      "teams": [
-        {
-          "team_id": "2PIvr8o4",
-          "team_name": "Monaco",
-          "goals": 1
-        }
-      ],
-      "team_name": "Monaco",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "QRPVnJsE",
       "player_name": "Jensen Isak",
       "goals": 1,
@@ -2245,7 +1758,7 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 14,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -2282,27 +1795,8 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 14,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "bNuGt0hE",
-      "player_name": "Kvaratskhelia Khvicha",
-      "goals": 1,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 1
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "00OiLLms",
@@ -2319,7 +1813,7 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -2337,7 +1831,7 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2355,7 +1849,7 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -2373,8 +1867,27 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
+    },
+    {
+      "player_id": "xbhlstRe",
+      "player_name": "Mads Bidstrup",
+      "goals": 1,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "6Ze5jFyJ",
@@ -2391,7 +1904,25 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 4,
+      "matches_played": 3,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "8IfBwmXp",
+      "player_name": "Maronnier Lucas",
+      "goals": 1,
+      "team_ids": [
+        "fsfAHubD"
+      ],
+      "teams": [
+        {
+          "team_id": "fsfAHubD",
+          "team_name": "Troyes",
+          "goals": 1
+        }
+      ],
+      "team_name": "Troyes",
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2413,25 +1944,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "SpPZDoMh",
-      "player_name": "Merah Khalis",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "jN4fyCB7",
       "player_name": "N'Diaye Mouhamed",
       "goals": 1,
@@ -2446,27 +1958,8 @@
         }
       ],
       "team_name": "Le Havre",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "ttEUhyfq",
-      "player_name": "Nakamura Keito",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "QLjNHnHq",
@@ -2483,7 +1976,7 @@
         }
       ],
       "team_name": "Le Havre",
-      "matches_played": 12,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2505,25 +1998,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "WbWuxonK",
-      "player_name": "Nazinho",
-      "goals": 1,
-      "team_ids": [
-        "2PIvr8o4"
-      ],
-      "teams": [
-        {
-          "team_id": "2PIvr8o4",
-          "team_name": "Monaco",
-          "goals": 1
-        }
-      ],
-      "team_name": "Monaco",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "6acylKhj",
       "player_name": "Ndayishimiye Youssouf",
       "goals": 1,
@@ -2538,27 +2012,8 @@
         }
       ],
       "team_name": "Nice",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "ryKUJs2a",
-      "player_name": "Ndjantou Quentin",
-      "goals": 1,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "PSG",
-          "goals": 1
-        }
-      ],
-      "team_name": "PSG",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "x6Zak7to",
@@ -2575,7 +2030,7 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2593,7 +2048,7 @@
         }
       ],
       "team_name": "Troyes",
-      "matches_played": 11,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -2611,7 +2066,7 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 14,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -2630,7 +2085,7 @@
         }
       ],
       "team_name": "Strasbourg",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
     },
     {
@@ -2648,7 +2103,7 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2666,7 +2121,7 @@
         }
       ],
       "team_name": "Angers",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2688,6 +2143,24 @@
       "matches_played_complete": false
     },
     {
+      "player_id": "lIT1msOF",
+      "player_name": "Samatta Mbwana",
+      "goals": 1,
+      "team_ids": [
+        "CIEe04GT"
+      ],
+      "teams": [
+        {
+          "team_id": "CIEe04GT",
+          "team_name": "Le Havre",
+          "goals": 1
+        }
+      ],
+      "team_name": "Le Havre",
+      "matches_played": 10,
+      "matches_played_complete": true
+    },
+    {
       "player_id": "UZzd4sDM",
       "player_name": "Sasso Vincent",
       "goals": 1,
@@ -2702,7 +2175,7 @@
         }
       ],
       "team_name": "Le Havre",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2720,7 +2193,25 @@
         }
       ],
       "team_name": "Angers",
-      "matches_played": 13,
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "AgROGWlt",
+      "player_name": "Sotoca Florian",
+      "goals": 1,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lens",
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2742,25 +2233,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "dYaeeH8k",
-      "player_name": "Sulc Pavel",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "8vZE0ZJC",
       "player_name": "Sy Lamine",
       "goals": 1,
@@ -2775,7 +2247,7 @@
         }
       ],
       "team_name": "Auxerre",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2793,7 +2265,7 @@
         }
       ],
       "team_name": "Lorient",
-      "matches_played": 14,
+      "matches_played": 13,
       "matches_played_complete": true
     },
     {
@@ -2813,25 +2285,6 @@
       "team_name": "Toulouse",
       "matches_played": null,
       "matches_played_complete": false
-    },
-    {
-      "player_id": "WjEvCrvs",
-      "player_name": "Tessmann Tanner",
-      "goals": 1,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 1
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 14,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "jaNZBJgT",
@@ -2866,7 +2319,25 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 14,
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "AuzyopRB",
+      "player_name": "Udol Matthieu",
+      "goals": 1,
+      "team_ids": [
+        "IBmris38"
+      ],
+      "teams": [
+        {
+          "team_id": "IBmris38",
+          "team_name": "Lens",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lens",
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2884,27 +2355,8 @@
         }
       ],
       "team_name": "Angers",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "OjKXB6ns",
-      "player_name": "Vanderson",
-      "goals": 1,
-      "team_ids": [
-        "2PIvr8o4"
-      ],
-      "teams": [
-        {
-          "team_id": "2PIvr8o4",
-          "team_name": "Monaco",
-          "goals": 1
-        }
-      ],
-      "team_name": "Monaco",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "00cqELZe",
@@ -2921,7 +2373,7 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2939,7 +2391,7 @@
         }
       ],
       "team_name": "Brest",
-      "matches_played": 9,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -2957,7 +2409,7 @@
         }
       ],
       "team_name": "Marseille",
-      "matches_played": 13,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -2975,7 +2427,7 @@
         }
       ],
       "team_name": "Paris FC",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -3120,19 +2572,6 @@
       "away_score": 1
     },
     {
-      "match_id": "INhYSVse",
-      "round_number": 2,
-      "date": "2026-08-28",
-      "source": "flashscore",
-      "snapshot_sha256": "17e6a774eab87ddabef1b467be0cb7a2c16749d4337b401522ff36cf7df4e9cc",
-      "home_team_id": "pfDZL71o",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Lille",
-      "away_team_name": "PSG",
-      "home_score": 2,
-      "away_score": 2
-    },
-    {
       "match_id": "AckQUiDr",
       "round_number": 2,
       "date": "2026-08-29",
@@ -3157,19 +2596,6 @@
       "away_team_name": "Angers",
       "home_score": 1,
       "away_score": 3
-    },
-    {
-      "match_id": "IsqSlD4E",
-      "round_number": 2,
-      "date": "2026-08-29",
-      "source": "flashscore",
-      "snapshot_sha256": "63a94a44ef2b76e45ce866737c39c98e8747fc76e84153f03a3d9ac8b15f984a",
-      "home_team_id": "2akflumR",
-      "away_team_id": "CIEe04GT",
-      "home_team_name": "Lyon",
-      "away_team_name": "Le Havre",
-      "home_score": 1,
-      "away_score": 1
     },
     {
       "match_id": "jyitR9C7",
@@ -3247,32 +2673,6 @@
       "home_team_name": "Toulouse",
       "away_team_name": "Lille",
       "home_score": 0,
-      "away_score": 1
-    },
-    {
-      "match_id": "88oKeLHb",
-      "round_number": 3,
-      "date": "2026-09-04",
-      "source": "flashscore",
-      "snapshot_sha256": "650e740cf6388d8565b334d3b3a1c335ddd30b6e8f5426119b40b011957883fb",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "2PIvr8o4",
-      "home_team_name": "PSG",
-      "away_team_name": "Monaco",
-      "home_score": 1,
-      "away_score": 2
-    },
-    {
-      "match_id": "I7EghnB6",
-      "round_number": 3,
-      "date": "2026-09-04",
-      "source": "flashscore",
-      "snapshot_sha256": "2a2d53ea062804e761d923d5850ab61e22b48a136b8717ac7e91e04e64abe427",
-      "home_team_id": "2akflumR",
-      "away_team_id": "MTLr36WA",
-      "home_team_name": "Lyon",
-      "away_team_name": "Auxerre",
-      "home_score": 3,
       "away_score": 1
     },
     {
@@ -3419,19 +2819,6 @@
       "away_score": 2
     },
     {
-      "match_id": "zu9XMcGc",
-      "round_number": 4,
-      "date": "2026-09-12",
-      "source": "flashscore",
-      "snapshot_sha256": "dda253197e546ad576af6f4ed06dabd8e2075ad553647c48bb8dcc6a612a3faa",
-      "home_team_id": "0OEHEprs",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Paris FC",
-      "away_team_name": "Lyon",
-      "home_score": 0,
-      "away_score": 0
-    },
-    {
       "match_id": "65S76xWG",
       "round_number": 4,
       "date": "2026-09-13",
@@ -3458,19 +2845,6 @@
       "away_score": 0
     },
     {
-      "match_id": "QRQiAKWi",
-      "round_number": 4,
-      "date": "2026-09-13",
-      "source": "flashscore",
-      "snapshot_sha256": "dcb184d8012d45fa4e09b0fdaf13de90d8c3c06c83cc146125fd2880f34acaad",
-      "home_team_id": "Cr4VGaUl",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Brest",
-      "away_team_name": "PSG",
-      "home_score": 0,
-      "away_score": 1
-    },
-    {
       "match_id": "dSbbQWMk",
       "round_number": 5,
       "date": "2026-09-18",
@@ -3495,19 +2869,6 @@
       "away_team_name": "Le Havre",
       "home_score": 3,
       "away_score": 2
-    },
-    {
-      "match_id": "Kn5KXEUF",
-      "round_number": 5,
-      "date": "2026-09-19",
-      "source": "flashscore",
-      "snapshot_sha256": "111a53f2ad4f10c2900532716bafe44513af3fdf2e775d4856b0181236427b08",
-      "home_team_id": "2akflumR",
-      "away_team_id": "d2nnj1IE",
-      "home_team_name": "Lyon",
-      "away_team_name": "Rennes",
-      "home_score": 4,
-      "away_score": 0
     },
     {
       "match_id": "dnkhnEq9",
@@ -3562,19 +2923,6 @@
       "away_score": 1
     },
     {
-      "match_id": "SC8SVhaS",
-      "round_number": 5,
-      "date": "2026-09-20",
-      "source": "flashscore",
-      "snapshot_sha256": "ec864626462d4dfc8ed891fa1fdcfdc32c9f03e3fd1d6e44e73b8847533c6f36",
-      "home_team_id": "SblU3Hee",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Marseille",
-      "away_team_name": "PSG",
-      "home_score": 1,
-      "away_score": 2
-    },
-    {
       "match_id": "Uuc6OAi2",
       "round_number": 5,
       "date": "2026-09-20",
@@ -3585,32 +2933,6 @@
       "home_team_name": "Nice",
       "away_team_name": "Lille",
       "home_score": 2,
-      "away_score": 1
-    },
-    {
-      "match_id": "MFDuQNS6",
-      "round_number": 6,
-      "date": "2026-10-09",
-      "source": "flashscore",
-      "snapshot_sha256": "17f936fee2287b091f189d5f2fc6ec92313339ca851864d0ff8c40315ac14ed9",
-      "home_team_id": "IBmris38",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Lens",
-      "away_team_name": "Lyon",
-      "home_score": 2,
-      "away_score": 1
-    },
-    {
-      "match_id": "K6cIM9wC",
-      "round_number": 6,
-      "date": "2026-10-10",
-      "source": "flashscore",
-      "snapshot_sha256": "2ee4507141981bcb984eef4853de3bca55d6e61f8a21b6037a1724adfd137314",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "ER0NeOOp",
-      "home_team_name": "PSG",
-      "away_team_name": "Le Mans",
-      "home_score": 3,
       "away_score": 1
     },
     {
@@ -3744,19 +3066,6 @@
       "away_score": 3
     },
     {
-      "match_id": "f3OwnQ6N",
-      "round_number": 7,
-      "date": "2026-10-17",
-      "source": "flashscore",
-      "snapshot_sha256": "ea7a9bc8e74676241176240ba53bd25e68da506637da157e9ec7d664aa9e2d1b",
-      "home_team_id": "nP6UzIU1",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Strasbourg",
-      "away_team_name": "PSG",
-      "home_score": 1,
-      "away_score": 3
-    },
-    {
       "match_id": "8SJFiUxn",
       "round_number": 7,
       "date": "2026-10-18",
@@ -3768,19 +3077,6 @@
       "away_team_name": "Monaco",
       "home_score": 1,
       "away_score": 0
-    },
-    {
-      "match_id": "EPMNk87b",
-      "round_number": 7,
-      "date": "2026-10-18",
-      "source": "flashscore",
-      "snapshot_sha256": "f799f1824aea1d8b18ad47293e51c4a7dd76ae001f40398f133e8264419e39eb",
-      "home_team_id": "2akflumR",
-      "away_team_id": "YagoQJpq",
-      "home_team_name": "Lyon",
-      "away_team_name": "Nice",
-      "home_score": 2,
-      "away_score": 1
     },
     {
       "match_id": "j9vrwVNh",
@@ -3926,19 +3222,6 @@
       "away_score": 3
     },
     {
-      "match_id": "zyZq2xcL",
-      "round_number": 8,
-      "date": "2026-10-26",
-      "source": "flashscore",
-      "snapshot_sha256": "4bea91dcf6afffe7c60f5d196bded021529314b5a182f0bd2b279ba019512bbf",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "2akflumR",
-      "home_team_name": "PSG",
-      "away_team_name": "Lyon",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "dOOA5B3D",
       "round_number": 9,
       "date": "2026-10-30",
@@ -3963,19 +3246,6 @@
       "away_team_name": "Lens",
       "home_score": 1,
       "away_score": 0
-    },
-    {
-      "match_id": "ncRVhYJ7",
-      "round_number": 9,
-      "date": "2026-10-30",
-      "source": "flashscore",
-      "snapshot_sha256": "25686d8287612abc4144a1413a83352bf91ec05e2c9860aa1d777b8cd0941306",
-      "home_team_id": "CIEe04GT",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Le Havre",
-      "away_team_name": "PSG",
-      "home_score": 1,
-      "away_score": 5
     },
     {
       "match_id": "SQ5zMWmf",
@@ -4017,19 +3287,6 @@
       "away_score": 1
     },
     {
-      "match_id": "dj3e9g4l",
-      "round_number": 9,
-      "date": "2026-11-01",
-      "source": "flashscore",
-      "snapshot_sha256": "c0e42c0baca1a7301d4f559e45314f3e85aa84f67295d8097fe6559c1bf26d0c",
-      "home_team_id": "2akflumR",
-      "away_team_id": "SAlF91iL",
-      "home_team_name": "Lyon",
-      "away_team_name": "Angers",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "lIBdTEeK",
       "round_number": 9,
       "date": "2026-11-01",
@@ -4069,19 +3326,6 @@
       "away_score": 1
     },
     {
-      "match_id": "fs9eEuno",
-      "round_number": 10,
-      "date": "2026-11-07",
-      "source": "flashscore",
-      "snapshot_sha256": "64880cd20d4951fafe3fd3d83d75063f24fab5a453663c06f2e7b2bddecdb992",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "fsfAHubD",
-      "home_team_name": "PSG",
-      "away_team_name": "Troyes",
-      "home_score": 1,
-      "away_score": 0
-    },
-    {
       "match_id": "ne2jIlmJ",
       "round_number": 10,
       "date": "2026-11-07",
@@ -4106,19 +3350,6 @@
       "away_team_name": "Lorient",
       "home_score": 0,
       "away_score": 2
-    },
-    {
-      "match_id": "E1fxthuQ",
-      "round_number": 10,
-      "date": "2026-11-08",
-      "source": "flashscore",
-      "snapshot_sha256": "a678ad1a416d51d1a020d9ba21c4b2a0dd1a1653d009b8dfc76b20100afea95f",
-      "home_team_id": "Cr4VGaUl",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Brest",
-      "away_team_name": "Lyon",
-      "home_score": 2,
-      "away_score": 0
     },
     {
       "match_id": "IcqGY9Xa",
@@ -4199,19 +3430,6 @@
       "away_score": 1
     },
     {
-      "match_id": "Ch0xovNM",
-      "round_number": 11,
-      "date": "2026-11-21",
-      "source": "flashscore",
-      "snapshot_sha256": "ace76d3c462a1b70d23a34dfe9b9490b430223972bc37e0e221a2a7d7164db3a",
-      "home_team_id": "YagoQJpq",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Nice",
-      "away_team_name": "PSG",
-      "home_score": 2,
-      "away_score": 3
-    },
-    {
       "match_id": "GlkGwdFd",
       "round_number": 11,
       "date": "2026-11-21",
@@ -4221,19 +3439,6 @@
       "away_team_id": "Cr4VGaUl",
       "home_team_name": "Strasbourg",
       "away_team_name": "Brest",
-      "home_score": 0,
-      "away_score": 1
-    },
-    {
-      "match_id": "zgG4Wv8T",
-      "round_number": 11,
-      "date": "2026-11-21",
-      "source": "flashscore",
-      "snapshot_sha256": "ed32e690a909ba9ff9f0f54eb7eb9f178da6722334c249f878bad7b58e5be699",
-      "home_team_id": "pfDZL71o",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Lille",
-      "away_team_name": "Lyon",
       "home_score": 0,
       "away_score": 1
     },
@@ -4329,19 +3534,6 @@
       "away_score": 1
     },
     {
-      "match_id": "WbEQlsue",
-      "round_number": 12,
-      "date": "2026-11-28",
-      "source": "flashscore",
-      "snapshot_sha256": "4cf19e01dccd26a67b618e8876dfe74b528cefef2d9427d8fbe036fb46e7e1ba",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "jgNAYRGi",
-      "home_team_name": "PSG",
-      "away_team_name": "Lorient",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "ze7uboI8",
       "round_number": 12,
       "date": "2026-11-28",
@@ -4368,19 +3560,6 @@
       "away_score": 2
     },
     {
-      "match_id": "S2PndPnL",
-      "round_number": 12,
-      "date": "2026-11-29",
-      "source": "flashscore",
-      "snapshot_sha256": "6ba40cb6cc6bc79f01f1615d44fdc7009ef175e4468efe0335efbc768da7b40b",
-      "home_team_id": "2akflumR",
-      "away_team_id": "2PIvr8o4",
-      "home_team_name": "Lyon",
-      "away_team_name": "Monaco",
-      "home_score": 1,
-      "away_score": 3
-    },
-    {
       "match_id": "vPHYnL97",
       "round_number": 12,
       "date": "2026-11-29",
@@ -4391,19 +3570,6 @@
       "home_team_name": "Toulouse",
       "away_team_name": "Rennes",
       "home_score": 3,
-      "away_score": 2
-    },
-    {
-      "match_id": "YoDu3Xa5",
-      "round_number": 13,
-      "date": "2026-12-04",
-      "source": "flashscore",
-      "snapshot_sha256": "8df6143e1fe344dca66b27f3862de5e187e60af18bcb1d2eb5d669c3552225be",
-      "home_team_id": "MLmY2yB1",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Toulouse",
-      "away_team_name": "PSG",
-      "home_score": 0,
       "away_score": 2
     },
     {
@@ -4498,19 +3664,6 @@
       "away_score": 3
     },
     {
-      "match_id": "tCGm1BUH",
-      "round_number": 13,
-      "date": "2026-12-06",
-      "source": "flashscore",
-      "snapshot_sha256": "bc9a72f7b1aa65ae4a630abd54d8b2be71c11b143effa67218fa114b41333325",
-      "home_team_id": "fsfAHubD",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Troyes",
-      "away_team_name": "Lyon",
-      "home_score": 1,
-      "away_score": 2
-    },
-    {
       "match_id": "Uk44Jhpn",
       "round_number": 14,
       "date": "2026-12-11",
@@ -4547,19 +3700,6 @@
       "home_team_name": "Angers",
       "away_team_name": "Strasbourg",
       "home_score": 1,
-      "away_score": 0
-    },
-    {
-      "match_id": "nTkhU9b4",
-      "round_number": 14,
-      "date": "2026-12-12",
-      "source": "flashscore",
-      "snapshot_sha256": "5ac110ddd8968dd37e5d50d5917d3989b8422e00effa9f63e59c5f4b7574738f",
-      "home_team_id": "CjhkPw0k",
-      "away_team_id": "0OEHEprs",
-      "home_team_name": "PSG",
-      "away_team_name": "Paris FC",
-      "home_score": 2,
       "away_score": 0
     },
     {
@@ -4612,19 +3752,6 @@
       "home_team_name": "Rennes",
       "away_team_name": "Monaco",
       "home_score": 4,
-      "away_score": 2
-    },
-    {
-      "match_id": "n9ab8Syo",
-      "round_number": 14,
-      "date": "2026-12-13",
-      "source": "flashscore",
-      "snapshot_sha256": "c8f2dc21105a59f2d9069f7e24e06d692f32a9e4e10badb9beb7ac50f50938a3",
-      "home_team_id": "2akflumR",
-      "away_team_id": "SblU3Hee",
-      "home_team_name": "Lyon",
-      "away_team_name": "Marseille",
-      "home_score": 1,
       "away_score": 2
     }
   ],

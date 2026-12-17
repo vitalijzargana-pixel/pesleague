@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 2
   },
-  "generated_at": "2026-12-17T08:04:07.894984+00:00",
+  "generated_at": "2026-12-17T08:13:24.307719+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 20,
-  "selected_round_completed_matches": 10,
-  "goals_total": 51,
+  "completed_matches_in_scope": 18,
+  "selected_round_completed_matches": 8,
+  "goals_total": 43,
   "scorers": [
     {
       "player_id": "Wl4EyKZk",
@@ -63,7 +63,7 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -81,64 +81,7 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "2c2ipETG",
-      "player_name": "Lopez Fermin",
-      "goals": 2,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 2
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "xtBsDPam",
-      "player_name": "Raphinha",
-      "goals": 2,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 2
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "GvIzwgo8",
-      "player_name": "Adeyemi Karim",
-      "goals": 1,
-      "team_ids": [
-        "SKbpVP5K"
-      ],
-      "teams": [
-        {
-          "team_id": "SKbpVP5K",
-          "team_name": "Barcelona",
-          "goals": 1
-        }
-      ],
-      "team_name": "Barcelona",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -157,7 +100,7 @@
         }
       ],
       "team_name": "Elche",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -175,7 +118,7 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -234,25 +177,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "QNvlPm7s",
-      "player_name": "Bellingham Jude",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "IeVXGQOi",
       "player_name": "Budimir Ante",
       "goals": 1,
@@ -269,25 +193,6 @@
       "team_name": "Osasuna",
       "matches_played": 2,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "b13gbSqm",
-      "player_name": "Calatrava Alex",
-      "goals": 1,
-      "team_ids": [
-        "QFfPdh1J"
-      ],
-      "teams": [
-        {
-          "team_id": "QFfPdh1J",
-          "team_name": "Espanyol",
-          "goals": 1
-        }
-      ],
-      "team_name": "Espanyol",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "fFlZRkvF",
@@ -340,7 +245,7 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true
     },
     {
@@ -376,26 +281,7 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "WURwLTen",
-      "player_name": "Espi Carlos",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -414,7 +300,7 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -722,7 +608,7 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -831,7 +717,7 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     }
@@ -1011,19 +897,6 @@
       "away_score": 0
     },
     {
-      "match_id": "l8fgco7b",
-      "round_number": 2,
-      "date": "2026-08-22",
-      "source": "flashscore",
-      "snapshot_sha256": "7316395e69246e3abeee38d45c28cf6d56000d9e1cea8fe46bedf2c59c9eda90",
-      "home_team_id": "QFfPdh1J",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Espanyol",
-      "away_team_name": "Real Madrid",
-      "home_score": 1,
-      "away_score": 2
-    },
-    {
       "match_id": "pzUKeYVg",
       "round_number": 2,
       "date": "2026-08-22",
@@ -1035,19 +908,6 @@
       "away_team_name": "Sevilla",
       "home_score": 1,
       "away_score": 3
-    },
-    {
-      "match_id": "Gfdoa7xn",
-      "round_number": 2,
-      "date": "2026-08-23",
-      "source": "flashscore",
-      "snapshot_sha256": "3a042c74653df871d304081571693e968c793403f5c005552f7aae159f37f195",
-      "home_team_id": "4jl02tPF",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Elche",
-      "away_team_name": "Barcelona",
-      "home_score": 0,
-      "away_score": 5
     },
     {
       "match_id": "ImSSgC06",

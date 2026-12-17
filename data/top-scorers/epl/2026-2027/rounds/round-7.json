@@ -6,50 +6,12 @@
     "stage": "regular",
     "round_number": 7
   },
-  "generated_at": "2026-12-17T08:04:04.123956+00:00",
+  "generated_at": "2026-12-17T08:13:20.897428+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 70,
-  "selected_round_completed_matches": 10,
-  "goals_total": 193,
+  "completed_matches_in_scope": 59,
+  "selected_round_completed_matches": 8,
+  "goals_total": 161,
   "scorers": [
-    {
-      "player_id": "UmV9iQmE",
-      "player_name": "Haaland Erling Braut",
-      "goals": 9,
-      "team_ids": [
-        "Wtn9Stg0"
-      ],
-      "teams": [
-        {
-          "team_id": "Wtn9Stg0",
-          "team_name": "Manchester City",
-          "goals": 9
-        }
-      ],
-      "team_name": "Manchester City",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "p41IV42c",
-      "player_name": "Isak Alexander",
-      "goals": 6,
-      "team_ids": [
-        "lId4TMwf"
-      ],
-      "teams": [
-        {
-          "team_id": "lId4TMwf",
-          "team_name": "Liverpool",
-          "goals": 6
-        }
-      ],
-      "team_name": "Liverpool",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
     {
       "player_id": "CAmJERl2",
       "player_name": "Joao Pedro",
@@ -87,25 +49,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "vm0eu2V3",
-      "player_name": "Cherki Rayan",
-      "goals": 4,
-      "team_ids": [
-        "Wtn9Stg0"
-      ],
-      "teams": [
-        {
-          "team_id": "Wtn9Stg0",
-          "team_name": "Manchester City",
-          "goals": 4
-        }
-      ],
-      "team_name": "Manchester City",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "8KDrOl80",
       "player_name": "Mbeumo Bryan",
       "goals": 4,
@@ -120,7 +63,7 @@
         }
       ],
       "team_name": "Manchester Utd",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -178,25 +121,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "pfAvgQUT",
-      "player_name": "Brobbey Brian",
-      "goals": 3,
-      "team_ids": [
-        "WSzc94ws"
-      ],
-      "teams": [
-        {
-          "team_id": "WSzc94ws",
-          "team_name": "Sunderland",
-          "goals": 3
-        }
-      ],
-      "team_name": "Sunderland",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "GYvAMDm2",
       "player_name": "Fernandes Bruno",
       "goals": 3,
@@ -211,7 +135,7 @@
         }
       ],
       "team_name": "Manchester Utd",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -319,7 +243,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -373,7 +297,7 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 7,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -446,7 +370,7 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 7,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -466,25 +390,6 @@
       "team_name": "Bournemouth",
       "matches_played": null,
       "matches_played_complete": false
-    },
-    {
-      "player_id": "KCdpVxYS",
-      "player_name": "Flemming Zian",
-      "goals": 2,
-      "team_ids": [
-        "thqhB2MB"
-      ],
-      "teams": [
-        {
-          "team_id": "thqhB2MB",
-          "team_name": "Ipswich",
-          "goals": 2
-        }
-      ],
-      "team_name": "Ipswich",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "xtyKanzU",
@@ -573,7 +478,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -591,27 +496,8 @@
         }
       ],
       "team_name": "Fulham",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "UyeRftbc",
-      "player_name": "Lewis-Potter Keane",
-      "goals": 2,
-      "team_ids": [
-        "xYe7DwID"
-      ],
-      "teams": [
-        {
-          "team_id": "xYe7DwID",
-          "team_name": "Brentford",
-          "goals": 2
-        }
-      ],
-      "team_name": "Brentford",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "pIqmcnKc",
@@ -646,46 +532,8 @@
         }
       ],
       "team_name": "Crystal Palace",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "EBMXXrd3",
-      "player_name": "Munoz Victor",
-      "goals": 2,
-      "team_ids": [
-        "lId4TMwf"
-      ],
-      "teams": [
-        {
-          "team_id": "lId4TMwf",
-          "team_name": "Liverpool",
-          "goals": 2
-        }
-      ],
-      "team_name": "Liverpool",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "EmmpFCXN",
-      "player_name": "Ndoye Dan",
-      "goals": 2,
-      "team_ids": [
-        "UsushcZr"
-      ],
-      "teams": [
-        {
-          "team_id": "UsushcZr",
-          "team_name": "Nottingham",
-          "goals": 2
-        }
-      ],
-      "team_name": "Nottingham",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "ID32TGhp",
@@ -738,27 +586,8 @@
         }
       ],
       "team_name": "Coventry",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "r1Gz1yPk",
-      "player_name": "Semenyo Antoine",
-      "goals": 2,
-      "team_ids": [
-        "Wtn9Stg0"
-      ],
-      "teams": [
-        {
-          "team_id": "Wtn9Stg0",
-          "team_name": "Manchester City",
-          "goals": 2
-        }
-      ],
-      "team_name": "Manchester City",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "jq2xC9XI",
@@ -811,7 +640,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -829,8 +658,27 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
+    },
+    {
+      "player_id": "p41IV42c",
+      "player_name": "Alexander Isak",
+      "goals": 1,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "team_name": "Liverpool",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "2m3ojzuh",
@@ -883,7 +731,7 @@
         }
       ],
       "team_name": "Sunderland",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -901,7 +749,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1081,7 +929,7 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 6,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -1099,7 +947,7 @@
         }
       ],
       "team_name": "Manchester Utd",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1117,7 +965,7 @@
         }
       ],
       "team_name": "Coventry",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1153,27 +1001,8 @@
         }
       ],
       "team_name": "Nottingham",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "lMHcYK4f",
-      "player_name": "Doku Jeremy",
-      "goals": 1,
-      "team_ids": [
-        "Wtn9Stg0"
-      ],
-      "teams": [
-        {
-          "team_id": "Wtn9Stg0",
-          "team_name": "Manchester City",
-          "goals": 1
-        }
-      ],
-      "team_name": "Manchester City",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "xEyAI7pm",
@@ -1194,8 +1023,8 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "nZnbEVWP",
-      "player_name": "Fernandez Enzo",
+      "player_id": "UmV9iQmE",
+      "player_name": "Erling Haaland",
       "goals": 1,
       "team_ids": [
         "Wtn9Stg0"
@@ -1208,28 +1037,27 @@
         }
       ],
       "team_name": "Manchester City",
-      "matches_played": 7,
+      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
     {
-      "player_id": "E7XjDJns",
-      "player_name": "Foden Phil",
+      "player_id": "KCdpVxYS",
+      "player_name": "Flemming Zian",
       "goals": 1,
       "team_ids": [
-        "Wtn9Stg0"
+        "thqhB2MB"
       ],
       "teams": [
         {
-          "team_id": "Wtn9Stg0",
-          "team_name": "Manchester City",
+          "team_id": "thqhB2MB",
+          "team_name": "Ipswich",
           "goals": 1
         }
       ],
-      "team_name": "Manchester City",
-      "matches_played": 7,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "team_name": "Ipswich",
+      "matches_played": 3,
+      "matches_played_complete": true
     },
     {
       "player_id": "dtbJO8B3",
@@ -1264,7 +1092,7 @@
         }
       ],
       "team_name": "Fulham",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1302,25 +1130,6 @@
       "team_name": "Everton",
       "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "beZNT1bB",
-      "player_name": "Gibbs-White Morgan",
-      "goals": 1,
-      "team_ids": [
-        "UsushcZr"
-      ],
-      "teams": [
-        {
-          "team_id": "UsushcZr",
-          "team_name": "Nottingham",
-          "goals": 1
-        }
-      ],
-      "team_name": "Nottingham",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "KrSC9Fhb",
@@ -1391,7 +1200,7 @@
         }
       ],
       "team_name": "Nottingham",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -1409,7 +1218,7 @@
         }
       ],
       "team_name": "Sunderland",
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1427,7 +1236,7 @@
         }
       ],
       "team_name": "Fulham",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1482,7 +1291,7 @@
         }
       ],
       "team_name": "Crystal Palace",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1500,7 +1309,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1518,7 +1327,7 @@
         }
       ],
       "team_name": "Crystal Palace",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1554,7 +1363,7 @@
         }
       ],
       "team_name": "Crystal Palace",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1590,7 +1399,7 @@
         }
       ],
       "team_name": "Sunderland",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1609,6 +1418,24 @@
       ],
       "team_name": "Crystal Palace",
       "matches_played": 4,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "UyeRftbc",
+      "player_name": "Lewis-Potter Keane",
+      "goals": 1,
+      "team_ids": [
+        "xYe7DwID"
+      ],
+      "teams": [
+        {
+          "team_id": "xYe7DwID",
+          "team_name": "Brentford",
+          "goals": 1
+        }
+      ],
+      "team_name": "Brentford",
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1646,25 +1473,6 @@
       "team_name": "Arsenal",
       "matches_played": 4,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "6kfQTp18",
-      "player_name": "Maeda Daizen",
-      "goals": 1,
-      "team_ids": [
-        "thqhB2MB"
-      ],
-      "teams": [
-        {
-          "team_id": "thqhB2MB",
-          "team_name": "Ipswich",
-          "goals": 1
-        }
-      ],
-      "team_name": "Ipswich",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "CnBQp2sj",
@@ -1775,6 +1583,24 @@
       "matches_played_complete": true
     },
     {
+      "player_id": "EmmpFCXN",
+      "player_name": "Ndoye Dan",
+      "goals": 1,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Nottingham",
+      "matches_played": 6,
+      "matches_played_complete": true
+    },
+    {
       "player_id": "4ETEZJ7p",
       "player_name": "O'Shea Dara",
       "goals": 1,
@@ -1789,7 +1615,7 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 7,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1825,7 +1651,7 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 7,
+      "matches_played": 5,
       "matches_played_complete": true
     },
     {
@@ -1861,7 +1687,7 @@
         }
       ],
       "team_name": "Crystal Palace",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -1915,7 +1741,7 @@
         }
       ],
       "team_name": "Manchester Utd",
-      "matches_played": 4,
+      "matches_played": 3,
       "matches_played_complete": true
     },
     {
@@ -1951,7 +1777,7 @@
         }
       ],
       "team_name": "Coventry",
-      "matches_played": 4,
+      "matches_played": 3,
       "matches_played_complete": true
     },
     {
@@ -2023,7 +1849,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2150,7 +1976,7 @@
         }
       ],
       "team_name": "Brentford",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     }
   ],
@@ -2290,32 +2116,6 @@
       "away_score": 3
     },
     {
-      "match_id": "C0b6Sk9l",
-      "round_number": 2,
-      "date": "2026-08-28",
-      "source": "flashscore",
-      "snapshot_sha256": "f3ccc686ab3c0622bcb90bf58d4406789904173d8f022492e941b7f73eb48365",
-      "home_team_id": "AovF1Mia",
-      "away_team_id": "Wtn9Stg0",
-      "home_team_name": "Crystal Palace",
-      "away_team_name": "Manchester City",
-      "home_score": 1,
-      "away_score": 4
-    },
-    {
-      "match_id": "CYJLO78D",
-      "round_number": 2,
-      "date": "2026-08-29",
-      "source": "flashscore",
-      "snapshot_sha256": "311edbee7c942b1a7687f2db11b3be5b07cea36196c21ddd91f869ee77531e87",
-      "home_team_id": "lId4TMwf",
-      "away_team_id": "UsushcZr",
-      "home_team_name": "Liverpool",
-      "away_team_name": "Nottingham",
-      "home_score": 2,
-      "away_score": 2
-    },
-    {
       "match_id": "GUCzYBoR",
       "round_number": 2,
       "date": "2026-08-29",
@@ -2420,19 +2220,6 @@
       "away_score": 1
     },
     {
-      "match_id": "CIuslOyP",
-      "round_number": 3,
-      "date": "2026-09-04",
-      "source": "flashscore",
-      "snapshot_sha256": "30dba8c3c417c4e911eb0814cd9013299ab6645d94598fd88f39df5baafed998",
-      "home_team_id": "thqhB2MB",
-      "away_team_id": "lId4TMwf",
-      "home_team_name": "Ipswich",
-      "away_team_name": "Liverpool",
-      "home_score": 0,
-      "away_score": 2
-    },
-    {
       "match_id": "25c1yohJ",
       "round_number": 3,
       "date": "2026-09-05",
@@ -2444,19 +2231,6 @@
       "away_team_name": "Sunderland",
       "home_score": 1,
       "away_score": 1
-    },
-    {
-      "match_id": "2sLj8RMt",
-      "round_number": 3,
-      "date": "2026-09-05",
-      "source": "flashscore",
-      "snapshot_sha256": "c47780347e19703b520ae4b242b55ace2e1e1cd074b6fb22779a9bbff0bedcc5",
-      "home_team_id": "Wtn9Stg0",
-      "away_team_id": "GOvB22xg",
-      "home_team_name": "Manchester City",
-      "away_team_name": "Coventry",
-      "home_score": 1,
-      "away_score": 0
     },
     {
       "match_id": "A7Ob65ig",
@@ -2615,19 +2389,6 @@
       "away_score": 3
     },
     {
-      "match_id": "YRWOt1od",
-      "round_number": 4,
-      "date": "2026-09-12",
-      "source": "flashscore",
-      "snapshot_sha256": "35e6de955187438f8433106e1889dde5a0a2c240b967b95ab9396fd966a04c44",
-      "home_team_id": "lId4TMwf",
-      "away_team_id": "69ZiU2Om",
-      "home_team_name": "Liverpool",
-      "away_team_name": "Fulham",
-      "home_score": 0,
-      "away_score": 0
-    },
-    {
       "match_id": "YoNI2r8F",
       "round_number": 4,
       "date": "2026-09-12",
@@ -2639,19 +2400,6 @@
       "away_team_name": "Arsenal",
       "home_score": 0,
       "away_score": 2
-    },
-    {
-      "match_id": "0YOA44w3",
-      "round_number": 4,
-      "date": "2026-09-13",
-      "source": "flashscore",
-      "snapshot_sha256": "5e67010f55d69aaece4e1252c9abd051dafc5f732bda9ef4379cbb2e4a26dfdd",
-      "home_team_id": "ppjDR086",
-      "away_team_id": "Wtn9Stg0",
-      "home_team_name": "Manchester Utd",
-      "away_team_name": "Manchester City",
-      "home_score": 0,
-      "away_score": 1
     },
     {
       "match_id": "OYvwj5O9",
@@ -2756,32 +2504,6 @@
       "away_team_name": "Ipswich",
       "home_score": 1,
       "away_score": 0
-    },
-    {
-      "match_id": "fZCq6HE7",
-      "round_number": 5,
-      "date": "2026-09-20",
-      "source": "flashscore",
-      "snapshot_sha256": "046310e795454c65b824d91c0a51e7003fa7e44e6831d22976ff82931f87dfab",
-      "home_team_id": "Wtn9Stg0",
-      "away_team_id": "WSzc94ws",
-      "home_team_name": "Manchester City",
-      "away_team_name": "Sunderland",
-      "home_score": 5,
-      "away_score": 3
-    },
-    {
-      "match_id": "joCde00k",
-      "round_number": 5,
-      "date": "2026-09-20",
-      "source": "flashscore",
-      "snapshot_sha256": "c1a023acd7fecbebd380537811d2e32c91052af86d01a3c1191e8e3f329f514d",
-      "home_team_id": "OtpNdwrc",
-      "away_team_id": "lId4TMwf",
-      "home_team_name": "Bournemouth",
-      "away_team_name": "Liverpool",
-      "home_score": 0,
-      "away_score": 1
     },
     {
       "match_id": "n99y8wpe",
@@ -2914,19 +2636,6 @@
       "away_score": 1
     },
     {
-      "match_id": "p0aFxkkn",
-      "round_number": 6,
-      "date": "2026-10-11",
-      "source": "flashscore",
-      "snapshot_sha256": "da4614ff77565df40c53830f443c8cfd6eac3be16bbb38a41e9430a277395766",
-      "home_team_id": "lId4TMwf",
-      "away_team_id": "Wtn9Stg0",
-      "home_team_name": "Liverpool",
-      "away_team_name": "Manchester City",
-      "home_score": 0,
-      "away_score": 3
-    },
-    {
       "match_id": "tW4rOkzg",
       "round_number": 6,
       "date": "2026-10-12",
@@ -2938,19 +2647,6 @@
       "away_team_name": "Newcastle",
       "home_score": 4,
       "away_score": 1
-    },
-    {
-      "match_id": "2Jf9ROto",
-      "round_number": 7,
-      "date": "2026-10-17",
-      "source": "flashscore",
-      "snapshot_sha256": "16f2518917a9f665b12446965b99a8088058ba068d18407f1afb94be1403f3fe",
-      "home_team_id": "xYe7DwID",
-      "away_team_id": "lId4TMwf",
-      "home_team_name": "Brentford",
-      "away_team_name": "Liverpool",
-      "home_score": 1,
-      "away_score": 2
     },
     {
       "match_id": "2wo3m634",
@@ -2990,19 +2686,6 @@
       "away_team_name": "Aston Villa",
       "home_score": 0,
       "away_score": 1
-    },
-    {
-      "match_id": "hjYlv2Qj",
-      "round_number": 7,
-      "date": "2026-10-17",
-      "source": "flashscore",
-      "snapshot_sha256": "f753abf2dc4de3c8510c6d1c014fa35f337d73643a7924f938044a53e993a180",
-      "home_team_id": "Wtn9Stg0",
-      "away_team_id": "thqhB2MB",
-      "home_team_name": "Manchester City",
-      "away_team_name": "Ipswich",
-      "home_score": 3,
-      "away_score": 2
     },
     {
       "match_id": "Y34wXpJN",

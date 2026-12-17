@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 13
   },
-  "generated_at": "2026-12-17T08:04:18.022402+00:00",
+  "generated_at": "2026-12-17T08:13:33.153086+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 130,
-  "selected_round_completed_matches": 10,
-  "goals_total": 387,
+  "completed_matches_in_scope": 118,
+  "selected_round_completed_matches": 9,
+  "goals_total": 341,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -27,27 +27,8 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "hMMX02Fm",
-      "player_name": "Thuram Marcus",
-      "goals": 10,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 10
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "ltufISa9",
@@ -119,46 +100,8 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "QHk1CXUh",
-      "player_name": "Martinez Lautaro",
-      "goals": 6,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 6
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "0QNoKs1B",
-      "player_name": "Moreira Diego",
-      "goals": 6,
-      "team_ids": [
-        "8Sa8HInO"
-      ],
-      "teams": [
-        {
-          "team_id": "8Sa8HInO",
-          "team_name": "AC Milan",
-          "goals": 6
-        }
-      ],
-      "team_name": "AC Milan",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "Uma3vLeI",
@@ -194,7 +137,7 @@
         }
       ],
       "team_name": "Genoa",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -230,26 +173,7 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "dKXxEOKj",
-      "player_name": "Esposito Francesco",
-      "goals": 5,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 5
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -304,7 +228,7 @@
         }
       ],
       "team_name": "Cagliari",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -326,8 +250,8 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "vTuaEfRq",
-      "player_name": "Pulisic Christian",
+      "player_id": "0QNoKs1B",
+      "player_name": "Moreira Diego",
       "goals": 5,
       "team_ids": [
         "8Sa8HInO"
@@ -340,26 +264,7 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "l08EAP2Q",
-      "player_name": "Rabiot Adrien",
-      "goals": 5,
-      "team_ids": [
-        "8Sa8HInO"
-      ],
-      "teams": [
-        {
-          "team_id": "8Sa8HInO",
-          "team_name": "AC Milan",
-          "goals": 5
-        }
-      ],
-      "team_name": "AC Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -378,7 +283,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -414,7 +319,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -432,7 +337,7 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -450,7 +355,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -468,8 +373,46 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
+    },
+    {
+      "player_id": "vTuaEfRq",
+      "player_name": "Pulisic Christian",
+      "goals": 4,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "AC Milan",
+          "goals": 4
+        }
+      ],
+      "team_name": "AC Milan",
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
+    },
+    {
+      "player_id": "l08EAP2Q",
+      "player_name": "Rabiot Adrien",
+      "goals": 4,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "AC Milan",
+          "goals": 4
+        }
+      ],
+      "team_name": "AC Milan",
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "YBPBtjuL",
@@ -504,7 +447,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -522,7 +465,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -562,82 +505,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "2eOa3r1T",
-      "player_name": "De Ketelaere Charles",
-      "goals": 3,
-      "team_ids": [
-        "8C9JjMXu"
-      ],
-      "teams": [
-        {
-          "team_id": "8C9JjMXu",
-          "team_name": "Atalanta",
-          "goals": 3
-        }
-      ],
-      "team_name": "Atalanta",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "4W6Geckd",
-      "player_name": "Ekkelenkamp Jurgen",
-      "goals": 3,
-      "team_ids": [
-        "rXw8YKDE"
-      ],
-      "teams": [
-        {
-          "team_id": "rXw8YKDE",
-          "team_name": "Udinese",
-          "goals": 3
-        }
-      ],
-      "team_name": "Udinese",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "vDVD8EAA",
-      "player_name": "Elmas Eljif",
-      "goals": 3,
-      "team_ids": [
-        "8C9JjMXu"
-      ],
-      "teams": [
-        {
-          "team_id": "8C9JjMXu",
-          "team_name": "Atalanta",
-          "goals": 3
-        }
-      ],
-      "team_name": "Atalanta",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "0lk9Mt7D",
-      "player_name": "Hojlund Rasmus",
-      "goals": 3,
-      "team_ids": [
-        "69Dxbc61"
-      ],
-      "teams": [
-        {
-          "team_id": "69Dxbc61",
-          "team_name": "Napoli",
-          "goals": 3
-        }
-      ],
-      "team_name": "Napoli",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "b7dng8al",
       "player_name": "Kvernadze Giorgi",
       "goals": 3,
@@ -670,7 +537,7 @@
         }
       ],
       "team_name": "Parma",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -725,7 +592,7 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -743,7 +610,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -761,7 +628,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -779,7 +646,7 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -821,25 +688,6 @@
       "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
-      "player_id": "dMS6iFY2",
-      "player_name": "Sucic Petar",
-      "goals": 3,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 3
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "nks9eiQ4",
       "player_name": "Adams Akor",
       "goals": 2,
@@ -854,27 +702,8 @@
         }
       ],
       "team_name": "Venezia",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "QZQkZOWj",
-      "player_name": "Augusto Carlos",
-      "goals": 2,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 2
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "OYrb8EBS",
@@ -891,7 +720,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -929,44 +758,6 @@
       "team_name": "Frosinone",
       "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "08MpRWg8",
-      "player_name": "Bonny Ange-Yoan",
-      "goals": 2,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 2
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
-      "player_id": "IRQeP5FJ",
-      "player_name": "Calhanoglu Hakan",
-      "goals": 2,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 2
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "6BYm6GqL",
@@ -1038,7 +829,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1074,7 +865,25 @@
         }
       ],
       "team_name": "Atalanta",
-      "matches_played": 13,
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "4W6Geckd",
+      "player_name": "Ekkelenkamp Jurgen",
+      "goals": 2,
+      "team_ids": [
+        "rXw8YKDE"
+      ],
+      "teams": [
+        {
+          "team_id": "rXw8YKDE",
+          "team_name": "Udinese",
+          "goals": 2
+        }
+      ],
+      "team_name": "Udinese",
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1095,6 +904,24 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "opponent_scored_against_owned_team"
+    },
+    {
+      "player_id": "vDVD8EAA",
+      "player_name": "Elmas Eljif",
+      "goals": 2,
+      "team_ids": [
+        "8C9JjMXu"
+      ],
+      "teams": [
+        {
+          "team_id": "8C9JjMXu",
+          "team_name": "Atalanta",
+          "goals": 2
+        }
+      ],
+      "team_name": "Atalanta",
+      "matches_played": 10,
+      "matches_played_complete": true
     },
     {
       "player_id": "WrbP1Sdg",
@@ -1129,7 +956,7 @@
         }
       ],
       "team_name": "Venezia",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1147,27 +974,26 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
-      "player_id": "bRnH1txc",
-      "player_name": "Jimenez Alejandro",
+      "player_id": "0lk9Mt7D",
+      "player_name": "Hojlund Rasmus",
       "goals": 2,
       "team_ids": [
-        "Q3A3IbXH"
+        "69Dxbc61"
       ],
       "teams": [
         {
-          "team_id": "Q3A3IbXH",
-          "team_name": "Fiorentina",
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
           "goals": 2
         }
       ],
-      "team_name": "Fiorentina",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "team_name": "Napoli",
+      "matches_played": 11,
+      "matches_played_complete": true
     },
     {
       "player_id": "KEZVn6fB",
@@ -1184,27 +1010,8 @@
         }
       ],
       "team_name": "Udinese",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "n7dQ4tBL",
-      "player_name": "Kessie Franck",
-      "goals": 2,
-      "team_ids": [
-        "8C9JjMXu"
-      ],
-      "teams": [
-        {
-          "team_id": "8C9JjMXu",
-          "team_name": "Atalanta",
-          "goals": 2
-        }
-      ],
-      "team_name": "Atalanta",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "WKBRZ6Y6",
@@ -1223,25 +1030,6 @@
       "team_name": "Juventus",
       "matches_played": 13,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "YDaoYZBS",
-      "player_name": "Kone Manu",
-      "goals": 2,
-      "team_ids": [
-        "zVqqL0ma"
-      ],
-      "teams": [
-        {
-          "team_id": "zVqqL0ma",
-          "team_name": "AS Roma",
-          "goals": 2
-        }
-      ],
-      "team_name": "AS Roma",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
     },
     {
       "player_id": "lOCjQkeo",
@@ -1316,6 +1104,25 @@
       "matches_played_complete": true
     },
     {
+      "player_id": "hMMX02Fm",
+      "player_name": "Marcus Thuram",
+      "goals": 2,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 2
+        }
+      ],
+      "team_name": "Inter",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
+    },
+    {
       "player_id": "8l36RdAF",
       "player_name": "Messias Junior",
       "goals": 2,
@@ -1330,7 +1137,7 @@
         }
       ],
       "team_name": "Genoa",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1425,44 +1232,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "06IMJkrL",
-      "player_name": "Pobega Tommaso",
-      "goals": 2,
-      "team_ids": [
-        "0M9xNN8N"
-      ],
-      "teams": [
-        {
-          "team_id": "0M9xNN8N",
-          "team_name": "Bologna",
-          "goals": 2
-        }
-      ],
-      "team_name": "Bologna",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
-      "player_id": "lxWZKRDD",
-      "player_name": "Politano Matteo",
-      "goals": 2,
-      "team_ids": [
-        "69Dxbc61"
-      ],
-      "teams": [
-        {
-          "team_id": "69Dxbc61",
-          "team_name": "Napoli",
-          "goals": 2
-        }
-      ],
-      "team_name": "Napoli",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "ALZ9WQUK",
       "player_name": "Provstgaard Oliver",
       "goals": 2,
@@ -1495,7 +1264,7 @@
         }
       ],
       "team_name": "Parma",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -1607,25 +1376,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "QgfEnOwH",
-      "player_name": "Abankwah James",
-      "goals": 1,
-      "team_ids": [
-        "rXw8YKDE"
-      ],
-      "teams": [
-        {
-          "team_id": "rXw8YKDE",
-          "team_name": "Udinese",
-          "goals": 1
-        }
-      ],
-      "team_name": "Udinese",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "thWJbHFE",
       "player_name": "Adopo Michel",
       "goals": 1,
@@ -1640,7 +1390,7 @@
         }
       ],
       "team_name": "Cagliari",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -1694,7 +1444,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -1716,25 +1466,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "W0yrjzz2",
-      "player_name": "Barella Nicolo",
-      "goals": 1,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 1
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "6qDIoDqa",
       "player_name": "Basic Toma",
       "goals": 1,
@@ -1749,27 +1480,8 @@
         }
       ],
       "team_name": "Venezia",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
-    },
-    {
-      "player_id": "On4TkPTN",
-      "player_name": "Bastoni Alessandro",
-      "goals": 1,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 1
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
     },
     {
       "player_id": "v3TEsxcK",
@@ -1931,7 +1643,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -2003,7 +1715,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2024,6 +1736,24 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "opponent_scored_against_owned_team"
+    },
+    {
+      "player_id": "2eOa3r1T",
+      "player_name": "De Ketelaere Charles",
+      "goals": 1,
+      "team_ids": [
+        "8C9JjMXu"
+      ],
+      "teams": [
+        {
+          "team_id": "8C9JjMXu",
+          "team_name": "Atalanta",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atalanta",
+      "matches_played": 12,
+      "matches_played_complete": true
     },
     {
       "player_id": "AF8BqWgI",
@@ -2094,7 +1824,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -2112,7 +1842,7 @@
         }
       ],
       "team_name": "Genoa",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2130,7 +1860,7 @@
         }
       ],
       "team_name": "Parma",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2148,7 +1878,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 3,
+      "matches_played": 2,
       "matches_played_complete": true
     },
     {
@@ -2166,7 +1896,7 @@
         }
       ],
       "team_name": "Parma",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2312,7 +2042,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2330,7 +2060,7 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -2349,7 +2079,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -2425,25 +2155,6 @@
       "matches_played_complete": true
     },
     {
-      "player_id": "KfISm8Cd",
-      "player_name": "Gueye Idrissa",
-      "goals": 1,
-      "team_ids": [
-        "rXw8YKDE"
-      ],
-      "teams": [
-        {
-          "team_id": "rXw8YKDE",
-          "team_name": "Udinese",
-          "goals": 1
-        }
-      ],
-      "team_name": "Udinese",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
-    },
-    {
       "player_id": "pQLd3K5k",
       "player_name": "Hutchinson Omari",
       "goals": 1,
@@ -2458,7 +2169,7 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -2477,9 +2188,27 @@
         }
       ],
       "team_name": "AC Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
+    },
+    {
+      "player_id": "bRnH1txc",
+      "player_name": "Jimenez Alejandro",
+      "goals": 1,
+      "team_ids": [
+        "Q3A3IbXH"
+      ],
+      "teams": [
+        {
+          "team_id": "Q3A3IbXH",
+          "team_name": "Fiorentina",
+          "goals": 1
+        }
+      ],
+      "team_name": "Fiorentina",
+      "matches_played": 11,
+      "matches_played_complete": true
     },
     {
       "player_id": "f5eFlQHh",
@@ -2496,7 +2225,7 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2514,7 +2243,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2532,7 +2261,25 @@
         }
       ],
       "team_name": "Udinese",
-      "matches_played": 13,
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "n7dQ4tBL",
+      "player_name": "Kessie Franck",
+      "goals": 1,
+      "team_ids": [
+        "8C9JjMXu"
+      ],
+      "teams": [
+        {
+          "team_id": "8C9JjMXu",
+          "team_name": "Atalanta",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atalanta",
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2572,6 +2319,25 @@
       "matches_played_complete": true
     },
     {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
+      "goals": 1,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "team_name": "Inter",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "owned_team_fixture_count"
+    },
+    {
       "player_id": "jPkQ5QDP",
       "player_name": "Liberali Mattia",
       "goals": 1,
@@ -2586,7 +2352,7 @@
         }
       ],
       "team_name": "Como",
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_complete": true
     },
     {
@@ -2604,7 +2370,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -2622,7 +2388,7 @@
         }
       ],
       "team_name": "Udinese",
-      "matches_played": 4,
+      "matches_played": 3,
       "matches_played_complete": true
     },
     {
@@ -2694,7 +2460,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2749,7 +2515,7 @@
         }
       ],
       "team_name": "Cagliari",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2785,7 +2551,7 @@
         }
       ],
       "team_name": "AS Roma",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -2839,7 +2605,7 @@
         }
       ],
       "team_name": "Venezia",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2857,7 +2623,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -2879,6 +2645,42 @@
       "matches_played_complete": true
     },
     {
+      "player_id": "06IMJkrL",
+      "player_name": "Pobega Tommaso",
+      "goals": 1,
+      "team_ids": [
+        "0M9xNN8N"
+      ],
+      "teams": [
+        {
+          "team_id": "0M9xNN8N",
+          "team_name": "Bologna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Bologna",
+      "matches_played": 11,
+      "matches_played_complete": true
+    },
+    {
+      "player_id": "lxWZKRDD",
+      "player_name": "Politano Matteo",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "team_name": "Napoli",
+      "matches_played": 12,
+      "matches_played_complete": true
+    },
+    {
       "player_id": "OSXlKkv9",
       "player_name": "Pongracic Marin",
       "goals": 1,
@@ -2893,7 +2695,7 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -2911,7 +2713,7 @@
         }
       ],
       "team_name": "Atalanta",
-      "matches_played": 5,
+      "matches_played": 4,
       "matches_played_complete": true
     },
     {
@@ -2929,7 +2731,7 @@
         }
       ],
       "team_name": "Cagliari",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -2983,7 +2785,7 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true,
       "matches_played_rule": "owned_team_fixture_count"
     },
@@ -3002,7 +2804,7 @@
         }
       ],
       "team_name": "Atalanta",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -3038,7 +2840,7 @@
         }
       ],
       "team_name": "Parma",
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_complete": true
     },
     {
@@ -3092,7 +2894,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -3128,7 +2930,7 @@
         }
       ],
       "team_name": "Fiorentina",
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_complete": true
     },
     {
@@ -3146,7 +2948,7 @@
         }
       ],
       "team_name": "Genoa",
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_complete": true
     },
     {
@@ -3164,7 +2966,7 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_complete": true
     },
     {
@@ -3218,7 +3020,7 @@
         }
       ],
       "team_name": "Venezia",
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_complete": true
     },
     {
@@ -3236,7 +3038,7 @@
         }
       ],
       "team_name": "Atalanta",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     },
     {
@@ -3258,25 +3060,6 @@
       "matches_played_complete": false
     },
     {
-      "player_id": "dlFNZSvb",
-      "player_name": "Zielinski Piotr",
-      "goals": 1,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 1
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 13,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
-    },
-    {
       "player_id": "2csPLGHO",
       "player_name": "Zortea Nadir",
       "goals": 1,
@@ -3291,7 +3074,7 @@
         }
       ],
       "team_name": "Bologna",
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_complete": true
     }
   ],
@@ -3496,19 +3279,6 @@
       "away_score": 0
     },
     {
-      "match_id": "U9xYyrto",
-      "round_number": 2,
-      "date": "2026-08-30",
-      "source": "flashscore",
-      "snapshot_sha256": "fba1d98a7338e92373707fc024e9fa4a2991eb449341b30b2337de6d07763f70",
-      "home_team_id": "SCGVmKHb",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "Cagliari",
-      "away_team_name": "Inter",
-      "home_score": 0,
-      "away_score": 1
-    },
-    {
       "match_id": "fHs9cG8L",
       "round_number": 2,
       "date": "2026-08-30",
@@ -3572,19 +3342,6 @@
       "away_team_name": "Como",
       "home_score": 1,
       "away_score": 4
-    },
-    {
-      "match_id": "8vUR2Bp1",
-      "round_number": 3,
-      "date": "2026-09-05",
-      "source": "flashscore",
-      "snapshot_sha256": "622fda4610c69835b8a78e92e61c109810ad5eb087833b4306c86136430f4951",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "69Dxbc61",
-      "home_team_name": "Inter",
-      "away_team_name": "Napoli",
-      "home_score": 3,
-      "away_score": 2
     },
     {
       "match_id": "WGRtCFNE",
@@ -3795,19 +3552,6 @@
       "away_score": 2
     },
     {
-      "match_id": "nBSIVLy2",
-      "round_number": 4,
-      "date": "2026-09-14",
-      "source": "flashscore",
-      "snapshot_sha256": "4be42046494677484deba384eaceef1a9a474a5608d7c1db53659783f651f256",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "rXw8YKDE",
-      "home_team_name": "Inter",
-      "away_team_name": "Udinese",
-      "home_score": 5,
-      "away_score": 3
-    },
-    {
       "match_id": "rFwuw4qS",
       "round_number": 4,
       "date": "2026-09-14",
@@ -3871,19 +3615,6 @@
       "away_team_name": "Torino",
       "home_score": 1,
       "away_score": 1
-    },
-    {
-      "match_id": "pzvCdktI",
-      "round_number": 5,
-      "date": "2026-09-19",
-      "source": "flashscore",
-      "snapshot_sha256": "a20b17b118e204903286b83992b7d630282dc3f1f02e6c90f8398fa6fb2691c6",
-      "home_team_id": "zVqqL0ma",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "AS Roma",
-      "away_team_name": "Inter",
-      "home_score": 2,
-      "away_score": 2
     },
     {
       "match_id": "2erPoYRa",
@@ -3962,19 +3693,6 @@
       "away_team_name": "Fiorentina",
       "home_score": 2,
       "away_score": 1
-    },
-    {
-      "match_id": "bqe9R9uh",
-      "round_number": 6,
-      "date": "2026-10-10",
-      "source": "flashscore",
-      "snapshot_sha256": "d82dd4615cbe47a2294ffda8fc59fcb0ec3a40eaf235c56dcd5ab8f56c83d818",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "6DxlaxHN",
-      "home_team_name": "Inter",
-      "away_team_name": "Parma",
-      "home_score": 3,
-      "away_score": 0
     },
     {
       "match_id": "pKaXL59T",
@@ -4118,19 +3836,6 @@
       "away_team_name": "Napoli",
       "home_score": 1,
       "away_score": 0
-    },
-    {
-      "match_id": "GMtcxRgA",
-      "round_number": 7,
-      "date": "2026-10-17",
-      "source": "flashscore",
-      "snapshot_sha256": "278823c142361a3afe7798ac2a8cd60df4750834d0a5e942ae28e82e21e4da2b",
-      "home_team_id": "0M9xNN8N",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "Bologna",
-      "away_team_name": "Inter",
-      "home_score": 1,
-      "away_score": 3
     },
     {
       "match_id": "EgfNCMmD",
@@ -4289,19 +3994,6 @@
       "away_score": 0
     },
     {
-      "match_id": "GEvlm3PP",
-      "round_number": 8,
-      "date": "2026-10-25",
-      "source": "flashscore",
-      "snapshot_sha256": "9ae88f8bff65ecdb5f9b6402280fb93a030b32ce2490d6573c45cdaa9c6a197c",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "Q3A3IbXH",
-      "home_team_name": "Inter",
-      "away_team_name": "Fiorentina",
-      "home_score": 2,
-      "away_score": 1
-    },
-    {
       "match_id": "GMSvV33s",
       "round_number": 8,
       "date": "2026-10-25",
@@ -4432,19 +4124,6 @@
       "away_score": 4
     },
     {
-      "match_id": "QRMD8Ai3",
-      "round_number": 9,
-      "date": "2026-10-28",
-      "source": "flashscore",
-      "snapshot_sha256": "505aeb405128a02b2cc5681de9a875008485e66346b78cd10fd2fd684ad7db3a",
-      "home_team_id": "MkPmVv50",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "Venezia",
-      "away_team_name": "Inter",
-      "home_score": 0,
-      "away_score": 2
-    },
-    {
       "match_id": "As77hb15",
       "round_number": 9,
       "date": "2026-10-29",
@@ -4495,19 +4174,6 @@
       "away_team_name": "AS Roma",
       "home_score": 2,
       "away_score": 5
-    },
-    {
-      "match_id": "QihuCqbe",
-      "round_number": 10,
-      "date": "2026-10-31",
-      "source": "flashscore",
-      "snapshot_sha256": "083749d8bfb41ad848cb39a3f36b289a098f3539505164315278361ebadb1a13",
-      "home_team_id": "8Sa8HInO",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "AC Milan",
-      "away_team_name": "Inter",
-      "home_score": 3,
-      "away_score": 1
     },
     {
       "match_id": "8YC7cpq2",
@@ -4692,19 +4358,6 @@
       "away_score": 1
     },
     {
-      "match_id": "UugSM0CD",
-      "round_number": 11,
-      "date": "2026-11-08",
-      "source": "flashscore",
-      "snapshot_sha256": "2d40d00d2f7bc81484e59147b943c9181b1800cac654df766b794afc2199c9d7",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "ttyLthOA",
-      "home_team_name": "Inter",
-      "away_team_name": "Como",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "fL9wUHJt",
       "round_number": 11,
       "date": "2026-11-08",
@@ -4835,19 +4488,6 @@
       "away_score": 1
     },
     {
-      "match_id": "jkjRvZXb",
-      "round_number": 12,
-      "date": "2026-11-22",
-      "source": "flashscore",
-      "snapshot_sha256": "8a4a640a578d945b707529a3defcf6535c2765118a4ef1fd39db68cd09d4fd1b",
-      "home_team_id": "8C9JjMXu",
-      "away_team_id": "Iw7eKK25",
-      "home_team_name": "Atalanta",
-      "away_team_name": "Inter",
-      "home_score": 4,
-      "away_score": 4
-    },
-    {
       "match_id": "xQYBZbDG",
       "round_number": 12,
       "date": "2026-11-23",
@@ -4884,19 +4524,6 @@
       "home_team_name": "Frosinone",
       "away_team_name": "Parma",
       "home_score": 3,
-      "away_score": 0
-    },
-    {
-      "match_id": "jZ5Vvfkd",
-      "round_number": 13,
-      "date": "2026-11-28",
-      "source": "flashscore",
-      "snapshot_sha256": "b01da170bd3effe1f3830d1c4d91b13d1af02be4ce9b32686ad239f66577c247",
-      "home_team_id": "Iw7eKK25",
-      "away_team_id": "d0PJxeie",
-      "home_team_name": "Inter",
-      "away_team_name": "Genoa",
-      "home_score": 4,
       "away_score": 0
     },
     {
