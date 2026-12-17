@@ -1,4 +1,14 @@
 
+## 2026-12-17 — Cumulative scorer rebuild verified
+
+- Workflow `Build cumulative domestic scorer rounds` run #7 / ID `50029333319` completed **SUCCESS**. All 17 builder regression tests passed; evidence refresh, snapshot generation, copy, validation and commit passed.
+- Regenerated 60 contiguous snapshots: EPL 1–15, LaLiga 1–16, Serie A 1–15, Ligue 1 1–14. Latest cumulative match coverage is 123 / 131 / 123 / 100 respectively. Incomplete rounds remain blocked by the coverage gate.
+- Diego Moreira audit across Serie A Rounds 1–5: goals remain 2 throughout (verified screenshot evidence only); appearances now read 1, 2, 3, 4, 5 as the selected round advances. Round 5 is confirmed as 2 goals / 5 matches. Unverified real-world Milan scorer rows do not enter the snapshots.
+- The first workflow attempt exposed one obsolete LaLiga Round 23 derived JSON artifact on the evidence branch. That single stale output was removed; raw evidence and the match index were not touched. The retry passed.
+- Club-crest audit: all 79 distinct Round 5 labels resolve to an ESPN crest key/alias or one of the two existing verified overrides. Added Coventry, Nottingham and Tottenham aliases; Manchester United and Athletic Club aliases remain.
+- Test branch only. No main deployment, and no changes to user match results, manual screenshot evidence, standings, penalties, UCL data or 2025/26 archive.
+
+
 ## 2026-12-17 — Round 5 crest audit and snapshot validation follow-up
 
 - Audited the four Round 5 domestic scorer JSON files: 79 distinct club labels. Added three missing aliases in `index.html`: Coventry, Nottingham and Tottenham now map to the full names used by the ESPN crest map. Manchester United and Athletic Club aliases were preserved. 77 labels map through canonical ESPN IDs/aliases; Le Mans and Venezia use their existing verified overrides.
