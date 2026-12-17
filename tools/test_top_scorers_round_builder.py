@@ -221,7 +221,8 @@ class RoundBuilderTests(unittest.TestCase):
         row=next(x for x in out["scorers"] if x["player_id"]=="opponent")
         self.assertEqual(row["goals"],3)
         self.assertEqual(row["matches_played"],1)
-        self.assertEqual(row["matches_played_rule"],"opponent_scored_against_controlled_club")
+        self.assertTrue(row["matches_played_complete"])
+        self.assertEqual(row["matches_played_rule"],"validated_match_minutes")
 
 if __name__ == "__main__":
     unittest.main()
