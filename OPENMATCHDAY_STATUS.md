@@ -574,3 +574,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Follow-up fix `f224f2dcfc98c9e29c90177501936f1f41dd6eec`: corrected the view-mode CSS so the toolbar buttons remain available while fixtures or scorers are displayed. Browser/mobile verification remains pending.
 
 - Added **Главная** to the Champions League page header as well (commit `5b6df4307a82da68f0ff02f2917ce888e400d1e2`). UCL match and standings data were not modified.
+
+
+## 2026-12-17 — Ligue 1 scorer display regression investigation
+
+- Checked the committed Ligue 1 cumulative snapshots for rounds 1–14. Ousmane Dembélé is recorded as 2 goals/1 appearance and Lois Openda as 3 goals/1 appearance in every snapshot. The incorrect 9-match values reported in the browser therefore do not match the current JSON source files.
+- Bumped the scorer snapshot fetch cache-buster to `20261217-03` and added a guard requiring `competition` and `selected_round.round_number` in the fetched JSON to match the request. This should prevent stale cached content from being reused unnoticed.
+- Commit: `dc27a618b28214402bf78e7197e2ddda0ccbc5b2`. No statistics or match data changed; production `main` remains untouched.
+- Pending: browser check of Ligue 1 at round 1 and another round using the refreshed preview URL.
