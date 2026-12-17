@@ -572,3 +572,5 @@ The push-triggered test workflow is working now. A future release step must deci
 - Pending: verify buttons and layout in the browser, including narrow/mobile widths, before considering release.
 
 - Follow-up fix `f224f2dcfc98c9e29c90177501936f1f41dd6eec`: corrected the view-mode CSS so the toolbar buttons remain available while fixtures or scorers are displayed. Browser/mobile verification remains pending.
+
+- Added **Главная** to the Champions League page header as well (commit `5b6df4307a82da68f0ff02f2917ce888e400d1e2`). UCL match and standings data were not modified.
