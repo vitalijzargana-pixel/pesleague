@@ -1290,3 +1290,13 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Added ESPN crest-ID aliases for provider naming variants (including Man Utd/Manchester United, Newcastle, Nottingham, Tottenham, Hull, Ipswich, Alaves, Atletico Madrid, Dep. A Coruna and AS Roma) to reduce missing club crests when source names differ from the canonical team list.
 - Round 2 snapshot files were confirmed present for all four domestic competitions in the feature branch; this UI correction is pending a fresh browser preview. “М” logic and scorer calculations were not changed.
 - No changes to main, deployment, standings data, manual result ledgers, discipline, UCL, or 2025/26 archive.
+
+
+## 2026-12-17 — Exclude unverified controlled-club fixtures from public scorer data
+
+- User confirmed the three-tab competition layout (Table / Round fixtures / Top scorers) is the preferred visual design and must be preserved unchanged.
+- Corrected the scorer snapshot builder: any domestic-league fixture involving a controlled club (EPL Manchester City/Liverpool; LaLiga Barcelona/Real Madrid; Serie A Inter/Milan; Ligue 1 Lyon/PSG) is now excluded entirely from Flashscore scorer snapshots unless a verified manual screenshot replaces the whole match for both teams.
+- This prevents public Flashscore data from adding goals or appearances for our players and from adding opponent goals/appearances from matches we have not played ourselves. Once a screenshot is verified, the manual match data for both teams is included instead.
+- League tables and round results remain driven by the site's own saved match records. Controlled-club fixtures remain awaiting manual result entry; until entered, they must not contribute played matches, scores, points, or scorer totals.
+- Existing manual records are not deleted or overwritten. No changes to visual styling, team ownership mapping, match fixtures, standings calculation, or the approved manual screenshot replacement workflow.
+- Feature branch only; no main merge or deployment. Automated regression/build validation pending.
