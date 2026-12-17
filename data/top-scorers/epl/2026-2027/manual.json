@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "competition": "epl",
+  "season": "2026-2027",
+  "matches": {
+    "4xKntFxe": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "4xKntFxe",
+      "covered_team_ids": [
+        "p6ahwuwJ",
+        "lId4TMwf"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "EBZ36WE4",
+          "player_name": "Joelinton",
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle United",
+          "goals": 1
+        },
+        {
+          "player_id": "dOlRWlZ6",
+          "player_name": "Anthony Elanga",
+          "team_id": "p6ahwuwJ",
+          "team_name": "Newcastle United",
+          "goals": 1
+        },
+        {
+          "player_id": "p41IV42c",
+          "player_name": "Alexander Isak",
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "lId4TMwf",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
+    },
+    "ILLvry8r": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "ILLvry8r",
+      "covered_team_ids": [
+        "Wtn9Stg0",
+        "OtpNdwrc"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "UmV9iQmE",
+          "player_name": "Erling Haaland",
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        },
+        {
+          "player_id": "CWnkAe9t",
+          "player_name": "Tyler Adams",
+          "team_id": "OtpNdwrc",
+          "team_name": "Bournemouth",
+          "goals": 1
+        }
+      ],
+      "home": "Manchester City",
+      "away": "Bournemouth",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "OtpNdwrc",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-08-23",
+      "round_number": 1
+    }
+  }
+}
