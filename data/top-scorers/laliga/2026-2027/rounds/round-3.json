@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 3
   },
-  "generated_at": "2026-12-17T15:41:32.135260+00:00",
+  "generated_at": "2026-12-17T16:25:23.376325+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 26,
   "selected_round_completed_matches": 8,
@@ -27,16 +27,9 @@
         }
       ],
       "team_name": "Dep. A Coruna",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 3,
-      "matches_played_match_ids": [
-        "2V09g36N",
-        "OpVK0KDj",
-        "dEi1jwfE"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bmeQTB92",
@@ -53,16 +46,9 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "ImSSgC06",
-        "KSIgZvKF",
-        "MX8chH9e"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "l2dekgrS",
@@ -79,15 +65,9 @@
         }
       ],
       "team_name": "Espanyol",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "4ve9lHOQ",
-        "nFKoy1k3"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CzE3mWTC",
@@ -104,16 +84,9 @@
         }
       ],
       "team_name": "Racing Santander",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8zpmsZG0",
-        "CrPiFJSq",
-        "dYc1ePyB"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "pWvRJqSt",
@@ -130,15 +103,9 @@
         }
       ],
       "team_name": "Levante",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "O4LEM1zA",
-        "b1nulsUp"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "IeVXGQOi",
@@ -155,16 +122,9 @@
         }
       ],
       "team_name": "Osasuna",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "GCwMKu5M",
-        "b1nulsUp",
-        "fo75jev8"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OQ6UIbu1",
@@ -181,16 +141,9 @@
         }
       ],
       "team_name": "Alaves",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "E75kfwuq",
-        "Q7vRBpMi"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "lAt3vEub",
@@ -207,14 +160,9 @@
         }
       ],
       "team_name": "Barcelona",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "0Atuqenl"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2iQMPvBg",
@@ -231,16 +179,9 @@
         }
       ],
       "team_name": "Betis",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "O4LEM1zA",
-        "jFuzhjVI",
-        "xAQCcf1s"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KQYMzB7t",
@@ -257,15 +198,9 @@
         }
       ],
       "team_name": "Elche",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "CrPiFJSq",
-        "dEi1jwfE"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CUU9qDpb",
@@ -282,14 +217,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "EXneuDoD"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "rVBGggAd",
@@ -306,16 +236,9 @@
         }
       ],
       "team_name": "Celta Vigo",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "YXsZ9Oj4",
-        "fo75jev8",
-        "h2vk6tjT"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WSXgQK56",
@@ -332,16 +255,9 @@
         }
       ],
       "team_name": "Levante",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "4ve9lHOQ",
-        "O4LEM1zA",
-        "b1nulsUp"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KxtC5I27",
@@ -358,16 +274,9 @@
         }
       ],
       "team_name": "Osasuna",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "GCwMKu5M",
-        "b1nulsUp",
-        "fo75jev8"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "A3vo4Lf6",
@@ -384,15 +293,9 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "jFuzhjVI",
-        "nFKoy1k3"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "8K4WA9Gh",
@@ -409,15 +312,9 @@
         }
       ],
       "team_name": "Betis",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "O4LEM1zA",
-        "jFuzhjVI"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "nuQn903r",
@@ -434,15 +331,9 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "h2vk6tjT",
-        "pzUKeYVg"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "YiAqdTFb",
@@ -459,15 +350,9 @@
         }
       ],
       "team_name": "Alaves",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "Q7vRBpMi"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "fFlZRkvF",
@@ -484,15 +369,9 @@
         }
       ],
       "team_name": "Rayo Vallecano",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "Q7vRBpMi"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "xGvzc36S",
@@ -509,15 +388,9 @@
         }
       ],
       "team_name": "Malaga",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "2V09g36N",
-        "MX8chH9e"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "O6MiTbze",
@@ -534,16 +407,9 @@
         }
       ],
       "team_name": "Levante",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "4ve9lHOQ",
-        "O4LEM1zA",
-        "b1nulsUp"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8plzNuNt",
@@ -560,15 +426,9 @@
         }
       ],
       "team_name": "Espanyol",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "4ve9lHOQ",
-        "nFKoy1k3"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8zvngfOe",
@@ -585,16 +445,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "KSIgZvKF",
-        "pzUKeYVg"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bXHrpEJ4",
@@ -611,14 +464,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "EXneuDoD"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "nscfER6B",
@@ -635,14 +483,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "EXneuDoD"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GOkrxtHi",
@@ -659,16 +502,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "KSIgZvKF",
-        "pzUKeYVg"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OMUGUEla",
@@ -685,15 +521,9 @@
         }
       ],
       "team_name": "Rayo Vallecano",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "Q7vRBpMi"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "Ysjxkies",
@@ -710,16 +540,9 @@
         }
       ],
       "team_name": "Betis",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "O4LEM1zA",
-        "jFuzhjVI",
-        "xAQCcf1s"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "p6rsDQvN",
@@ -736,16 +559,9 @@
         }
       ],
       "team_name": "Villarreal",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "8zpmsZG0",
-        "ImSSgC06"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WhV8JXPD",
@@ -762,16 +578,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "KSIgZvKF",
-        "pzUKeYVg"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YTVIJfxO",
@@ -788,16 +597,9 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "ImSSgC06",
-        "KSIgZvKF",
-        "MX8chH9e"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8QK1SO5g",
@@ -814,16 +616,9 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "ImSSgC06",
-        "KSIgZvKF",
-        "MX8chH9e"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "jm3RjZt2",
@@ -840,16 +635,9 @@
         }
       ],
       "team_name": "Racing Santander",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8zpmsZG0",
-        "CrPiFJSq",
-        "dYc1ePyB"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GQDFpVh3",
@@ -866,15 +654,9 @@
         }
       ],
       "team_name": "Racing Santander",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8zpmsZG0",
-        "dYc1ePyB"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "QgN9t9CH",
@@ -891,16 +673,9 @@
         }
       ],
       "team_name": "Villarreal",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "8zpmsZG0",
-        "ImSSgC06"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "dQ1P695O",
@@ -917,16 +692,9 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "EXneuDoD",
-        "jFuzhjVI",
-        "nFKoy1k3"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "UwfDD083",
@@ -943,16 +711,9 @@
         }
       ],
       "team_name": "Villarreal",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "8zpmsZG0",
-        "ImSSgC06"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "6k2jV1mo",
@@ -969,14 +730,9 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "h2vk6tjT"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "EPzCN58J",
@@ -993,15 +749,9 @@
         }
       ],
       "team_name": "Elche",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "CrPiFJSq",
-        "dEi1jwfE"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "O8nKKpaP",
@@ -1018,16 +768,9 @@
         }
       ],
       "team_name": "Levante",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "4ve9lHOQ",
-        "O4LEM1zA",
-        "b1nulsUp"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "K2gCwDJE",
@@ -1044,15 +787,9 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "jFuzhjVI",
-        "nFKoy1k3"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "WMZucaGH",
@@ -1069,15 +806,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "pzUKeYVg"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "ChK2eOCj",
@@ -1094,15 +825,9 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "h2vk6tjT",
-        "pzUKeYVg"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "j3Hk0qEj",
@@ -1119,16 +844,9 @@
         }
       ],
       "team_name": "Villarreal",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "8zpmsZG0",
-        "ImSSgC06"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8EZ7QILP",
@@ -1145,15 +863,9 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "ImSSgC06",
-        "KSIgZvKF"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "K0G8DB00",
@@ -1170,14 +882,9 @@
         }
       ],
       "team_name": "Barcelona",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "0Atuqenl"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2gM7pDDS",
@@ -1194,16 +901,9 @@
         }
       ],
       "team_name": "Alaves",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "E75kfwuq",
-        "Q7vRBpMi"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OK0Lcg44",
@@ -1220,16 +920,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "KSIgZvKF",
-        "pzUKeYVg"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "UsKF9Yzn",
@@ -1246,16 +939,9 @@
         }
       ],
       "team_name": "Valencia",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "OpVK0KDj",
-        "YXsZ9Oj4",
-        "xAQCcf1s"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "OlrRMLsM",
@@ -1272,15 +958,9 @@
         }
       ],
       "team_name": "Elche",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "CrPiFJSq",
-        "dEi1jwfE"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GAyp0H8N",
@@ -1297,16 +977,9 @@
         }
       ],
       "team_name": "Sevilla",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6RZt3GwK",
-        "KSIgZvKF",
-        "pzUKeYVg"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "IJTJu41i",
@@ -1323,16 +996,9 @@
         }
       ],
       "team_name": "Atl. Madrid",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "ImSSgC06",
-        "KSIgZvKF",
-        "MX8chH9e"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WAG63va3",
@@ -1349,16 +1015,9 @@
         }
       ],
       "team_name": "Alaves",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6ots82LG",
-        "E75kfwuq",
-        "Q7vRBpMi"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "C4hNaLoU",
@@ -1375,16 +1034,9 @@
         }
       ],
       "team_name": "Getafe",
-      "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "E75kfwuq",
-        "GCwMKu5M",
-        "dYc1ePyB"
-      ],
       "matches_played": 3,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "CbwQ4Mws",
@@ -1401,14 +1053,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "EXneuDoD"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -1756,5 +1403,5 @@
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
+  "games_note": "Omitted until appearance validation is formally approved."
 }

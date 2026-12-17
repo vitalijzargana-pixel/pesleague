@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 2
   },
-  "generated_at": "2026-12-17T15:41:37.929735+00:00",
+  "generated_at": "2026-12-17T16:25:28.279992+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 19,
-  "selected_round_completed_matches": 9,
-  "goals_total": 48,
+  "completed_matches_in_scope": 18,
+  "selected_round_completed_matches": 8,
+  "goals_total": 47,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -27,15 +27,9 @@
         }
       ],
       "team_name": "AS Roma",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "OCgNUQYH"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "d2DTOQlc",
@@ -52,15 +46,9 @@
         }
       ],
       "team_name": "Monza",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh",
-        "M3q1axv9"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "0QNoKs1B",
@@ -77,14 +65,9 @@
         }
       ],
       "team_name": "Milan",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "dQiVS43U"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YgPGkQYi",
@@ -101,15 +84,9 @@
         }
       ],
       "team_name": "Como",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "QuSvm8ln",
-        "fHs9cG8L"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "WlVuvCqU",
@@ -126,15 +103,9 @@
         }
       ],
       "team_name": "Lazio",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "vm6sImkC",
-        "xfWZe3XG"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "KEZVn6fB",
@@ -151,15 +122,9 @@
         }
       ],
       "team_name": "Udinese",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
-      "matches_played_match_ids": [
-        "M3q1axv9",
-        "QuSvm8ln"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "hMMX02Fm",
@@ -176,14 +141,9 @@
         }
       ],
       "team_name": "Inter",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "Yq9XdF2N",
@@ -200,15 +160,9 @@
         }
       ],
       "team_name": "Frosinone",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "M3PJaoYi",
-        "nD9kGRJO"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "0WWy1lhR",
@@ -225,15 +179,9 @@
         }
       ],
       "team_name": "Como",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "QuSvm8ln",
-        "fHs9cG8L"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "jHAnwQQB",
@@ -250,14 +198,9 @@
         }
       ],
       "team_name": "Sassuolo",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "QaYvhfWr"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "bVCSvTzl",
@@ -274,15 +217,9 @@
         }
       ],
       "team_name": "Frosinone",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "M3PJaoYi",
-        "nD9kGRJO"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "INWVBb0R",
@@ -299,15 +236,9 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "UTSRcP24",
-        "nD9kGRJO"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "xfB3Fqzl",
@@ -324,14 +255,9 @@
         }
       ],
       "team_name": "Torino",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "QaYvhfWr"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "URgTM07o",
@@ -348,14 +274,9 @@
         }
       ],
       "team_name": "Monza",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "MsPs6OI5",
@@ -372,15 +293,9 @@
         }
       ],
       "team_name": "Napoli",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "fHs9cG8L",
-        "z9lazV4t"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "4W6Geckd",
@@ -397,15 +312,9 @@
         }
       ],
       "team_name": "Udinese",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "M3q1axv9",
-        "QuSvm8ln"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "6m566fII",
@@ -422,15 +331,9 @@
         }
       ],
       "team_name": "Torino",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "QaYvhfWr",
-        "dQiVS43U"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "filNjPIq",
@@ -447,14 +350,9 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "UTSRcP24"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YiuofZDK",
@@ -471,15 +369,9 @@
         }
       ],
       "team_name": "Lecce",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "Y5VnonJb"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "0lk9Mt7D",
@@ -496,15 +388,9 @@
         }
       ],
       "team_name": "Napoli",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "fHs9cG8L",
-        "z9lazV4t"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "lOCjQkeo",
@@ -521,15 +407,9 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "UTSRcP24",
-        "nD9kGRJO"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "4CvqRml2",
@@ -546,15 +426,9 @@
         }
       ],
       "team_name": "Atalanta",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6Z7ZJ9Ka",
-        "EqX2s4IN"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "QHk1CXUh",
@@ -571,14 +445,9 @@
         }
       ],
       "team_name": "Inter",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "rFpsoDia",
@@ -595,15 +464,9 @@
         }
       ],
       "team_name": "AS Roma",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "OCgNUQYH"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "M5l0hplp",
@@ -620,14 +483,9 @@
         }
       ],
       "team_name": "Sassuolo",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6Z7ZJ9Ka"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "YLr5aabU",
@@ -644,15 +502,9 @@
         }
       ],
       "team_name": "Lecce",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "Y5VnonJb"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "vuElc2l8",
@@ -669,15 +521,9 @@
         }
       ],
       "team_name": "Udinese",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "M3q1axv9",
-        "QuSvm8ln"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "8nDLItn7",
@@ -694,39 +540,9 @@
         }
       ],
       "team_name": "AS Roma",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "OCgNUQYH"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "xfW2M1Tt",
-      "player_name": "Ramos Goncalo",
-      "goals": 1,
-      "team_ids": [
-        "8Sa8HInO"
-      ],
-      "teams": [
-        {
-          "team_id": "8Sa8HInO",
-          "team_name": "AC Milan",
-          "goals": 1
-        }
-      ],
-      "team_name": "AC Milan",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "fciFyZo2"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "GlZEnTQr",
@@ -743,15 +559,9 @@
         }
       ],
       "team_name": "Atalanta",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6Z7ZJ9Ka",
-        "EqX2s4IN"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "bqU5rclh",
@@ -768,14 +578,9 @@
         }
       ],
       "team_name": "Cagliari",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "GnjFWn45"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ba7y6F3c",
@@ -792,15 +597,9 @@
         }
       ],
       "team_name": "Atalanta",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6Z7ZJ9Ka",
-        "EqX2s4IN"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "niW1cP0k",
@@ -817,15 +616,9 @@
         }
       ],
       "team_name": "Milan",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "dQiVS43U",
-        "fciFyZo2"
-      ],
-      "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "fXK87Cpf",
@@ -842,15 +635,9 @@
         }
       ],
       "team_name": "AS Roma",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8tg7weHk",
-        "OCgNUQYH"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "ltufISa9",
@@ -867,14 +654,9 @@
         }
       ],
       "team_name": "Monza",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "M3q1axv9"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": false,
+      "matches_played_rule": "scored_match_minimum"
     },
     {
       "player_id": "0bwMG5SF",
@@ -891,14 +673,9 @@
         }
       ],
       "team_name": "Napoli",
-      "flashscore_match_appearances": 1,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "z9lazV4t"
-      ],
       "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     },
     {
       "player_id": "2B5YqXFG",
@@ -915,15 +692,9 @@
         }
       ],
       "team_name": "Sassuolo",
-      "flashscore_match_appearances": 2,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "6Z7ZJ9Ka",
-        "QaYvhfWr"
-      ],
       "matches_played": 2,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -1062,19 +833,6 @@
       "away_score": 1
     },
     {
-      "match_id": "fciFyZo2",
-      "round_number": 2,
-      "date": "2026-08-28",
-      "source": "flashscore",
-      "snapshot_sha256": "3ce1069502d43b1f0312b17056df0bfd0df53e7b2b94d32d9790c0c5dddb6e45",
-      "home_team_id": "8Sa8HInO",
-      "away_team_id": "MkPmVv50",
-      "home_team_name": "AC Milan",
-      "away_team_name": "Venezia",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "M3PJaoYi",
       "round_number": 2,
       "date": "2026-08-29",
@@ -1180,5 +938,5 @@
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
+  "games_note": "Omitted until appearance validation is formally approved."
 }
