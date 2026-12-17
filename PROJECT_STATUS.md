@@ -1,4 +1,14 @@
 
+## 2026-12-17 — Round 5 scorer and club-crest follow-up
+
+- Expanded the shared club-name alias map after auditing all four Round 5 domestic scorer snapshots. The 79 distinct labels now resolve to a canonical ESPN crest key or one of the explicit verified image overrides; added `Coventry → Coventry City`, `Nottingham → Nottingham Forest`, and `Tottenham → Tottenham Hotspur`. Existing Manchester United and Athletic Club aliases remain intact.
+- Static audit result: 77 labels resolve through the ESPN key/alias map and the remaining 2 (`Le Mans`, `Venezia`) use the existing explicit verified overrides.
+- Index change commit: `60029c2fffbfcbd146e2a4a987624a8f2c46432e`.
+- First cumulative-snapshot workflow attempt passed builder regression tests and built all expected contiguous snapshots, but its validation step found an obsolete, non-contiguous LaLiga Round 23 JSON file left in the evidence branch. The stale derived snapshot was removed from `feature/flashscore-scorer-snapshots-2026-27` (raw evidence/index were not touched), and failed Actions jobs were re-run.
+- Workflow run #7 / ID `50029333319` is queued for the retry. Verify the final result and the regenerated Serie A Round 5 Moreira row before closing this milestone.
+- All code/data work remains on test branches; production `main` and GitHub Pages are unchanged.
+
+
 ## 2026-12-17 — Controlled-club scorer appearances correction
 
 - Continued only on `fix/cumulative-scorers-rounds-2026-27`; production `main` and GitHub Pages remain untouched.
