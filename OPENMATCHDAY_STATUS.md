@@ -561,3 +561,12 @@ The push-triggered test workflow is working now. A future release step must deci
 - Reviewed the separate Scorer V2 scraper. Its career endpoint yields season-to-date totals by exact season/competition/club, not per-match participation. These values cannot safely populate a selected-round cumulative table (Round 1/2/3 etc.) and must not be substituted.
 - Do not infer an appearance from a goal, roster membership or club fixture. The 15 unknowns remain unknown until match-level appearance evidence is retrieved and validated. Screenshot-controlled fixtures also need explicit appearance confirmation for both teams, beyond the current scorer-only manual rows.
 - Required next implementation: ingest per-fixture player appearance/minute rows keyed to exact match/player IDs, extend manual screenshot evidence to cover both teams' appearances, then rebuild and test every selected-round snapshot. No production deployment or unrelated competition/archive data changes.
+
+
+## 2026-12-17 — Domestic league view controls
+
+- Added a dedicated **Игры тура** button beside the round selector and **Бомбардиры** button on each of the four domestic-league pages. The selected round remains shared by standings, fixtures, and scorer snapshots.
+- **Игры тура** displays only the fixtures/results for the selected round; **Бомбардиры** displays the selected-round cumulative scorer snapshot; each mode can return to the standings via **К таблице**. Added **Главная** to return to the home screen.
+- The controls are UI-only. No match data, manual screenshots, scorer JSON snapshots, standings calculations, penalties, UCL records, or storage keys were altered.
+- Commit: `7c03a217999680a37002ff7a435766e055d0bdc3`. Work remains on `fix/cumulative-scorers-rounds-2026-27`; `main` and production site were not changed.
+- Pending: verify buttons and layout in the browser, including narrow/mobile widths, before considering release.
