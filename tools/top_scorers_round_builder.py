@@ -164,58 +164,46 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
-    # PESLEAGUE appearance rule for owner-controlled clubs:
-    # - a scorer for a controlled club is credited with the club's played rounds
-    #   through the selected round (one fixture per round);
-    # - an opponent who scores against a controlled club gets one appearance
-    #   for each distinct verified gameplay match, regardless of goals scored;
-    # - all other scorers retain the strict match-level appearance evidence rule.
-    controlled_ids = set(controlled_team_ids if controlled_team_ids is not None
-                         else CONTROLLED_TEAM_IDS.get(competition, set()))
+    # Appearance totals must come from match-level evidence, never from the
+    # selected round number. A scorer is proven to have appeared in each distinct
+    # match in which that player has a validated goal.
     for row in rows:
         player_id = row["player_id"]
-        owned_scoring_teams = {
-            str(goal.get("team_id"))
-            for match in matches for goal in match["player_goals"]
-            if str(goal.get("player_id")) == player_id
-            and str(goal.get("team_id")) in controlled_ids
-        }
-        if owned_scoring_teams:
-            row["matches_played"] = number
-            row["matches_played_complete"] = True
-            row["matches_played_rule"] = "controlled_team_round_count"
-            continue
-
-        opponent_fixture_ids = {
-            match["match_id"] for match in matches
-            if controlled_ids.intersection({match["home_team_id"], match["away_team_id"]})
-            and any(str(goal.get("player_id")) == player_id
-                    and str(goal.get("team_id")) not in controlled_ids
-                    for goal in match["player_goals"])
-        }
-        if opponent_fixture_ids:
-            row["matches_played"] = len(opponent_fixture_ids)
-            row["matches_played_complete"] = True
-            row["matches_played_rule"] = "opponent_scored_against_controlled_club"
-            continue
-
-        # For neutral-club scorers, keep the evidence-based minutes calculation.
         player_teams = set(row["team_ids"])
+        scored_match_ids = {
+            match["match_id"] for match in matches
+            if any(str(goal.get("player_id")) == player_id
+                   for goal in match["player_goals"])
+        }
+
         games, complete, relevant = 0, True, 0
         for match in matches:
             if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
                 continue
             relevant += 1
-            minutes_by_player = match.get("appearance_minutes")
+            minutes_by_player = match.get("appearance_minutes") or {}
             if (not match.get("appearance_data_complete")
                     or player_id not in minutes_by_player
                     or minutes_by_player[player_id] is None):
                 complete = False
                 continue
-            if minutes_by_player[player_id] > 0:
+            minutes = minutes_by_player[player_id]
+            if minutes > 0:
                 games += 1
-        row["matches_played"] = games if complete and relevant else None
-        row["matches_played_complete"] = bool(complete and relevant)
+            elif match["match_id"] in scored_match_ids:
+                # A credited goal contradicts a zero-minute appearance row.
+                complete = False
+
+        if complete and relevant:
+            row["matches_played"] = games
+            row["matches_played_complete"] = True
+            row["matches_played_rule"] = "validated_match_minutes"
+        else:
+            # Do not display a dash when scorer evidence itself proves an appearance.
+            # Count distinct scoring fixtures, not goals.
+            row["matches_played"] = len(scored_match_ids)
+            row["matches_played_complete"] = False
+            row["matches_played_rule"] = "scored_match_minimum"
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
