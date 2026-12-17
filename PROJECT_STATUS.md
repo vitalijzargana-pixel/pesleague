@@ -1282,3 +1282,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated the feature-branch Actions workflow to build and commit all generated cumulative round snapshots after scorer source, UI or workflow changes; regression tests and inline JavaScript syntax validation remain required.
 - Added domestic competition sub-navigation: “Таблица”, “Игры тура”, “Бомбардиры”. The scorer table is now in its own tab instead of permanently appended below standings and fixtures. UCL layout and scorer logic are unchanged.
 - Pending verification: GitHub Actions must pass and generate the available round snapshots (including Round 2) before the Round 2 UI and “М” values can be called verified. No main merge, deployment, manual results, discipline, UCL data, or 2025/26 archive changes.
+
+
+## 2026-12-17 — Scorer navigation/cache and club crest correction
+
+- Follow-up user preview reported scorer navigation still appearing below the round content and Round 2 showing the not-yet-built message, despite successful generation of Round 2 snapshots. The current branch HTML already contains separate tab panels; hardened the tab click handler to capture phase and bumped the snapshot request cache key so preview/CDN caches cannot keep the old page/data response.
+- Added ESPN crest-ID aliases for provider naming variants (including Man Utd/Manchester United, Newcastle, Nottingham, Tottenham, Hull, Ipswich, Alaves, Atletico Madrid, Dep. A Coruna and AS Roma) to reduce missing club crests when source names differ from the canonical team list.
+- Round 2 snapshot files were confirmed present for all four domestic competitions in the feature branch; this UI correction is pending a fresh browser preview. “М” logic and scorer calculations were not changed.
+- No changes to main, deployment, standings data, manual result ledgers, discipline, UCL, or 2025/26 archive.
