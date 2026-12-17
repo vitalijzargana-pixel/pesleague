@@ -59,6 +59,25 @@ def _screenshot_rows(record, competition, season, match_id, home_id, away_id):
     return result
 
 
+def _screenshot_appearance_teams(record, home_id, away_id, goals):
+    """Return players whose participation is visible in the verified screenshot."""
+    result = {str(row["player_id"]): str(row["team_id"]) for row in goals}
+    rows = record.get("player_appearances", [])
+    if not isinstance(rows, list):
+        raise RoundBuildError("screenshot player_appearances must be a list")
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RoundBuildError("screenshot appearance row must be an object")
+        pid, name, team = row.get("player_id"), row.get("player_name"), str(row.get("team_id") or "")
+        if not pid or not name or team not in {home_id, away_id}:
+            raise RoundBuildError("screenshot appearances require reviewed player_id, name and team_id")
+        pid = str(pid)
+        if pid in result and result[pid] != team:
+            raise RoundBuildError("screenshot player appears for two teams in one match")
+        result[pid] = team
+    return result
+
+
 def build_round_snapshot(*, competition, season, selected_round, index,
                          raw_snapshots, screenshot_records=None):
     if index.get("competition") != competition or index.get("season") != season:
@@ -120,11 +139,13 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             match_date = str(manual.get("date") or match_date)
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
             appearance_minutes = {}
+            appearance_team_ids = _screenshot_appearance_teams(manual, home, away, goals)
             appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
             raw_appearances = raw.get("appearances")
             appearance_minutes = {}
+            appearance_team_ids = {}
             appearance_data_complete = False
             if isinstance(raw_appearances, list):
                 for appearance in raw_appearances:
@@ -139,6 +160,11 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     appearance_minutes[pid] = minutes
                 stats = raw.get("raw_player_statistics") or {}
                 source_players = stats.get("players") or []
+                appearance_team_ids = {
+                    str((p.get("player") or {}).get("id")): str((p.get("team") or {}).get("id"))
+                    for p in source_players if isinstance(p, dict)
+                    and (p.get("player") or {}).get("id") and (p.get("team") or {}).get("id")
+                }
                 player_ids = [str(((p.get("player") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)]
                 source_team_ids = {str(((p.get("team") or {}).get("id") or "")) for p in source_players if isinstance(p, dict)}
                 expected_count = stats.get("player_count")
@@ -160,6 +186,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                         "home_team_name": home_name, "away_team_name": away_name,
                         "home_score": home_score, "away_score": away_score,
                         "player_goals": goals, "appearance_minutes": appearance_minutes,
+                        "appearance_team_ids": appearance_team_ids,
                         "appearance_data_complete": appearance_data_complete})
     matches.sort(key=lambda m: (m["round_number"], str(m.get("date") or ""), m["match_id"]))
     for match in matches:
@@ -182,50 +209,35 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
-    # Appearance count uses validated minutes as a lower bound. Scored matches
-    # provide a second evidence floor so a scorer can never have fewer appearances
-    # than matches in which their goal was recorded.
+    # One qualifying appearance per distinct match. Positive Flashscore minutes
+    # or a reviewed screenshot appearance count once; a goal also guarantees
+    # one appearance in that match, regardless of minutes or substitutions.
     for row in rows:
         player_id = row["player_id"]
         player_teams = set(row["team_ids"])
-        validated_minutes, complete, relevant = 0, True, 0
-        if any(player_teams.intersection(team_ids) for team_ids in excluded_team_fixtures):
-            complete = False
-        scored_match_ids = set()
+        flashscore_match_ids, screenshot_match_ids, scored_match_ids = set(), set(), set()
         for match in matches:
             home_away = {match["home_team_id"], match["away_team_id"]}
-            if not player_teams.intersection(home_away):
-                continue
-            relevant += 1
-            if any(str(goal.get("player_id")) == player_id for goal in match["player_goals"]):
+            goals_here = any(str(goal.get("player_id")) == player_id
+                             for goal in match["player_goals"])
+            if goals_here:
                 scored_match_ids.add(match["match_id"])
-            minutes_by_player = match.get("appearance_minutes") or {}
-            if player_id in minutes_by_player:
-                minutes = minutes_by_player[player_id]
-                if minutes is None:
-                    complete = False
-                elif minutes > 0:
-                    validated_minutes += 1
-                elif match["match_id"] in scored_match_ids:
-                    # A goal and zero minutes in the same match are contradictory.
-                    raise RoundBuildError(
-                        f"scorer {player_id} has zero validated minutes in {match['match_id']}"
-                    )
-                # Zero minutes without a goal in this match is valid non-appearance evidence.
-            elif match.get("appearance_data_complete"):
-                # Full roster validates that this player did not appear.
-                if match["match_id"] in scored_match_ids:
-                    raise RoundBuildError(
-                        f"scorer {player_id} is absent from complete roster in {match['match_id']}"
-                    )
+            player_team = (match.get("appearance_team_ids") or {}).get(player_id)
+            player_team_is_here = player_team in home_away or bool(player_teams.intersection(home_away))
+            if match["source"] == "screenshot":
+                if player_team in home_away and player_id in (match.get("appearance_team_ids") or {}):
+                    screenshot_match_ids.add(match["match_id"])
             else:
-                complete = False
-        scored_minimum = len(scored_match_ids)
-        row["validated_match_minutes"] = validated_minutes
-        row["scored_match_minimum"] = scored_minimum
-        row["matches_played"] = max(validated_minutes, scored_minimum) if relevant else scored_minimum
-        row["matches_played_complete"] = bool(complete and relevant)
-        row["matches_played_method"] = "max(validated_match_minutes, scored_match_minimum)"
+                minutes = (match.get("appearance_minutes") or {}).get(player_id)
+                if player_team_is_here and isinstance(minutes, int) and not isinstance(minutes, bool) and minutes > 0:
+                    flashscore_match_ids.add(match["match_id"])
+        row["flashscore_match_appearances"] = len(flashscore_match_ids)
+        row["screenshot_match_appearances"] = len(screenshot_match_ids)
+        row["scored_match_minimum"] = len(scored_match_ids)
+        row["matches_played"] = len(flashscore_match_ids | screenshot_match_ids | scored_match_ids)
+        row["matches_played_method"] = (
+            "distinct matches with verified participation or a credited goal"
+        )
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
@@ -237,7 +249,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         "goals_total": sum(x["goals"] for x in rows), "scorers": rows,
         "screenshot_replaced_match_ids": [m["match_id"] for m in matches if m["source"] == "screenshot"],
         "match_sources": [{k: m[k] for k in ("match_id", "round_number", "date", "source", "snapshot_sha256", "home_team_id", "away_team_id", "home_team_name", "away_team_name", "home_score", "away_score")} for m in matches],
-        "games": None, "matches_played_policy": "max(validated_match_minutes, scored_match_minimum); incomplete counts are lower bounds.",
+        "games": None, "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
     }
 
 
