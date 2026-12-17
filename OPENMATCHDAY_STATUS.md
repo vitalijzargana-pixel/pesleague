@@ -914,3 +914,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Corrected the explanatory note under the four domestic scorer tables to match the simplified controlled-club/opponent rule.
 - Inspected generated Round 1 snapshots for EPL, La Liga, Serie A and Ligue 1: all contain `matches_played`; affected rows are marked with `owned_team_fixture_count` or `opponent_scored_against_owned_team` as applicable.
 - No UCL changes. No main/deployment, standings, manual results, discipline, or 2025/26 archive changes. UI confirmation remains limited to source/data inspection; a live browser visual check is still outstanding.
+
+
+## 2026-12-17 — Domestic scorer snapshots and competition navigation
+
+- Expanded the feature-branch scorer build from Round 1 to all validated regular-season rounds found in each domestic league index. Screenshot replacement validation is cumulative and scoped through the selected round; unique match IDs, screenshot provenance and goals totals are reconciled for every output.
+- Updated the Actions workflow to run regression tests, check inline JavaScript syntax, build every available round snapshot and commit generated round JSON files back to the feature branch.
+- Added three domestic competition tabs — “Таблица”, “Игры тура”, “Бомбардиры” — so scorers are no longer always displayed beneath the standings and round fixtures. Existing scorer ranking and “М” calculation are retained; UCL is unchanged.
+- Verification is pending Actions execution and browser preview. Round 2 and its “М” column are not yet declared validated until the generated snapshot is present and inspected. No main/deployment, manual results, discipline, UCL data, or 2025/26 archive changes.
