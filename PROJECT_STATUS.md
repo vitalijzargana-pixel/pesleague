@@ -1,4 +1,11 @@
 
+## 2026-12-17 — UCL fixture-count audit and scorer-rule documentation reconciliation
+
+- Audited the current branch's inline `UCL_FIXTURES` definition directly from `index.html`: all 5 rounds contain exactly 13 fixtures each, with 13 unique home/away pairs per round and no duplicate pair in any round. The previously suspected 13-vs-12 fixture discrepancy was not reproducible on the current branch; the existing 13-fixture-per-round regression expectation matches the actual data. No UCL fixture or result data was changed.
+- Confirmed the current UCL regression harness checks all 5 rounds' fixture counts, incomplete-round handling, cumulative standings, and selected-round fixture rendering. This audit was a static source/data check; it does not claim a fresh GitHub Actions run or browser session.
+- Reconciled an outdated historical note below that described the former controlled-club appearance shortcut. The current authoritative implementation is the newer evidence-based rule recorded in the 2026-12-17 “Scorer appearances corrected from match evidence” entry: exact counts require validated match-minute evidence; otherwise distinct verified scoring fixtures are shown as a lower bound. The older shortcut note is superseded and must not be used as current behavior.
+- Current branch remains `fix/cumulative-scorers-rounds-2026-27`. No code, snapshots, match results, manual screenshot evidence, standings, penalties, UCL data, or 2025/26 archive were modified. Production `main` and GitHub Pages remain untouched.
+
 ## 2026-12-17 — Scorer appearances corrected from match evidence
 
 - Replaced the incorrect controlled-club rule that assigned the selected round number as appearances. The builder now counts exact appearances only where validated match-minute evidence exists; otherwise it displays the number of distinct verified scoring fixtures as a lower bound. Multiple goals in one match count as one appearance. A credited goal can no longer coexist with a displayed zero-minute appearance.
