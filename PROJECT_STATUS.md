@@ -1300,3 +1300,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - League tables and round results remain driven by the site's own saved match records. Controlled-club fixtures remain awaiting manual result entry; until entered, they must not contribute played matches, scores, points, or scorer totals.
 - Existing manual records are not deleted or overwritten. No changes to visual styling, team ownership mapping, match fixtures, standings calculation, or the approved manual screenshot replacement workflow.
 - Feature branch only; no main merge or deployment. Automated regression/build validation pending.
+
+
+## 2026-12-17 — Verified screenshot results synchronized with standings and round fixtures
+
+- Corrected the previous assumption that screenshot-confirmed owner fixtures should remain absent from the league table. The verified gameplay screenshot ledger is now also an additive source for the site's national-league match database.
+- On page load, the app fetches the competition manual ledgers and accepts only records marked `manual_verified` with the expected season/competition, exact fixture identity, a matching scheduled home/away fixture and round, valid score, and at least one controlled club.
+- Accepted records are added as `source=manual` with screenshot provenance and scorer rows. This makes the same verified match visible in the standings and selected-round fixtures, while its existing scorer snapshot remains screenshot-based for both teams.
+- Merge is strictly additive: if the user's local database already contains the same fixture in either orientation, that record is preserved unchanged. No existing localStorage match, score, player data, or discipline data is overwritten or deleted.
+- Current checked ledger files contain two EPL Round 1 screenshots (Manchester City–Bournemouth 1:1; Newcastle United–Liverpool 2:1) and two LaLiga Round 1 screenshots (Real Madrid–Real Sociedad 4:1; Barcelona–Athletic Club 3:0). No Serie A or Ligue 1 manual ledger file was present at this branch path; those competitions are skipped if no ledger exists.
+- The Open-Matchday feed builder/client were inspected: controlled-club fixtures are excluded upstream and rejected by the client, so they cannot overwrite or bypass the screenshot/manual-only rule.
+- Feature branch only. No main merge, production deployment, visual redesign, or changes to the approved three-tab UI. Browser and automated workflow validation are still pending; do not treat the fix as visually verified until a fresh isolated preview is checked.
