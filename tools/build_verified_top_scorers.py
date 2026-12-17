@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate Round 1 cumulative scorer snapshots with verified screenshot replacements."""
+"""Build cumulative scorer snapshots for every round with validated fixtures."""
 import json
 from pathlib import Path
 from top_scorers_round_builder import build_from_directory
@@ -19,50 +19,54 @@ def main():
         manual = json.loads(manual_path.read_text("utf-8"))
         if manual.get("competition") != competition or manual.get("season") != SEASON:
             raise SystemExit(f"Manual ledger identity mismatch: {manual_path}")
-        expected = {
-            str(mid) for mid, row in (manual.get("matches") or {}).items()
-            if row.get("status") == "manual_verified"
-        }
-        if not expected:
-            raise SystemExit(f"No verified screenshot replacements in {manual_path}")
-
-        output = build_from_directory(ROOT, competition, SEASON, 1)
-        snapshot = json.loads(output.read_text("utf-8"))
-        actual = set(snapshot.get("screenshot_replaced_match_ids") or [])
-        if actual != expected:
-            raise SystemExit(
-                f"{competition}: screenshot replacements mismatch; "
-                f"expected={sorted(expected)} actual={sorted(actual)}"
-            )
-        match_ids = [row["match_id"] for row in snapshot.get("match_sources", [])]
-        if len(match_ids) != len(set(match_ids)):
-            raise SystemExit(f"{competition}: duplicate match IDs in cumulative snapshot")
-        screenshot_sources = {
-            row["match_id"] for row in snapshot.get("match_sources", [])
-            if row.get("source") == "screenshot"
-        }
-        if screenshot_sources != expected:
-            raise SystemExit(f"{competition}: screenshot source attribution mismatch")
-        if snapshot.get("goals_total") != sum(row["goals"] for row in snapshot.get("scorers", [])):
-            raise SystemExit(f"{competition}: aggregate goal reconciliation failed")
-
-        summaries.append({
-            "competition": competition,
-            "output": str(output),
-            "matches": len(match_ids),
-            "screenshot_replacements": len(actual),
-            "screenshot_match_ids": sorted(actual),
-            "scorers": len(snapshot.get("scorers", [])),
-            "goals_total": snapshot.get("goals_total"),
+        index = json.loads((root / "index.json").read_text("utf-8"))
+        rounds = sorted({
+            entry["round"]["round_number"]
+            for entry in (index.get("matches") or {}).values()
+            if entry.get("state") == "validated"
+            and entry.get("round", {}).get("stage") == "regular"
+            and isinstance(entry.get("round", {}).get("round_number"), int)
         })
+        if not rounds:
+            raise SystemExit(f"No validated rounds in {root / 'index.json'}")
 
-    print(json.dumps({"status": "validated", "round": 1, "competitions": summaries},
+        league_summary = []
+        for round_number in rounds:
+            output = build_from_directory(ROOT, competition, SEASON, round_number)
+            snapshot = json.loads(output.read_text("utf-8"))
+            expected = {
+                str(mid) for mid, row in (manual.get("matches") or {}).items()
+                if row.get("status") == "manual_verified"
+                and (index.get("matches", {}).get(str(mid), {}).get("round") or {}).get("round_number", 0) <= round_number
+            }
+            actual = set(snapshot.get("screenshot_replaced_match_ids") or [])
+            if actual != expected:
+                raise SystemExit(
+                    f"{competition} round {round_number}: screenshot replacements mismatch; "
+                    f"expected={sorted(expected)} actual={sorted(actual)}"
+                )
+            match_ids = [row["match_id"] for row in snapshot.get("match_sources", [])]
+            if len(match_ids) != len(set(match_ids)):
+                raise SystemExit(f"{competition} round {round_number}: duplicate match IDs")
+            screenshot_sources = {
+                row["match_id"] for row in snapshot.get("match_sources", [])
+                if row.get("source") == "screenshot"
+            }
+            if screenshot_sources != expected:
+                raise SystemExit(f"{competition} round {round_number}: screenshot attribution mismatch")
+            if snapshot.get("goals_total") != sum(row["goals"] for row in snapshot.get("scorers", [])):
+                raise SystemExit(f"{competition} round {round_number}: goal reconciliation failed")
+            league_summary.append({
+                "round": round_number, "matches": len(match_ids),
+                "screenshot_replacements": len(actual),
+                "scorers": len(snapshot.get("scorers", [])),
+                "goals_total": snapshot.get("goals_total"),
+            })
+        summaries.append({"competition": competition, "rounds": league_summary})
+
+    print(json.dumps({"status": "validated", "competitions": summaries},
                      ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
     main()
-
-# Trigger validation after the Round 1 build workflow was added.
-
-# Rebuild after adding verified appearance counts to scorer snapshots.
