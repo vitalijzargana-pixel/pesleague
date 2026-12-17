@@ -208,7 +208,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             if goals_here:
                 scored_match_ids.add(match["match_id"])
             player_team = (match.get("appearance_team_ids") or {}).get(player_id)
-            player_team_is_here = player_team in home_away or bool(player_teams.intersection(home_away))
+            player_team_is_here = (player_team in home_away) if player_team is not None else bool(player_teams.intersection(home_away))
             if match["source"] == "screenshot":
                 if player_team in home_away and player_id in (match.get("appearance_team_ids") or {}):
                     screenshot_match_ids.add(match["match_id"])
