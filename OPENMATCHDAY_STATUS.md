@@ -922,3 +922,11 @@ The push-triggered test workflow is working now. A future release step must deci
 - Updated the Actions workflow to run regression tests, check inline JavaScript syntax, build every available round snapshot and commit generated round JSON files back to the feature branch.
 - Added three domestic competition tabs — “Таблица”, “Игры тура”, “Бомбардиры” — so scorers are no longer always displayed beneath the standings and round fixtures. Existing scorer ranking and “М” calculation are retained; UCL is unchanged.
 - Verification is pending Actions execution and browser preview. Round 2 and its “М” column are not yet declared validated until the generated snapshot is present and inspected. No main/deployment, manual results, discipline, UCL data, or 2025/26 archive changes.
+
+
+## 2026-12-17 — Follow-up preview fixes for scorer tabs and crests
+
+- User reported that scorer tables still appeared below the round area and Round 2 returned the missing-snapshot message. The branch source had the tab panels and Round 2 files; hardened the delegated tab click handler to capture phase and bumped the scorer snapshot cache-busting query parameter.
+- Added ESPN logo aliases for common fixture/provider team-name variants so club crests resolve when names differ from canonical competition team names.
+- No changes to the scorer “М” calculation, goal totals, scorer provenance, screenshot replacement logic, UCL, standings, manual results, discipline, or 2025/26 archive. Fresh browser preview remains required before considering the UI issue resolved.
+- Feature branch only; no main merge or deployment.
