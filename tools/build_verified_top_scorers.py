@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build cumulative scorer snapshots for every round with validated fixtures."""
 import json
+import re
 from pathlib import Path
 from top_scorers_round_builder import build_from_directory
 
@@ -11,6 +12,7 @@ COMPETITIONS = ("epl", "laliga", "serie-a", "ligue-1")
 
 def main():
     summaries = []
+    scorer_team_names = set()
     for competition in COMPETITIONS:
         root = ROOT / competition / SEASON
         manual_path = root / "manual.json"
@@ -45,6 +47,21 @@ def main():
                     f"{competition} round {round_number}: screenshot replacements mismatch; "
                     f"expected={sorted(expected)} actual={sorted(actual)}"
                 )
+            for scorer in snapshot.get("scorers", []):
+                scorer_team_names.update(
+                    str(team.get("team_name") or "")
+                    for team in scorer.get("teams", []) if isinstance(team, dict)
+                )
+                if "matches_played_rule" in scorer:
+                    raise SystemExit(f"{competition} round {round_number}: legacy appearance proxy remains")
+                count = scorer.get("matches_played")
+                ids = scorer.get("matches_played_match_ids")
+                scored = scorer.get("scored_match_minimum")
+                if (not isinstance(count, int) or isinstance(count, bool) or count < 1
+                        or not isinstance(ids, list) or len(ids) != count or len(set(ids)) != count
+                        or not isinstance(scored, int) or isinstance(scored, bool)
+                        or count < scored):
+                    raise SystemExit(f"{competition} round {round_number}: distinct-match appearance count failed")
             match_ids = [row["match_id"] for row in snapshot.get("match_sources", [])]
             if len(match_ids) != len(set(match_ids)):
                 raise SystemExit(f"{competition} round {round_number}: duplicate match IDs")
@@ -63,6 +80,23 @@ def main():
                 "goals_total": snapshot.get("goals_total"),
             })
         summaries.append({"competition": competition, "rounds": league_summary})
+
+    html = Path("index.html").read_text("utf-8")
+    def object_body(name):
+        match = re.search(rf"const {re.escape(name)}=\{{([\s\S]*?)\n\}};", html)
+        if not match:
+            raise SystemExit(f"Missing logo map {name} in index.html")
+        return match.group(1)
+    logo_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\s*:", object_body("ESPN_IDS")))
+    override_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\s*:", object_body("LOGO_OVERRIDES")))
+    aliases = dict(re.findall(r"['\"]([^'\"]+)['\"]\s*:\s*['\"]([^'\"]+)['\"]", object_body("TEAM_NAME_ALIASES")))
+    missing_logos = sorted(
+        name for name in scorer_team_names
+        if name and name not in logo_keys and name not in override_keys
+        and aliases.get(name) not in logo_keys | override_keys
+    )
+    if missing_logos:
+        raise SystemExit(f"Scorer team crest mapping is missing: {', '.join(missing_logos)}")
 
     print(json.dumps({"status": "validated", "competitions": summaries},
                      ensure_ascii=False, indent=2))

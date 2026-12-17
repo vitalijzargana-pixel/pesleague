@@ -1,3 +1,14 @@
+## 2026-12-17 — Правило участия в матчах и исправление эмблем
+
+Подсчет «М» теперь идет по разным ID матчей: выход на поле из подтвержденной статистики Flashscore или гол дают один матч, независимо от минут, замены или удаления. Гол остается подтверждением участия даже при нулевых или отсутствующих минутах. Игрок учитывается один раз в одном матче.
+
+Команды Никитина и Зарганы учитываются только по скриншотам. В матче с такой командой полный скриншотный протокол заменяет Flashscore для обеих сторон. В ручной записи можно сохранить `player_appearances` для видимых на скриншоте участников без голов; гол автоматически подтверждает участие. Для остальных команд Flashscore подставляется автоматически.
+
+В снимках были названия клубов без сопоставленной эмблемы (`Manchester Utd`, `Coventry`, `Ath Bilbao`, `AC Milan` и др.). Восстановлена нормализация сокращений, а quality gate проверяет, что у клубов в таблицах бомбардиров есть эмблема или подтвержденный алиас. Таблица всегда показывает числовое `М` у бомбардира с голом.
+
+Работа и пересборка — только в `test/scorer-validated-minutes-2026-12-17`. Workflow checkout/pull/push идет в ветку запуска. PR остается draft; релизная ветка и `main` не менялись. GitHub Actions [#38](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/50091519684) успешно выполнил тесты, проверку JavaScript и пересобрал доступные туры. В последних снимках нет бомбардиров без числового `М`, а quality gate проверил сопоставление эмблем всех клубов. Сводки: EPL — тур 15 (163 игрока), La Liga — тур 23 (169), Serie A — тур 15 (180), Ligue 1 — тур 14 (135). У игроков управляемых клубов нет участия из Flashscore. PR остается draft; `main` и ветка релиза не менялись.
+
+
 ## UCL Flashscore coverage diagnostics and duplicate-row fix (2026-12-16)
 
 - Investigation found a concrete cause for the prior UCL processed/index discrepancy: the collector built its pending queue directly from result rows without deduplicating repeated match IDs. Duplicate rows could be counted as multiple processed candidates while overwriting one manifest key.

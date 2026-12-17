@@ -1,3 +1,11 @@
+## 2026-12-17 — Статистика участия и эмблемы бомбардиров
+
+Для неуправляемых клубов Flashscore автоматически дает по одному матчу за каждый выход на поле; гол также дает один матч вне зависимости от минут, замены или удаления. В матче против клуба под управлением Никитина или Зарганы Flashscore заменяется одним полным скриншотным протоколом для обеих команд. Матчи самих управляемых клубов считаются только по скриншотам. Видимое участие без гола можно записать в `player_appearances`.
+
+Для эмблем восстановлены реальные алиасы названий из снимков (включая `Manchester Utd`, `Coventry`, `Ath Bilbao`, `AC Milan`). Контроль сборки не пропустит строку бомбардира без сопоставленной эмблемы. Все изменения изолированы в `test/scorer-validated-minutes-2026-12-17`; GitHub Actions [#38](https://github.com/vitalijzargana-pixel/pesleague/actions/runs/50091519684) успешно прошёл регрессионные тесты, проверку JavaScript и пересборку. Числовой `М` сформирован для каждого бомбардира; проверка эмблем клубов прошла. Счета и таблицы команд, дисциплина, UCL и архив не изменялись. PR остается draft; ветка релиза и `main` не менялись. Счета и таблицы команд, дисциплина, UCL и архив не менялись.
+
+
+
 ## UCL Flashscore fixture diagnostics and duplicate-row fix (2026-12-16)
 
 - Found a collector defect behind the earlier UCL count mismatch: duplicate Flashscore result rows with the same match ID could enter the pending queue more than once and inflate processed count while writing only one index entry.
