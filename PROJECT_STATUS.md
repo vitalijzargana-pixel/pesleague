@@ -1311,3 +1311,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Current checked ledger files contain two EPL Round 1 screenshots (Manchester City–Bournemouth 1:1; Newcastle United–Liverpool 2:1) and two LaLiga Round 1 screenshots (Real Madrid–Real Sociedad 4:1; Barcelona–Athletic Club 3:0). No Serie A or Ligue 1 manual ledger file was present at this branch path; those competitions are skipped if no ledger exists.
 - The Open-Matchday feed builder/client were inspected: controlled-club fixtures are excluded upstream and rejected by the client, so they cannot overwrite or bypass the screenshot/manual-only rule.
 - Feature branch only. No main merge, production deployment, visual redesign, or changes to the approved three-tab UI. Browser and automated workflow validation are still pending; do not treat the fix as visually verified until a fresh isolated preview is checked.
+
+
+## 2026-12-17 — Fix inline JavaScript syntax gate
+
+- Inspected the latest feature-branch Actions failure: all 45 scorer regression tests passed, but Node syntax validation stopped on a literal backslash-n sequence immediately after the initial render/load calls in `index.html`.
+- Replaced literal escaped newline sequences in the HTML source with actual line breaks. This restores valid inline JavaScript parsing and allows the cumulative snapshot build/validation job to run.
+- The three domestic competition tabs (Table / Round fixtures / Top scorers) and cumulative round snapshots remain in place. Round selectors continue to reload the matching scorer snapshot.
+- No changes to scorer goals, “М” calculation, screenshot provenance/replacements, standings logic, UCL, manual results, discipline, or the 2025/26 archive. Feature branch only; no main merge or deployment.
+- Validation target: 45+ unit tests, inline JavaScript syntax, cumulative snapshot validation for all available rounds, and confirm the new Actions run succeeds. Browser preview still requires user-side visual confirmation.
