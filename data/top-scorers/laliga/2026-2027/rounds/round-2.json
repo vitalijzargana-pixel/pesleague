@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 2
   },
-  "generated_at": "2026-12-17T15:01:28.455384+00:00",
+  "generated_at": "2026-12-17T15:03:53.622363+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 18,
   "selected_round_completed_matches": 8,
@@ -72,7 +72,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -114,7 +114,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -282,7 +282,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {

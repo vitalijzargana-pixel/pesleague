@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 12
   },
-  "generated_at": "2026-12-17T15:01:39.476655+00:00",
+  "generated_at": "2026-12-17T15:04:02.666394+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 109,
   "selected_round_completed_matches": 9,
@@ -30,7 +30,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 6,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -93,7 +93,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 5,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -198,7 +198,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 4,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -240,7 +240,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 5,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -261,7 +261,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 5,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -303,7 +303,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -345,7 +345,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -366,7 +366,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 4,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -450,7 +450,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 3,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -471,7 +471,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -534,7 +534,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -555,7 +555,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -576,7 +576,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 2,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -597,7 +597,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 3,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -618,7 +618,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 3,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -639,7 +639,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 3,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -681,7 +681,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -765,7 +765,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -786,7 +786,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -807,7 +807,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -912,7 +912,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -933,7 +933,7 @@
       "validated_match_minutes": 6,
       "scored_match_minimum": 1,
       "matches_played": 6,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -954,7 +954,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -975,7 +975,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1038,7 +1038,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1059,7 +1059,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 2,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1080,7 +1080,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 2,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1101,7 +1101,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1206,7 +1206,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 2,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1269,7 +1269,7 @@
       "validated_match_minutes": 5,
       "scored_match_minimum": 2,
       "matches_played": 5,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1332,7 +1332,7 @@
       "validated_match_minutes": 6,
       "scored_match_minimum": 2,
       "matches_played": 6,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1374,7 +1374,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 2,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1479,7 +1479,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 2,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1521,7 +1521,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1563,7 +1563,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1584,7 +1584,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1626,7 +1626,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1794,7 +1794,7 @@
       "validated_match_minutes": 6,
       "scored_match_minimum": 1,
       "matches_played": 6,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1815,7 +1815,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1899,7 +1899,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1941,7 +1941,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2025,7 +2025,7 @@
       "validated_match_minutes": 4,
       "scored_match_minimum": 1,
       "matches_played": 4,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2067,7 +2067,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2088,7 +2088,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2109,7 +2109,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2130,7 +2130,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2214,7 +2214,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2298,7 +2298,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2340,7 +2340,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2487,7 +2487,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2508,7 +2508,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2529,7 +2529,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2550,7 +2550,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2571,7 +2571,7 @@
       "validated_match_minutes": 5,
       "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2613,7 +2613,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2655,7 +2655,7 @@
       "validated_match_minutes": 5,
       "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2676,7 +2676,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2760,7 +2760,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2823,7 +2823,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2865,7 +2865,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2907,7 +2907,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2928,7 +2928,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2949,7 +2949,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2970,7 +2970,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -2991,7 +2991,7 @@
       "validated_match_minutes": 10,
       "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3012,7 +3012,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3033,7 +3033,7 @@
       "validated_match_minutes": 4,
       "scored_match_minimum": 1,
       "matches_played": 4,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3075,7 +3075,7 @@
       "validated_match_minutes": 4,
       "scored_match_minimum": 1,
       "matches_played": 4,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3096,7 +3096,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3117,7 +3117,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3138,7 +3138,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3180,7 +3180,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3222,7 +3222,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3285,7 +3285,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3327,7 +3327,7 @@
       "validated_match_minutes": 8,
       "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3369,7 +3369,7 @@
       "validated_match_minutes": 7,
       "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3432,7 +3432,7 @@
       "validated_match_minutes": 11,
       "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3453,7 +3453,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -3495,7 +3495,7 @@
       "validated_match_minutes": 9,
       "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     }
   ],

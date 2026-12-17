@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 3
   },
-  "generated_at": "2026-12-17T15:01:41.893704+00:00",
+  "generated_at": "2026-12-17T15:04:04.633476+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 23,
   "selected_round_completed_matches": 7,
@@ -198,7 +198,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -408,7 +408,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -471,7 +471,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -534,7 +534,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -681,7 +681,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -828,7 +828,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -975,7 +975,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1017,7 +1017,7 @@
       "validated_match_minutes": 2,
       "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
@@ -1059,7 +1059,7 @@
       "validated_match_minutes": 1,
       "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
+      "matches_played_complete": false,
       "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
