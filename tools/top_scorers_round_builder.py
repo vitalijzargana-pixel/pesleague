@@ -203,13 +203,12 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     complete = False
                 elif minutes > 0:
                     validated_minutes += 1
-                elif match.get("appearance_data_complete"):
-                    # A scorer with zero minutes contradicts the validated match record.
+                elif match["match_id"] in scored_match_ids:
+                    # A goal and zero minutes in the same match are contradictory.
                     raise RoundBuildError(
                         f"scorer {player_id} has zero validated minutes in {match['match_id']}"
                     )
-                else:
-                    complete = False
+                # Zero minutes without a goal in this match is valid non-appearance evidence.
             elif match.get("appearance_data_complete"):
                 # Full roster validates that this player did not appear.
                 if match["match_id"] in scored_match_ids:
