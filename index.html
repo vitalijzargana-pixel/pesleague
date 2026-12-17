@@ -125,7 +125,8 @@ body:has(#home.active)>nav{display:none}
  #home .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px;margin-top:12px}
  #home .home-tile{min-height:132px;border-radius:18px}
  #home .home-tile.ucl{grid-column:1/-1;min-height:116px}
- #home .home-tile .tile-symbol{font-size:42px;min-height:48px}\n  #home .home-tile .tile-symbol img{height:52px;max-width:74%}
+ #home .home-tile .tile-symbol{font-size:42px;min-height:48px}
+  #home .home-tile .tile-symbol img{height:52px;max-width:74%}
  #home .home-tile strong{font-size:15px}
  #home .home-tile small{font-size:11px}
  #home .additional-grid{grid-template-columns:1fr;padding:10px 12px 0;gap:8px}
@@ -144,7 +145,8 @@ body:has(#home.active)>nav{display:none}
 #home a.home-tile{color:#fff}
 
 
-.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;min-width:440px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}\n
+.scorers-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;min-width:440px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}
+
 .competition-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.competition-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer}.competition-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}.competition-tab-panel[hidden]{display:none!important}.competition-tab-panel{min-width:0}
 </style>
 </head>
@@ -542,7 +544,8 @@ async function loadTopScorers(){
  renderScorers('scorers-ucl',scorerRows(db.ucl.matches||[],selectedUCLRound||1,true),{emptyText:'Проверенная статистика бомбардиров Лиги чемпионов пока не собрана.'});
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
-renderUCL();renderAll();loadTopScorers();\nimportVerifiedScreenshotResults().then(()=>{renderAll();loadTopScorers();});
+renderUCL();renderAll();loadTopScorers();
+importVerifiedScreenshotResults().then(()=>{renderAll();loadTopScorers();});
 </script>
 <script src="openmatchday-feed-client.js?v=20261213-220500"></script>
 </body></html>
