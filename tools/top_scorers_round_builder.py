@@ -181,65 +181,49 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
-    # PESLEAGUE proxy: owned-club scorers get that club's completed fixture
-    # count; opponents scoring against an owned club get one per distinct match.
-    owned_names = {_team_key(x) for x in OWNED_TEAMS.get(competition, set())}
-    owned_ids = set()
-    for match in matches:
-        for goal in match["player_goals"]:
-            if _team_key(goal.get("team_name")) in owned_names:
-                owned_ids.add(str(goal.get("team_id")))
-        if _team_key(match.get("home_team_name")) in owned_names:
-            owned_ids.add(match["home_team_id"])
-        if _team_key(match.get("away_team_name")) in owned_names:
-            owned_ids.add(match["away_team_id"])
-    owned_fixture_counts = {
-        team_id: sum(team_id in {m["home_team_id"], m["away_team_id"]} for m in matches)
-        for team_id in owned_ids
-    }
+    # Appearance count uses validated minutes as a lower bound. Scored matches
+    # provide a second evidence floor so a scorer can never have fewer appearances
+    # than matches in which their goal was recorded.
     for row in rows:
         player_id = row["player_id"]
-        owned_scoring_teams = {
-            str(goal.get("team_id")) for match in matches for goal in match["player_goals"]
-            if str(goal.get("player_id")) == player_id and str(goal.get("team_id")) in owned_ids
-        }
-        if owned_scoring_teams:
-            row["matches_played"] = max(owned_fixture_counts.get(team_id, 0) for team_id in owned_scoring_teams)
-            row["matches_played_complete"] = True
-            row["matches_played_rule"] = "owned_team_fixture_count"
-            continue
-        opponent_fixture_ids = {
-            match["match_id"] for match in matches
-            if owned_ids.intersection({match["home_team_id"], match["away_team_id"]})
-            and any(str(goal.get("player_id")) == player_id
-                    and str(goal.get("team_id")) not in owned_ids
-                    for goal in match["player_goals"])
-        }
-        if opponent_fixture_ids:
-            row["matches_played"] = len(opponent_fixture_ids)
-            row["matches_played_complete"] = True
-            row["matches_played_rule"] = "opponent_scored_against_owned_team"
-        else:
-            # Retain evidence-based fallback for other scorer rows.
-            player_teams = set(row["team_ids"])
-            games, complete, relevant = 0, True, 0
-            for match in matches:
-                if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
-                    continue
-                relevant += 1
-                minutes_by_player = match.get("appearance_minutes")
-                if player_id in minutes_by_player:
-                    minutes = minutes_by_player[player_id]
-                    if minutes is None:
-                        complete = False
-                    elif minutes > 0:
-                        games += 1
+        player_teams = set(row["team_ids"])
+        validated_minutes, complete, relevant = 0, True, 0
+        scored_match_ids = set()
+        for match in matches:
+            home_away = {match["home_team_id"], match["away_team_id"]}
+            if not player_teams.intersection(home_away):
+                continue
+            relevant += 1
+            if any(str(goal.get("player_id")) == player_id for goal in match["player_goals"]):
+                scored_match_ids.add(match["match_id"])
+            minutes_by_player = match.get("appearance_minutes") or {}
+            if player_id in minutes_by_player:
+                minutes = minutes_by_player[player_id]
+                if minutes is None:
+                    complete = False
+                elif minutes > 0:
+                    validated_minutes += 1
                 elif match.get("appearance_data_complete"):
-                    continue
+                    # A scorer with zero minutes contradicts the validated match record.
+                    raise RoundBuildError(
+                        f"scorer {player_id} has zero validated minutes in {match['match_id']}"
+                    )
                 else:
                     complete = False
-            row["matches_played"] = games if complete and relevant else None
-            row["matches_played_complete"] = bool(complete and relevant)
+            elif match.get("appearance_data_complete"):
+                # Full roster validates that this player did not appear.
+                if match["match_id"] in scored_match_ids:
+                    raise RoundBuildError(
+                        f"scorer {player_id} is absent from complete roster in {match['match_id']}"
+                    )
+            else:
+                complete = False
+        scored_minimum = len(scored_match_ids)
+        row["validated_match_minutes"] = validated_minutes
+        row["scored_match_minimum"] = scored_minimum
+        row["matches_played"] = max(validated_minutes, scored_minimum) if relevant else scored_minimum
+        row["matches_played_complete"] = bool(complete and relevant)
+        row["matches_played_method"] = "max(validated_match_minutes, scored_match_minimum)"
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
@@ -251,7 +235,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         "goals_total": sum(x["goals"] for x in rows), "scorers": rows,
         "screenshot_replaced_match_ids": [m["match_id"] for m in matches if m["source"] == "screenshot"],
         "match_sources": [{k: m[k] for k in ("match_id", "round_number", "date", "source", "snapshot_sha256", "home_team_id", "away_team_id", "home_team_name", "away_team_name", "home_score", "away_score")} for m in matches],
-        "games": None, "games_note": "Omitted until appearance validation is formally approved.",
+        "games": None, "matches_played_policy": "max(validated_match_minutes, scored_match_minimum); incomplete counts are lower bounds.",
     }
 
 
