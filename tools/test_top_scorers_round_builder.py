@@ -70,10 +70,12 @@ class RoundBuilderTests(unittest.TestCase):
         rows={row["player_id"]:row for row in out["scorers"]}
         self.assertEqual(rows["played"]["matches_played"],1)
         self.assertTrue(rows["played"]["matches_played_complete"])
-        self.assertEqual(rows["bench"]["matches_played"],0)
-        self.assertTrue(rows["bench"]["matches_played_complete"])
-        self.assertIsNone(rows["unknown"]["matches_played"])
+        self.assertEqual(rows["bench"]["matches_played"],1)
+        self.assertFalse(rows["bench"]["matches_played_complete"])
+        self.assertEqual(rows["bench"]["matches_played_rule"],"scored_match_minimum")
+        self.assertEqual(rows["unknown"]["matches_played"],1)
         self.assertFalse(rows["unknown"]["matches_played_complete"])
+        self.assertEqual(rows["unknown"]["matches_played_rule"],"scored_match_minimum")
 
     def test_screenshot_scorers_count_as_played_without_flashscore_minutes(self):
         idx=index([("m1",1,"validated","regular")])
@@ -95,8 +97,9 @@ class RoundBuilderTests(unittest.TestCase):
         out=build_round_snapshot(competition="epl",season="2026-2027",
             selected_round={"stage":"regular","round_number":1},index=idx,
             raw_snapshots={"m1":raw("m1",1,[goal("p1","Alpha","H")])})
-        self.assertIsNone(out["scorers"][0]["matches_played"])
+        self.assertEqual(out["scorers"][0]["matches_played"],1)
         self.assertFalse(out["scorers"][0]["matches_played_complete"])
+        self.assertEqual(out["scorers"][0]["matches_played_rule"],"scored_match_minimum")
 
     def test_unverified_controlled_fixture_excludes_both_teams(self):
         idx=index([("m1",1,"validated","regular")])
@@ -177,7 +180,7 @@ class RoundBuilderTests(unittest.TestCase):
 
 
 
-    def test_controlled_club_scorer_counts_selected_rounds_not_only_screenshot_rows(self):
+    def test_controlled_club_scorer_counts_distinct_verified_gameplay_matches(self):
         idx=index([("m1",1,"validated","regular")])
         fixture=raw("m1",1,[])
         manual={"m1":{"competition":"epl","season":"2026-2027","match_id":"m1",
@@ -189,8 +192,9 @@ class RoundBuilderTests(unittest.TestCase):
             raw_snapshots={"m1":fixture},screenshot_records=manual,controlled_team_ids={"H"})
         row=next(x for x in out["scorers"] if x["player_id"]=="owned")
         self.assertEqual(row["goals"],2)
-        self.assertEqual(row["matches_played"],5)
-        self.assertEqual(row["matches_played_rule"],"controlled_team_round_count")
+        self.assertEqual(row["matches_played"],1)
+        self.assertTrue(row["matches_played_complete"])
+        self.assertEqual(row["matches_played_rule"],"validated_match_minutes")
 
     def test_opponent_hat_trick_against_controlled_club_counts_one_appearance(self):
         idx=index([("m1",1,"validated","regular")])
