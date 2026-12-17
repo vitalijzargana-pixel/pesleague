@@ -83,13 +83,13 @@ def main():
 
     html = Path("index.html").read_text("utf-8")
     def object_body(name):
-        match = re.search(rf"const {re.escape(name)}=\\{{([\\s\\S]*?)\\n\\}};", html)
+        match = re.search(rf"const {re.escape(name)}=\{{([\s\S]*?)\n\}};", html)
         if not match:
             raise SystemExit(f"Missing logo map {name} in index.html")
         return match.group(1)
-    logo_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\\s*:", object_body("ESPN_IDS")))
-    override_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\\s*:", object_body("LOGO_OVERRIDES")))
-    aliases = dict(re.findall(r"['\"]([^'\"]+)['\"]\\s*:\\s*['\"]([^'\"]+)['\"]", object_body("TEAM_NAME_ALIASES")))
+    logo_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\s*:", object_body("ESPN_IDS")))
+    override_keys = set(re.findall(r"['\"]([^'\"]+)['\"]\s*:", object_body("LOGO_OVERRIDES")))
+    aliases = dict(re.findall(r"['\"]([^'\"]+)['\"]\s*:\s*['\"]([^'\"]+)['\"]", object_body("TEAM_NAME_ALIASES")))
     missing_logos = sorted(
         name for name in scorer_team_names
         if name and name not in logo_keys and name not in override_keys
