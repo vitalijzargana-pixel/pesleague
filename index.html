@@ -463,9 +463,10 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261217-02',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261217-03',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
+   if(snapshot.competition!==folder||Number(snapshot.selected_round?.round_number)!==round)throw new Error('snapshot round/competition mismatch');
    if(token!==scorerLoadToken)return;
    const sorted=(snapshot.scorers||[]).slice().sort((a,b)=>b.goals-a.goals||String(a.player_name).localeCompare(String(b.player_name)));
    let previousGoals=null,previousPlace=0;
