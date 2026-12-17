@@ -3,21 +3,23 @@ import argparse, json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import re
+
+
+OWNED_TEAMS = {
+    "epl": {"Manchester City", "Liverpool"},
+    "laliga": {"Barcelona", "Real Madrid"},
+    "serie-a": {"Inter", "Inter Milan", "Milan"},
+    "ligue-1": {"Paris Saint-Germain", "Paris SG", "PSG", "Lyon", "Olympique Lyonnais"},
+}
+
+
+def _team_key(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
 class RoundBuildError(ValueError):
     pass
-
-
-# Exact Flashscore team IDs for the eight PESLEAGUE owner-controlled clubs.
-# Until a gameplay screenshot verifies a fixture, neither side contributes
-# Flashscore scorer rows for that match.
-CONTROLLED_TEAM_IDS = {
-    "epl": {"Wtn9Stg0", "lId4TMwf"},       # Manchester City, Liverpool
-    "laliga": {"SKbpVP5K", "W8mj7MDD"},    # Barcelona, Real Madrid
-    "serie-a": {"Iw7eKK25", "8Sa8HInO"},   # Inter, Milan
-    "ligue-1": {"2akflumR", "CjhkPw0k"},   # Lyon, Paris Saint-Germain
-}
 
 
 def _goals(value):
@@ -57,8 +59,27 @@ def _screenshot_rows(record, competition, season, match_id, home_id, away_id):
     return result
 
 
+def _screenshot_appearance_teams(record, home_id, away_id, goals):
+    """Return players whose participation is visible in the verified screenshot."""
+    result = {str(row["player_id"]): str(row["team_id"]) for row in goals}
+    rows = record.get("player_appearances", [])
+    if not isinstance(rows, list):
+        raise RoundBuildError("screenshot player_appearances must be a list")
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RoundBuildError("screenshot appearance row must be an object")
+        pid, name, team = row.get("player_id"), row.get("player_name"), str(row.get("team_id") or "")
+        if not pid or not name or team not in {home_id, away_id}:
+            raise RoundBuildError("screenshot appearances require reviewed player_id, name and team_id")
+        pid = str(pid)
+        if pid in result and result[pid] != team:
+            raise RoundBuildError("screenshot player appears for two teams in one match")
+        result[pid] = team
+    return result
+
+
 def build_round_snapshot(*, competition, season, selected_round, index,
-                         raw_snapshots, screenshot_records=None, controlled_team_ids=None):
+                         raw_snapshots, screenshot_records=None):
     if index.get("competition") != competition or index.get("season") != season:
         raise RoundBuildError("index competition/season mismatch")
     stage, number = selected_round.get("stage"), selected_round.get("round_number")
@@ -90,17 +111,20 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             raise RoundBuildError(f"match {mid} is not score-reconciled")
         home, away = str(norm.get("home_team_id")), str(norm.get("away_team_id"))
         manual = screenshots.get(str(mid))
-        controlled_ids = set(controlled_team_ids if controlled_team_ids is not None
-                             else CONTROLLED_TEAM_IDS.get(competition, set()))
-        if ({home, away} & controlled_ids) and not (manual and manual.get("status") == "manual_verified"):
-            # Protect both the owner-controlled player and the opponent from
-            # real-world Flashscore rows until the exact gameplay match is verified.
-            continue
         home_score, away_score = norm.get("home_score"), norm.get("away_score")
         raw_match = raw.get("raw_match") or {}
         home_name = str((raw_match.get("home") or {}).get("name") or "")
         away_name = str((raw_match.get("away") or {}).get("name") or "")
         match_date = norm.get("date") or entry.get("date")
+        # Fixtures involving a user-controlled club are not public-data fixtures.
+        # Keep them out of Flashscore scorer totals until a verified manual
+        # screenshot replaces the complete match for both teams.
+        owned_names = {_team_key(x) for x in OWNED_TEAMS.get(competition, set())}
+        fixture_has_owned_team = (
+            _team_key(home_name) in owned_names or _team_key(away_name) in owned_names
+        )
+        if fixture_has_owned_team and not (manual and manual.get("status") == "manual_verified"):
+            continue
         if manual and manual.get("status") == "manual_verified":
             manual_home, manual_away = str(manual.get("home_team_id") or ""), str(manual.get("away_team_id") or "")
             if not manual_home or not manual_away or {manual_home, manual_away} != {home, away}:
@@ -113,16 +137,14 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             away_name = str(manual.get("away") or away_name)
             match_date = str(manual.get("date") or match_date)
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
-            # A confirmed scorer necessarily appeared in the user's gameplay match.
-            # Do not import Flashscore minutes for a fixture replaced by screenshots.
-            appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
-            appearance_data_complete = True
+            appearance_minutes = {}
+            appearance_team_ids = _screenshot_appearance_teams(manual, home, away, goals)
         else:
             goals, source = norm.get("player_goals"), "flashscore"
             raw_appearances = raw.get("appearances")
             appearance_minutes = {}
-            appearance_data_complete = isinstance(raw_appearances, list)
-            if appearance_data_complete:
+            appearance_team_ids = {}
+            if isinstance(raw_appearances, list):
                 for appearance in raw_appearances:
                     if not isinstance(appearance, dict) or not appearance.get("player_id"):
                         raise RoundBuildError(f"malformed appearance row for {mid}")
@@ -133,6 +155,13 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                     if pid in appearance_minutes:
                         raise RoundBuildError(f"duplicate appearance row for {pid} in {mid}")
                     appearance_minutes[pid] = minutes
+                stats = raw.get("raw_player_statistics") or {}
+                source_players = stats.get("players") or []
+                appearance_team_ids = {
+                    str((p.get("player") or {}).get("id")): str((p.get("team") or {}).get("id"))
+                    for p in source_players if isinstance(p, dict)
+                    and (p.get("player") or {}).get("id") and (p.get("team") or {}).get("id")
+                }
         if not isinstance(goals, list):
             raise RoundBuildError(f"scorer rows malformed for {mid}")
         matches.append({"match_id": str(mid), "round_number": rn,
@@ -142,7 +171,8 @@ def build_round_snapshot(*, competition, season, selected_round, index,
                         "home_team_name": home_name, "away_team_name": away_name,
                         "home_score": home_score, "away_score": away_score,
                         "player_goals": goals, "appearance_minutes": appearance_minutes,
-                        "appearance_data_complete": appearance_data_complete})
+                        "appearance_team_ids": appearance_team_ids,
+                        })
     matches.sort(key=lambda m: (m["round_number"], str(m.get("date") or ""), m["match_id"]))
     for match in matches:
         for goal in match["player_goals"]:
@@ -164,25 +194,37 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         rows.append({"player_id": item["player_id"], "player_name": item["player_name"],
                      "goals": item["goals"], "team_ids": [x["team_id"] for x in clubs],
                      "teams": clubs, "team_name": clubs[0]["team_name"] if len(clubs) == 1 else "Multiple teams"})
-    # Count appearances only where the player's team has a fixture in scope.
-    # Missing rows are unknown, never silently treated as zero minutes.
+    # One qualifying appearance per distinct match. Positive Flashscore minutes
+    # or a reviewed screenshot appearance count once; a goal also guarantees
+    # one appearance in that match, regardless of minutes or substitutions.
     for row in rows:
+        player_id = row["player_id"]
         player_teams = set(row["team_ids"])
-        games, complete, relevant = 0, True, 0
+        flashscore_match_ids, screenshot_match_ids, scored_match_ids = set(), set(), set()
         for match in matches:
-            if not player_teams.intersection({match["home_team_id"], match["away_team_id"]}):
-                continue
-            relevant += 1
-            minutes_by_player = match.get("appearance_minutes")
-            if (not match.get("appearance_data_complete")
-                    or row["player_id"] not in minutes_by_player
-                    or minutes_by_player[row["player_id"]] is None):
-                complete = False
-                continue
-            if minutes_by_player[row["player_id"]] > 0:
-                games += 1
-        row["matches_played"] = games if complete and relevant else None
-        row["matches_played_complete"] = bool(complete and relevant)
+            home_away = {match["home_team_id"], match["away_team_id"]}
+            goals_here = any(str(goal.get("player_id")) == player_id
+                             for goal in match["player_goals"])
+            if goals_here:
+                scored_match_ids.add(match["match_id"])
+            player_team = (match.get("appearance_team_ids") or {}).get(player_id)
+            player_team_is_here = (player_team in home_away) if player_team is not None else bool(player_teams.intersection(home_away))
+            if match["source"] == "screenshot":
+                if player_team in home_away and player_id in (match.get("appearance_team_ids") or {}):
+                    screenshot_match_ids.add(match["match_id"])
+            else:
+                minutes = (match.get("appearance_minutes") or {}).get(player_id)
+                if player_team_is_here and isinstance(minutes, int) and not isinstance(minutes, bool) and minutes > 0:
+                    flashscore_match_ids.add(match["match_id"])
+        row["flashscore_match_appearances"] = len(flashscore_match_ids)
+        row["screenshot_match_appearances"] = len(screenshot_match_ids)
+        row["scored_match_minimum"] = len(scored_match_ids)
+        appearance_match_ids = flashscore_match_ids | screenshot_match_ids | scored_match_ids
+        row["matches_played_match_ids"] = sorted(appearance_match_ids)
+        row["matches_played"] = len(appearance_match_ids)
+        row["matches_played_method"] = (
+            "distinct matches with verified participation or a credited goal"
+        )
     rows.sort(key=lambda x: (-x["goals"], x["player_name"].casefold(), x["player_id"]))
     return {
         "schema_version": 1, "competition": competition, "season": season,
@@ -194,7 +236,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         "goals_total": sum(x["goals"] for x in rows), "scorers": rows,
         "screenshot_replaced_match_ids": [m["match_id"] for m in matches if m["source"] == "screenshot"],
         "match_sources": [{k: m[k] for k in ("match_id", "round_number", "date", "source", "snapshot_sha256", "home_team_id", "away_team_id", "home_team_name", "away_team_name", "home_score", "away_score")} for m in matches],
-        "games": None, "games_note": "Omitted until appearance validation is formally approved.",
+        "games": None, "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
     }
 
 
@@ -216,7 +258,7 @@ def build_from_directory(data_root, competition, season, selected_round):
     stage = "league_phase" if competition == "ucl" else "regular"
     snapshot = build_round_snapshot(competition=competition, season=season,
         selected_round={"stage": stage, "round_number": selected_round},
-        index=index, raw_snapshots=raw, screenshot_records=manual, controlled_team_ids=CONTROLLED_TEAM_IDS.get(competition, set()))
+        index=index, raw_snapshots=raw, screenshot_records=manual)
     key = f"league-phase-round-{selected_round}" if competition == "ucl" else f"round-{selected_round}"
     out = root / "rounds" / f"{key}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
