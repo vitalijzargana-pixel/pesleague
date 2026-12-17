@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 10
   },
-  "generated_at": "2026-12-16T10:14:46.254558+00:00",
+  "generated_at": "2026-12-17T10:18:49.091101+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 83,
   "selected_round_completed_matches": 9,
@@ -315,8 +315,9 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "OK0Lcg44",
@@ -573,8 +574,9 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "YTVIJfxO",
@@ -879,8 +881,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "rVBGggAd",
@@ -1167,8 +1170,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "GCAtruQb",
@@ -1221,8 +1225,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "GOkrxtHi",
@@ -2049,8 +2054,9 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "bsZTFhAa",
@@ -2373,8 +2379,9 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "W4HzaGVn",

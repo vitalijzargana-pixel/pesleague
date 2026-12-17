@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 14
   },
-  "generated_at": "2026-12-16T10:14:43.837091+00:00",
+  "generated_at": "2026-12-17T10:18:46.451193+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 115,
   "selected_round_completed_matches": 8,
@@ -801,8 +801,9 @@
         }
       ],
       "team_name": "Newcastle",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "f19S9MEi",
@@ -1359,8 +1360,9 @@
         }
       ],
       "team_name": "Liverpool",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "dGwvkF1K",
@@ -1701,8 +1703,9 @@
         }
       ],
       "team_name": "Manchester City",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "tAzsqjSg",
@@ -2007,8 +2010,9 @@
         }
       ],
       "team_name": "Newcastle United",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "vqYXNUDI",
@@ -2709,8 +2713,9 @@
         }
       ],
       "team_name": "Bournemouth",
-      "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "QLMh9ouh",

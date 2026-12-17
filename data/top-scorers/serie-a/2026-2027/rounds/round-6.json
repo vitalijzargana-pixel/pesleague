@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 6
   },
-  "generated_at": "2026-12-16T10:14:49.982117+00:00",
+  "generated_at": "2026-12-17T10:18:53.180096+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 50,
   "selected_round_completed_matches": 8,
@@ -261,8 +261,9 @@
         }
       ],
       "team_name": "Monza",
-      "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "nccbKjdO",
@@ -315,8 +316,9 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "YgPGkQYi",
@@ -423,8 +425,9 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "YLr5aabU",
@@ -747,8 +750,9 @@
         }
       ],
       "team_name": "Monza",
-      "matches_played": null,
-      "matches_played_complete": false
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "dQ1Evunq",
@@ -891,8 +895,9 @@
         }
       ],
       "team_name": "Torino",
-      "matches_played": 6,
-      "matches_played_complete": true
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "8lxchd9S",
@@ -1161,8 +1166,9 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "0Qcw6Yy1",
@@ -1539,8 +1545,9 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "vDgQxOYl",

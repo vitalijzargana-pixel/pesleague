@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 6
   },
-  "generated_at": "2026-12-16T10:14:54.293465+00:00",
+  "generated_at": "2026-12-17T10:18:57.830535+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 44,
   "selected_round_completed_matches": 7,
@@ -81,8 +81,9 @@
         }
       ],
       "team_name": "Rennes",
-      "matches_played": 5,
-      "matches_played_complete": true
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "opponent_scored_against_controlled_club"
     },
     {
       "player_id": "ALL2QBYu",
@@ -171,8 +172,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "MFLAEEaI",
@@ -333,8 +335,9 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "rPojywuC",
@@ -963,8 +966,9 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "8zzd9I9p",
@@ -1071,8 +1075,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "8GTKm3hc",
@@ -1233,8 +1238,9 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 1,
-      "matches_played_complete": true
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_rule": "controlled_team_round_count"
     },
     {
       "player_id": "r3reyULi",
