@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-17T15:04:23.578562+00:00",
+  "generated_at": "2026-12-17T15:32:58.324659+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 34,
   "selected_round_completed_matches": 8,
