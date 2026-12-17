@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-16 15:31 UTC",
+  "updated_at": "2026-12-17 11:06 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -548,7 +548,7 @@
       "competition": "LaLiga",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 65,
+      "scorer_count": 66,
       "scorers": [
         {
           "player": "Raphinha",
@@ -782,6 +782,15 @@
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
           "appearances": 12,
+          "goals": 3
+        },
+        {
+          "player": "Nsongo Bil",
+          "player_id": "6sH42cba",
+          "team": "Dep. A Coruna",
+          "team_id": "Q51ZzMS6",
+          "team_logo": "https://static.flashscore.com/res/image/data/48MvoXdM-hlsaa9q3.png",
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -1141,7 +1150,7 @@
       "competition": "Serie A",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 61,
+      "scorer_count": 62,
       "scorers": [
         {
           "player": "Malen Donyell",
@@ -1366,6 +1375,15 @@
           "team_id": "0M9xNN8N",
           "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
           "appearances": 8,
+          "goals": 3
+        },
+        {
+          "player": "Njie Alieu",
+          "player_id": "vwnI8wkF",
+          "team": "Fiorentina",
+          "team_id": "Q3A3IbXH",
+          "team_logo": "https://static.flashscore.com/res/image/data/nPTphRh5-6XKdgOM6.png",
+          "appearances": 13,
           "goals": 3
         },
         {
@@ -1800,6 +1818,15 @@
           "goals": 6
         },
         {
+          "player": "Torres Ferran",
+          "player_id": "AVAVLaLt",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 14,
+          "goals": 6
+        },
+        {
           "player": "El Ouazzani Amine",
           "player_id": "2muhBh6C",
           "team": "Angers",
@@ -2076,15 +2103,6 @@
           "team_id": "YagoQJpq",
           "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
           "appearances": 12,
-          "goals": 2
-        },
-        {
-          "player": "Doue Desire",
-          "player_id": "KIUWH2Jq",
-          "team": "PSG",
-          "team_id": "CjhkPw0k",
-          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
-          "appearances": 10,
           "goals": 2
         },
         {
@@ -2448,15 +2466,6 @@
           "goals": 1
         },
         {
-          "player": "Kvaratskhelia Khvicha",
-          "player_id": "bNuGt0hE",
-          "team": "PSG",
-          "team_id": "CjhkPw0k",
-          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
-          "appearances": 7,
-          "goals": 1
-        },
-        {
           "player": "Labeau Lascary Remy",
           "player_id": "00OiLLms",
           "team": "Auxerre",
@@ -2562,6 +2571,15 @@
           "team_id": "YagoQJpq",
           "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
           "appearances": 14,
+          "goals": 1
+        },
+        {
+          "player": "Ndjantou Quentin",
+          "player_id": "ryKUJs2a",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 5,
           "goals": 1
         },
         {
@@ -2951,15 +2969,6 @@
           "goals": 3
         },
         {
-          "player": "Doue Desire",
-          "player_id": "KIUWH2Jq",
-          "team": "PSG",
-          "team_id": "CjhkPw0k",
-          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
-          "appearances": 3,
-          "goals": 3
-        },
-        {
           "player": "Flecker Florian",
           "player_id": "M1prYcas",
           "team": "LASK",
@@ -3118,6 +3127,15 @@
           "team": "Lens",
           "team_id": "IBmris38",
           "team_logo": "https://static.flashscore.com/res/image/data/jqg52CDa-rTEFAmVL.png",
+          "appearances": 6,
+          "goals": 3
+        },
+        {
+          "player": "Torres Ferran",
+          "player_id": "AVAVLaLt",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
           "appearances": 6,
           "goals": 3
         },
