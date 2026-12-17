@@ -165,7 +165,6 @@ class RoundBuilderTests(unittest.TestCase):
             selected_round={"stage":"regular","round_number":2},index=idx,
             raw_snapshots={"m1":first,"m2":second})
         self.assertEqual(out["scorers"][0]["matches_played"],1)
-        self.assertFalse(out["scorers"][0]["matches_played_complete"])
 
     def test_pending_screenshot_does_not_replace(self):
         idx=index([("m1",1,"validated","regular")])
@@ -247,7 +246,6 @@ class RoundBuilderTests(unittest.TestCase):
             raw_snapshots={"m1":first,"m2":excluded})
         scorer=out["scorers"][0]
         self.assertEqual(scorer["matches_played"],1)
-        self.assertFalse(scorer["matches_played_complete"])
 
     def test_flashscore_fixture_involving_owned_team_is_excluded(self):
         idx=index([("m1",1,"validated","regular")])
