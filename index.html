@@ -303,9 +303,9 @@ const SHORT_NAMES={
 };
 // Эмблемы клубов — открытые изображения ESPN CDN. Полные имена остаются ключами данных.
 const ESPN_IDS={
-'Arsenal':359,'Aston Villa':362,'Bournemouth':349,'Brentford':337,'Brighton':331,'Chelsea':363,'Coventry City':388,'Crystal Palace':384,'Everton':368,'Fulham':370,'Hull City':306,'Ipswich Town':373,'Leeds United':357,'Liverpool':364,'Manchester City':382,'Manchester United':360,'Newcastle United':361,'Nottingham Forest':393,'Sunderland':366,'Tottenham Hotspur':367,
-'Athletic Club':93,'Atlético Madrid':1068,'Osasuna':97,'Celta Vigo':85,'Deportivo Alavés':96,'Elche':3751,'Barcelona':83,'Getafe':2922,'Levante':1538,'Málaga':99,'Racing Santander':87,'Rayo Vallecano':101,'Deportivo La Coruña':90,'Espanyol':88,'Real Betis':244,'Real Madrid':86,'Real Sociedad':89,'Sevilla':243,'Valencia':94,'Villarreal':102,
-'Atalanta':105,'Bologna':107,'Cagliari':2925,'Como':2572,'Fiorentina':109,'Frosinone':4057,'Genoa':3263,'Inter':110,'Juventus':111,'Lazio':112,'Lecce':113,'Milan':103,'Monza':4007,'Napoli':114,'Parma':115,'Roma':104,'Sassuolo':3997,'Torino':239,'Udinese':118,
+'Arsenal':359,'Aston Villa':362,'Bournemouth':349,'Brentford':337,'Brighton':331,'Chelsea':363,'Coventry City':388,'Crystal Palace':384,'Everton':368,'Fulham':370,'Hull City':306,'Ipswich Town':373,'Leeds United':357,'Liverpool':364,'Manchester City':382,'Manchester United':360,'Man Utd':360,'Newcastle United':361,'Newcastle':361,'Nottingham Forest':393,'Nottingham':393,'Sunderland':366,'Tottenham Hotspur':367,'Tottenham':367,'Hull':306,'Ipswich':373,
+'Athletic Club':93,'Atlético Madrid':1068,'Osasuna':97,'Celta Vigo':85,'Deportivo Alavés':96,'Elche':3751,'Barcelona':83,'Getafe':2922,'Levante':1538,'Málaga':99,'Racing Santander':87,'Rayo Vallecano':101,'Deportivo La Coruña':90,'Dep. A Coruna':90,'Espanyol':88,'Alaves':96,'Atletico Madrid':1068,'Real Betis':244,'Real Madrid':86,'Real Sociedad':89,'Sevilla':243,'Valencia':94,'Villarreal':102,
+'Atalanta':105,'Bologna':107,'Cagliari':2925,'Como':2572,'Fiorentina':109,'Frosinone':4057,'Genoa':3263,'Inter':110,'Juventus':111,'Lazio':112,'Lecce':113,'Milan':103,'Monza':4007,'Napoli':114,'Parma':115,'Roma':104,'AS Roma':104,'Sassuolo':3997,'Torino':239,'Udinese':118,
 'Angers':7868,'Auxerre':172,'Brest':6997,'Le Havre':3236,'Lens':175,'Lille':166,'Lorient':273,'Lyon':167,'Marseille':176,'Monaco':174,'Nice':2502,'Paris FC':6851,'Paris Saint-Germain':160,'Rennes':169,'Strasbourg':180,'Toulouse':179,'Troyes':170,
 'Реал':86,'ПСВ Эйндховен':148,'ПСЖ':160,'Ливерпуль':364,'Барселона':83,'Манчестер Сити':382,'Интер':110,'Рома':104,'Лилль':166,'Арсенал':359,'Астон Вилла':362,'Манчестер Юнайтед':360,'Бетис':244,'Вильярреал':102,'Атлетико Мадрид':1068,'Комо':2572,'Наполи':114,'Боруссия Дортмунд':124,'Ланс':175,'Порту':437,'Спортинг':2250,'Галатасарай':432,'Фенербахче':436,'Фейеноорд':142,'Брюгге':570,'Марсель':176
 };
@@ -474,7 +474,7 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261216-01',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261217-02',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
