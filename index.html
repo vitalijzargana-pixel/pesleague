@@ -311,7 +311,7 @@ const LOGO_OVERRIDES={
  'Venezia':'https://www.veneziaairport.it/media/wysiwyg/VCE/Shop-and-food/Negozi/VFC_Logo.webp',
  'Le Mans':'https://s3.eu-west-1.amazonaws.com/image.mpg/4201b154-511d-4128-ab82-9b619ecc6083'
 };
-const TEAM_NAME_ALIASES={'Hull':'Hull City','Ipswich':'Ipswich Town','Leeds':'Leeds United','Manchester Utd':'Manchester United','Newcastle':'Newcastle United','Alaves':'Deportivo Alavés','Atl. Madrid':'Atlético Madrid','Ath Bilbao':'Athletic Club','Malaga':'Málaga','Betis':'Real Betis','Dep. A Coruna':'Deportivo La Coruña','AS Roma':'Roma'};
+const TEAM_NAME_ALIASES={'Hull':'Hull City','Ipswich':'Ipswich Town','Leeds':'Leeds United','Coventry':'Coventry City','Nottingham':'Nottingham Forest','Tottenham':'Tottenham Hotspur','Manchester Utd':'Manchester United','Newcastle':'Newcastle United','Alaves':'Deportivo Alavés','Atl. Madrid':'Atlético Madrid','Ath Bilbao':'Athletic Club','Malaga':'Málaga','Betis':'Real Betis','Dep. A Coruna':'Deportivo La Coruña','AS Roma':'Roma'};
 function canonicalTeamName(team){return TEAM_NAME_ALIASES[String(team)]||String(team);}
 function teamMark(team){team=canonicalTeamName(team);const url=LOGO_OVERRIDES[team]||TEAM_LOGOS[team],abbr=SHORT_NAMES[team]||String(team).replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return url?`<img class="teamlogo" src="${url}" alt="${safe(team)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'teamfallback',textContent:'${safe(abbr)}'}))">`:`<span class="teamfallback">${safe(abbr)}</span>`;}
 function teamDisplay(team){team=canonicalTeamName(team);return `<span class="teamcell">${teamMark(team)}<span class="teamname" title="${safe(team)}">${safe(team)}</span></span>`;}
