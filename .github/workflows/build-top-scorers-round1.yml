@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/flashscore-scorer-snapshots-2026-27
+      - test/scorer-validated-minutes-2026-12-17
     paths:
       - 'data/top-scorers/*/2026-2027/manual.json'
       - 'tools/build_verified_top_scorers.py'
@@ -15,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-verified-top-scorers-all-rounds
+  group: build-verified-top-scorers-all-rounds-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -26,7 +27,7 @@ jobs:
       - name: Check out scorer feature branch
         uses: actions/checkout@v4
         with:
-          ref: feature/flashscore-scorer-snapshots-2026-27
+          ref: ${{ github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -57,6 +58,6 @@ jobs:
             echo "No cumulative snapshot changes to commit."
           else
             git commit -m "Build verified cumulative top scorer snapshots"
-            git pull --rebase origin feature/flashscore-scorer-snapshots-2026-27
-            git push origin HEAD:feature/flashscore-scorer-snapshots-2026-27
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
