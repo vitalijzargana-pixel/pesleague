@@ -907,3 +907,12 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Therefore did not copy V2 season totals into Round 2 snapshots and did not infer participation from goals, team fixtures, squad membership or the selected round. Such shortcuts would overcount substitutes/non-appearing squad members and could show season totals in a round-filtered table.
 - Remaining technical requirement: obtain validated per-fixture player appearance/minute rows for every included fixture, preserving exact match ID, competition, season, club and player ID; then rebuild cumulative snapshots for each round. For screenshot-controlled fixtures, the current manual schema records goal scorers only, so it must be extended with explicit appearance confirmation for both teams before counting non-scorers.
 - No match results, goal totals, team tables, penalties, manual records, UCL data or 2025/26 archive changed. No deployment to `main`.
+
+
+## 2026-12-17 — League page navigation controls
+
+- Updated the four domestic-league toolbars to provide the round selector followed by separate **Игры тура** and **Бомбардиры** buttons, plus a **Главная** button.
+- **Игры тура** switches the same league panel from the standings to fixtures for the currently selected round; **Бомбардиры** continues to show the cumulative scorer table for that same selected round. Both modes return to the standings through **К таблице** and are mutually exclusive.
+- **Главная** returns to the home tile screen and updates browser history. The existing round selector, standings calculations, fixture rendering, scorer snapshot requests, and source data are unchanged.
+- UI commit: `7c03a217999680a37002ff7a435766e055d0bdc3` on `fix/cumulative-scorers-rounds-2026-27`. No match results, scorer snapshots, screenshots, penalties, UCL data, or localStorage records were changed. Production `main` and GitHub Pages remain untouched.
+- Automated/browser verification of the new controls and responsive layout is still pending; user preview review is required before release.
