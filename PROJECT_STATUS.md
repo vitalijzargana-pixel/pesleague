@@ -916,3 +916,5 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - **Главная** returns to the home tile screen and updates browser history. The existing round selector, standings calculations, fixture rendering, scorer snapshot requests, and source data are unchanged.
 - UI commit: `7c03a217999680a37002ff7a435766e055d0bdc3` on `fix/cumulative-scorers-rounds-2026-27`. No match results, scorer snapshots, screenshots, penalties, UCL data, or localStorage records were changed. Production `main` and GitHub Pages remain untouched.
 - Automated/browser verification of the new controls and responsive layout is still pending; user preview review is required before release.
+
+- Follow-up UI safety fix commit: `f224f2dcfc98c9e29c90177501936f1f41dd6eec` keeps the toolbar itself visible while either alternate view is active; only the standings/status or fixture content is hidden. Browser verification remains pending.
