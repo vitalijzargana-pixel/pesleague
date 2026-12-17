@@ -466,6 +466,52 @@ function renderScorers(id,rows,meta={}){
  '</tbody></table></div>'+
  (meta.note?'<div class="scorers-updated">'+safe(meta.note)+'</div>':'');
 }
+async function importVerifiedScreenshotResults(){
+ const ledgers=[['EPL','epl'],['La Liga','laliga'],['Serie A','seriea'],['Ligue 1','ligue1']];
+ let added=0,skipped=0;
+ for(const [league,folder] of ledgers){
+  let ledger;
+  try{
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/manual.json?v=20261217-01',{cache:'no-store'});
+   if(response.status===404)continue;
+   if(!response.ok)throw new Error('HTTP '+response.status+' при загрузке '+folder);
+   ledger=await response.json();
+  }catch(error){console.warn('Не удалось загрузить подтверждённые ручные результаты:',folder,error);continue;}
+  if(!ledger||ledger.schema_version!==1||ledger.season!=='2026-2027'||ledger.competition!==folder||!ledger.matches)continue;
+  for(const [matchId,record] of Object.entries(ledger.matches)){
+   if(!record||record.status!=='manual_verified'||record.match_id!==matchId||
+      record.competition!==folder||record.season!=='2026-2027'||
+      record.fixture_identity!=='exact_home_away')continue;
+   const home=record.home,away=record.away,round=Number(record.round_number);
+   const homeGoals=Number(record.home_score),awayGoals=Number(record.away_score);
+   if(!LEAGUES[league]?.teams.includes(home)||!LEAGUES[league]?.teams.includes(away)||
+      home===away||!Number.isInteger(round)||round<1||round>LEAGUES[league].rounds||
+      !Number.isInteger(homeGoals)||!Number.isInteger(awayGoals)||homeGoals<0||awayGoals<0||
+      !(owner(league,home)||owner(league,away)))continue;
+   const fixture=(FULL_FIXTURES[league]||[]).find(f=>f.round===round&&f.home===home&&f.away===away);
+   if(!fixture)continue;
+   const duplicate=db.matches.find(m=>m.league===league&&m.round===round&&
+    ((m.home===home&&m.away===away)||(m.home===away&&m.away===home)));
+   // Existing user/local records always win; this import is additive only.
+   if(duplicate){skipped++;continue;}
+   const playerStats=[];
+   let validGoals=true;
+   for(const goal of (Array.isArray(record.player_goals)?record.player_goals:[])){
+    if(!goal||typeof goal.player_name!=='string'||!goal.player_name.trim()||
+       ![home,away].includes(goal.team_name)||!Number.isInteger(goal.goals)||goal.goals<1){
+     validGoals=false;break;
+    }
+    playerStats.push({player:goal.player_name.trim(),team:goal.team_name,appearances:1,goals:goal.goals});
+   }
+   if(!validGoals)continue;
+   const match={id:'SCREENSHOT-'+matchId,league,round,date:String(record.date||''),home,away,
+    homeGoals,awayGoals,source:'manual',statSource:'screenshot',screenshotMatchId:matchId,playerStats};
+   try{validate(match);}catch(error){console.warn('Ручной матч пропущен после проверки:',matchId,error);continue;}
+   db.matches.push(match);added++;
+  }
+ }
+ if(added){save();console.info('Подтверждённые результаты из скриншотов добавлены:',added,'; существующие записи сохранены:',skipped);}
+}
 let scorerLoadToken=0;
 async function loadTopScorers(){
  const token=++scorerLoadToken;
@@ -487,7 +533,7 @@ async function loadTopScorers(){
     previousGoals=item.goals;previousPlace=place;
     return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:null,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · «М» для наших клубов — число сыгранных командой матчей; для соперников — число матчей, в которых игрок забивал против наших клубов. Прочерк — данных нет.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · матчи наших клубов и их соперников учитываются только по подтверждённым игровым скриншотам; остальные матчи — по проверенным данным источника. Прочерк — данных нет.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
@@ -496,7 +542,7 @@ async function loadTopScorers(){
  renderScorers('scorers-ucl',scorerRows(db.ucl.matches||[],selectedUCLRound||1,true),{emptyText:'Проверенная статистика бомбардиров Лиги чемпионов пока не собрана.'});
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m)};
-renderUCL();renderAll();loadTopScorers();
+renderUCL();renderAll();loadTopScorers();\nimportVerifiedScreenshotResults().then(()=>{renderAll();loadTopScorers();});
 </script>
 <script src="openmatchday-feed-client.js?v=20261213-220500"></script>
 </body></html>
