@@ -69,7 +69,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
     if isinstance(number, bool) or not isinstance(number, int) or number < 1:
         raise RoundBuildError("selected round must be a positive integer")
     screenshots = screenshot_records or {}
-    matches, scorers = [], {}
+    matches, scorers, excluded_team_fixtures = [], {}, []
     for mid, entry in (index.get("matches") or {}).items():
         ri = entry.get("round") or {}
         if entry.get("state") != "validated" or ri.get("stage") != stage:
@@ -105,6 +105,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             _team_key(home_name) in owned_names or _team_key(away_name) in owned_names
         )
         if fixture_has_owned_team and not (manual and manual.get("status") == "manual_verified"):
+            excluded_team_fixtures.append({home, away})
             continue
         if manual and manual.get("status") == "manual_verified":
             manual_home, manual_away = str(manual.get("home_team_id") or ""), str(manual.get("away_team_id") or "")
@@ -188,6 +189,8 @@ def build_round_snapshot(*, competition, season, selected_round, index,
         player_id = row["player_id"]
         player_teams = set(row["team_ids"])
         validated_minutes, complete, relevant = 0, True, 0
+        if any(player_teams.intersection(team_ids) for team_ids in excluded_team_fixtures):
+            complete = False
         scored_match_ids = set()
         for match in matches:
             home_away = {match["home_team_id"], match["away_team_id"]}
