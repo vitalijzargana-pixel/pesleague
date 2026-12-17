@@ -1,4 +1,13 @@
 
+## 2026-12-17 — Round 5 crest audit and snapshot validation follow-up
+
+- Audited the four Round 5 domestic scorer JSON files: 79 distinct club labels. Added three missing aliases in `index.html`: Coventry, Nottingham and Tottenham now map to the full names used by the ESPN crest map. Manchester United and Athletic Club aliases were preserved. 77 labels map through canonical ESPN IDs/aliases; Le Mans and Venezia use their existing verified overrides.
+- Index commit: `60029c2fffbfcbd146e2a4a987624a8f2c46432e`.
+- Workflow run #7 passed builder tests and cumulative generation, but snapshot-file validation caught an obsolete LaLiga Round 23 artifact in the evidence branch. Removed only that stale derived JSON file; raw match evidence and the index remain untouched. The failed job is queued for retry.
+- Final verification remains pending: check the rerun, then confirm Diego Moreira retains only screenshot-confirmed goals and his Round 5 appearance count follows the approved controlled-club rule.
+- Test branches only; no deployment or production change.
+
+
 ## 2026-12-17 — Controlled-club scorer appearances correction
 
 - Updated `tools/top_scorers_round_builder.py` so the `М` column follows the user's approved rule for controlled clubs: controlled-club scorers count through the selected round; opponent scorers against controlled clubs receive one appearance per distinct verified gameplay match, not one per goal. Neutral-club scorers still require validated match-level appearance/minute evidence.
