@@ -1,3 +1,15 @@
+
+## 2026-12-17 — Controlled-club scorer appearances correction
+
+- Continued only on `fix/cumulative-scorers-rounds-2026-27`; production `main` and GitHub Pages remain untouched.
+- Audited the Serie A Round 1–5 snapshots and confirmed Diego Moreira's current release-branch scorer total remains 2 goals from the verified screenshot evidence; unverified real-world Milan fixtures are excluded by the exact controlled-team ID gate. Do not add Flashscore goals for Milan.
+- Corrected the appearance calculation to follow the previously approved PESLEAGUE rule: a scorer for a controlled club is credited with the selected round number of club appearances; an opponent scorer against a controlled club gets one appearance per distinct verified gameplay match, regardless of whether the opponent scored once or several times. Other scorers retain evidence-based minute validation.
+- Added regression cases for a controlled-club scorer through Round 5 and an opponent hat-trick counting as one appearance. Existing goal aggregation and screenshot replacement remain unchanged.
+- Code commit: `affae131d629bcad9d065b6a4e98ea7099e6ed66`; regression-test commit: `d17d8cb13823bbf4ce5122c93978a7b252715d5f`.
+- GitHub Actions workflow `Build cumulative domestic scorer rounds`, run #7 (ID `50029333319`), was triggered by the test-branch push; result pending at the time of this entry. After it completes, inspect Moreira's Round 5 row and verify all cumulative snapshots before any preview/release step.
+- Logo aliases for Manchester United, Newcastle United, Athletic Club and Málaga remain in the shared resolver; do not replace the existing logo map wholesale. The prior Round 2 audit resolved all 65 distinct club labels to an ESPN crest ID or verified override; the remaining task is browser verification of the user's reported missing-logo cases.
+- Required project passport and journal are both updated on this same test branch. No match results, manual screenshot evidence, standings, penalties, UCL data or 2025/26 archive were modified.
+
 ## Champions League round selector — implementation and verification (2026-12-13)
 
 - Added a 5-round selector to the Champions League page, using the same visual toolbar style as the domestic competition pages.
