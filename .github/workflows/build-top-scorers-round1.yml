@@ -6,11 +6,6 @@ on:
       - feature/flashscore-scorer-snapshots-2026-27
       - test/scorer-validated-minutes-2026-12-17
     paths:
-      - 'data/top-scorers/*/2026-2027/manual.json'
-      - 'tools/build_verified_top_scorers.py'
-      - 'tools/top_scorers_round_builder.py'
-      - 'tools/test_top_scorers_*.py'
-      - 'index.html'
       - '.github/workflows/build-top-scorers-round1.yml'
 
 permissions:
