@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "competition": "laliga",
+  "season": "2026-2027",
+  "matches": {
+    "EXneuDoD": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "EXneuDoD",
+      "covered_team_ids": [
+        "W8mj7MDD",
+        "jNvak2f3"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "bXHrpEJ4",
+          "player_name": "Endrick",
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        },
+        {
+          "player_id": "CbwQ4Mws",
+          "player_name": "Vinícius Júnior",
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        },
+        {
+          "player_id": "nscfER6B",
+          "player_name": "Federico Valverde",
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        },
+        {
+          "player_id": "CUU9qDpb",
+          "player_name": "Arda Güler",
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        },
+        {
+          "player_id": "dQ1P695O",
+          "player_name": "Mikel Oyarzabal",
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "home_score": 4,
+      "away_score": 1,
+      "date": "2026-08-26",
+      "round_number": 1
+    },
+    "0Atuqenl": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "0Atuqenl",
+      "covered_team_ids": [
+        "SKbpVP5K",
+        "IP5zl0cJ"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshot; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "lAt3vEub",
+          "player_name": "Lamine Yamal",
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 2
+        },
+        {
+          "player_id": "K0G8DB00",
+          "player_name": "Rodri",
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "home": "Barcelona",
+      "away": "Athletic Club",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "home_score": 3,
+      "away_score": 0,
+      "date": "2026-08-26",
+      "round_number": 1
+    }
+  }
+}
