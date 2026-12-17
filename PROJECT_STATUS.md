@@ -1,3 +1,12 @@
+## 2026-12-17 — Исправление числа матчей в таблице бомбардиров
+
+Нашли причину неверного `М`: сборщик использовал специальные прокси для игроков контролируемых клубов и соперников, забивавших этим клубам. Например, показатель мог считать только матчи с голом, игнорируя подтвержденные минуты участия в других матчах.
+
+Правило заменено на `max(validated_match_minutes, scored_match_minimum)`. Неполные сведения теперь отображаются как нижняя граница с символом `≥`; если полная ведомость состава противоречит голу или минуты, сборка останавливается. Добавлена проверка качества, запрещающая старые поля-прокси. Таблица показывает неполный счет как `≥N`.
+
+Работа ведется в отдельной ветке `test/scorer-validated-minutes-2026-12-17`. Workflow сборщика изменен так, чтобы checkout, pull и push выполнялись только в ветку текущего запуска. Ветка релиза и `main` не изменялись. CI и пересборка сводок ожидают результата после публикации этого изменения.
+
+
 ## UCL Flashscore coverage diagnostics and duplicate-row fix (2026-12-16)
 
 - Investigation found a concrete cause for the prior UCL processed/index discrepancy: the collector built its pending queue directly from result rows without deduplicating repeated match IDs. Duplicate rows could be counted as multiple processed candidates while overwriting one manifest key.
