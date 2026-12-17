@@ -118,7 +118,7 @@ def build_round_snapshot(*, competition, season, selected_round, index,
             away_name = str(manual.get("away") or away_name)
             match_date = str(manual.get("date") or match_date)
             goals, source = _screenshot_rows(manual, competition, season, str(mid), home, away), "screenshot"
-            appearance_minutes = {str(goal["player_id"]): 1 for goal in goals}
+            appearance_minutes = {}
             appearance_data_complete = False
         else:
             goals, source = norm.get("player_goals"), "flashscore"
