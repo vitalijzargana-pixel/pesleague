@@ -1,0 +1,5282 @@
+{
+  "schema_version": 1,
+  "competition": "laliga",
+  "season": "2026-2027",
+  "selected_round": {
+    "stage": "regular",
+    "round_number": 23
+  },
+  "generated_at": "2026-12-17T15:01:35.562827+00:00",
+  "aggregation": "cumulative_through_selected_round",
+  "completed_matches_in_scope": 131,
+  "selected_round_completed_matches": 0,
+  "goals_total": 351,
+  "scorers": [
+    {
+      "player_id": "CzE3mWTC",
+      "player_name": "Zabiri Yassir",
+      "goals": 12,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 12
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 8,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "IeVXGQOi",
+      "player_name": "Budimir Ante",
+      "goals": 10,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 10
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 9,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "l2dekgrS",
+      "player_name": "Fernandez Jaen Roberto",
+      "goals": 8,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 8
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 6,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bmeQTB92",
+      "player_name": "Baena Alex",
+      "goals": 7,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 7
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 6,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "YiAqdTFb",
+      "player_name": "Boye Lucas",
+      "goals": 7,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 7
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 5,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6cAIrW5Q",
+      "player_name": "Grimaldo Alejandro",
+      "goals": 7,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 7
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 7,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OOr4KDkI",
+      "player_name": "Nino Adrian",
+      "goals": 7,
+      "team_ids": [
+        "25tIqYiJ"
+      ],
+      "teams": [
+        {
+          "team_id": "25tIqYiJ",
+          "team_name": "Malaga",
+          "goals": 7
+        }
+      ],
+      "team_name": "Malaga",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 6,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Wl4EyKZk",
+      "player_name": "Aubameyang Pierre-Emerick",
+      "goals": 6,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 6
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 6,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "nuQn903r",
+      "player_name": "Berenguer Alex",
+      "goals": 6,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 6
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 6,
+      "matches_played": 14,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "QgN9t9CH",
+      "player_name": "Mikautadze Georges",
+      "goals": 6,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 6
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 5,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "EPzCN58J",
+      "player_name": "Nino Fer",
+      "goals": 5,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 5
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 4,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dQ1P695O",
+      "player_name": "Oyarzabal Mikel",
+      "goals": 5,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 5
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 4,
+      "matches_played": 14,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OK0Lcg44",
+      "player_name": "Romero Isaac",
+      "goals": 5,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 5
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 5,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "p6f9CgsE",
+      "player_name": "Sucic Luka",
+      "goals": 5,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 5
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 5,
+      "matches_played": 14,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "pWvRJqSt",
+      "player_name": "Brugue Roger",
+      "goals": 4,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 4
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "fFlZRkvF",
+      "player_name": "Camello Sergio",
+      "goals": 4,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 4
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UiH85aKC",
+      "player_name": "de Frutos Jorge",
+      "goals": 4,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 4
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "YRiVcQ3T",
+      "player_name": "Ezzalzouli Abde",
+      "goals": 4,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 4
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OMUGUEla",
+      "player_name": "Garcia Alvaro",
+      "goals": 4,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 4
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 4,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Ysjxkies",
+      "player_name": "Garcia Pablo",
+      "goals": 4,
+      "team_ids": [
+        "nVpEwOrl",
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 3
+        },
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Multiple teams",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "p6rsDQvN",
+      "player_name": "Gueye Pape",
+      "goals": 4,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 4
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ULLmpdEb",
+      "player_name": "Isco",
+      "goals": 4,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 4
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "rw0nledT",
+      "player_name": "Martinez Toni",
+      "goals": 4,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 4
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "K2gCwDJE",
+      "player_name": "Oskarsson Orri",
+      "goals": 4,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 4
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 4,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "IJTJu41i",
+      "player_name": "Simeone Giuliano",
+      "goals": 4,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 4
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 4,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8K4WA9Gh",
+      "player_name": "Bartra Marc",
+      "goals": 3,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 3
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 3,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "CUnZ9W5g",
+      "player_name": "Canales Sergio",
+      "goals": 3,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 3
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bcnWGgqf",
+      "player_name": "Correia Felix",
+      "goals": 3,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 3
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 3,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "tYV4tvqr",
+      "player_name": "Danjuma Arnaut",
+      "goals": 3,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 3
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "CSvtXj2E",
+      "player_name": "David Jonathan",
+      "goals": 3,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 3
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 3,
+      "matches_played": 8,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OQ6UIbu1",
+      "player_name": "Diaz Mariano",
+      "goals": 3,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 3
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "pORMn6gO",
+      "player_name": "Guedes Goncalo",
+      "goals": 3,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 3
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "65KF7LTO",
+      "player_name": "Hernandez Cucho",
+      "goals": 3,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 3
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 3,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Wbz0q867",
+      "player_name": "Jutgla Ferran",
+      "goals": 3,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 3
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "YTVIJfxO",
+      "player_name": "Lee Kang-In",
+      "goals": 3,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 3
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6sH42cba",
+      "player_name": "Nsongo Bil",
+      "goals": 3,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 3
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 3,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "j3Hk0qEj",
+      "player_name": "Pepe Nicolas",
+      "goals": 3,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 3
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 3,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "A5KiWQQ9",
+      "player_name": "Ratkov Petar",
+      "goals": 3,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 3
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "2iQMPvBg",
+      "player_name": "Riquelme Rodrigo",
+      "goals": 3,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 3
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 3,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "lbxUqXq3",
+      "player_name": "Romero Ivan",
+      "goals": 3,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 3
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 3,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UsKF9Yzn",
+      "player_name": "Sadiq Umar",
+      "goals": 3,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 3
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 3,
+      "matches_played": 8,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "hpZLKZVC",
+      "player_name": "Sancet Oihan",
+      "goals": 3,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 3
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 3,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "rmhmN1WA",
+      "player_name": "Satriano Martin",
+      "goals": 3,
+      "team_ids": [
+        "dboeiWOt"
+      ],
+      "teams": [
+        {
+          "team_id": "dboeiWOt",
+          "team_name": "Getafe",
+          "goals": 3
+        }
+      ],
+      "team_name": "Getafe",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 3,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "U7XUxOei",
+      "player_name": "Vargas Ruben",
+      "goals": 3,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 3
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 2,
+      "matches_played": 8,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Cp7lcVjJ",
+      "player_name": "Williams Nico",
+      "goals": 3,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 3
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bBHauDIC",
+      "player_name": "Alvarez Julian",
+      "goals": 2,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 2
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 2,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "A3vo4Lf6",
+      "player_name": "Barrenetxea Ander",
+      "goals": 2,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 2
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "O6MiTbze",
+      "player_name": "Dela Adrian",
+      "goals": 2,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 2
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "YeImVH7d",
+      "player_name": "Dotor Carlos",
+      "goals": 2,
+      "team_ids": [
+        "25tIqYiJ"
+      ],
+      "teams": [
+        {
+          "team_id": "25tIqYiJ",
+          "team_name": "Malaga",
+          "goals": 2
+        }
+      ],
+      "team_name": "Malaga",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "b7lKkJBn",
+      "player_name": "Duran Pablo",
+      "goals": 2,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 2
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "GCAtruQb",
+      "player_name": "Etta Eyong Karl",
+      "goals": 2,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 2
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "GOkrxtHi",
+      "player_name": "Fernandez Castellano Gerard",
+      "goals": 2,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 2
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 2,
+      "matches_played": 7,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dn3cCK1H",
+      "player_name": "Fofana Youssouf",
+      "goals": 2,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 2
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "lAt3vEub",
+      "player_name": "Lamine Yamal",
+      "goals": 2,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 2
+        }
+      ],
+      "team_name": "Barcelona",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "b5g6gWjn",
+      "player_name": "Moleiro Alberto",
+      "goals": 2,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UwfDD083",
+      "player_name": "Moreno Gerard",
+      "goals": 2,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "MoAntFV8",
+      "player_name": "Moriba Ilaix",
+      "goals": 2,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 2
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6k2jV1mo",
+      "player_name": "Navarro Robert",
+      "goals": 2,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 2
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ChK2eOCj",
+      "player_name": "Paredes Aitor",
+      "goals": 2,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 2
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "nosv3azp",
+      "player_name": "Pepelu",
+      "goals": 2,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 2
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "jVHfHxGn",
+      "player_name": "Perez Ayoze",
+      "goals": 2,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8EZ7QILP",
+      "player_name": "Pubill Marc",
+      "goals": 2,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 2
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "x40EBued",
+      "player_name": "Requena Daniel",
+      "goals": 2,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 2
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "YDxiIlER",
+      "player_name": "Romero Carlos",
+      "goals": 2,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 2
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6uf4Y1d2",
+      "player_name": "Salas Kike",
+      "goals": 2,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 2
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OlrRMLsM",
+      "player_name": "Sangare Aboubacar",
+      "goals": 2,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 2
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "GAyp0H8N",
+      "player_name": "Sierra Miguel",
+      "goals": 2,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 2
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 2,
+      "matches_played": 7,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "tSYxgDUI",
+      "player_name": "Soler Carlos",
+      "goals": 2,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 2
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "pEIRfpB9",
+      "player_name": "Soriano Mario",
+      "goals": 2,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 2
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 2,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "C4hNaLoU",
+      "player_name": "Unal Enes",
+      "goals": 2,
+      "team_ids": [
+        "dboeiWOt"
+      ],
+      "teams": [
+        {
+          "team_id": "dboeiWOt",
+          "team_name": "Getafe",
+          "goals": 2
+        }
+      ],
+      "team_name": "Getafe",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 2,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Y5mwR9gL",
+      "player_name": "Valera German",
+      "goals": 2,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 2
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "W4HzaGVn",
+      "player_name": "Williams Inaki",
+      "goals": 2,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 2
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
+      "matches_played": 14,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "KQYMzB7t",
+      "player_name": "Aguado Marc",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dIe4SZEK",
+      "player_name": "Antony",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "CUU9qDpb",
+      "player_name": "Arda Güler",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "rVBGggAd",
+      "player_name": "Aspas Iago",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Mol2TYUm",
+      "player_name": "Azon Ivan",
+      "goals": 1,
+      "team_ids": [
+        "dboeiWOt"
+      ],
+      "teams": [
+        {
+          "team_id": "dboeiWOt",
+          "team_name": "Getafe",
+          "goals": 1
+        }
+      ],
+      "team_name": "Getafe",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WSXgQK56",
+      "player_name": "Bardeli Enzo",
+      "goals": 1,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 1
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "KxtC5I27",
+      "player_name": "Barja Kike",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "zog0NOeM",
+      "player_name": "Belocian Jeanuel",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "OCA7UnaC",
+      "player_name": "Berchiche Yuri",
+      "goals": 1,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "G62SXlFI",
+      "player_name": "Buchanan Tajon",
+      "goals": 1,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 1
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Od8aJqLN",
+      "player_name": "Buonanotte Facundo",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
+      "matches_played": 7,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "IsOwrMdM",
+      "player_name": "Cabrera Leandro",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "W2lXQVZs",
+      "player_name": "Cajuste Jens",
+      "goals": 1,
+      "team_ids": [
+        "25tIqYiJ"
+      ],
+      "teams": [
+        {
+          "team_id": "25tIqYiJ",
+          "team_name": "Malaga",
+          "goals": 1
+        }
+      ],
+      "team_name": "Malaga",
+      "validated_match_minutes": 5,
+      "scored_match_minimum": 1,
+      "matches_played": 5,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "v5Xtt1xa",
+      "player_name": "Cardoso Johnny",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "vqO0hBvp",
+      "player_name": "Catena Alejandro",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "xGvzc36S",
+      "player_name": "Chupe",
+      "goals": 1,
+      "team_ids": [
+        "25tIqYiJ"
+      ],
+      "teams": [
+        {
+          "team_id": "25tIqYiJ",
+          "team_name": "Malaga",
+          "goals": 1
+        }
+      ],
+      "team_name": "Malaga",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ABXxQRR6",
+      "player_name": "Copete Jose",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 4,
+      "scored_match_minimum": 1,
+      "matches_played": 4,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "zXy8vKe2",
+      "player_name": "Cruz Luismi",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "xYV9A9yU",
+      "player_name": "Deossa Nelson",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WE1a35wH",
+      "player_name": "Diaz Dani",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
+      "matches_played": 2,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8plzNuNt",
+      "player_name": "Dolan Tyrhys",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "EP4vWYSf",
+      "player_name": "Duro Hugo",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "KA5h7A5t",
+      "player_name": "Eddahchouri Zakaria",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 4,
+      "scored_match_minimum": 1,
+      "matches_played": 4,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8zvngfOe",
+      "player_name": "Ejuke Chidera",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bXHrpEJ4",
+      "player_name": "Endrick",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "SChm1pCo",
+      "player_name": "Exposito Edu",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "nscfER6B",
+      "player_name": "Federico Valverde",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ERWaZ0KA",
+      "player_name": "Fernandez Marcos",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "CfghB0gf",
+      "player_name": "Fornals Pablo",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "xxEtrKMD",
+      "player_name": "Freeman Alex",
+      "goals": 1,
+      "team_ids": [
+        "lUatW5jE"
+      ],
+      "teams": [
+        {
+          "team_id": "lUatW5jE",
+          "team_name": "Villarreal",
+          "goals": 1
+        }
+      ],
+      "team_name": "Villarreal",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "2HT2pDXL",
+      "player_name": "Garcia de Haro Raul",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Gpc9AB61",
+      "player_name": "Garcia Ruben",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "n582xEOb",
+      "player_name": "Gerenabarrena Benat",
+      "goals": 1,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "hxZkR0j0",
+      "player_name": "Gonzalez Hugo",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WhV8JXPD",
+      "player_name": "Guridi Jon",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8QF1BiDA",
+      "player_name": "Hernandez Javier",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "4zhDcXCG",
+      "player_name": "Hernandez Yeremay",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "tzwJ3As6",
+      "player_name": "Herrera Yangel",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "xOWXxrsi",
+      "player_name": "Ibanez Pablo",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "K0bkMuVF",
+      "player_name": "Iglesias Juan",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "pSPr8Em1",
+      "player_name": "Koski Ville",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "fqdLdpc3",
+      "player_name": "Kubo Takefusa",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "SYnaB65s",
+      "player_name": "Laporte Aymeric",
+      "goals": 1,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8GVQFgH4",
+      "player_name": "Le Normand Robin",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "jX8PENMO",
+      "player_name": "Lemar Thomas",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8QK1SO5g",
+      "player_name": "Lookman Ademola",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dYFtDut6",
+      "player_name": "Lopez Unai",
+      "goals": 1,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 1
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8ObCGQ0H",
+      "player_name": "Luque Iker",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8CpLm2iE",
+      "player_name": "Manas Aitor",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "EisQ8ABn",
+      "player_name": "Mangala Orel",
+      "goals": 1,
+      "team_ids": [
+        "dboeiWOt"
+      ],
+      "teams": [
+        {
+          "team_id": "dboeiWOt",
+          "team_name": "Getafe",
+          "goals": 1
+        }
+      ],
+      "team_name": "Getafe",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "jm3RjZt2",
+      "player_name": "Martin Andres",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "vLPRaVJo",
+      "player_name": "Martin Ivan",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dd9n67gb",
+      "player_name": "Martin Jon",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UqPEcOA0",
+      "player_name": "Martinez Pablo",
+      "goals": 1,
+      "team_ids": [
+        "25tIqYiJ"
+      ],
+      "teams": [
+        {
+          "team_id": "25tIqYiJ",
+          "team_name": "Malaga",
+          "goals": 1
+        }
+      ],
+      "team_name": "Malaga",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "GQDFpVh3",
+      "player_name": "Martinez Sergio",
+      "goals": 1,
+      "team_ids": [
+        "nVpEwOrl"
+      ],
+      "teams": [
+        {
+          "team_id": "nVpEwOrl",
+          "team_name": "Racing Santander",
+          "goals": 1
+        }
+      ],
+      "team_name": "Racing Santander",
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ljtnVVfn",
+      "player_name": "Mayol Aaron",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Is8pxHFD",
+      "player_name": "Morante Jose",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
+      "matches_played": 3,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "dpUJtnsM",
+      "player_name": "Natan",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6Vxqk1ko",
+      "player_name": "Ndukwe Ifeanyi",
+      "goals": 1,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 1
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
+      "matches_played": 7,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "fqS1zz40",
+      "player_name": "Neto Martim",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "KtWwVS3K",
+      "player_name": "Novoa Hugo",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
+      "matches_played": 3,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "MTyZqUgi",
+      "player_name": "Ochieng Job",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "O8nKKpaP",
+      "player_name": "Olasagasti Jon Ander",
+      "goals": 1,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 1
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "SlzBPHAH",
+      "player_name": "Oroz Aimar",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "6VbX8TTp",
+      "player_name": "Osambela Asier",
+      "goals": 1,
+      "team_ids": [
+        "ETdxjU8a"
+      ],
+      "teams": [
+        {
+          "team_id": "ETdxjU8a",
+          "team_name": "Osasuna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Osasuna",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WMZucaGH",
+      "player_name": "Oso",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UkN5Fwzd",
+      "player_name": "Otorbi David",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "K6H9Uptn",
+      "player_name": "Parrott Troy",
+      "goals": 1,
+      "team_ids": [
+        "vJbTeCGP"
+      ],
+      "teams": [
+        {
+          "team_id": "vJbTeCGP",
+          "team_name": "Betis",
+          "goals": 1
+        }
+      ],
+      "team_name": "Betis",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "t4j4NUO8",
+      "player_name": "Pedrosa Adria",
+      "goals": 1,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 1
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "naR2L4Jt",
+      "player_name": "Perez Angel",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bkV3I6el",
+      "player_name": "Perez Nacho",
+      "goals": 1,
+      "team_ids": [
+        "G8FL0ShI"
+      ],
+      "teams": [
+        {
+          "team_id": "G8FL0ShI",
+          "team_name": "Levante",
+          "goals": 1
+        }
+      ],
+      "team_name": "Levante",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "pdJ2qg8l",
+      "player_name": "Quagliata Giacomo",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
+      "matches_played": 15,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "2cPwbh8J",
+      "player_name": "Raba Dani",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "Eo8SAMoI",
+      "player_name": "Ratiu Andrei",
+      "goals": 1,
+      "team_ids": [
+        "8bcjFy6O"
+      ],
+      "teams": [
+        {
+          "team_id": "8bcjFy6O",
+          "team_name": "Rayo Vallecano",
+          "goals": 1
+        }
+      ],
+      "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "zujWmxCn",
+      "player_name": "Redondo Federico",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ncIonLFn",
+      "player_name": "Revivo Roy",
+      "goals": 1,
+      "team_ids": [
+        "4jl02tPF"
+      ],
+      "teams": [
+        {
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "E9apS1Bg",
+      "player_name": "Riedel Clemens",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "rBfMulYr",
+      "player_name": "Rincon Hugo",
+      "goals": 1,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "h8cBI9v2",
+      "player_name": "Rioja Luis",
+      "goals": 1,
+      "team_ids": [
+        "CQeaytrD"
+      ],
+      "teams": [
+        {
+          "team_id": "CQeaytrD",
+          "team_name": "Valencia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Valencia",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "K0G8DB00",
+      "player_name": "Rodri",
+      "goals": 1,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "team_name": "Barcelona",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "bsZTFhAa",
+      "player_name": "Rodriguez Javier",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "2gM7pDDS",
+      "player_name": "Rodriguez Mikel",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
+      "matches_played": 3,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "nDfFLIJk",
+      "player_name": "Roman Miguel",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
+      "matches_played": 7,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "jBZTWXMn",
+      "player_name": "Romero Cristian",
+      "goals": 1,
+      "team_ids": [
+        "jaarqpLQ"
+      ],
+      "teams": [
+        {
+          "team_id": "jaarqpLQ",
+          "team_name": "Atl. Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Atl. Madrid",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
+      "matches_played": 6,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "AqAnv17H",
+      "player_name": "Ruiz de Galarreta Inigo",
+      "goals": 1,
+      "team_ids": [
+        "IP5zl0cJ"
+      ],
+      "teams": [
+        {
+          "team_id": "IP5zl0cJ",
+          "team_name": "Ath Bilbao",
+          "goals": 1
+        }
+      ],
+      "team_name": "Ath Bilbao",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "ptNHGRiJ",
+      "player_name": "Starfelt Carl",
+      "goals": 1,
+      "team_ids": [
+        "8pvUZFhf"
+      ],
+      "teams": [
+        {
+          "team_id": "8pvUZFhf",
+          "team_name": "Celta Vigo",
+          "goals": 1
+        }
+      ],
+      "team_name": "Celta Vigo",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
+      "matches_played": 3,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "IshwKNji",
+      "player_name": "Stassin Lucas",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "xWwucZ71",
+      "player_name": "Suarez Denis",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "8lmlZBv6",
+      "player_name": "Suazo Gabriel",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WAG63va3",
+      "player_name": "Tenaglia Nahuel",
+      "goals": 1,
+      "team_ids": [
+        "hxt57t2q"
+      ],
+      "teams": [
+        {
+          "team_id": "hxt57t2q",
+          "team_name": "Alaves",
+          "goals": 1
+        }
+      ],
+      "team_name": "Alaves",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "rLsgetTF",
+      "player_name": "Terrats Ramon",
+      "goals": 1,
+      "team_ids": [
+        "dboeiWOt"
+      ],
+      "teams": [
+        {
+          "team_id": "dboeiWOt",
+          "team_name": "Getafe",
+          "goals": 1
+        }
+      ],
+      "team_name": "Getafe",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
+      "matches_played": 14,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "WtVfJtAm",
+      "player_name": "Turrientes Benat",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "nwv3yIFM",
+      "player_name": "Ure Robbie",
+      "goals": 1,
+      "team_ids": [
+        "h8oAv4Ts"
+      ],
+      "teams": [
+        {
+          "team_id": "h8oAv4Ts",
+          "team_name": "Sevilla",
+          "goals": 1
+        }
+      ],
+      "team_name": "Sevilla",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "UauXxP91",
+      "player_name": "Villares Yanez Diego",
+      "goals": 1,
+      "team_ids": [
+        "Q51ZzMS6"
+      ],
+      "teams": [
+        {
+          "team_id": "Q51ZzMS6",
+          "team_name": "Dep. A Coruna",
+          "goals": 1
+        }
+      ],
+      "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "CbwQ4Mws",
+      "player_name": "Vinícius Júnior",
+      "goals": 1,
+      "team_ids": [
+        "W8mj7MDD"
+      ],
+      "teams": [
+        {
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
+      "matches_played": 1,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "r7qw7OKg",
+      "player_name": "Zakharyan Arsen",
+      "goals": 1,
+      "team_ids": [
+        "jNvak2f3"
+      ],
+      "teams": [
+        {
+          "team_id": "jNvak2f3",
+          "team_name": "Real Sociedad",
+          "goals": 1
+        }
+      ],
+      "team_name": "Real Sociedad",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    },
+    {
+      "player_id": "hQyTbdVL",
+      "player_name": "Zaragoza Bryan",
+      "goals": 1,
+      "team_ids": [
+        "QFfPdh1J"
+      ],
+      "teams": [
+        {
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
+    }
+  ],
+  "screenshot_replaced_match_ids": [
+    "0Atuqenl",
+    "EXneuDoD"
+  ],
+  "match_sources": [
+    {
+      "match_id": "6RZt3GwK",
+      "round_number": 1,
+      "date": "2026-08-15",
+      "source": "flashscore",
+      "snapshot_sha256": "1fc69a409186817b850beafb6289b582d37df038ac416a5eec448088c89539c9",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "E75kfwuq",
+      "round_number": 1,
+      "date": "2026-08-15",
+      "source": "flashscore",
+      "snapshot_sha256": "b431c5e424651b272f411b4858b7e95982f3df953081b4aff75d3fed69a7207a",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Alaves",
+      "away_team_name": "Getafe",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "4ve9lHOQ",
+      "round_number": 1,
+      "date": "2026-08-16",
+      "source": "flashscore",
+      "snapshot_sha256": "ec628f589213eac95cc460e83a696bb8ce0411bcc3f2908f87b95a17c36e8d81",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Levante",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "8zpmsZG0",
+      "round_number": 1,
+      "date": "2026-08-16",
+      "source": "flashscore",
+      "snapshot_sha256": "e8678a5ad037dff400abcb1783aa47e749c1cd2b76baf1c5016c93f36fb28f99",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Villarreal",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "dEi1jwfE",
+      "round_number": 1,
+      "date": "2026-08-17",
+      "source": "flashscore",
+      "snapshot_sha256": "a828ecc22e94fb40ae0b362b84d02314fd7ccdcb7459b24363f91b8c39af70ea",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Elche",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "MX8chH9e",
+      "round_number": 1,
+      "date": "2026-08-19",
+      "source": "flashscore",
+      "snapshot_sha256": "f258f6289a25a7d5e5e3fbdf5b749dc7635d1edf06437221ec7b4210bbd9173a",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Malaga",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "xAQCcf1s",
+      "round_number": 1,
+      "date": "2026-08-25",
+      "source": "flashscore",
+      "snapshot_sha256": "6461d95b6d832cb36f4797c10600098b409297418caf7ce28901ce2a2748a576",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Valencia",
+      "away_team_name": "Betis",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "0Atuqenl",
+      "round_number": 1,
+      "date": "2026-08-26",
+      "source": "screenshot",
+      "snapshot_sha256": "6c3c1043bcf8fda8365b012d8597d8db0d0f6795fdb8515d034723c056a59856",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Barcelona",
+      "away_team_name": "Athletic Club",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "EXneuDoD",
+      "round_number": 1,
+      "date": "2026-08-26",
+      "source": "screenshot",
+      "snapshot_sha256": "7d3caaf8056d7242f4de931f65a0b9d4855668a22d711e51556f8264e6f3f76b",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Real Madrid",
+      "away_team_name": "Real Sociedad",
+      "home_score": 4,
+      "away_score": 1
+    },
+    {
+      "match_id": "fo75jev8",
+      "round_number": 1,
+      "date": "2026-08-27",
+      "source": "flashscore",
+      "snapshot_sha256": "dfdb2b8ce241162218717cff48c8b882c64eae53f16fb52f2aff1d697678a66a",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Osasuna",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "Q7vRBpMi",
+      "round_number": 2,
+      "date": "2026-08-20",
+      "source": "flashscore",
+      "snapshot_sha256": "eeaf5d9f939fb245060434ffb829aa85a40f385e70c4b78050aefd86e209f79e",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Alaves",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "jFuzhjVI",
+      "round_number": 2,
+      "date": "2026-08-21",
+      "source": "flashscore",
+      "snapshot_sha256": "a75f37dcd5fc366f1318f26a05db6297f7a4f1b43e8c370e33629d3f58e6a1c7",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Betis",
+      "away_team_name": "Real Sociedad",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "YXsZ9Oj4",
+      "round_number": 2,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "55ee041502044ba6a4bec180c9866b13c5ec16ebf87d7139e4823426ac704d98",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Valencia",
+      "away_team_name": "Celta Vigo",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "pzUKeYVg",
+      "round_number": 2,
+      "date": "2026-08-22",
+      "source": "flashscore",
+      "snapshot_sha256": "33690b00a14aa6f7ebfe816d1e5ba8672b59d578139046e1e1f0b61eb588443b",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Sevilla",
+      "home_score": 1,
+      "away_score": 3
+    },
+    {
+      "match_id": "ImSSgC06",
+      "round_number": 2,
+      "date": "2026-08-23",
+      "source": "flashscore",
+      "snapshot_sha256": "77c3927e9ce21cfbed545fe7326946f6242456497ea8fe5fe115d7a95ffaad7d",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Villarreal",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "dYc1ePyB",
+      "round_number": 2,
+      "date": "2026-08-23",
+      "source": "flashscore",
+      "snapshot_sha256": "a1eff02fc29b7b7188e8ba2ce10f9f30ff3cf3dfc30e02064181896aa6239ea1",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Getafe",
+      "away_team_name": "Racing Santander",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "2V09g36N",
+      "round_number": 2,
+      "date": "2026-08-24",
+      "source": "flashscore",
+      "snapshot_sha256": "ba9cee7b3bcf60e52cb544e712f065f015f3ea1362cad490e9cf1cdb6e9a4d69",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Malaga",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "b1nulsUp",
+      "round_number": 2,
+      "date": "2026-08-24",
+      "source": "flashscore",
+      "snapshot_sha256": "b392965f7d962401074efb29bf68fa345ebc951a270665ed9166f48d2b912300",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Levante",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "6ots82LG",
+      "round_number": 3,
+      "date": "2026-08-28",
+      "source": "flashscore",
+      "snapshot_sha256": "9eb5a2ceaf2c9687062af4256c0ec7c71a9d52661d942ec1b791d0e994567ea0",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Alaves",
+      "away_team_name": "Villarreal",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "CrPiFJSq",
+      "round_number": 3,
+      "date": "2026-08-28",
+      "source": "flashscore",
+      "snapshot_sha256": "9ced4108c6f2526330e2c8e1acde19a3b577a6a2114a1d0a6c9de109f8f6865d",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Elche",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "KSIgZvKF",
+      "round_number": 3,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "27abe9daa5c2d0c89139c55fc3f81adaa7e186b14c647d910908d30006a0cc7c",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 1,
+      "away_score": 3
+    },
+    {
+      "match_id": "O4LEM1zA",
+      "round_number": 3,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "9944eda550c9d97447108b45ef404484670ac2af03e7f541d5405e210dde3d39",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Levante",
+      "away_team_name": "Betis",
+      "home_score": 5,
+      "away_score": 2
+    },
+    {
+      "match_id": "nFKoy1k3",
+      "round_number": 3,
+      "date": "2026-08-29",
+      "source": "flashscore",
+      "snapshot_sha256": "d4876eb4d4689e7c89aa977a2b802257432e98abb4dc392a08a9698b42e6b85a",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Espanyol",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "OpVK0KDj",
+      "round_number": 3,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "f6289563c49bfb72d0678a9271a84b58bc6902dd326748516e36797f738301ad",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Valencia",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "h2vk6tjT",
+      "round_number": 3,
+      "date": "2026-08-30",
+      "source": "flashscore",
+      "snapshot_sha256": "aaf9227d4f837a252bf78f7b8e9a59318482a581c39ad615916822dbd3cf2f4a",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "GCwMKu5M",
+      "round_number": 3,
+      "date": "2026-08-31",
+      "source": "flashscore",
+      "snapshot_sha256": "ab72b27b49762870199d6b4130620ec028561d07bc8f1021e094ac91b21e2e10",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Getafe",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "IaIwr92m",
+      "round_number": 4,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "3592e87b215f835b1dad804ab985c463473b0b5d5425d6ed877c080bcb135399",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "ULUMPRnJ",
+      "round_number": 4,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "35ab19a7bc54a6eccd2db48dc34563f184e6d22d55940e64806af7496c2bb79a",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Racing Santander",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "xS7XRdCk",
+      "round_number": 4,
+      "date": "2026-09-05",
+      "source": "flashscore",
+      "snapshot_sha256": "b2e3bf982a93580d441bf8ce83d2281432a25e443f25baeb0643a4b3b5d11b19",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "6qH1XIlS",
+      "round_number": 4,
+      "date": "2026-09-06",
+      "source": "flashscore",
+      "snapshot_sha256": "0ab7dda9219f00215b549122a9a9510098df9a51d8f3e4e845156d31ca604eff",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Alaves",
+      "away_team_name": "Osasuna",
+      "home_score": 5,
+      "away_score": 2
+    },
+    {
+      "match_id": "MeRERmI6",
+      "round_number": 4,
+      "date": "2026-09-06",
+      "source": "flashscore",
+      "snapshot_sha256": "73a737e46a72fe4ec1a310d3c24ca6efaf5c7409aae3440e243a7f990ca03fbd",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Malaga",
+      "away_team_name": "Levante",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "tIPbVVIs",
+      "round_number": 4,
+      "date": "2026-09-06",
+      "source": "flashscore",
+      "snapshot_sha256": "8dd42b5b36d2145daf1ea91f3411eabb7a7d97541bf9003da779ff92e854e776",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Sevilla",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "EVN6T9mf",
+      "round_number": 4,
+      "date": "2026-09-07",
+      "source": "flashscore",
+      "snapshot_sha256": "02aa8664a8ade2e2bb0f73be8a22324956db5bf6a092f527d2a878f1fbd5fe0d",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Getafe",
+      "away_team_name": "Celta Vigo",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "xnbRmvZ8",
+      "round_number": 4,
+      "date": "2026-09-07",
+      "source": "flashscore",
+      "snapshot_sha256": "45d871570051144b5e6d6f1d260525cfd76c415003a2d935c52837404f89198b",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Elche",
+      "away_team_name": "Real Sociedad",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "pWui9o1n",
+      "round_number": 5,
+      "date": "2026-09-11",
+      "source": "flashscore",
+      "snapshot_sha256": "a707dd8b1ad78db3b8738571ab007a4edadcabef96374badcc74bbd8d82858db",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Valencia",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "QPLotmXa",
+      "round_number": 5,
+      "date": "2026-09-12",
+      "source": "flashscore",
+      "snapshot_sha256": "59c42dbc22649255d6880937db780e880a3ff6420e1b9809fd85a57de6ae2f46",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Elche",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "SC0Jfnng",
+      "round_number": 5,
+      "date": "2026-09-12",
+      "source": "flashscore",
+      "snapshot_sha256": "b7914c1427679404243ed5602befba8358f0eccef3a2762d79492479eb7a8278",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Espanyol",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "zw4RhQG5",
+      "round_number": 5,
+      "date": "2026-09-12",
+      "source": "flashscore",
+      "snapshot_sha256": "8f389028993e74286103fdffc9c7e02e478273286b9195c67bb1471b6d2b8261",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Alaves",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "63N1x5WO",
+      "round_number": 5,
+      "date": "2026-09-13",
+      "source": "flashscore",
+      "snapshot_sha256": "a49e085add06626d61cd90f94efa1f67b2b75dbbf0f6cea1913fe172bf1c5672",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Getafe",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "GG5skrGU",
+      "round_number": 5,
+      "date": "2026-09-13",
+      "source": "flashscore",
+      "snapshot_sha256": "2e2519dfbb7db7e352e3735b35a576f6dad273e64b353298947898f44667791c",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "bwKgvR1C",
+      "round_number": 5,
+      "date": "2026-09-13",
+      "source": "flashscore",
+      "snapshot_sha256": "3f56d3b1c51d596bde40475028a8de416863a42be505f68ec640714a7078d36a",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Malaga",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "hdqa7PVb",
+      "round_number": 5,
+      "date": "2026-09-14",
+      "source": "flashscore",
+      "snapshot_sha256": "83cb2969a88c11c47525fe946cd30f873ae4ae85ec73e7740056d0a23c087766",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Betis",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "GzrJ32nL",
+      "round_number": 6,
+      "date": "2026-09-03",
+      "source": "flashscore",
+      "snapshot_sha256": "90ef7913372af3d1687390b11ee7e483af07ecfb7023f41c6380b3763be1a990",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Celta Vigo",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "Q9s7530B",
+      "round_number": 6,
+      "date": "2026-09-15",
+      "source": "flashscore",
+      "snapshot_sha256": "ba0ea17f618ba33d38e4c7b28477a7f77e4fd2296594de95b9ed4d1de99f360c",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Alaves",
+      "away_team_name": "Valencia",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "rNqB5OH8",
+      "round_number": 6,
+      "date": "2026-09-15",
+      "source": "flashscore",
+      "snapshot_sha256": "c305651e42238cd5f490619ec33ed1f90f08e988c2249da4419dcdcebd03f20d",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Espanyol",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "YZpF3sVN",
+      "round_number": 6,
+      "date": "2026-09-16",
+      "source": "flashscore",
+      "snapshot_sha256": "306900285244bb41566eda8fc8150336a0644ab6b0dd94b9765bb82d830a5e9f",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Osasuna",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "rNPT5XBi",
+      "round_number": 6,
+      "date": "2026-09-16",
+      "source": "flashscore",
+      "snapshot_sha256": "55e4236c0caf33c1026c0d5986ad546ef89244101ea81b20de421c45cfcc9caa",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Sevilla",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "GGiPsLP1",
+      "round_number": 6,
+      "date": "2026-09-17",
+      "source": "flashscore",
+      "snapshot_sha256": "5396c3f1a6cd7f4c1db2769118d07b0bdddc814c72f579aad3d6e42ce9869da8",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Malaga",
+      "away_team_name": "Villarreal",
+      "home_score": 1,
+      "away_score": 3
+    },
+    {
+      "match_id": "l0jpbLho",
+      "round_number": 6,
+      "date": "2026-09-17",
+      "source": "flashscore",
+      "snapshot_sha256": "4cfe4dd7b45be0be88cfdaba5cb58436113e0b5ee8f2393ee9092156e9ced938",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Betis",
+      "away_team_name": "Getafe",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "UagHqsek",
+      "round_number": 6,
+      "date": "2026-10-21",
+      "source": "flashscore",
+      "snapshot_sha256": "fc801b90c0e9f158ce75e889970ee11d6fb3bf233d629afc1f7db7a6b7eec3cb",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Levante",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "00VbGuWQ",
+      "round_number": 7,
+      "date": "2026-09-18",
+      "source": "flashscore",
+      "snapshot_sha256": "a4bc2732be9232b9209441a0a33dfe23149f1a4581e179e7a7b337a58227f664",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Elche",
+      "home_score": 1,
+      "away_score": 3
+    },
+    {
+      "match_id": "QTZ4fb97",
+      "round_number": 7,
+      "date": "2026-09-19",
+      "source": "flashscore",
+      "snapshot_sha256": "146347efe4374de41d1e352ec4d67fe94922cda1c098a3b7df7da10db68647f0",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Racing Santander",
+      "home_score": 5,
+      "away_score": 0
+    },
+    {
+      "match_id": "UcUy9cO0",
+      "round_number": 7,
+      "date": "2026-09-19",
+      "source": "flashscore",
+      "snapshot_sha256": "88e6b63e9ad9111f61f37e4bfa08cccbde92df6fc2b51aee3c6361537f64bee9",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "nJYlbtAr",
+      "round_number": 7,
+      "date": "2026-09-19",
+      "source": "flashscore",
+      "snapshot_sha256": "43734e3110f818e99bbc819e682d22a79604d7989797150d6717777250788def",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Alaves",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "00B1PI8s",
+      "round_number": 7,
+      "date": "2026-09-20",
+      "source": "flashscore",
+      "snapshot_sha256": "236f200364b452959654226f8253b4a82fe8f40ee59301772f692ea4d974b715",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Levante",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "UHKVUvoK",
+      "round_number": 7,
+      "date": "2026-09-20",
+      "source": "flashscore",
+      "snapshot_sha256": "a9128c5ea2bfc7ffcebd79d16f7dbe712858de9347b7f508ad1f0b70da98ed7a",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Valencia",
+      "away_team_name": "Real Sociedad",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "dWGUAJgl",
+      "round_number": 7,
+      "date": "2026-09-20",
+      "source": "flashscore",
+      "snapshot_sha256": "5366428ca68e86fa9e10a099837bc2e493b9e501ce17811c427f49f69752074b",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Getafe",
+      "away_team_name": "Malaga",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "hzSjI11E",
+      "round_number": 7,
+      "date": "2026-09-20",
+      "source": "flashscore",
+      "snapshot_sha256": "428829af59ba5a237e0addfb66db4f17f93a2ab80828ad46786ac6a7c88dc092",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Betis",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "dUikzzNa",
+      "round_number": 8,
+      "date": "2026-10-09",
+      "source": "flashscore",
+      "snapshot_sha256": "1cfa1977f620e3064ff56f025c80cba545a2f8038910d931a5357bc4a0f428cf",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Malaga",
+      "away_team_name": "Espanyol",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "6cE9Ndwf",
+      "round_number": 8,
+      "date": "2026-10-10",
+      "source": "flashscore",
+      "snapshot_sha256": "abd420379da02db8dcf29a517b7747478da2d920f7c432e7f03026ec26b44ee2",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Alaves",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "4fecYDiC",
+      "round_number": 8,
+      "date": "2026-10-11",
+      "source": "flashscore",
+      "snapshot_sha256": "8973d57bd63a5e58fac649fe8def36fc95021ce47295f10bca2de87ce2ba4e20",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Valencia",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "feSNymb4",
+      "round_number": 8,
+      "date": "2026-10-11",
+      "source": "flashscore",
+      "snapshot_sha256": "fe4ed7f90ac73d43981d6fb5997a936d30f67ac4f2e76c4636b36a9164325e6b",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "nyGPJExJ",
+      "round_number": 8,
+      "date": "2026-10-11",
+      "source": "flashscore",
+      "snapshot_sha256": "e72640d5dd50cde88876c0d461de176649223c128d60b13a40f6e4155f932c6a",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Elche",
+      "away_team_name": "Celta Vigo",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "vBCHLz86",
+      "round_number": 8,
+      "date": "2026-10-11",
+      "source": "flashscore",
+      "snapshot_sha256": "b4521c4510884dc7a85e2b3441859ed6c0752ad50daa603e94617e94bd9dc5cb",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Betis",
+      "away_team_name": "Osasuna",
+      "home_score": 5,
+      "away_score": 2
+    },
+    {
+      "match_id": "ADgsxdhm",
+      "round_number": 8,
+      "date": "2026-10-12",
+      "source": "flashscore",
+      "snapshot_sha256": "695c2bbd1a7ceb362afbb15f2d001b5a36fa2b63c5722c13a3e70ac855a0c93d",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Levante",
+      "away_team_name": "Sevilla",
+      "home_score": 3,
+      "away_score": 3
+    },
+    {
+      "match_id": "zsIUF5yo",
+      "round_number": 8,
+      "date": "2026-12-09",
+      "source": "flashscore",
+      "snapshot_sha256": "bdd1a95d5e17cbad2f9e1d9f6b28d5b844fe9683833907af09dd2c61613fdf7e",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 0,
+      "away_score": 5
+    },
+    {
+      "match_id": "6HK9SrLj",
+      "round_number": 9,
+      "date": "2026-10-16",
+      "source": "flashscore",
+      "snapshot_sha256": "5703fda5b855920872e84b75ecd8eac468eb42cc14a3d058f6175c35a6bcdf43",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Levante",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "MRky3Pd3",
+      "round_number": 9,
+      "date": "2026-10-17",
+      "source": "flashscore",
+      "snapshot_sha256": "7bee689b5c30a884039f4a6dadba86707adeeda9afb970f6224ced2b2f74b820",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Valencia",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "bB7ejnDc",
+      "round_number": 9,
+      "date": "2026-10-17",
+      "source": "flashscore",
+      "snapshot_sha256": "4cae57119eecdf3be06393edde47c87c277d43fe86cdc899511656442b8cf8e0",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "fulq13RF",
+      "round_number": 9,
+      "date": "2026-10-17",
+      "source": "flashscore",
+      "snapshot_sha256": "0d7dc2af76b7e3e5f928269ce5951cdf5ffea051170b7e3376d1eaccb3373975",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Elche",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "hh9Bn4CM",
+      "round_number": 9,
+      "date": "2026-10-18",
+      "source": "flashscore",
+      "snapshot_sha256": "d9427940e8f75cd3040d557fb99e98b338a2b26242c46b321116c01bf1cf7f14",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Malaga",
+      "away_team_name": "Real Sociedad",
+      "home_score": 2,
+      "away_score": 5
+    },
+    {
+      "match_id": "lOfssrzp",
+      "round_number": 9,
+      "date": "2026-10-18",
+      "source": "flashscore",
+      "snapshot_sha256": "b4096aff308afbfadbe3075a0615d605d4ca8bd2020f713aa71021c8f51674ac",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Racing Santander",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "zZTwY4cT",
+      "round_number": 9,
+      "date": "2026-10-18",
+      "source": "flashscore",
+      "snapshot_sha256": "aef813a4709818ccd93d2db64c7a276b12893bd2262671700935ecf596957973",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Alaves",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "pS53lQsA",
+      "round_number": 9,
+      "date": "2026-10-19",
+      "source": "flashscore",
+      "snapshot_sha256": "3d53c38baabae4ff9caa8169db7727c27696e2eefb844b0c156ac251445262a0",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Getafe",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "25iiasdS",
+      "round_number": 10,
+      "date": "2026-10-23",
+      "source": "flashscore",
+      "snapshot_sha256": "483668820db3a965ba73fea1c59a468c62708c59909469ace515f1a0ca289fb3",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Alaves",
+      "away_team_name": "Malaga",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "25Xg8KYr",
+      "round_number": 10,
+      "date": "2026-10-24",
+      "source": "flashscore",
+      "snapshot_sha256": "5240f22d9aec9c6cdd24467a0c42d4f61020dfadaadfe53fd11009ea61528ae4",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Espanyol",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "61tVial2",
+      "round_number": 10,
+      "date": "2026-10-24",
+      "source": "flashscore",
+      "snapshot_sha256": "98664aa28ebf420c0386c39335405178de5a9a91dfdbfdc4b846433ff42f5a4b",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "AVz26b3e",
+      "round_number": 10,
+      "date": "2026-10-24",
+      "source": "flashscore",
+      "snapshot_sha256": "4406359c8f3c148b26180a0f2685ec18f5dd0d6cee80165b1833907a118f606a",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Elche",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "ELhT9X9m",
+      "round_number": 10,
+      "date": "2026-10-24",
+      "source": "flashscore",
+      "snapshot_sha256": "05fbda7785c2e69a913b03f0b796024a69eda13e15d5ca2a87a2bed08dac419e",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Valencia",
+      "away_team_name": "Villarreal",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "GSwA4xY7",
+      "round_number": 10,
+      "date": "2026-10-25",
+      "source": "flashscore",
+      "snapshot_sha256": "d22a32559c1693925f3f70010d14898c1fff606578d3262fff6709e38beda551",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Levante",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "YmrNgLJk",
+      "round_number": 10,
+      "date": "2026-10-25",
+      "source": "flashscore",
+      "snapshot_sha256": "bff571be133c6cd6802477568dab61d8020c334e01acd806b63100a63ac4bc61",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Getafe",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "b9rGF2t9",
+      "round_number": 10,
+      "date": "2026-10-25",
+      "source": "flashscore",
+      "snapshot_sha256": "b03928be0e0cfc8ec28eddd22a346f7176d9fec4b7bc42375adbe55303545ed5",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Betis",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "8MQeSuQE",
+      "round_number": 10,
+      "date": "2026-10-26",
+      "source": "flashscore",
+      "snapshot_sha256": "b83695704ece6f13204856a2af6f13ad12c4d7a72e3a51c7719809cd3f9708cc",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Osasuna",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "xdLoJd4b",
+      "round_number": 11,
+      "date": "2026-10-30",
+      "source": "flashscore",
+      "snapshot_sha256": "571d96866d49031d7e0293f9bfa054ebecba8d3d0cdc73e7c9f4a94199e69a19",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Espanyol",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "6gvM2yKH",
+      "round_number": 11,
+      "date": "2026-10-31",
+      "source": "flashscore",
+      "snapshot_sha256": "2935106b7ff0cf94e04610e6137d44070056bc2d0a9777f85c9aafbd4e324aac",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Levante",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "UVHwLIZo",
+      "round_number": 11,
+      "date": "2026-10-31",
+      "source": "flashscore",
+      "snapshot_sha256": "73d998b2a999701456d2038e095bc91bcb2b78dd9b0b2f305ca18e08ec858419",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Celta Vigo",
+      "home_score": 3,
+      "away_score": 0
+    },
+    {
+      "match_id": "fafq6k9C",
+      "round_number": 11,
+      "date": "2026-10-31",
+      "source": "flashscore",
+      "snapshot_sha256": "a58e2b91ef518aa106ca58796bea02af2e04f303bb8dd0a21111923e6f3354d2",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Betis",
+      "away_team_name": "Malaga",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "EoME4ck5",
+      "round_number": 11,
+      "date": "2026-11-01",
+      "source": "flashscore",
+      "snapshot_sha256": "f1832d199228d2462bc233ec53de38771aacaab11d1c08b404c156e241818b21",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Getafe",
+      "away_team_name": "Sevilla",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "Mody8Bv0",
+      "round_number": 11,
+      "date": "2026-11-01",
+      "source": "flashscore",
+      "snapshot_sha256": "93a3cae023beec539ed412409e49c9524f9b25f4af5cc37c0690152cb1703d8b",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Real Sociedad",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "Y7Kb8ujt",
+      "round_number": 11,
+      "date": "2026-11-01",
+      "source": "flashscore",
+      "snapshot_sha256": "bfdf160ee8cb390c551d18c875fded8fb4118907cf3e567c5f3a77a14c89fe62",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Elche",
+      "away_team_name": "Valencia",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "tGhi4TwP",
+      "round_number": 11,
+      "date": "2026-11-02",
+      "source": "flashscore",
+      "snapshot_sha256": "3eb6c68273ee3cbc57d1cf93c02028ad467df36dae8f5ad8edf1efc43ad2f1d7",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Osasuna",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "xMjDMVAj",
+      "round_number": 12,
+      "date": "2026-11-06",
+      "source": "flashscore",
+      "snapshot_sha256": "570a623f745a46246330d99b478db2f4f11d080c095a24bafec1a0ce2ad3973d",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Alaves",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "K2eJXeJi",
+      "round_number": 12,
+      "date": "2026-11-07",
+      "source": "flashscore",
+      "snapshot_sha256": "0d58f9acd204aebfbc44ca50ebc80299e6fc15227e5160e59f79ac6abbd275f7",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "SSbRVZm4",
+      "round_number": 12,
+      "date": "2026-11-07",
+      "source": "flashscore",
+      "snapshot_sha256": "3958564978f399ca76bd56e8a0a99af48317a2605b63c02b6911f72d738eced2",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Malaga",
+      "away_team_name": "Racing Santander",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "YP1ZTDIG",
+      "round_number": 12,
+      "date": "2026-11-07",
+      "source": "flashscore",
+      "snapshot_sha256": "8c7ab0f2d46d3aa60f91494d6e8d9913cc54c71118e7c1ad3d8c61a60a204e46",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "6w0sSimT",
+      "round_number": 12,
+      "date": "2026-11-08",
+      "source": "flashscore",
+      "snapshot_sha256": "6a0c8863ad27acd5f95c44194aed0876a336ce78899c28d1761a132df96c51d9",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "S88X9hRp",
+      "round_number": 12,
+      "date": "2026-11-08",
+      "source": "flashscore",
+      "snapshot_sha256": "576a7ee98ea1718e20869105c46c756ba2f62dc0a49ab121c00f38edcabd30d3",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Elche",
+      "away_team_name": "Betis",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "dQH1FE3N",
+      "round_number": 12,
+      "date": "2026-11-08",
+      "source": "flashscore",
+      "snapshot_sha256": "ba39d4725135fcbb67490532888ecf783dfd6938ba317d45e791f4455d1addaa",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Levante",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "xts7rDX9",
+      "round_number": 12,
+      "date": "2026-11-08",
+      "source": "flashscore",
+      "snapshot_sha256": "fddd2a28be6fab26e267cf2231fce9cb7982a8391f7a9ac9e1354482aff745ff",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Getafe",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "G6MoOrne",
+      "round_number": 13,
+      "date": "2026-11-20",
+      "source": "flashscore",
+      "snapshot_sha256": "cf1df2895f1cc7166eac26607ff160a4e1ef52165df70f3a140c6deabb3ac4b3",
+      "home_team_id": "IP5zl0cJ",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Ath Bilbao",
+      "away_team_name": "Espanyol",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "8tJwQ4Hr",
+      "round_number": 13,
+      "date": "2026-11-21",
+      "source": "flashscore",
+      "snapshot_sha256": "bb04084f89131468c2d7bd5023a0d69aa55a423836218df8f426a56f05387c39",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Alaves",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "Yq8ZYa0D",
+      "round_number": 13,
+      "date": "2026-11-21",
+      "source": "flashscore",
+      "snapshot_sha256": "adc3340b420eff5b22078e2ecfb0f30bf935b5af98296a5fd3431b78bd186870",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Valencia",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "zDtiisGs",
+      "round_number": 13,
+      "date": "2026-11-21",
+      "source": "flashscore",
+      "snapshot_sha256": "2f4669685ba729c5d6435a61da10fe38cb678951d4a853e4afe5c32d4063f69f",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Betis",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "GQCupQ8E",
+      "round_number": 13,
+      "date": "2026-11-22",
+      "source": "flashscore",
+      "snapshot_sha256": "d1b7b643893cab69f536cd9df396561c35c0354a251ecfd49bdb3414354be6f0",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Getafe",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "Ig1Jxr1l",
+      "round_number": 13,
+      "date": "2026-11-22",
+      "source": "flashscore",
+      "snapshot_sha256": "98c6ce495b1699f0f2445f6c671c56ba0b3f8ddb042673e4340b646c8aedfdeb",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Malaga",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "QJ4RzMV0",
+      "round_number": 13,
+      "date": "2026-11-22",
+      "source": "flashscore",
+      "snapshot_sha256": "c768d0a4a7b29e4d04a282713a0460cd893bdd5daa6a931a40c2f2a30095509b",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Real Sociedad",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "MNFmr4wR",
+      "round_number": 13,
+      "date": "2026-11-23",
+      "source": "flashscore",
+      "snapshot_sha256": "428db0c9336700a1782344f4aa6735921c201294f6253fd8bdd384db06b27c0d",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Levante",
+      "away_team_name": "Elche",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "v1sv2bUa",
+      "round_number": 14,
+      "date": "2026-11-27",
+      "source": "flashscore",
+      "snapshot_sha256": "64f22a98f63641ed28a44d8f7ccd51944948dc24bcd29883ab842536555eb8e8",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Levante",
+      "away_team_name": "Racing Santander",
+      "home_score": 1,
+      "away_score": 3
+    },
+    {
+      "match_id": "nRpn0xaC",
+      "round_number": 14,
+      "date": "2026-11-28",
+      "source": "flashscore",
+      "snapshot_sha256": "b1377113622c11e56d404c3eb24419573161fae0f7f5c88a078a03f3c5656240",
+      "home_team_id": "25tIqYiJ",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Malaga",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 3,
+      "away_score": 4
+    },
+    {
+      "match_id": "rwpakLpf",
+      "round_number": 14,
+      "date": "2026-11-28",
+      "source": "flashscore",
+      "snapshot_sha256": "b3cb6fb591f7f245a478015ac1868d4c0eb870d6bbfd69e1792bb136311ed722",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Betis",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "z5h09txQ",
+      "round_number": 14,
+      "date": "2026-11-28",
+      "source": "flashscore",
+      "snapshot_sha256": "3217ceaeb0a1ad3db21287201b28a0a65b28d21b8dbaa1430b4186aa9f0695b2",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "jaarqpLQ",
+      "home_team_name": "Elche",
+      "away_team_name": "Atl. Madrid",
+      "home_score": 2,
+      "away_score": 3
+    },
+    {
+      "match_id": "Gjr7maF6",
+      "round_number": 14,
+      "date": "2026-11-29",
+      "source": "flashscore",
+      "snapshot_sha256": "977ffec3b794f2bbc94168a2697ca39952c069ab07e59be4a6bf3273ecf76529",
+      "home_team_id": "8pvUZFhf",
+      "away_team_id": "lUatW5jE",
+      "home_team_name": "Celta Vigo",
+      "away_team_name": "Villarreal",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "dKMBGcqg",
+      "round_number": 14,
+      "date": "2026-11-29",
+      "source": "flashscore",
+      "snapshot_sha256": "1f224ef5eb01786853c7c77d8a5362b85ed0a01f32dae74bcf7b498d440539eb",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "ETdxjU8a",
+      "home_team_name": "Valencia",
+      "away_team_name": "Osasuna",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "lfJ3IJEt",
+      "round_number": 14,
+      "date": "2026-11-29",
+      "source": "flashscore",
+      "snapshot_sha256": "7e5aa342badc5b8a3079f50b226d5dc46b8612508bcfbb1c5ca21a12221f5db6",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Sevilla",
+      "home_score": 2,
+      "away_score": 4
+    },
+    {
+      "match_id": "WzvW3Kam",
+      "round_number": 14,
+      "date": "2026-11-30",
+      "source": "flashscore",
+      "snapshot_sha256": "1c71bca8a2f1dad4f3b83aa0c82987bf4b417799cb9a7d57ce7c984537ac06af",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Getafe",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "UXKJEyE5",
+      "round_number": 15,
+      "date": "2026-12-04",
+      "source": "flashscore",
+      "snapshot_sha256": "7d59b81413c45710f96fcac1e8a15cd21a8c5169daef019f2e3e47f0ecb16216",
+      "home_team_id": "hxt57t2q",
+      "away_team_id": "QFfPdh1J",
+      "home_team_name": "Alaves",
+      "away_team_name": "Espanyol",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "IBrv7pCd",
+      "round_number": 15,
+      "date": "2026-12-05",
+      "source": "flashscore",
+      "snapshot_sha256": "a25fbaa291b82d35a8ea6fa2a7650e193b6f942553d00b20b97cc09e43c311cf",
+      "home_team_id": "8bcjFy6O",
+      "away_team_id": "G8FL0ShI",
+      "home_team_name": "Rayo Vallecano",
+      "away_team_name": "Levante",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "IVYXSRYF",
+      "round_number": 15,
+      "date": "2026-12-05",
+      "source": "flashscore",
+      "snapshot_sha256": "29a31990db9730cf621dbca164cbdf47a40e4ee85fca5f2eb2092414b8764f97",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "jNvak2f3",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Real Sociedad",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "ppVW86sp",
+      "round_number": 15,
+      "date": "2026-12-05",
+      "source": "flashscore",
+      "snapshot_sha256": "76b9e7355d3679a8db3aa4c22d16b0b814729ae18067fc32f8f77999f7a1f500",
+      "home_team_id": "nVpEwOrl",
+      "away_team_id": "Q51ZzMS6",
+      "home_team_name": "Racing Santander",
+      "away_team_name": "Dep. A Coruna",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "lEq1ESJM",
+      "round_number": 15,
+      "date": "2026-12-06",
+      "source": "flashscore",
+      "snapshot_sha256": "5c3e8b66940f01aeb9ab90850ad3a6755e142f008344ced0c1d9ba307a697f50",
+      "home_team_id": "ETdxjU8a",
+      "away_team_id": "4jl02tPF",
+      "home_team_name": "Osasuna",
+      "away_team_name": "Elche",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "tUkaf7Sj",
+      "round_number": 15,
+      "date": "2026-12-06",
+      "source": "flashscore",
+      "snapshot_sha256": "151a755ceebf053d01bab30a93d0dd1e4d4a643095aca7e81bc313799c7dcf0c",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "vJbTeCGP",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Betis",
+      "home_score": 5,
+      "away_score": 6
+    },
+    {
+      "match_id": "tltgGlkA",
+      "round_number": 15,
+      "date": "2026-12-06",
+      "source": "flashscore",
+      "snapshot_sha256": "ea0d2da9205d24f2bc3487c715a0b218da7899a97e5f354d4c424cd5abadd3d1",
+      "home_team_id": "dboeiWOt",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Getafe",
+      "away_team_name": "Valencia",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "pIzQUm43",
+      "round_number": 15,
+      "date": "2026-12-07",
+      "source": "flashscore",
+      "snapshot_sha256": "d32c77c635a1b7eed158f8d283342fd634254730b4053bbb879a051e03c62434",
+      "home_team_id": "h8oAv4Ts",
+      "away_team_id": "25tIqYiJ",
+      "home_team_name": "Sevilla",
+      "away_team_name": "Malaga",
+      "home_score": 6,
+      "away_score": 1
+    },
+    {
+      "match_id": "db53RZE8",
+      "round_number": 16,
+      "date": "2026-12-11",
+      "source": "flashscore",
+      "snapshot_sha256": "46fe339191732e14c20fd472650ffb3b55ef4c36cbdb7d4afbab25212b5ae196",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "h8oAv4Ts",
+      "home_team_name": "Elche",
+      "away_team_name": "Sevilla",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "0ffsKi7r",
+      "round_number": 16,
+      "date": "2026-12-12",
+      "source": "flashscore",
+      "snapshot_sha256": "e525722aef3e7e0c0a1fcdc3d26e526367f335c37915545f342932006452a121",
+      "home_team_id": "G8FL0ShI",
+      "away_team_id": "hxt57t2q",
+      "home_team_name": "Levante",
+      "away_team_name": "Alaves",
+      "home_score": 3,
+      "away_score": 3
+    },
+    {
+      "match_id": "fBSBLqRk",
+      "round_number": 16,
+      "date": "2026-12-12",
+      "source": "flashscore",
+      "snapshot_sha256": "f344bd2f7a36a267df103bd14918d8d411b093933c1e4d22cbe4aeac97f33ee2",
+      "home_team_id": "vJbTeCGP",
+      "away_team_id": "nVpEwOrl",
+      "home_team_name": "Betis",
+      "away_team_name": "Racing Santander",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "fenixiTQ",
+      "round_number": 16,
+      "date": "2026-12-12",
+      "source": "flashscore",
+      "snapshot_sha256": "49d15f3df7f21c2d25cb7e075116ca768c0c8a820421ad6b1f6ec3b833e298e0",
+      "home_team_id": "lUatW5jE",
+      "away_team_id": "8bcjFy6O",
+      "home_team_name": "Villarreal",
+      "away_team_name": "Rayo Vallecano",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "QextR53S",
+      "round_number": 16,
+      "date": "2026-12-13",
+      "source": "flashscore",
+      "snapshot_sha256": "40da2439b36b46552ada9ee7b2fadfeda8d0580dadf25ad6e4b3f5a2b6af800c",
+      "home_team_id": "jaarqpLQ",
+      "away_team_id": "CQeaytrD",
+      "home_team_name": "Atl. Madrid",
+      "away_team_name": "Valencia",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "SOQJJNe2",
+      "round_number": 16,
+      "date": "2026-12-13",
+      "source": "flashscore",
+      "snapshot_sha256": "b55ffe994f784bb1ab322a631f6639233dd7de9cc1af6adaf09850a114d547b4",
+      "home_team_id": "Q51ZzMS6",
+      "away_team_id": "IP5zl0cJ",
+      "home_team_name": "Dep. A Coruna",
+      "away_team_name": "Ath Bilbao",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "nVrqvDbE",
+      "round_number": 16,
+      "date": "2026-12-13",
+      "source": "flashscore",
+      "snapshot_sha256": "b7f23e19032a6b6b544c7a1e0ca341d6d5446996749ca9f8469fe07104f6b2e6",
+      "home_team_id": "jNvak2f3",
+      "away_team_id": "dboeiWOt",
+      "home_team_name": "Real Sociedad",
+      "away_team_name": "Getafe",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "4O8BPDqL",
+      "round_number": 16,
+      "date": "2026-12-14",
+      "source": "flashscore",
+      "snapshot_sha256": "792a6566f2d7650aec490b0ff3720118dbe9d3fd0f971f80d73c2e9fa73e34f9",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "8pvUZFhf",
+      "home_team_name": "Espanyol",
+      "away_team_name": "Celta Vigo",
+      "home_score": 1,
+      "away_score": 1
+    }
+  ],
+  "games": null,
+  "matches_played_policy": "max(validated_match_minutes, scored_match_minimum); incomplete counts are lower bounds."
+}

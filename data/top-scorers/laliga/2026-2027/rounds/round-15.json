@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 15
   },
-  "generated_at": "2026-12-17T09:52:44.963976+00:00",
+  "generated_at": "2026-12-17T15:01:34.016418+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 123,
   "selected_round_completed_matches": 8,
@@ -27,8 +27,11 @@
         }
       ],
       "team_name": "Racing Santander",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 7,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "IeVXGQOi",
@@ -45,8 +48,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 9,
       "matches_played": 15,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "l2dekgrS",
@@ -63,8 +69,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 6,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bmeQTB92",
@@ -81,8 +90,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 6,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "YiAqdTFb",
@@ -99,8 +111,11 @@
         }
       ],
       "team_name": "Alaves",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 5,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OOr4KDkI",
@@ -117,8 +132,11 @@
         }
       ],
       "team_name": "Malaga",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 6,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Wl4EyKZk",
@@ -135,8 +153,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 6,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "nuQn903r",
@@ -153,8 +174,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 6,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6cAIrW5Q",
@@ -171,8 +195,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 6,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "QgN9t9CH",
@@ -189,8 +216,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 5,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "EPzCN58J",
@@ -207,8 +237,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 4,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OK0Lcg44",
@@ -225,8 +258,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 5,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "p6f9CgsE",
@@ -243,8 +279,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 5,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "pWvRJqSt",
@@ -261,8 +300,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "fFlZRkvF",
@@ -279,8 +321,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UiH85aKC",
@@ -297,8 +342,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "YRiVcQ3T",
@@ -315,8 +363,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 3,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OMUGUEla",
@@ -333,8 +384,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 4,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Ysjxkies",
@@ -357,8 +411,11 @@
         }
       ],
       "team_name": "Multiple teams",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "K2gCwDJE",
@@ -375,8 +432,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 4,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dQ1P695O",
@@ -393,9 +453,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "opponent_scored_against_owned_team"
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "IJTJu41i",
@@ -412,8 +474,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 4,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8K4WA9Gh",
@@ -430,8 +495,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 3,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "CUnZ9W5g",
@@ -448,8 +516,11 @@
         }
       ],
       "team_name": "Racing Santander",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bcnWGgqf",
@@ -466,8 +537,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 3,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "CSvtXj2E",
@@ -484,8 +558,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 3,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OQ6UIbu1",
@@ -502,8 +579,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "pORMn6gO",
@@ -520,8 +600,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "p6rsDQvN",
@@ -538,8 +621,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "65KF7LTO",
@@ -556,8 +642,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 3,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ULLmpdEb",
@@ -574,8 +663,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Wbz0q867",
@@ -592,8 +684,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "YTVIJfxO",
@@ -610,8 +705,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 3,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "2iQMPvBg",
@@ -628,8 +726,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 3,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "lbxUqXq3",
@@ -646,8 +747,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "hpZLKZVC",
@@ -664,8 +768,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 3,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "rmhmN1WA",
@@ -682,8 +789,11 @@
         }
       ],
       "team_name": "Getafe",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 3,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "U7XUxOei",
@@ -700,8 +810,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 2,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Cp7lcVjJ",
@@ -718,8 +831,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 3,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bBHauDIC",
@@ -736,8 +852,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 2,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "A3vo4Lf6",
@@ -754,8 +873,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "tYV4tvqr",
@@ -772,8 +894,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "O6MiTbze",
@@ -790,8 +915,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "YeImVH7d",
@@ -808,8 +936,11 @@
         }
       ],
       "team_name": "Malaga",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "b7lKkJBn",
@@ -826,8 +957,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "GCAtruQb",
@@ -844,8 +978,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "GOkrxtHi",
@@ -862,8 +999,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 2,
       "matches_played": 6,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dn3cCK1H",
@@ -880,8 +1020,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "lAt3vEub",
@@ -898,9 +1041,11 @@
         }
       ],
       "team_name": "Barcelona",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "b5g6gWjn",
@@ -917,8 +1062,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UwfDD083",
@@ -935,8 +1083,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6k2jV1mo",
@@ -953,8 +1104,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6sH42cba",
@@ -971,8 +1125,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ChK2eOCj",
@@ -989,8 +1146,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 2,
+      "matches_played": 9,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "j3Hk0qEj",
@@ -1007,8 +1167,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 2,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "nosv3azp",
@@ -1025,8 +1188,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "jVHfHxGn",
@@ -1043,8 +1209,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8EZ7QILP",
@@ -1061,8 +1230,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 2,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "x40EBued",
@@ -1079,8 +1251,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "YDxiIlER",
@@ -1097,8 +1272,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 2,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UsKF9Yzn",
@@ -1115,8 +1293,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 2,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6uf4Y1d2",
@@ -1133,8 +1314,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 2,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OlrRMLsM",
@@ -1151,8 +1335,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 2,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "GAyp0H8N",
@@ -1169,8 +1356,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 2,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "pEIRfpB9",
@@ -1187,8 +1377,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "C4hNaLoU",
@@ -1205,8 +1398,11 @@
         }
       ],
       "team_name": "Getafe",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 2,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Y5mwR9gL",
@@ -1223,8 +1419,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "W4HzaGVn",
@@ -1241,8 +1440,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 2,
+      "matches_played": 13,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "KQYMzB7t",
@@ -1259,8 +1461,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 5,
+      "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dIe4SZEK",
@@ -1277,8 +1482,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "CUU9qDpb",
@@ -1295,9 +1503,11 @@
         }
       ],
       "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "rVBGggAd",
@@ -1314,8 +1524,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Mol2TYUm",
@@ -1332,8 +1545,11 @@
         }
       ],
       "team_name": "Getafe",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WSXgQK56",
@@ -1350,8 +1566,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "KxtC5I27",
@@ -1368,8 +1587,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "zog0NOeM",
@@ -1386,8 +1608,11 @@
         }
       ],
       "team_name": "Racing Santander",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
+      "matches_played": 10,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "OCA7UnaC",
@@ -1404,8 +1629,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "G62SXlFI",
@@ -1422,8 +1650,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Od8aJqLN",
@@ -1440,8 +1671,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "IsOwrMdM",
@@ -1458,8 +1692,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "W2lXQVZs",
@@ -1476,8 +1713,11 @@
         }
       ],
       "team_name": "Malaga",
+      "validated_match_minutes": 5,
+      "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "v5Xtt1xa",
@@ -1494,8 +1734,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "vqO0hBvp",
@@ -1512,8 +1755,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "xGvzc36S",
@@ -1530,8 +1776,11 @@
         }
       ],
       "team_name": "Malaga",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ABXxQRR6",
@@ -1548,8 +1797,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "zXy8vKe2",
@@ -1566,8 +1818,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "xYV9A9yU",
@@ -1584,8 +1839,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WE1a35wH",
@@ -1602,8 +1860,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
+      "matches_played": 2,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8plzNuNt",
@@ -1620,8 +1881,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "EP4vWYSf",
@@ -1638,8 +1902,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "KA5h7A5t",
@@ -1656,8 +1923,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 4,
+      "scored_match_minimum": 1,
       "matches_played": 4,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8zvngfOe",
@@ -1674,8 +1944,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bXHrpEJ4",
@@ -1692,9 +1965,11 @@
         }
       ],
       "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "SChm1pCo",
@@ -1711,8 +1986,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "nscfER6B",
@@ -1729,9 +2007,11 @@
         }
       ],
       "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ERWaZ0KA",
@@ -1748,8 +2028,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "CfghB0gf",
@@ -1766,8 +2049,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "xxEtrKMD",
@@ -1784,8 +2070,11 @@
         }
       ],
       "team_name": "Villarreal",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "2HT2pDXL",
@@ -1802,8 +2091,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
       "matches_played": 15,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Gpc9AB61",
@@ -1820,8 +2112,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 15,
+      "scored_match_minimum": 1,
       "matches_played": 15,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "n582xEOb",
@@ -1838,8 +2133,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
+      "matches_played": 11,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "hxZkR0j0",
@@ -1856,8 +2154,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WhV8JXPD",
@@ -1874,8 +2175,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "4zhDcXCG",
@@ -1892,8 +2196,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "tzwJ3As6",
@@ -1910,8 +2217,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "xOWXxrsi",
@@ -1928,8 +2238,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "K0bkMuVF",
@@ -1946,8 +2259,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "pSPr8Em1",
@@ -1964,8 +2280,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "fqdLdpc3",
@@ -1982,8 +2301,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "SYnaB65s",
@@ -2000,8 +2322,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8GVQFgH4",
@@ -2018,8 +2343,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "jX8PENMO",
@@ -2036,8 +2364,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8QK1SO5g",
@@ -2054,8 +2385,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dYFtDut6",
@@ -2072,8 +2406,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8ObCGQ0H",
@@ -2090,8 +2427,11 @@
         }
       ],
       "team_name": "Racing Santander",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
+      "matches_played": 7,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8CpLm2iE",
@@ -2108,8 +2448,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "EisQ8ABn",
@@ -2126,8 +2469,11 @@
         }
       ],
       "team_name": "Getafe",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "jm3RjZt2",
@@ -2144,8 +2490,11 @@
         }
       ],
       "team_name": "Racing Santander",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
       "matches_played": 6,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "vLPRaVJo",
@@ -2162,8 +2511,11 @@
         }
       ],
       "team_name": "Racing Santander",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dd9n67gb",
@@ -2180,8 +2532,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UqPEcOA0",
@@ -2198,8 +2553,11 @@
         }
       ],
       "team_name": "Malaga",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "GQDFpVh3",
@@ -2216,8 +2574,11 @@
         }
       ],
       "team_name": "Racing Santander",
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "rw0nledT",
@@ -2234,8 +2595,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ljtnVVfn",
@@ -2252,8 +2616,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 5,
+      "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Is8pxHFD",
@@ -2270,8 +2637,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "MoAntFV8",
@@ -2288,8 +2658,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "dpUJtnsM",
@@ -2306,8 +2679,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6Vxqk1ko",
@@ -2324,8 +2700,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "fqS1zz40",
@@ -2342,8 +2721,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "KtWwVS3K",
@@ -2360,8 +2742,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "MTyZqUgi",
@@ -2378,8 +2763,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "O8nKKpaP",
@@ -2396,8 +2784,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "SlzBPHAH",
@@ -2414,8 +2805,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 6,
+      "scored_match_minimum": 1,
       "matches_played": 6,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "6VbX8TTp",
@@ -2432,8 +2826,11 @@
         }
       ],
       "team_name": "Osasuna",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WMZucaGH",
@@ -2450,8 +2847,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 2,
+      "scored_match_minimum": 1,
       "matches_played": 2,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UkN5Fwzd",
@@ -2468,8 +2868,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "K6H9Uptn",
@@ -2486,8 +2889,11 @@
         }
       ],
       "team_name": "Betis",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "t4j4NUO8",
@@ -2504,8 +2910,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "naR2L4Jt",
@@ -2522,8 +2931,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bkV3I6el",
@@ -2540,8 +2952,11 @@
         }
       ],
       "team_name": "Levante",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "pdJ2qg8l",
@@ -2558,8 +2973,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 14,
+      "scored_match_minimum": 1,
       "matches_played": 14,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "2cPwbh8J",
@@ -2576,8 +2994,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "Eo8SAMoI",
@@ -2594,8 +3015,11 @@
         }
       ],
       "team_name": "Rayo Vallecano",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "zujWmxCn",
@@ -2612,8 +3036,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ncIonLFn",
@@ -2630,8 +3057,11 @@
         }
       ],
       "team_name": "Elche",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "E9apS1Bg",
@@ -2648,8 +3078,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "rBfMulYr",
@@ -2666,8 +3099,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "h8cBI9v2",
@@ -2684,8 +3120,11 @@
         }
       ],
       "team_name": "Valencia",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "K0G8DB00",
@@ -2702,9 +3141,11 @@
         }
       ],
       "team_name": "Barcelona",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "bsZTFhAa",
@@ -2721,8 +3162,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "2gM7pDDS",
@@ -2739,8 +3183,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "nDfFLIJk",
@@ -2757,8 +3204,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 7,
+      "scored_match_minimum": 1,
       "matches_played": 7,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "jBZTWXMn",
@@ -2775,8 +3225,11 @@
         }
       ],
       "team_name": "Atl. Madrid",
+      "validated_match_minutes": 5,
+      "scored_match_minimum": 1,
       "matches_played": 5,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "AqAnv17H",
@@ -2793,8 +3246,11 @@
         }
       ],
       "team_name": "Ath Bilbao",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "tSYxgDUI",
@@ -2811,8 +3267,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
+      "matches_played": 12,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "ptNHGRiJ",
@@ -2829,8 +3288,11 @@
         }
       ],
       "team_name": "Celta Vigo",
+      "validated_match_minutes": 3,
+      "scored_match_minimum": 1,
       "matches_played": 3,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "IshwKNji",
@@ -2847,8 +3309,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
       "matches_played": 9,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "xWwucZ71",
@@ -2865,8 +3330,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 11,
+      "scored_match_minimum": 1,
       "matches_played": 11,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "8lmlZBv6",
@@ -2883,8 +3351,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WAG63va3",
@@ -2901,8 +3372,11 @@
         }
       ],
       "team_name": "Alaves",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "rLsgetTF",
@@ -2919,8 +3393,11 @@
         }
       ],
       "team_name": "Getafe",
+      "validated_match_minutes": 13,
+      "scored_match_minimum": 1,
       "matches_played": 13,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "WtVfJtAm",
@@ -2937,8 +3414,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 9,
+      "scored_match_minimum": 1,
+      "matches_played": 9,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "nwv3yIFM",
@@ -2955,8 +3435,11 @@
         }
       ],
       "team_name": "Sevilla",
+      "validated_match_minutes": 12,
+      "scored_match_minimum": 1,
       "matches_played": 12,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "UauXxP91",
@@ -2973,8 +3456,11 @@
         }
       ],
       "team_name": "Dep. A Coruna",
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
       "matches_played": 8,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "CbwQ4Mws",
@@ -2991,9 +3477,11 @@
         }
       ],
       "team_name": "Real Madrid",
+      "validated_match_minutes": 0,
+      "scored_match_minimum": 1,
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "owned_team_fixture_count"
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "r7qw7OKg",
@@ -3010,8 +3498,11 @@
         }
       ],
       "team_name": "Real Sociedad",
-      "matches_played": null,
-      "matches_played_complete": false
+      "validated_match_minutes": 8,
+      "scored_match_minimum": 1,
+      "matches_played": 8,
+      "matches_played_complete": false,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     },
     {
       "player_id": "hQyTbdVL",
@@ -3028,8 +3519,11 @@
         }
       ],
       "team_name": "Espanyol",
+      "validated_match_minutes": 10,
+      "scored_match_minimum": 1,
       "matches_played": 10,
-      "matches_played_complete": true
+      "matches_played_complete": true,
+      "matches_played_method": "max(validated_match_minutes, scored_match_minimum)"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -4638,5 +5132,5 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "matches_played_policy": "max(validated_match_minutes, scored_match_minimum); incomplete counts are lower bounds."
 }
