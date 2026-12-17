@@ -1274,3 +1274,11 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Updated the explanatory note below the four domestic scorer tables to describe the simplified rule: controlled-club scorers use their club's completed-fixture count; opponents use distinct fixtures in which they scored against a controlled club. A dash means no value is available.
 - Round 1 snapshots for EPL, La Liga, Serie A and Ligue 1 contain `matches_played` values and the new rule marker on affected rows. UI rendering change is limited to explanatory copy.
 - Verified scope remains feature branch only. No main merge/deployment, Open-Matchday results, standings, discipline, UCL, manual ledger, or 2025/26 archive changes.
+
+
+## 2026-12-17 — Domestic scorer snapshots and competition navigation
+
+- Changed the verified scorer builder from Round 1 only to every round number containing validated regular-season fixtures in each domestic league index. Each cumulative snapshot validates screenshot replacement IDs against the manual ledger only through that selected round, plus unique match IDs, screenshot source attribution and goals reconciliation.
+- Updated the feature-branch Actions workflow to build and commit all generated cumulative round snapshots after scorer source, UI or workflow changes; regression tests and inline JavaScript syntax validation remain required.
+- Added domestic competition sub-navigation: “Таблица”, “Игры тура”, “Бомбардиры”. The scorer table is now in its own tab instead of permanently appended below standings and fixtures. UCL layout and scorer logic are unchanged.
+- Pending verification: GitHub Actions must pass and generate the available round snapshots (including Round 2) before the Round 2 UI and “М” values can be called verified. No main merge, deployment, manual results, discipline, UCL data, or 2025/26 archive changes.
