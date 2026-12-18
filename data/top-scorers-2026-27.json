@@ -2,14 +2,14 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-17 11:06 UTC",
+  "updated_at": "2026-12-18 10:40 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 59,
+      "scorer_count": 61,
       "scorers": [
         {
           "player": "Haaland Erling",
@@ -453,6 +453,15 @@
           "goals": 1
         },
         {
+          "player": "George Tyrique",
+          "player_id": "QPjr5Otn",
+          "team": "Everton",
+          "team_id": "KluSTr9s",
+          "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
+          "appearances": 15,
+          "goals": 1
+        },
+        {
           "player": "Justin James",
           "player_id": "vqYXNUDI",
           "team": "Leeds",
@@ -516,6 +525,15 @@
           "goals": 1
         },
         {
+          "player": "Tarkowski James",
+          "player_id": "Mu9cCtLo",
+          "team": "Everton",
+          "team_id": "KluSTr9s",
+          "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
+          "appearances": 12,
+          "goals": 1
+        },
+        {
           "player": "Timber Jurrien",
           "player_id": "hSaoLOM4",
           "team": "Arsenal",
@@ -548,7 +566,7 @@
       "competition": "LaLiga",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 66,
+      "scorer_count": 68,
       "scorers": [
         {
           "player": "Raphinha",
@@ -821,6 +839,15 @@
           "goals": 3
         },
         {
+          "player": "Williams Nico",
+          "player_id": "Cp7lcVjJ",
+          "team": "Ath Bilbao",
+          "team_id": "IP5zl0cJ",
+          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
+          "appearances": 15,
+          "goals": 3
+        },
+        {
           "player": "Alvarez Julian",
           "player_id": "bBHauDIC",
           "team": "Atl. Madrid",
@@ -1007,6 +1034,15 @@
           "team_id": "ETdxjU8a",
           "team_logo": "https://static.flashscore.com/res/image/data/84LOczeM-Yu8w588N.png",
           "appearances": 16,
+          "goals": 1
+        },
+        {
+          "player": "Gerenabarrena Benat",
+          "player_id": "n582xEOb",
+          "team": "Ath Bilbao",
+          "team_id": "IP5zl0cJ",
+          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -1716,7 +1752,7 @@
       "competition": "Ligue 1",
       "season": "2026/2027",
       "team_count": 18,
-      "scorer_count": 114,
+      "scorer_count": 115,
       "scorers": [
         {
           "player": "Lepaul Esteban",
@@ -2445,6 +2481,15 @@
           "team_id": "MLmY2yB1",
           "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
           "appearances": 13,
+          "goals": 1
+        },
+        {
+          "player": "Idumbo Stanis",
+          "player_id": "zRYlzwwb",
+          "team": "Monaco",
+          "team_id": "2PIvr8o4",
+          "team_logo": "https://static.flashscore.com/res/image/data/GzvUVteM-0SFGJsPk.png",
+          "appearances": 7,
           "goals": 1
         },
         {
