@@ -340,6 +340,34 @@ function load(){
    x.penalties=x.penalties||{nikitin:[],zargana:[]};
    x.penalties.nikitin=Array.isArray(x.penalties.nikitin)?x.penalties.nikitin:[];
    x.penalties.zargana=Array.isArray(x.penalties.zargana)?x.penalties.zargana:[];
+   // One-time import of the user-confirmed Round 1 discipline records.
+   // Existing player rows are preserved; matching names are not added twice.
+   const round1Import='2026-27-round-1-discipline-v1';
+   x.penaltyImports=Array.isArray(x.penaltyImports)?x.penaltyImports:[];
+   if(!x.penaltyImports.includes(round1Import)){
+    const round1Rows={
+     nikitin:[
+      {player:'Valentin Rongier',yellow:1,red:0},
+      {player:'Rafik Belghali',yellow:1,red:0},
+      {player:'Ardian Ismajli',yellow:1,red:0}
+     ],
+     zargana:[
+      {player:'Guillaume Restes',yellow:1,red:0},
+      {player:'Koni De Winter',yellow:1,red:0},
+      {player:'Davide Bartesaghi',yellow:1,red:0},
+      {player:'Fikayo Tomori',yellow:1,red:0},
+      {player:'Aymeric Laporte',yellow:0,red:1}
+     ]
+    };
+    for(const ownerKey of ['nikitin','zargana']){
+     for(const incoming of round1Rows[ownerKey]){
+      const exists=x.penalties[ownerKey].some(row=>String(row.player||'').trim().toLowerCase()===incoming.player.toLowerCase());
+      if(!exists)x.penalties[ownerKey].push(incoming);
+     }
+    }
+    x.penaltyImports.push(round1Import);
+    localStorage.setItem(KEY,JSON.stringify(x));
+   }
    // Migration is copy-only: keep the source key as a recoverable backup.
    // Never filter or delete match, UCL, or penalty records during startup.
    if(key!==KEY&&!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(x));
