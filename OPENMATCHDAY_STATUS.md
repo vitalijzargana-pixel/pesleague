@@ -518,3 +518,13 @@ The push-triggered test workflow is working now. A future release step must deci
 - Ligue 1 Round 10 has 8/9 validated match-stat fixtures. Cumulative generation therefore stops at Round 9 for Ligue 1; no partial Round 10+ tables are presented as complete.
 - Added a daily/manual GitHub Actions refresh: fetch the next bounded Flashscore match-stat batch into the isolated evidence branch, rebuild cumulative snapshots, copy only the validated JSON outputs to the release branch. Run #49772577519 completed SUCCESS. No Open-Matchday results, standings, penalties, UCL records, or 2025/26 archive were changed.
 - Work is on `fix/cumulative-scorers-rounds-2026-27`; production main and the published Pages site remain unchanged until PR review/merge.
+
+
+## 2026-12-19 — Внесены штрафы за карточки первого тура
+
+- В production `index.html` добавлена одноразовая идемпотентная миграция подтверждённых карточек первого тура в локальное хранилище сезона.
+- Никитин: 3 ЖК — Valentin Rongier, Rafik Belghali, Ardian Ismajli; 15 грн.
+- Заргана: 4 ЖК — Guillaume Restes, Koni De Winter, Davide Bartesaghi, Fikayo Tomori; 1 прямая КК — Aymeric Laporte; 40 грн.
+- Итого: 7 ЖК, 1 КК, 55 грн. Распределение Milan–Torino проверено по владельцам сторон: Milan — Заргана, Torino — Никитин.
+- Миграция отмечается ключом `2026-27-round-1-discipline-v1`; существующие строки игроков с теми же именами не дублируются. Другие записи штрафов и данные сезона не очищаются и не заменяются.
+- Требуется пользовательская проверка после обновления страницы в основном браузере сезона.
