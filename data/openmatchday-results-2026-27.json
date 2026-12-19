@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-18T06:47:35.793982+00:00",
+  "generated_at": "2026-12-19T06:30:48.210470+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -35,13 +35,13 @@
       }
     },
     "Serie A": {
-      "source_rows": 150,
-      "mapped_completed_matches": 150,
-      "importable_matches": 121,
-      "excluded_for_manual_entry": 29,
+      "source_rows": 152,
+      "mapped_completed_matches": 152,
+      "importable_matches": 122,
+      "excluded_for_manual_entry": 30,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 150
+        "fixturedl": 152
       }
     },
     "Ligue 1": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 470,
+  "count": 471,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -5694,6 +5694,18 @@
       "away": "Monza",
       "homeGoals": 1,
       "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-18-frosinone-lazio",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-18",
+      "home": "Frosinone",
+      "away": "Lazio",
+      "homeGoals": 2,
+      "awayGoals": 6,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     }
