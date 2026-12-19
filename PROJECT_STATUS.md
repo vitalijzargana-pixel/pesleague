@@ -867,3 +867,14 @@ Repository URL: https://github.com/vitalijzargana-pixel/pesleague
 - Ligue 1 Round 10 currently has only 8 of the expected 9 validated match-stat records. The builder stops at Round 9 rather than publishing incomplete Round 10+ cumulative statistics as complete.
 - The workflow now refreshes the verified Flashscore match index/raw snapshots (bounded 25 new matches per competition), then rebuilds and publishes only validated cumulative JSON snapshots. Manual dispatch and daily schedule are configured. Workflow run #49772577519 completed successfully. On merge to main, the scheduled workflow will keep the published snapshots current without changing match results, standings, discipline or the 2025/26 archive.
 - Changes remain isolated to `fix/cumulative-scorers-rounds-2026-27`; production main is unchanged pending PR merge and Pages deployment.
+
+
+## 2026-12-19 — Внесены дисциплинарные карточки первого тура
+
+- Добавлен одноразовый безопасный перенос подтверждённых карточек первого тура в локальные данные штрафов при следующем открытии сайта.
+- Никитин: Valentin Rongier, Rafik Belghali, Ardian Ismajli — 3 ЖК, 15 грн.
+- Заргана: Guillaume Restes, Koni De Winter, Davide Bartesaghi, Fikayo Tomori — 4 ЖК; Aymeric Laporte — 1 прямая КК. Итого 40 грн.
+- Всего: 7 ЖК и 1 КК, 55 грн.
+- Распределение выполнено по стороне матча/Steam-аккаунту: в матче Milan–Torino Milan управлял Заргана, Torino — Никитин; все карточки игроков Torino отнесены Никитину.
+- Миграция одноразовая, не перезаписывает существующие строки игроков с совпадающими именами и не затрагивает результаты, UCL, архив или другие записи штрафов. После загрузки сайта проверить блок «ШТРАФЫ» в том же браузере, где ведётся сезон.
+- Production main обновлён по прямому указанию пользователя; требуется проверка отображения на устройстве пользователя.
