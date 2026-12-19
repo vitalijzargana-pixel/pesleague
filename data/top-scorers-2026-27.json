@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-18 10:40 UTC",
+  "updated_at": "2026-12-19 10:12 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -1221,8 +1221,8 @@
           "team": "Inter",
           "team_id": "Iw7eKK25",
           "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
-          "appearances": 15,
-          "goals": 8
+          "appearances": 16,
+          "goals": 9
         },
         {
           "player": "Raimondo Antonio",
@@ -1230,8 +1230,8 @@
           "team": "Frosinone",
           "team_id": "pfo9H1Wp",
           "team_logo": "https://static.flashscore.com/res/image/data/MP0Dgnhl-t4GQxEM5.png",
-          "appearances": 12,
-          "goals": 8
+          "appearances": 13,
+          "goals": 9
         },
         {
           "player": "Douvikas Anastasios",
@@ -1248,7 +1248,7 @@
           "team": "Inter",
           "team_id": "Iw7eKK25",
           "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
-          "appearances": 9,
+          "appearances": 10,
           "goals": 7
         },
         {
@@ -1369,6 +1369,15 @@
           "goals": 3
         },
         {
+          "player": "Bonny Ange-Yoan",
+          "player_id": "08MpRWg8",
+          "team": "Inter",
+          "team_id": "Iw7eKK25",
+          "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
+          "appearances": 13,
+          "goals": 3
+        },
+        {
           "player": "De Ketelaere Charles",
           "player_id": "2eOa3r1T",
           "team": "Atalanta",
@@ -1392,7 +1401,7 @@
           "team": "Frosinone",
           "team_id": "pfo9H1Wp",
           "team_logo": "https://static.flashscore.com/res/image/data/MP0Dgnhl-t4GQxEM5.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 3
         },
         {
@@ -1483,15 +1492,6 @@
           "team_id": "C06aJvIB",
           "team_logo": "https://static.flashscore.com/res/image/data/GKF3dlf5-0nz5yHcE.png",
           "appearances": 11,
-          "goals": 2
-        },
-        {
-          "player": "Bonny Ange-Yoan",
-          "player_id": "08MpRWg8",
-          "team": "Inter",
-          "team_id": "Iw7eKK25",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
-          "appearances": 12,
           "goals": 2
         },
         {
@@ -1608,7 +1608,7 @@
           "team": "Inter",
           "team_id": "Iw7eKK25",
           "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
-          "appearances": 10,
+          "appearances": 11,
           "goals": 1
         },
         {
@@ -1716,7 +1716,7 @@
           "team": "Frosinone",
           "team_id": "pfo9H1Wp",
           "team_logo": "https://static.flashscore.com/res/image/data/MP0Dgnhl-t4GQxEM5.png",
-          "appearances": 8,
+          "appearances": 9,
           "goals": 1
         },
         {
@@ -1752,7 +1752,7 @@
       "competition": "Ligue 1",
       "season": "2026/2027",
       "team_count": 18,
-      "scorer_count": 115,
+      "scorer_count": 83,
       "scorers": [
         {
           "player": "Lepaul Esteban",
@@ -1778,15 +1778,6 @@
           "team": "Paris FC",
           "team_id": "0OEHEprs",
           "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 13,
-          "goals": 9
-        },
-        {
-          "player": "Wahi Elye",
-          "player_id": "8jdHWf50",
-          "team": "Nice",
-          "team_id": "YagoQJpq",
-          "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
           "appearances": 13,
           "goals": 9
         },
@@ -1845,15 +1836,6 @@
           "goals": 6
         },
         {
-          "player": "Tengstedt Casper",
-          "player_id": "2gNPfEXb",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 12,
-          "goals": 6
-        },
-        {
           "player": "Torres Ferran",
           "player_id": "AVAVLaLt",
           "team": "PSG",
@@ -1861,15 +1843,6 @@
           "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
           "appearances": 14,
           "goals": 6
-        },
-        {
-          "player": "El Ouazzani Amine",
-          "player_id": "2muhBh6C",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
-          "appearances": 12,
-          "goals": 5
         },
         {
           "player": "Thauvin Florian",
@@ -1908,30 +1881,12 @@
           "goals": 4
         },
         {
-          "player": "Clauss Jonathan",
-          "player_id": "Ag37eHIn",
-          "team": "Nice",
-          "team_id": "YagoQJpq",
-          "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
-          "appearances": 14,
-          "goals": 4
-        },
-        {
           "player": "Doumbia Kamory",
           "player_id": "be0ej409",
           "team": "Brest",
           "team_id": "Cr4VGaUl",
           "team_logo": "https://static.flashscore.com/res/image/data/r9aDJ9eM-prdkpc50.png",
           "appearances": 13,
-          "goals": 4
-        },
-        {
-          "player": "Jorgensen Thomas",
-          "player_id": "hWjX3KN6",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 14,
           "goals": 4
         },
         {
@@ -1971,24 +1926,6 @@
           "goals": 4
         },
         {
-          "player": "Yassine Gessime",
-          "player_id": "2o4NnnE9",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 14,
-          "goals": 4
-        },
-        {
-          "player": "Amoura Mohamed",
-          "player_id": "lla8DJW0",
-          "team": "Nice",
-          "team_id": "YagoQJpq",
-          "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
-          "appearances": 12,
-          "goals": 3
-        },
-        {
           "player": "Bourabaa Adil",
           "player_id": "CjOLQg4D",
           "team": "Le Mans",
@@ -2013,15 +1950,6 @@
           "team_id": "Cr4VGaUl",
           "team_logo": "https://static.flashscore.com/res/image/data/r9aDJ9eM-prdkpc50.png",
           "appearances": 9,
-          "goals": 3
-        },
-        {
-          "player": "Harder Conrad",
-          "player_id": "KWNBSZBE",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 12,
           "goals": 3
         },
         {
@@ -2061,38 +1989,11 @@
           "goals": 3
         },
         {
-          "player": "Reyna Giovanni",
-          "player_id": "zF5Q2DOk",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 13,
-          "goals": 3
-        },
-        {
-          "player": "Russell-Rowe Jacen",
-          "player_id": "dzTXj2Mu",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 14,
-          "goals": 3
-        },
-        {
           "player": "Abdallah Keyliane",
           "player_id": "YisRM9NA",
           "team": "Marseille",
           "team_id": "SblU3Hee",
           "team_logo": "https://static.flashscore.com/res/image/data/AwlBhPfM-AcP8ZdxL.png",
-          "appearances": 12,
-          "goals": 2
-        },
-        {
-          "player": "Amo-Ameyaw Samuel",
-          "player_id": "r5sXtFbR",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
           "appearances": 12,
           "goals": 2
         },
@@ -2142,15 +2043,6 @@
           "goals": 2
         },
         {
-          "player": "Essugo Dario",
-          "player_id": "djA5LwVQ",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 9,
-          "goals": 2
-        },
-        {
           "player": "Faivre Romain",
           "player_id": "h8g5dFkH",
           "team": "Auxerre",
@@ -2187,30 +2079,12 @@
           "goals": 2
         },
         {
-          "player": "Makengo Jean-Victor",
-          "player_id": "KShf9Z3h",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 14,
-          "goals": 2
-        },
-        {
           "player": "Maronnier Lucas",
           "player_id": "8IfBwmXp",
           "team": "Troyes",
           "team_id": "fsfAHubD",
           "team_logo": "https://static.flashscore.com/res/image/data/OpHyYkgl-McvX4bye.png",
           "appearances": 13,
-          "goals": 2
-        },
-        {
-          "player": "Mbamba Noah",
-          "player_id": "IgzqNpaO",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 7,
           "goals": 2
         },
         {
@@ -2237,15 +2111,6 @@
           "team": "Paris FC",
           "team_id": "0OEHEprs",
           "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 13,
-          "goals": 2
-        },
-        {
-          "player": "Peter Prosper",
-          "player_id": "rPojywuC",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
           "appearances": 13,
           "goals": 2
         },
@@ -2313,24 +2178,6 @@
           "goals": 1
         },
         {
-          "player": "Arcus Carlens",
-          "player_id": "lvXo8mgi",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
-          "appearances": 13,
-          "goals": 1
-        },
-        {
-          "player": "Balde Ibrahima",
-          "player_id": "bokMNZhk",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 8,
-          "goals": 1
-        },
-        {
           "player": "Bouneb Ismael",
           "player_id": "4pLzmm2C",
           "team": "Le Havre",
@@ -2346,15 +2193,6 @@
           "team_id": "fsfAHubD",
           "team_logo": "https://static.flashscore.com/res/image/data/OpHyYkgl-McvX4bye.png",
           "appearances": 5,
-          "goals": 1
-        },
-        {
-          "player": "Cadiou Noah",
-          "player_id": "nXyH2cus",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 14,
           "goals": 1
         },
         {
@@ -2403,15 +2241,6 @@
           "goals": 1
         },
         {
-          "player": "Diallo Ismail",
-          "player_id": "6NvFVTPK",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 11,
-          "goals": 1
-        },
-        {
           "player": "Diaoune Soriba",
           "player_id": "nF3HpHqS",
           "team": "Lille",
@@ -2430,33 +2259,6 @@
           "goals": 1
         },
         {
-          "player": "Djibirin Harouna",
-          "player_id": "2yoUyLGt",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
-          "appearances": 11,
-          "goals": 1
-        },
-        {
-          "player": "Donnum Aron",
-          "player_id": "d2T8jid4",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 8,
-          "goals": 1
-        },
-        {
-          "player": "El Mourabet Samir",
-          "player_id": "8ltXy6WP",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 12,
-          "goals": 1
-        },
-        {
           "player": "Godo Martial",
           "player_id": "GllB6ag5",
           "team": "Strasbourg",
@@ -2472,15 +2274,6 @@
           "team_id": "ER0NeOOp",
           "team_logo": "https://static.flashscore.com/res/image/data/tfs3LdDa-6eLumV4t.png",
           "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "Hidalgo Santiago",
-          "player_id": "boFpAfmT",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 13,
           "goals": 1
         },
         {
@@ -2556,15 +2349,6 @@
           "goals": 1
         },
         {
-          "player": "McKenzie Mark",
-          "player_id": "S44zFHdC",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
           "player": "N'Diaye Mouhamed",
           "player_id": "jN4fyCB7",
           "team": "Le Havre",
@@ -2610,15 +2394,6 @@
           "goals": 1
         },
         {
-          "player": "Ndayishimiye Youssouf",
-          "player_id": "6acylKhj",
-          "team": "Nice",
-          "team_id": "YagoQJpq",
-          "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
           "player": "Ndjantou Quentin",
           "player_id": "ryKUJs2a",
           "team": "PSG",
@@ -2655,39 +2430,12 @@
           "goals": 1
         },
         {
-          "player": "Raolisoa Lilian",
-          "player_id": "dlgWt8kH",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
-          "appearances": 12,
-          "goals": 1
-        },
-        {
           "player": "Sasso Vincent",
           "player_id": "UZzd4sDM",
           "team": "Le Havre",
           "team_id": "CIEe04GT",
           "team_logo": "https://static.flashscore.com/res/image/data/WS3wfTzS-4v5cIBqb.png",
           "appearances": 7,
-          "goals": 1
-        },
-        {
-          "player": "Sbai Amine",
-          "player_id": "0ERxiKEk",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "Sousa Diogo",
-          "player_id": "x61m92UJ",
-          "team": "Strasbourg",
-          "team_id": "nP6UzIU1",
-          "team_logo": "https://static.flashscore.com/res/image/data/Muh3TJDa-lAc5wKNp.png",
-          "appearances": 13,
           "goals": 1
         },
         {
@@ -2709,47 +2457,11 @@
           "goals": 1
         },
         {
-          "player": "Talbi Montassar",
-          "player_id": "bLU8KtEd",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "Tape Christ",
-          "player_id": "K2jcA1Lk",
-          "team": "Toulouse",
-          "team_id": "MLmY2yB1",
-          "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "Toure Isaak",
-          "player_id": "jaNZBJgT",
-          "team": "Lorient",
-          "team_id": "jgNAYRGi",
-          "team_logo": "https://static.flashscore.com/res/image/data/lxyXOLFG-YHcYEYzR.png",
-          "appearances": 7,
-          "goals": 1
-        },
-        {
           "player": "Tousart Lucas",
           "player_id": "YJUO3rKf",
           "team": "Brest",
           "team_id": "Cr4VGaUl",
           "team_logo": "https://static.flashscore.com/res/image/data/r9aDJ9eM-prdkpc50.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "van den Boomen Branco",
-          "player_id": "nmGmcgb6",
-          "team": "Angers",
-          "team_id": "SAlF91iL",
-          "team_logo": "https://static.flashscore.com/res/image/data/t8LjlaWg-z9nPuk2r.png",
           "appearances": 14,
           "goals": 1
         },
