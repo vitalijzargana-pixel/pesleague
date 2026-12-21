@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-20T06:38:53.648222+00:00",
+  "generated_at": "2026-12-21T07:24:29.400115+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,33 +15,33 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 155,
-      "mapped_completed_matches": 155,
-      "importable_matches": 124,
+      "source_rows": 159,
+      "mapped_completed_matches": 159,
+      "importable_matches": 128,
       "excluded_for_manual_entry": 31,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 155
+        "fixturedl": 159
       }
     },
     "La Liga": {
-      "source_rows": 166,
-      "mapped_completed_matches": 166,
-      "importable_matches": 132,
-      "excluded_for_manual_entry": 34,
+      "source_rows": 171,
+      "mapped_completed_matches": 171,
+      "importable_matches": 136,
+      "excluded_for_manual_entry": 35,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 166
+        "fixturedl": 171
       }
     },
     "Serie A": {
-      "source_rows": 155,
-      "mapped_completed_matches": 155,
-      "importable_matches": 124,
+      "source_rows": 160,
+      "mapped_completed_matches": 160,
+      "importable_matches": 129,
       "excluded_for_manual_entry": 31,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 155
+        "fixturedl": 160
       }
     },
     "Ligue 1": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 479,
+  "count": 492,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1542,6 +1542,54 @@
       "away": "Fulham",
       "homeGoals": 3,
       "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-20-arsenal-manchester-united",
+      "league": "EPL",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-20-brighton-ipswich-town",
+      "league": "EPL",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Brighton",
+      "away": "Ipswich Town",
+      "homeGoals": 4,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-20-nottingham-forest-everton",
+      "league": "EPL",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Nottingham Forest",
+      "away": "Everton",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-20-sunderland-crystal-palace",
+      "league": "EPL",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "homeGoals": 2,
+      "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
@@ -3125,6 +3173,54 @@
       "home": "Valencia",
       "away": "Espanyol",
       "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-20-celta-vigo-atl-tico-madrid",
+      "league": "La Liga",
+      "round": 17,
+      "date": "2026-12-20",
+      "home": "Celta Vigo",
+      "away": "Atlético Madrid",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-20-deportivo-alav-s-elche",
+      "league": "La Liga",
+      "round": 17,
+      "date": "2026-12-20",
+      "home": "Deportivo Alavés",
+      "away": "Elche",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-20-getafe-levante",
+      "league": "La Liga",
+      "round": 17,
+      "date": "2026-12-20",
+      "home": "Getafe",
+      "away": "Levante",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-20-rayo-vallecano-m-laga",
+      "league": "La Liga",
+      "round": 17,
+      "date": "2026-12-20",
+      "home": "Rayo Vallecano",
+      "away": "Málaga",
+      "homeGoals": 3,
       "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
@@ -5802,6 +5898,66 @@
       "away": "Parma",
       "homeGoals": 4,
       "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-20-atalanta-napoli",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Atalanta",
+      "away": "Napoli",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-20-fiorentina-bologna",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Fiorentina",
+      "away": "Bologna",
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-20-genoa-udinese",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Genoa",
+      "away": "Udinese",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-20-torino-cagliari",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-serie-a-2026-12-20-venezia-monza",
+      "league": "Serie A",
+      "round": 16,
+      "date": "2026-12-20",
+      "home": "Venezia",
+      "away": "Monza",
+      "homeGoals": 1,
+      "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     }
