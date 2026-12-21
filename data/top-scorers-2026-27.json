@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-20 10:16 UTC",
+  "updated_at": "2026-12-21 12:01 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -44,6 +44,15 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
+          "appearances": 16,
+          "goals": 7
+        },
+        {
+          "player": "Fernandes Bruno",
+          "player_id": "GYvAMDm2",
+          "team": "Manchester Utd",
+          "team_id": "ppjDR086",
+          "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
           "appearances": 15,
           "goals": 7
         },
@@ -93,21 +102,12 @@
           "goals": 5
         },
         {
-          "player": "Fernandes Bruno",
-          "player_id": "GYvAMDm2",
-          "team": "Manchester Utd",
-          "team_id": "ppjDR086",
-          "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 14,
-          "goals": 5
-        },
-        {
           "player": "Mateta Jean-Philippe",
           "player_id": "nsFUj6GN",
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 7,
+          "appearances": 8,
           "goals": 5
         },
         {
@@ -116,7 +116,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 5
         },
         {
@@ -125,7 +125,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 4
         },
         {
@@ -161,7 +161,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 3
         },
         {
@@ -170,7 +170,7 @@
           "team": "Manchester Utd",
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 3
         },
         {
@@ -188,7 +188,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
-          "appearances": 9,
+          "appearances": 10,
           "goals": 3
         },
         {
@@ -233,7 +233,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 3
         },
         {
@@ -296,7 +296,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 2
         },
         {
@@ -305,7 +305,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 2
         },
         {
@@ -323,7 +323,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 2
         },
         {
@@ -386,7 +386,7 @@
           "team": "Ipswich",
           "team_id": "thqhB2MB",
           "team_logo": "https://static.flashscore.com/res/image/data/zm5vbmDa-0C98slBk.png",
-          "appearances": 9,
+          "appearances": 10,
           "goals": 1
         },
         {
@@ -458,7 +458,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 1
         },
         {
@@ -485,7 +485,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 1
         },
         {
@@ -503,7 +503,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         },
         {
@@ -539,7 +539,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -548,7 +548,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 10,
+          "appearances": 11,
           "goals": 1
         },
         {
@@ -566,7 +566,7 @@
           "team": "Manchester Utd",
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         }
       ]
@@ -575,7 +575,7 @@
       "competition": "LaLiga",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 68,
+      "scorer_count": 69,
       "scorers": [
         {
           "player": "Raphinha",
@@ -592,8 +592,8 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 17,
-          "goals": 15
+          "appearances": 18,
+          "goals": 17
         },
         {
           "player": "Lamine Yamal",
@@ -623,12 +623,21 @@
           "goals": 9
         },
         {
+          "player": "Boye Lucas",
+          "player_id": "YiAqdTFb",
+          "team": "Alaves",
+          "team_id": "hxt57t2q",
+          "team_logo": "https://static.flashscore.com/res/image/data/hrI86AzS-EXAuP9cb.png",
+          "appearances": 14,
+          "goals": 8
+        },
+        {
           "player": "Grimaldo Alejandro",
           "player_id": "6cAIrW5Q",
           "team": "Atl. Madrid",
           "team_id": "jaarqpLQ",
           "team_logo": "https://static.flashscore.com/res/image/data/CjfjIsYg-GhHiNvXF.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 8
         },
         {
@@ -641,13 +650,13 @@
           "goals": 8
         },
         {
-          "player": "Boye Lucas",
-          "player_id": "YiAqdTFb",
-          "team": "Alaves",
-          "team_id": "hxt57t2q",
-          "team_logo": "https://static.flashscore.com/res/image/data/hrI86AzS-EXAuP9cb.png",
-          "appearances": 13,
-          "goals": 7
+          "player": "Bellingham Jude",
+          "player_id": "QNvlPm7s",
+          "team": "Real Madrid",
+          "team_id": "W8mj7MDD",
+          "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
+          "appearances": 17,
+          "goals": 6
         },
         {
           "player": "Sucic Luka",
@@ -659,12 +668,12 @@
           "goals": 6
         },
         {
-          "player": "Bellingham Jude",
-          "player_id": "QNvlPm7s",
-          "team": "Real Madrid",
-          "team_id": "W8mj7MDD",
-          "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 16,
+          "player": "de Frutos Jorge",
+          "player_id": "UiH85aKC",
+          "team": "Rayo Vallecano",
+          "team_id": "8bcjFy6O",
+          "team_logo": "https://static.flashscore.com/res/image/data/jqaha0f5-EPWyZtpb.png",
+          "appearances": 15,
           "goals": 5
         },
         {
@@ -691,7 +700,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 5
         },
         {
@@ -704,21 +713,12 @@
           "goals": 5
         },
         {
-          "player": "de Frutos Jorge",
-          "player_id": "UiH85aKC",
-          "team": "Rayo Vallecano",
-          "team_id": "8bcjFy6O",
-          "team_logo": "https://static.flashscore.com/res/image/data/jqaha0f5-EPWyZtpb.png",
-          "appearances": 14,
-          "goals": 4
-        },
-        {
           "player": "Diaz Mariano",
           "player_id": "OQ6UIbu1",
           "team": "Alaves",
           "team_id": "hxt57t2q",
           "team_logo": "https://static.flashscore.com/res/image/data/hrI86AzS-EXAuP9cb.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 4
         },
         {
@@ -790,7 +790,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 3
         },
         {
@@ -799,7 +799,7 @@
           "team": "Celta Vigo",
           "team_id": "8pvUZFhf",
           "team_logo": "https://static.flashscore.com/res/image/data/O2htOWDa-SOY3p1Si.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 3
         },
         {
@@ -826,7 +826,7 @@
           "team": "Dep. A Coruna",
           "team_id": "Q51ZzMS6",
           "team_logo": "https://static.flashscore.com/res/image/data/48MvoXdM-hlsaa9q3.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 3
         },
         {
@@ -835,7 +835,16 @@
           "team": "Levante",
           "team_id": "G8FL0ShI",
           "team_logo": "https://static.flashscore.com/res/image/data/25Tx45il-QqzX7amJ.png",
-          "appearances": 10,
+          "appearances": 11,
+          "goals": 3
+        },
+        {
+          "player": "Unal Enes",
+          "player_id": "C4hNaLoU",
+          "team": "Getafe",
+          "team_id": "dboeiWOt",
+          "team_logo": "https://static.flashscore.com/res/image/data/OjieMlGG-YmCZKGcR.png",
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -844,7 +853,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 3
         },
         {
@@ -889,7 +898,7 @@
           "team": "Levante",
           "team_id": "G8FL0ShI",
           "team_logo": "https://static.flashscore.com/res/image/data/25Tx45il-QqzX7amJ.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 2
         },
         {
@@ -934,16 +943,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 7,
-          "goals": 2
-        },
-        {
-          "player": "Unal Enes",
-          "player_id": "C4hNaLoU",
-          "team": "Getafe",
-          "team_id": "dboeiWOt",
-          "team_logo": "https://static.flashscore.com/res/image/data/OjieMlGG-YmCZKGcR.png",
-          "appearances": 15,
+          "appearances": 8,
           "goals": 2
         },
         {
@@ -970,7 +970,7 @@
           "team": "Getafe",
           "team_id": "dboeiWOt",
           "team_logo": "https://static.flashscore.com/res/image/data/OjieMlGG-YmCZKGcR.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -997,7 +997,7 @@
           "team": "Malaga",
           "team_id": "25tIqYiJ",
           "team_logo": "https://static.flashscore.com/res/image/data/b7abRme5-MTxwaw7C.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 1
         },
         {
@@ -1073,6 +1073,15 @@
           "goals": 1
         },
         {
+          "player": "Llorente Marcos",
+          "player_id": "z3D5zvbD",
+          "team": "Atl. Madrid",
+          "team_id": "jaarqpLQ",
+          "team_logo": "https://static.flashscore.com/res/image/data/CjfjIsYg-GhHiNvXF.png",
+          "appearances": 18,
+          "goals": 1
+        },
+        {
           "player": "Lookman Ademola",
           "player_id": "8QK1SO5g",
           "team": "Atl. Madrid",
@@ -1087,7 +1096,7 @@
           "team": "Dep. A Coruna",
           "team_id": "Q51ZzMS6",
           "team_logo": "https://static.flashscore.com/res/image/data/48MvoXdM-hlsaa9q3.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 1
         },
         {
@@ -1132,7 +1141,7 @@
           "team": "Celta Vigo",
           "team_id": "8pvUZFhf",
           "team_logo": "https://static.flashscore.com/res/image/data/O2htOWDa-SOY3p1Si.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         },
         {
@@ -1141,7 +1150,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 1
         },
         {
@@ -1150,7 +1159,7 @@
           "team": "Alaves",
           "team_id": "hxt57t2q",
           "team_logo": "https://static.flashscore.com/res/image/data/hrI86AzS-EXAuP9cb.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 1
         },
         {
@@ -1159,7 +1168,7 @@
           "team": "Getafe",
           "team_id": "dboeiWOt",
           "team_logo": "https://static.flashscore.com/res/image/data/OjieMlGG-YmCZKGcR.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 1
         },
         {
@@ -1177,7 +1186,7 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 1
         },
         {
@@ -1212,8 +1221,8 @@
           "team": "Monza",
           "team_id": "4YSMlwj7",
           "team_logo": "https://static.flashscore.com/res/image/data/SUTtpvDa-8zvPU7k3.png",
-          "appearances": 14,
-          "goals": 12
+          "appearances": 15,
+          "goals": 13
         },
         {
           "player": "Krstovic Nikola",
@@ -1221,8 +1230,8 @@
           "team": "Atalanta",
           "team_id": "8C9JjMXu",
           "team_logo": "https://static.flashscore.com/res/image/data/xASUZ6il-4EqKGS21.png",
-          "appearances": 15,
-          "goals": 10
+          "appearances": 16,
+          "goals": 11
         },
         {
           "player": "Esposito Francesco Pio",
@@ -1261,6 +1270,15 @@
           "goals": 7
         },
         {
+          "player": "Pellegrino Mateo",
+          "player_id": "x8In9H8M",
+          "team": "Fiorentina",
+          "team_id": "Q3A3IbXH",
+          "team_logo": "https://static.flashscore.com/res/image/data/nPTphRh5-6XKdgOM6.png",
+          "appearances": 16,
+          "goals": 7
+        },
+        {
           "player": "Pulisic Christian",
           "player_id": "vTuaEfRq",
           "team": "AC Milan",
@@ -1279,13 +1297,13 @@
           "goals": 6
         },
         {
-          "player": "Pellegrino Mateo",
-          "player_id": "x8In9H8M",
-          "team": "Fiorentina",
-          "team_id": "Q3A3IbXH",
-          "team_logo": "https://static.flashscore.com/res/image/data/nPTphRh5-6XKdgOM6.png",
-          "appearances": 15,
-          "goals": 6
+          "player": "McTominay Scott",
+          "player_id": "A7S3y397",
+          "team": "Napoli",
+          "team_id": "69Dxbc61",
+          "team_logo": "https://static.flashscore.com/res/image/data/lhPsgJWg-Stb48WaO.png",
+          "appearances": 13,
+          "goals": 5
         },
         {
           "player": "Paz Nico",
@@ -1329,16 +1347,16 @@
           "team": "Atalanta",
           "team_id": "8C9JjMXu",
           "team_logo": "https://static.flashscore.com/res/image/data/xASUZ6il-4EqKGS21.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 4
         },
         {
-          "player": "McTominay Scott",
-          "player_id": "A7S3y397",
+          "player": "Hojlund Rasmus",
+          "player_id": "0lk9Mt7D",
           "team": "Napoli",
           "team_id": "69Dxbc61",
           "team_logo": "https://static.flashscore.com/res/image/data/lhPsgJWg-Stb48WaO.png",
-          "appearances": 12,
+          "appearances": 15,
           "goals": 4
         },
         {
@@ -1358,6 +1376,15 @@
           "team_logo": "https://static.flashscore.com/res/image/data/Cf5pQNyS-hpmw8K1h.png",
           "appearances": 16,
           "goals": 4
+        },
+        {
+          "player": "Adams Akor",
+          "player_id": "nks9eiQ4",
+          "team": "Venezia",
+          "team_id": "MkPmVv50",
+          "team_logo": "https://static.flashscore.com/res/image/data/WxiS2Wkl-fJvicxVf.png",
+          "appearances": 16,
+          "goals": 3
         },
         {
           "player": "Adzic Vasilije",
@@ -1392,16 +1419,7 @@
           "team": "Atalanta",
           "team_id": "8C9JjMXu",
           "team_logo": "https://static.flashscore.com/res/image/data/xASUZ6il-4EqKGS21.png",
-          "appearances": 15,
-          "goals": 3
-        },
-        {
-          "player": "Hojlund Rasmus",
-          "player_id": "0lk9Mt7D",
-          "team": "Napoli",
-          "team_id": "69Dxbc61",
-          "team_logo": "https://static.flashscore.com/res/image/data/lhPsgJWg-Stb48WaO.png",
-          "appearances": 14,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -1437,7 +1455,7 @@
           "team": "Bologna",
           "team_id": "0M9xNN8N",
           "team_logo": "https://static.flashscore.com/res/image/data/j3Tyh1GG-McvX4bye.png",
-          "appearances": 8,
+          "appearances": 9,
           "goals": 3
         },
         {
@@ -1473,7 +1491,7 @@
           "team": "Torino",
           "team_id": "MZFZnvX4",
           "team_logo": "https://static.flashscore.com/res/image/data/OQWGjGcM-0lwy4Ij1.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -1484,15 +1502,6 @@
           "team_logo": "https://static.flashscore.com/res/image/data/lxz64qDa-O8c8nWOb.png",
           "appearances": 14,
           "goals": 3
-        },
-        {
-          "player": "Adams Akor",
-          "player_id": "nks9eiQ4",
-          "team": "Venezia",
-          "team_id": "MkPmVv50",
-          "team_logo": "https://static.flashscore.com/res/image/data/WxiS2Wkl-fJvicxVf.png",
-          "appearances": 15,
-          "goals": 2
         },
         {
           "player": "Alajbegovic Kerim",
@@ -1554,7 +1563,7 @@
           "team": "Atalanta",
           "team_id": "8C9JjMXu",
           "team_logo": "https://static.flashscore.com/res/image/data/xASUZ6il-4EqKGS21.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 2
         },
         {
@@ -1590,7 +1599,7 @@
           "team": "Napoli",
           "team_id": "69Dxbc61",
           "team_logo": "https://static.flashscore.com/res/image/data/lhPsgJWg-Stb48WaO.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 2
         },
         {
@@ -1599,7 +1608,7 @@
           "team": "Atalanta",
           "team_id": "8C9JjMXu",
           "team_logo": "https://static.flashscore.com/res/image/data/xASUZ6il-4EqKGS21.png",
-          "appearances": 9,
+          "appearances": 10,
           "goals": 2
         },
         {
@@ -1617,7 +1626,7 @@
           "team": "Genoa",
           "team_id": "d0PJxeie",
           "team_logo": "https://static.flashscore.com/res/image/data/WznpqVfM-hCD6m1R3.png",
-          "appearances": 9,
+          "appearances": 10,
           "goals": 1
         },
         {
@@ -1680,7 +1689,7 @@
           "team": "Napoli",
           "team_id": "69Dxbc61",
           "team_logo": "https://static.flashscore.com/res/image/data/lhPsgJWg-Stb48WaO.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 1
         },
         {
@@ -1743,7 +1752,7 @@
           "team": "Genoa",
           "team_id": "d0PJxeie",
           "team_logo": "https://static.flashscore.com/res/image/data/WznpqVfM-hCD6m1R3.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 1
         },
         {
@@ -1770,7 +1779,7 @@
       "competition": "Ligue 1",
       "season": "2026/2027",
       "team_count": 18,
-      "scorer_count": 49,
+      "scorer_count": 41,
       "scorers": [
         {
           "player": "Lepaul Esteban",
@@ -1926,15 +1935,6 @@
           "goals": 3
         },
         {
-          "player": "Lopez Maxime",
-          "player_id": "4QFT6q49",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 14,
-          "goals": 3
-        },
-        {
           "player": "Abdallah Keyliane",
           "player_id": "YisRM9NA",
           "team": "Marseille",
@@ -1980,15 +1980,6 @@
           "goals": 2
         },
         {
-          "player": "Koleosho Luca",
-          "player_id": "pnm2Br3R",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 12,
-          "goals": 2
-        },
-        {
           "player": "Maronnier Lucas",
           "player_id": "8IfBwmXp",
           "team": "Troyes",
@@ -2004,15 +1995,6 @@
           "team_id": "MLmY2yB1",
           "team_logo": "https://static.flashscore.com/res/image/data/ImntO9e5-COxgbCEm.png",
           "appearances": 11,
-          "goals": 2
-        },
-        {
-          "player": "Pagis Pablo",
-          "player_id": "pOt3Q6yb",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 13,
           "goals": 2
         },
         {
@@ -2058,24 +2040,6 @@
           "team_id": "IBmris38",
           "team_logo": "https://static.flashscore.com/res/image/data/jqg52CDa-rTEFAmVL.png",
           "appearances": 11,
-          "goals": 1
-        },
-        {
-          "player": "Chergui Samir",
-          "player_id": "C4Q8WADc",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 9,
-          "goals": 1
-        },
-        {
-          "player": "Coppola Diego",
-          "player_id": "tdLvMbiM",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 14,
           "goals": 1
         },
         {
@@ -2133,24 +2097,6 @@
           "goals": 1
         },
         {
-          "player": "Kebbal Ilan",
-          "player_id": "8zzd9I9p",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 14,
-          "goals": 1
-        },
-        {
-          "player": "Marchetti Vincent",
-          "player_id": "6Ze5jFyJ",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 4,
-          "goals": 1
-        },
-        {
           "player": "Nakamura Keito",
           "player_id": "ttEUhyfq",
           "team": "Lyon",
@@ -2202,15 +2148,6 @@
           "team_id": "2akflumR",
           "team_logo": "https://static.flashscore.com/res/image/data/rytJfXyS-GU4hlIMk.png",
           "appearances": 7,
-          "goals": 1
-        },
-        {
-          "player": "Zabi Patrick",
-          "player_id": "88Av7t3m",
-          "team": "Paris FC",
-          "team_id": "0OEHEprs",
-          "team_logo": "https://static.flashscore.com/res/image/data/AmyHz4Xg-AelKXger.png",
-          "appearances": 12,
           "goals": 1
         }
       ]
