@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-21T07:24:29.400115+00:00",
+  "generated_at": "2026-12-22T07:38:32.767474+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,23 +15,23 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 159,
-      "mapped_completed_matches": 159,
-      "importable_matches": 128,
+      "source_rows": 160,
+      "mapped_completed_matches": 160,
+      "importable_matches": 129,
       "excluded_for_manual_entry": 31,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 159
+        "fixturedl": 160
       }
     },
     "La Liga": {
-      "source_rows": 171,
-      "mapped_completed_matches": 171,
-      "importable_matches": 136,
+      "source_rows": 172,
+      "mapped_completed_matches": 172,
+      "importable_matches": 137,
       "excluded_for_manual_entry": 35,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 171
+        "fixturedl": 172
       }
     },
     "Serie A": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 492,
+  "count": 494,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1589,6 +1589,18 @@
       "home": "Sunderland",
       "away": "Crystal Palace",
       "homeGoals": 2,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-21-chelsea-aston-villa",
+      "league": "EPL",
+      "round": 16,
+      "date": "2026-12-21",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "homeGoals": 0,
       "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
@@ -3222,6 +3234,18 @@
       "away": "Málaga",
       "homeGoals": 3,
       "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-la-liga-2026-12-21-athletic-club-real-betis",
+      "league": "La Liga",
+      "round": 17,
+      "date": "2026-12-21",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "homeGoals": 2,
+      "awayGoals": 1,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
