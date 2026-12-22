@@ -580,10 +580,11 @@ async function loadTopScorers(){
       if(manualGoals<1)continue;
       const teamKey=norm(sourceTeam.team_name);
       let target=(snapshot.scorers||[]).find(row=>
-       (row.player_id===source.player_id||(norm(row.player_name)===norm(source.player_name)))&&
-       (row.teams||[]).some(team=>norm(team.team_name)===teamKey)&&
-       sourceIds.every(id=>!(row.matches_played_match_ids||[]).map(String).includes(id))
+       (row.player_id===source.player_id||norm(row.player_name)===norm(source.player_name))&&
+       (row.teams||[]).some(team=>norm(team.team_name)===teamKey)
       );
+      const alreadyApplied=target&&sourceIds.every(id=>(target.matches_played_match_ids||[]).map(String).includes(id));
+      if(alreadyApplied)continue;
       if(!target){
        target={...source,goals:0,team_ids:[],teams:[],matches_played:0,matches_played_match_ids:[],screenshot_match_appearances:0,scored_match_minimum:0};
        snapshot.scorers.push(target);
