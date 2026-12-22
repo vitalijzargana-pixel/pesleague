@@ -384,6 +384,26 @@ function load(){
      }
     }
     x.penaltyImports.push(round1Import);
+   // One-time import of user-confirmed Round 2 yellow cards from gameplay screenshots.
+   const round2Import='2026-12-22-round-2-discipline-v1';
+   if(!x.penaltyImports.includes(round2Import)){
+    const round2Rows={
+     nikitin:[],
+     zargana:[
+      {player:'Arda Güler',yellow:1,red:0},
+      {player:'Ryan Gravenberch',yellow:1,red:0},
+      {player:'Adrien Rabiot',yellow:1,red:0}
+     ]
+    };
+    for(const ownerKey of ['nikitin','zargana']){
+     for(const incoming of round2Rows[ownerKey]){
+      const exists=x.penalties[ownerKey].some(row=>String(row.player||'').trim().toLowerCase()===incoming.player.toLowerCase());
+      if(!exists)x.penalties[ownerKey].push(incoming);
+     }
+    }
+    x.penaltyImports.push(round2Import);
+    localStorage.setItem(KEY,JSON.stringify(x));
+   }
     localStorage.setItem(KEY,JSON.stringify(x));
    }
    // Migration is copy-only: keep the source key as a recoverable backup.
