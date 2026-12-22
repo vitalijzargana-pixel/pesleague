@@ -65,9 +65,10 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-kylian-mbapp-",
@@ -105,9 +106,10 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "KQYMzB7t",
@@ -124,9 +126,10 @@
         }
       ],
       "team_name": "Elche",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "CUU9qDpb",
@@ -143,9 +146,10 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "rVBGggAd",
@@ -276,9 +280,10 @@
         }
       ],
       "team_name": "Espanyol",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "8zvngfOe",
@@ -314,9 +319,10 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-ezequiel-ponce",
@@ -354,9 +360,10 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "GOkrxtHi",
@@ -740,9 +747,10 @@
         }
       ],
       "team_name": "Barcelona",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "2gM7pDDS",
@@ -854,9 +862,10 @@
         }
       ],
       "team_name": "Real Madrid",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     }
   ],
   "screenshot_replaced_match_ids": [
