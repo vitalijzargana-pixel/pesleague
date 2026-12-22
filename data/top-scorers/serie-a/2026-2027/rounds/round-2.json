@@ -65,9 +65,10 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "YgPGkQYi",
@@ -162,9 +163,10 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "Yq9XdF2N",
@@ -316,9 +318,10 @@
         }
       ],
       "team_name": "Monza",
-      "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "MsPs6OI5",
@@ -529,9 +532,10 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-lion-lauberbach",
@@ -588,9 +592,10 @@
         }
       ],
       "team_name": "Sassuolo",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "YLr5aabU",
@@ -683,9 +688,10 @@
         }
       ],
       "team_name": "Cagliari",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-ruben-loftus-cheek",
@@ -742,9 +748,10 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "fXK87Cpf",
@@ -799,9 +806,10 @@
         }
       ],
       "team_name": "Napoli",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "2B5YqXFG",
