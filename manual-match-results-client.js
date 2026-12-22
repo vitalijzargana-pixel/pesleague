@@ -61,7 +61,10 @@
           else conflicts++;
         } else protectedOther++;
       }
-      if(changed){api.save();api.refresh();}
+      if(changed)api.save();
+      // Re-render even when matching manual rows already exist locally, so the
+      // screenshot-confirmed round becomes the active view on every device.
+      api.refresh();
       status.textContent='Скриншотные результаты: добавлено '+added+
         '; совпадающих ручных записей защищено '+unchanged+
         '; конфликтующих ручных результатов '+conflicts+
