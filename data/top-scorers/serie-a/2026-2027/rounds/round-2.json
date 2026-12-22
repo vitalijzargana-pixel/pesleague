@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 18,
   "selected_round_completed_matches": 8,
-  "goals_total": 47,
+  "goals_total": 54,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -108,6 +108,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-gon-alo-ramos",
+      "player_name": "Gonçalo Ramos",
+      "goals": 2,
+      "team_ids": [
+        "manual-milan"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-milan",
+          "team_name": "Milan",
+          "goals": 2
+        }
+      ],
+      "team_name": "Milan",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-milan"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "KEZVn6fB",
       "player_name": "Kamara Hassane",
       "goals": 2,
@@ -163,6 +184,27 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-ange-yoan-bonny",
+      "player_name": "Ange-Yoan Bonny",
+      "goals": 1,
+      "team_ids": [
+        "manual-inter"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-inter",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "team_name": "Inter",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-inter"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "0WWy1lhR",
@@ -393,6 +435,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-kevin-carlos",
+      "player_name": "Kevin Carlos",
+      "goals": 1,
+      "team_ids": [
+        "manual-cagliari"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-cagliari",
+          "team_name": "Cagliari",
+          "goals": 1
+        }
+      ],
+      "team_name": "Cagliari",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-cagliari"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "lOCjQkeo",
       "player_name": "Koopmeiners Teun",
       "goals": 1,
@@ -431,6 +494,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-lamine-fanne",
+      "player_name": "Lamine Fanne",
+      "goals": 1,
+      "team_ids": [
+        "manual-venezia"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-venezia",
+          "team_name": "Venezia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Venezia",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-venezia"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "QHk1CXUh",
       "player_name": "Lautaro Martínez",
       "goals": 1,
@@ -448,6 +532,27 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-lion-lauberbach",
+      "player_name": "Lion Lauberbach",
+      "goals": 1,
+      "team_ids": [
+        "manual-venezia"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-venezia",
+          "team_name": "Venezia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Venezia",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-venezia"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "rFpsoDia",
@@ -581,6 +686,27 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-ruben-loftus-cheek",
+      "player_name": "Ruben Loftus-Cheek",
+      "goals": 1,
+      "team_ids": [
+        "manual-milan"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-milan",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "team_name": "Milan",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-milan"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "ba7y6F3c",
@@ -938,5 +1064,27 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round2": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Milan",
+        "away": "Venezia",
+        "score": [
+          3,
+          2
+        ]
+      },
+      {
+        "home": "Cagliari",
+        "away": "Inter",
+        "score": [
+          1,
+          1
+        ]
+      }
+    ],
+    "note": "User-confirmed scorers from gameplay screenshots; own goal excluded from player scorer totals."
+  }
 }
