@@ -144,7 +144,10 @@ body:has(#home.active)>nav{display:none}
 #home a.home-tile{color:#fff}
 
 
-.scorers-section{display:none;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.panel.scorers-mode .scorers-section{display:block}.panel.scorers-mode [id^="roundStatus-"],.panel.scorers-mode [id^="standings-"],.panel.scorers-mode [id^="round-"]{display:none!important}.panel.scorers-mode .standings-toolbar label,.panel.scorers-mode .standings-toolbar select{display:none!important}.scorers-toggle{margin-left:auto;white-space:nowrap}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;min-width:440px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}\n</style>
+.scorers-section{display:none;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.panel.scorers-mode .scorers-section{display:block}.panel.scorers-mode [id^="roundStatus-"],.panel.scorers-mode [id^="standings-"],.panel.scorers-mode [id^="round-"]{display:none!important}.panel.scorers-mode .standings-toolbar label,.panel.scorers-mode .standings-toolbar select{display:none!important}.scorers-toggle{margin-left:auto;white-space:nowrap}.scorers-section h3{font-size:16px;margin:0 0 10px}.scorers-table{width:100%;max-width:760px;min-width:440px;table-layout:fixed;border:1px solid var(--line);border-radius:9px;overflow:hidden}.scorers-table th:nth-child(1),.scorers-table td:nth-child(1){width:7%;text-align:center}.scorers-table th:nth-child(2),.scorers-table td:nth-child(2){width:31%;text-align:left}.scorers-table th:nth-child(3),.scorers-table td:nth-child(3){width:34%;text-align:left}.scorers-table th:nth-child(4),.scorers-table td:nth-child(4),.scorers-table th:nth-child(5),.scorers-table td:nth-child(5){width:14%;text-align:center}.scorers-table td{font-size:12px;padding:8px 5px}.scorers-table th{font-size:10px;padding:8px 5px}.scorers-table .teamcell{align-items:center;gap:5px}.scorers-table .teamname{font-size:11px}.scorers-updated{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}\n
+.prize-grid,.big-ledger-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0 20px}.regulation-item{border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin:10px 0;padding:12px 14px}.regulation-item summary{font-weight:700;cursor:pointer}.regulation-item ul{margin:12px 0 2px;padding-left:20px;color:var(--muted);line-height:1.7}.big-ledger-grid .metric b{font-size:21px}.ledger-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.ledger-row:last-child{border-bottom:0}.ledger-row .ledger-meta{font-size:11px;color:var(--muted);margin-top:4px}.ledger-amount{font-weight:700;white-space:nowrap;color:var(--gold)}
+@media(max-width:520px){.ledger-row{grid-template-columns:1fr}.ledger-amount{justify-self:start}}
+</style>
 </head>
 <body>
 <header hidden></header>
@@ -165,6 +168,7 @@ body:has(#home.active)>nav{display:none}
  </div>
  <div class="additional-grid" id="additionalGrid" hidden>
   <a class="home-tile" href="#bigwins" data-open="bigwins"><span class="tile-symbol">🏆</span><strong>КРУПНЫЕ ПОБЕДЫ</strong></a>
+  <a class="home-tile" href="#regulations" data-open="regulations"><span class="tile-symbol">📜</span><strong>РЕГЛАМЕНТ</strong></a>
   <a class="home-tile" href="#penalties" data-open="penalties"><span class="tile-symbol">🟨</span><strong>ШТРАФЫ</strong></a>
   <a class="home-tile" href="#backup" data-open="backup"><span class="tile-symbol">💾</span><strong>РЕЗЕРВНАЯ КОПИЯ</strong></a>
  </div>
@@ -181,7 +185,21 @@ body:has(#home.active)>nav{display:none}
 <div id="uclTable"></div>
 <div id="uclRounds"></div><section class="scorers-section"><h3>Бомбардиры</h3><div id="scorers-ucl"><div class="empty">Loading top scorers…</div></div></section></div></section>
 
-<section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Автоматически отображаются победы команд Никитина или Зарганы с разницей не менее четырёх мячей. Матчи остаются также в обычных результатах.</p><div id="bigResults"></div></div></section>
+<section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Разница от 4 мячей. За каждые дополнительные мячи к базовым 20 грн прибавляется 5 грн. Плательщик — тренер проигравшей команды, получатель — тренер победившей.</p><div class="big-ledger-grid"><div class="metric"><b id="zarganaOwes">0 грн</b><span>Заргана должен Никитину</span></div><div class="metric"><b id="nikitinOwes">0 грн</b><span>Никитин должен Заргане</span></div></div><h3>История начислений</h3><div id="bigLedgerHistory"></div><p class="hint">Если одна команда закреплена за владельцем, а вторая свободная, свободная команда автоматически считается командой второго участника матча. Например, если Никитин играет за свою команду, за свободную команду играет Заргана — и наоборот. Матчи, где обе команды свободные или невозможно определить участника, в баланс не включаются.</p><h3>Все крупные победы</h3><div id="bigResults"></div></div></section>
+
+<section class="view" id="regulations"><div class="panel"><h2>📜 Регламент PESLEAGUE · сезон 2026/2027</h2><p class="hint">Свод правил и финансовых условий соревнований. При изменении регламента обновляется соответствующий подраздел.</p>
+<div class="prize-grid">
+ <div class="metric"><b>200 грн</b><span>Победа в Лиге чемпионов</span></div>
+ <div class="metric"><b>100 грн</b><span>Победа в национальном чемпионате</span></div>
+ <div class="metric"><b>50 грн</b><span>Победа в Лиге Европы</span></div>
+ <div class="metric"><b>50 грн</b><span>Победа в национальном кубке</span></div>
+</div>
+<details class="regulation-item" open><summary>Призовые выплаты</summary><ul><li>Победа в Лиге чемпионов — 200 грн.</li><li>Победа в национальном чемпионате — 100 грн.</li><li>Победа в Лиге Европы — 50 грн.</li><li>Победа в национальном кубке — 50 грн.</li></ul></details>
+<details class="regulation-item"><summary>Форматы соревнований</summary><ul><li>Национальные чемпионаты: АПЛ, Ла Лига, Серия А и Лига 1.</li><li>Лига чемпионов сезона 2026/2027: 26 команд, 5 туров; каждая команда проводит 5 матчей.</li></ul></details>
+<details class="regulation-item"><summary>Распределение мест и еврокубковые зоны</summary><ul><li>1–4 места — Лига чемпионов (синий цвет).</li><li>5–6 места — Лига Европы (оранжевый цвет).</li><li>7-е место — Лига конференций (зелёный цвет).</li></ul></details>
+<details class="regulation-item"><summary>Дисциплина и штрафы</summary><ul><li>Жёлтая карточка — 5 грн.</li><li>Красная карточка — 20 грн.</li><li>Учёт карточек ведётся отдельно по владельцам в разделе «Штрафы».</li><li>Накопительные дисквалификации и дополнительные наказания не применяются.</li></ul></details>
+<details class="regulation-item"><summary>Крупные победы</summary><ul><li>Начисление применяется при разнице не менее 4 мячей.</li><li>Разница 4 мяча — 20 грн.</li><li>За каждый следующий мяч разницы сумма увеличивается на 5 грн: 5 мячей — 25 грн, 6 — 30 грн и далее.</li><li>Платит тренер проигравшей команды; получает тренер победившей.</li></ul></details>
+</div></section>
 
 <section class="view" id="penalties"><div class="panel"><h2>🟨 Штрафы · сезон 2026/2027</h2><p class="hint">Учёт карточек ведётся отдельно для каждого владельца. ЖК — 5 грн, КК — 20 грн. Накопительные дисквалификации и дополнительные наказания не применяются.</p><div id="penaltiesContent"></div></div></section>
 
@@ -394,7 +412,46 @@ function renderMatch(m){const o1=owner(m.league,m.home),o2=owner(m.league,m.away
 function renderAllResults(){ /* The standalone all-results screen was intentionally removed; match data remains in league views. */ }
 function bigWins(){return db.matches.filter(m=>{const diff=m.homeGoals-m.awayGoals;return(diff>=4&&owner(m.league,m.home))||(diff<=-4&&owner(m.league,m.away));});}
 function setTextIfPresent(id,value){const node=document.getElementById(id);if(node)node.textContent=value;}
-function renderBig(){const national=bigWins();const ucl=(db.ucl.matches||[]).filter(m=>Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&Math.abs(m.homeGoals-m.awayGoals)>=4&&(uclOwner(m.home)||uclOwner(m.away))).map(m=>({ucl:true,...m}));const rows=national.map(renderMatch).concat(ucl.map(m=>`<div class="match bigwin"><div class="club">${teamMark(m.home)}<span class="teamname ${ownerClass(uclOwner(m.home))}">${safe(m.home)}</span></div><div class="score">${m.homeGoals} : ${m.awayGoals}</div><div class="club right"><span class="teamname ${ownerClass(uclOwner(m.away))}">${safe(m.away)}</span>${teamMark(m.away)}</div><small style="grid-column:1/-1;text-align:center">Лига чемпионов · Тур ${m.round} · ТЕСТ</small></div>`));const resultsNode=document.getElementById('bigResults');if(resultsNode)resultsNode.innerHTML=rows.length?rows.join(''):'<div class="empty">Крупных побед пока нет.</div>';setTextIfPresent('bigCount',rows.length);}
+function bigWinFee(diff){return diff>=4?20+(diff-4)*5:0;}
+// Если закреплена только одна команда, соперник автоматически считается вторым участником матча.
+function resolveMatchOwners(homeOwner,awayOwner){
+ if(homeOwner&&awayOwner)return homeOwner===awayOwner?null:{home:homeOwner,away:awayOwner};
+ if(homeOwner)return {home:homeOwner,away:homeOwner==='nikitin'?'zargana':'nikitin'};
+ if(awayOwner)return {home:awayOwner==='nikitin'?'zargana':'nikitin',away:awayOwner};
+ return null;
+}
+function bigWinLedgerRows(){
+ const rows=[];
+ for(const m of db.matches||[]){
+  if(!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))continue;
+  const diff=m.homeGoals-m.awayGoals;if(Math.abs(diff)<4)continue;
+  const owners=resolveMatchOwners(owner(m.league,m.home),owner(m.league,m.away));
+  if(!owners)continue;
+  const winner=diff>0?owners.home:owners.away,loser=diff>0?owners.away:owners.home;
+  rows.push({competition:m.league,round:m.round,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,diff:Math.abs(diff),fee:bigWinFee(Math.abs(diff)),debtor:loser,creditor:winner});
+ }
+ for(const m of db.ucl.matches||[]){
+  if(!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))continue;
+  const diff=m.homeGoals-m.awayGoals;if(Math.abs(diff)<4)continue;
+  const owners=resolveMatchOwners(uclOwner(m.home),uclOwner(m.away));
+  if(!owners)continue;
+  const winner=diff>0?owners.home:owners.away,loser=diff>0?owners.away:owners.home;
+  rows.push({competition:'Лига чемпионов',round:m.round,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,diff:Math.abs(diff),fee:bigWinFee(Math.abs(diff)),debtor:loser,creditor:winner});
+ }
+ return rows;
+}
+function renderBig(){
+ const national=bigWins();
+ const ucl=(db.ucl.matches||[]).filter(m=>Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&Math.abs(m.homeGoals-m.awayGoals)>=4&&(uclOwner(m.home)||uclOwner(m.away))).map(m=>({ucl:true,...m}));
+ const rows=national.map(renderMatch).concat(ucl.map(m=>`<div class="match bigwin"><div class="club">${teamMark(m.home)}<span class="teamname ${ownerClass(uclOwner(m.home))}">${safe(m.home)}</span></div><div class="score">${m.homeGoals} : ${m.awayGoals}</div><div class="club right"><span class="teamname ${ownerClass(uclOwner(m.away))}">${safe(m.away)}</span>${teamMark(m.away)}</div><small style="grid-column:1/-1;text-align:center">Лига чемпионов · Тур ${m.round}</small></div>`));
+ const resultsNode=document.getElementById('bigResults');if(resultsNode)resultsNode.innerHTML=rows.length?rows.join(''):'<div class="empty">Крупных побед пока нет.</div>';
+ const ledger=bigWinLedgerRows(),totals={nikitin:0,zargana:0};
+ ledger.forEach(r=>{if(r.debtor==='zargana'&&r.creditor==='nikitin')totals.zargana+=r.fee;if(r.debtor==='nikitin'&&r.creditor==='zargana')totals.nikitin+=r.fee;});
+ setTextIfPresent('zarganaOwes',totals.zargana+' грн');setTextIfPresent('nikitinOwes',totals.nikitin+' грн');
+ const history=document.getElementById('bigLedgerHistory');
+ if(history)history.innerHTML=ledger.length?ledger.slice().reverse().map(r=>{const debtor=r.debtor==='nikitin'?'Никитин':'Заргана',creditor=r.creditor==='nikitin'?'Никитин':'Заргана';return '<div class="ledger-row"><div><b>'+safe(r.home)+' '+r.homeGoals+':'+r.awayGoals+' '+safe(r.away)+'</b><div class="ledger-meta">'+safe(r.competition)+' · тур '+safe(r.round??'—')+' · '+debtor+' → '+creditor+'</div></div><div class="ledger-amount">'+r.fee+' грн</div></div>';}).join(''):'<div class="empty">Подтверждённых начислений между владельцами пока нет.</div>';
+ setTextIfPresent('bigCount',rows.length);
+}
 function renderHome(){setTextIfPresent('matchCount',db.matches.length);}
 function renderAll(){Object.keys(LEAGUES).forEach(l=>{renderTable(l);renderRound(l);});renderUCL();renderAllResults();renderBig();renderHome();renderPenalties();}
 // Навигация и карточки обрабатываются единым capture-обработчиком выше.
