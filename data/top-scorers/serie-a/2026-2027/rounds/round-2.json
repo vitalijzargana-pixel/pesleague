@@ -123,11 +123,13 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_match_ids": [
         "user-round-2-milan"
       ],
-      "matches_played_method": "user screenshot result"
+      "matches_played_method": "managed team matches played",
+      "matches_played_complete": true,
+      "matches_played_rule": "team_match_count_independent_of_player_appearance"
     },
     {
       "player_id": "KEZVn6fB",
@@ -202,11 +204,13 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_match_ids": [
         "user-round-2-inter"
       ],
-      "matches_played_method": "user screenshot result"
+      "matches_played_method": "managed team matches played",
+      "matches_played_complete": true,
+      "matches_played_rule": "team_match_count_independent_of_player_appearance"
     },
     {
       "player_id": "0WWy1lhR",
@@ -708,11 +712,13 @@
         }
       ],
       "team_name": "Milan",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_match_ids": [
         "user-round-2-milan"
       ],
-      "matches_played_method": "user screenshot result"
+      "matches_played_method": "managed team matches played",
+      "matches_played_complete": true,
+      "matches_played_rule": "team_match_count_independent_of_player_appearance"
     },
     {
       "player_id": "ba7y6F3c",
@@ -1094,5 +1100,6 @@
       }
     ],
     "note": "User-confirmed scorers from gameplay screenshots; own goal excluded from player scorer totals."
-  }
+  },
+  "matches_played_policy": "For Nikitin/Zargana managed clubs, every scorer's matches_played equals the number of completed team matches through the selected round, regardless of individual appearances; other clubs retain verified player appearances."
 }
