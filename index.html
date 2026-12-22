@@ -556,20 +556,32 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261222-r2-02',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261222-r2-03',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
    const sorted=(snapshot.scorers||[]).slice().sort((a,b)=>b.goals-a.goals||String(a.player_name).localeCompare(String(b.player_name)));
+   // Для управляемых клубов число матчей бомбардира равно числу матчей команды.
+   const teamKey=name=>String(name||'').toLocaleLowerCase('ru').replace(/[^a-zа-яё0-9]/gi,'');
+   const teamFixtures=new Map();
+   const addTeamFixture=(home,away,matchRound)=>{if(!home||!away)return;const pair=[teamKey(home),teamKey(away)].sort().join('|');const fixtureKey=String(matchRound||0)+'|'+pair;if(!teamFixtures.has(fixtureKey))teamFixtures.set(fixtureKey,[home,away]);};
+   (snapshot.match_sources||[]).forEach(m=>addTeamFixture(m.home_team_name,m.away_team_name,m.round_number));
+   const manualRound=snapshot.manual_user_round2;
+   if(manualRound&&Array.isArray(manualRound.games)){const mr=Number(snapshot.selected_round?.round_number)||round;manualRound.games.forEach(g=>addTeamFixture(g.home,g.away,mr));}
+   const teamMatchCounts=new Map();for(const teams of teamFixtures.values())for(const name of teams){const k=teamKey(name);teamMatchCounts.set(k,(teamMatchCounts.get(k)||0)+1);}
+   const managedTeams=Object.keys(OWNERS[leagueKey]||{});
    let previousGoals=null,previousPlace=0;
    const rows=sorted.map((item,index)=>{
     const clubs=item.teams||[];
     const clubHtml=clubs.length>1?clubs.map(c=>teamDisplay(c.team_name)).join('<span class="muted"> / </span>'):null;
     const place=item.goals===previousGoals?previousPlace:index+1;
     previousGoals=item.goals;previousPlace=place;
-    return {place,player:item.player_name,team:item.team_name,games:Number.isInteger(item.matches_played)?item.matches_played:Math.max(1,Number(item.scored_match_minimum)||0),goals:item.goals,clubHtml};
+    const managedClub=clubs.find(c=>managedTeams.some(name=>teamKey(name)===teamKey(c.team_name)));
+    const teamGames=managedClub?teamMatchCounts.get(teamKey(managedClub.team_name)):null;
+    const games=Number.isInteger(teamGames)?teamGames:(Number.isInteger(item.matches_played)?item.matches_played:Math.max(1,Number(item.scored_match_minimum)||0));
+    return {place,player:item.player_name,team:item.team_name,games,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · М — число матчей: подтверждённый выход или гол дают 1 матч независимо от минут. Для наших клубов учитываются только скриншоты; матч с нашим клубом заменяется скриншотной статистикой обеих команд.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · Для игроков команд Никитина и Зарганы «М» равно числу матчей команды независимо от участия игрока. Для остальных клубов — подтверждённые появления/голы.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
