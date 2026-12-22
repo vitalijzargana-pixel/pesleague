@@ -86,12 +86,10 @@
         }
       ],
       "team_name": "Manchester City",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes",
-      "matches_played_match_ids": [
-        "user-round-2-manchester-city"
-      ]
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "0IBtygvF",
@@ -108,9 +106,10 @@
         }
       ],
       "team_name": "Brighton",
-      "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-jean-philippe-mateta",
@@ -243,9 +242,10 @@
         }
       ],
       "team_name": "Liverpool",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-anan-khalaili",
@@ -361,9 +361,10 @@
         }
       ],
       "team_name": "Ipswich",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "manual-r2-cody-gakpo",
@@ -593,9 +594,10 @@
         }
       ],
       "team_name": "Newcastle United",
-      "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
+      "matches_played_method": "verified participation across rounds"
     },
     {
       "player_id": "CrxJQ1Q8",
