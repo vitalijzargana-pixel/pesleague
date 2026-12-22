@@ -556,7 +556,7 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261222-r2-01',{cache:'no-store'});
+   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261222-r2-02',{cache:'no-store'});
    if(!response.ok)throw new Error('snapshot unavailable');
    const snapshot=await response.json();
    if(token!==scorerLoadToken)return;
