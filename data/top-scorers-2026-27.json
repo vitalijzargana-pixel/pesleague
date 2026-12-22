@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-21 12:01 UTC",
+  "updated_at": "2026-12-22 11:49 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -80,7 +80,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 6
         },
         {
@@ -134,7 +134,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 4
         },
         {
@@ -224,7 +224,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -682,7 +682,7 @@
           "team": "Betis",
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 5
         },
         {
@@ -745,7 +745,7 @@
           "team": "Betis",
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 4
         },
         {
@@ -767,6 +767,15 @@
           "goals": 4
         },
         {
+          "player": "Williams Nico",
+          "player_id": "Cp7lcVjJ",
+          "team": "Ath Bilbao",
+          "team_id": "IP5zl0cJ",
+          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
+          "appearances": 16,
+          "goals": 4
+        },
+        {
           "player": "Adeyemi Karim",
           "player_id": "GvIzwgo8",
           "team": "Barcelona",
@@ -781,7 +790,7 @@
           "team": "Betis",
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 3
         },
         {
@@ -817,7 +826,16 @@
           "team": "Betis",
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
-          "appearances": 12,
+          "appearances": 13,
+          "goals": 3
+        },
+        {
+          "player": "Navarro Robert",
+          "player_id": "6k2jV1mo",
+          "team": "Ath Bilbao",
+          "team_id": "IP5zl0cJ",
+          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
+          "appearances": 15,
           "goals": 3
         },
         {
@@ -854,15 +872,6 @@
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
           "appearances": 14,
-          "goals": 3
-        },
-        {
-          "player": "Williams Nico",
-          "player_id": "Cp7lcVjJ",
-          "team": "Ath Bilbao",
-          "team_id": "IP5zl0cJ",
-          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
-          "appearances": 15,
           "goals": 3
         },
         {
@@ -911,21 +920,12 @@
           "goals": 2
         },
         {
-          "player": "Navarro Robert",
-          "player_id": "6k2jV1mo",
-          "team": "Ath Bilbao",
-          "team_id": "IP5zl0cJ",
-          "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
-          "appearances": 14,
-          "goals": 2
-        },
-        {
           "player": "Parrott Troy",
           "player_id": "K6H9Uptn",
           "team": "Betis",
           "team_id": "vJbTeCGP",
           "team_logo": "https://static.flashscore.com/res/image/data/hvyaw5HG-zkU5wiAr.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 2
         },
         {
@@ -1060,7 +1060,7 @@
           "team": "Ath Bilbao",
           "team_id": "IP5zl0cJ",
           "team_logo": "https://static.flashscore.com/res/image/data/Y7CgBGYg-vJb36ZBF.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 1
         },
         {
