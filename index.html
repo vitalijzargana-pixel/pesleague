@@ -185,7 +185,7 @@ body:has(#home.active)>nav{display:none}
 <div id="uclTable"></div>
 <div id="uclRounds"></div><section class="scorers-section"><h3>Бомбардиры</h3><div id="scorers-ucl"><div class="empty">Loading top scorers…</div></div></section></div></section>
 
-<section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Разница от 4 мячей. За каждые дополнительные мячи к базовым 20 грн прибавляется 5 грн. Плательщик — тренер проигравшей команды, получатель — тренер победившей.</p><div class="big-ledger-grid"><div class="metric"><b id="zarganaOwes">0 грн</b><span>Заргана должен Никитину</span></div><div class="metric"><b id="nikitinOwes">0 грн</b><span>Никитин должен Заргане</span></div></div><h3>История начислений</h3><div id="bigLedgerHistory"></div><p class="hint">Автоматическое начисление возможно только для матчей, где система однозначно определяет владельцев обеих команд. Матчи со свободными командами без сохранённой привязки к тренеру не включаются в денежный баланс.</p><h3>Все крупные победы</h3><div id="bigResults"></div></div></section>
+<section class="view" id="bigwins"><div class="panel"><h2>💥 Крупные победы</h2><p class="hint">Разница от 4 мячей. За каждые дополнительные мячи к базовым 20 грн прибавляется 5 грн. Плательщик — тренер проигравшей команды, получатель — тренер победившей.</p><div class="big-ledger-grid"><div class="metric"><b id="zarganaOwes">0 грн</b><span>Заргана должен Никитину</span></div><div class="metric"><b id="nikitinOwes">0 грн</b><span>Никитин должен Заргане</span></div></div><h3>История начислений</h3><div id="bigLedgerHistory"></div><p class="hint">Если одна команда закреплена за владельцем, а вторая свободная, свободная команда автоматически считается командой второго участника матча. Например, если Никитин играет за свою команду, за свободную команду играет Заргана — и наоборот. Матчи, где обе команды свободные или невозможно определить участника, в баланс не включаются.</p><h3>Все крупные победы</h3><div id="bigResults"></div></div></section>
 
 <section class="view" id="regulations"><div class="panel"><h2>📜 Регламент PESLEAGUE · сезон 2026/2027</h2><p class="hint">Свод правил и финансовых условий соревнований. При изменении регламента обновляется соответствующий подраздел.</p>
 <div class="prize-grid">
@@ -413,22 +413,29 @@ function renderAllResults(){ /* The standalone all-results screen was intentiona
 function bigWins(){return db.matches.filter(m=>{const diff=m.homeGoals-m.awayGoals;return(diff>=4&&owner(m.league,m.home))||(diff<=-4&&owner(m.league,m.away));});}
 function setTextIfPresent(id,value){const node=document.getElementById(id);if(node)node.textContent=value;}
 function bigWinFee(diff){return diff>=4?20+(diff-4)*5:0;}
+// Если закреплена только одна команда, соперник автоматически считается вторым участником матча.
+function resolveMatchOwners(homeOwner,awayOwner){
+ if(homeOwner&&awayOwner)return homeOwner===awayOwner?null:{home:homeOwner,away:awayOwner};
+ if(homeOwner)return {home:homeOwner,away:homeOwner==='nikitin'?'zargana':'nikitin'};
+ if(awayOwner)return {home:awayOwner==='nikitin'?'zargana':'nikitin',away:awayOwner};
+ return null;
+}
 function bigWinLedgerRows(){
  const rows=[];
  for(const m of db.matches||[]){
   if(!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))continue;
   const diff=m.homeGoals-m.awayGoals;if(Math.abs(diff)<4)continue;
-  const homeOwner=owner(m.league,m.home),awayOwner=owner(m.league,m.away);
-  if(!homeOwner||!awayOwner||homeOwner===awayOwner)continue;
-  const winner=diff>0?homeOwner:awayOwner,loser=diff>0?awayOwner:homeOwner;
+  const owners=resolveMatchOwners(owner(m.league,m.home),owner(m.league,m.away));
+  if(!owners)continue;
+  const winner=diff>0?owners.home:owners.away,loser=diff>0?owners.away:owners.home;
   rows.push({competition:m.league,round:m.round,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,diff:Math.abs(diff),fee:bigWinFee(Math.abs(diff)),debtor:loser,creditor:winner});
  }
  for(const m of db.ucl.matches||[]){
   if(!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals))continue;
   const diff=m.homeGoals-m.awayGoals;if(Math.abs(diff)<4)continue;
-  const homeOwner=uclOwner(m.home),awayOwner=uclOwner(m.away);
-  if(!homeOwner||!awayOwner||homeOwner===awayOwner)continue;
-  const winner=diff>0?homeOwner:awayOwner,loser=diff>0?awayOwner:homeOwner;
+  const owners=resolveMatchOwners(uclOwner(m.home),uclOwner(m.away));
+  if(!owners)continue;
+  const winner=diff>0?owners.home:owners.away,loser=diff>0?owners.away:owners.home;
   rows.push({competition:'Лига чемпионов',round:m.round,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,diff:Math.abs(diff),fee:bigWinFee(Math.abs(diff)),debtor:loser,creditor:winner});
  }
  return rows;
