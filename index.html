@@ -556,18 +556,72 @@ async function loadTopScorers(){
   const round=selectedRounds[leagueKey]||1,root=document.getElementById('scorers-'+key);
   if(root)root.innerHTML='<div class="empty">Загружаю проверенную статистику…</div>';
   try{
-   const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+round+'.json?v=20261222-r2-03',{cache:'no-store'});
-   if(!response.ok)throw new Error('snapshot unavailable');
-   const snapshot=await response.json();
+   const loadSnapshot=async n=>{
+    const response=await fetch('data/top-scorers/'+folder+'/2026-2027/rounds/round-'+n+'.json?v=20261222-r2-04',{cache:'no-store'});
+    if(!response.ok)throw new Error('snapshot unavailable');
+    return response.json();
+   };
+   const snapshot=await loadSnapshot(round);
    if(token!==scorerLoadToken)return;
+   let manualRound2=snapshot.manual_user_round2||null;
+   if(round>2){
+    // The Round 2 user screenshot scorer block is an add-on to round-2.json.
+    // Carry its scorer rows into every later cumulative view, using the round
+    // number as the boundary. The match date is metadata only.
+    const round2=await loadSnapshot(2);
+    manualRound2=round2.manual_user_round2||manualRound2;
+    const manualPrefix='user-round-2-';
+    const norm=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('ru').replace(/[^a-zа-яё0-9]/gi,'');
+    for(const source of (round2.scorers||[])){
+     const sourceIds=(source.matches_played_match_ids||[]).map(String).filter(id=>id.startsWith(manualPrefix));
+     if(!sourceIds.length)continue;
+     for(const sourceTeam of (source.teams||[])){
+      const manualGoals=Number(sourceTeam.goals)||0;
+      if(manualGoals<1)continue;
+      const teamKey=norm(sourceTeam.team_name);
+      let target=(snapshot.scorers||[]).find(row=>
+       (row.player_id===source.player_id||norm(row.player_name)===norm(source.player_name))&&
+       (row.teams||[]).some(team=>norm(team.team_name)===teamKey)
+      );
+      const alreadyApplied=target&&sourceIds.every(id=>(target.matches_played_match_ids||[]).map(String).includes(id));
+      if(alreadyApplied)continue;
+      if(!target){
+       target={...source,goals:0,team_ids:[],teams:[],matches_played:0,matches_played_match_ids:[],screenshot_match_appearances:0,scored_match_minimum:0};
+       snapshot.scorers.push(target);
+      }
+      let targetTeam=(target.teams||[]).find(team=>norm(team.team_name)===teamKey);
+      if(!targetTeam){
+       targetTeam={...sourceTeam,goals:0};
+       target.teams.push(targetTeam);
+      }
+      target.goals=(Number(target.goals)||0)+manualGoals;
+      targetTeam.goals=(Number(targetTeam.goals)||0)+manualGoals;
+      target.team_ids=[...new Set([...(target.team_ids||[]),targetTeam.team_id||sourceTeam.team_id].filter(Boolean))];
+      const oldIds=new Set((target.matches_played_match_ids||[]).map(String));
+      const addedIds=sourceIds.filter(id=>!oldIds.has(id));
+      target.matches_played_match_ids=[...oldIds,...addedIds];
+      target.matches_played=(Number(target.matches_played)||0)+addedIds.length;
+      target.screenshot_match_appearances=(Number(target.screenshot_match_appearances)||0)+addedIds.length;
+      target.scored_match_minimum=(Number(target.scored_match_minimum)||0)+addedIds.length;
+      target.matches_played_method='cumulative confirmed appearances plus Round 2 screenshot';
+     }
+    }
+    snapshot.goals_total=(snapshot.scorers||[]).reduce((sum,row)=>sum+(Number(row.goals)||0),0);
+   }
    const sorted=(snapshot.scorers||[]).slice().sort((a,b)=>b.goals-a.goals||String(a.player_name).localeCompare(String(b.player_name)));
-   // Для управляемых клубов число матчей бомбардира равно числу матчей команды.
-   const teamKey=name=>String(name||'').toLocaleLowerCase('ru').replace(/[^a-zа-яё0-9]/gi,'');
+   // Managed scorers receive their team's played-match count through the selected round.
+   const teamKey=name=>String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('ru').replace(/[^a-zа-яё0-9]/gi,'');
    const teamFixtures=new Map();
-   const addTeamFixture=(home,away,matchRound)=>{if(!home||!away)return;const pair=[teamKey(home),teamKey(away)].sort().join('|');const fixtureKey=String(matchRound||0)+'|'+pair;if(!teamFixtures.has(fixtureKey))teamFixtures.set(fixtureKey,[home,away]);};
+   const addTeamFixture=(home,away,matchRound)=>{
+    if(!home||!away||Number(matchRound)>round)return;
+    const pair=[teamKey(home),teamKey(away)].sort().join('|');
+    const fixtureKey=String(matchRound||0)+'|'+pair;
+    if(!teamFixtures.has(fixtureKey))teamFixtures.set(fixtureKey,[home,away]);
+   };
    (snapshot.match_sources||[]).forEach(m=>addTeamFixture(m.home_team_name,m.away_team_name,m.round_number));
-   const manualRound=snapshot.manual_user_round2;
-   if(manualRound&&Array.isArray(manualRound.games)){const mr=Number(snapshot.selected_round?.round_number)||round;manualRound.games.forEach(g=>addTeamFixture(g.home,g.away,mr));}
+   if(manualRound2&&Array.isArray(manualRound2.games)){
+    manualRound2.games.forEach(g=>addTeamFixture(g.home,g.away,2));
+   }
    const teamMatchCounts=new Map();for(const teams of teamFixtures.values())for(const name of teams){const k=teamKey(name);teamMatchCounts.set(k,(teamMatchCounts.get(k)||0)+1);}
    const managedTeams=Object.keys(OWNERS[leagueKey]||{});
    let previousGoals=null,previousPlace=0;
@@ -581,7 +635,7 @@ async function loadTopScorers(){
     const games=Number.isInteger(teamGames)?teamGames:(Number.isInteger(item.matches_played)?item.matches_played:Math.max(1,Number(item.scored_match_minimum)||0));
     return {place,player:item.player_name,team:item.team_name,games,goals:item.goals,clubHtml};
    });
-   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · Для игроков команд Никитина и Зарганы «М» равно числу матчей команды независимо от участия игрока. Для остальных клубов — подтверждённые появления/голы.'});
+   renderScorers('scorers-'+key,rows,{note:'Сводка до '+round+'-го тура · Для игроков команд Никитина и Зарганы «М» равно числу матчей команды. Для остальных клубов число матчей считается по фактическим появлениям; статистика встречи с нашей командой берётся со скриншота.'});
   }catch(error){
    if(token!==scorerLoadToken)return;
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
