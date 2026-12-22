@@ -405,8 +405,6 @@ function load(){
     x.penaltyImports.push(round2Import);
    }
    localStorage.setItem(KEY,JSON.stringify(x));
-    localStorage.setItem(KEY,JSON.stringify(x));
-   }
    // Migration is copy-only: keep the source key as a recoverable backup.
    // Never filter or delete match, UCL, or penalty records during startup.
    if(key!==KEY&&!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(x));
