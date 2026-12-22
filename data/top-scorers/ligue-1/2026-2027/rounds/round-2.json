@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 16,
   "selected_round_completed_matches": 7,
-  "goals_total": 51,
+  "goals_total": 56,
   "scorers": [
     {
       "player_id": "GGw2OEMr",
@@ -68,6 +68,28 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "zsMC2Ec0",
+      "player_name": "Ousmane Dembélé",
+      "goals": 3,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 3
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes",
+      "matches_played_match_ids": [
+        "user-round-2-paris-saint-germain"
+      ]
     },
     {
       "player_id": "SMbMSc26",
@@ -142,25 +164,6 @@
       ],
       "team_name": "Marseille",
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
-    },
-    {
-      "player_id": "zsMC2Ec0",
-      "player_name": "Ousmane Dembélé",
-      "goals": 2,
-      "team_ids": [
-        "CjhkPw0k"
-      ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 2
-        }
-      ],
-      "team_name": "Paris Saint-Germain",
-      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
     },
@@ -260,6 +263,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-corentin-tolisso",
+      "player_name": "Corentin Tolisso",
+      "goals": 1,
+      "team_ids": [
+        "manual-lyon"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-lyon",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-lyon"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "hnER3xyT",
       "player_name": "Del Castillo Romain",
       "goals": 1,
@@ -334,6 +358,48 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-fabi-n-ruiz",
+      "player_name": "Fabián Ruiz",
+      "goals": 1,
+      "team_ids": [
+        "manual-paris-saint-germain"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-paris-saint-germain",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-paris-saint-germain"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
+      "player_id": "manual-r2-ferran-torres",
+      "player_name": "Ferran Torres",
+      "goals": 1,
+      "team_ids": [
+        "manual-paris-saint-germain"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-paris-saint-germain",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-paris-saint-germain"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "zmYn0a9a",
@@ -733,6 +799,27 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-vitinha",
+      "player_name": "Vitinha",
+      "goals": 1,
+      "team_ids": [
+        "manual-paris-saint-germain"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-paris-saint-germain",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-paris-saint-germain"
+      ],
+      "matches_played_method": "user screenshot result"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -950,5 +1037,27 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round2": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Lyon",
+        "away": "Le Havre",
+        "score": [
+          1,
+          0
+        ]
+      },
+      {
+        "home": "Lille",
+        "away": "Paris Saint-Germain",
+        "score": [
+          0,
+          4
+        ]
+      }
+    ],
+    "note": "User-confirmed scorers from gameplay screenshots; own goal excluded from player scorer totals."
+  }
 }
