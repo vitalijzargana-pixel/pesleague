@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 18,
   "selected_round_completed_matches": 8,
-  "goals_total": 43,
+  "goals_total": 49,
   "scorers": [
     {
       "player_id": "Wl4EyKZk",
@@ -68,6 +68,27 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-kylian-mbapp-",
+      "player_name": "Kylian Mbappé",
+      "goals": 2,
+      "team_ids": [
+        "manual-real-madrid"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-real-madrid",
+          "team_name": "Real Madrid",
+          "goals": 2
+        }
+      ],
+      "team_name": "Real Madrid",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-real-madrid"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "lAt3vEub",
@@ -298,6 +319,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-ezequiel-ponce",
+      "player_name": "Ezequiel Ponce",
+      "goals": 1,
+      "team_ids": [
+        "manual-elche"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-elche",
+          "team_name": "Elche",
+          "goals": 1
+        }
+      ],
+      "team_name": "Elche",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-elche"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "nscfER6B",
       "player_name": "Federico Valverde",
       "goals": 1,
@@ -410,6 +452,27 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-karim-adeyemi",
+      "player_name": "Karim Adeyemi",
+      "goals": 1,
+      "team_ids": [
+        "manual-barcelona"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-barcelona",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-barcelona"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "YTVIJfxO",
@@ -602,6 +665,27 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r2-raphinha",
+      "player_name": "Raphinha",
+      "goals": 1,
+      "team_ids": [
+        "manual-barcelona"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-barcelona",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-barcelona"
+      ],
+      "matches_played_method": "user screenshot result"
+    },
+    {
       "player_id": "2iQMPvBg",
       "player_name": "Riquelme Rodrigo",
       "goals": 1,
@@ -619,6 +703,27 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r2-roberto-fern-ndez",
+      "player_name": "Roberto Fernández",
+      "goals": 1,
+      "team_ids": [
+        "manual-espanyol"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-espanyol",
+          "team_name": "Espanyol",
+          "goals": 1
+        }
+      ],
+      "team_name": "Espanyol",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-2-espanyol"
+      ],
+      "matches_played_method": "user screenshot result"
     },
     {
       "player_id": "K0G8DB00",
@@ -995,5 +1100,27 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round2": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Espanyol",
+        "away": "Real Madrid",
+        "score": [
+          1,
+          2
+        ]
+      },
+      {
+        "home": "Elche",
+        "away": "Barcelona",
+        "score": [
+          1,
+          2
+        ]
+      }
+    ],
+    "note": "User-confirmed scorers from gameplay screenshots; own goal excluded from player scorer totals."
+  }
 }
