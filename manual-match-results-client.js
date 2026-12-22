@@ -15,7 +15,7 @@
   }
   async function sync() {
     try {
-      const response = await fetch(FEED_URL + '?v=20261216-02', {cache:'no-store'});
+      const response = await fetch(FEED_URL + '?v=20261222-r2-01', {cache:'no-store'});
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const feed = await response.json();
       if (!feed || feed.schema!=='pesleague-manual-match-results-v1' ||
