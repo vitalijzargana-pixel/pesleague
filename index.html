@@ -404,6 +404,36 @@ function load(){
     }
     x.penaltyImports.push(round2Import);
    }
+   // One-time import of user-confirmed Champions League Round 1 cards.
+   // For a free club, the card belongs to the participant controlling that free club
+   // in the match (the opponent's participant), not to the club's real-world owner.
+   const uclRound1DisciplineImport='2026-27-ucl-round-1-discipline-v1';
+   if(!x.penaltyImports.includes(uclRound1DisciplineImport)){
+    const uclRound1Rows={
+     nikitin:[
+      {player:'Aleksandar Stanković',yellow:1,red:0},
+      {player:'Rodrigo',yellow:1,red:0}
+     ],
+     zargana:[
+      {player:'Chris Smalling',yellow:1,red:0},
+      {player:'Nathan Aké',yellow:1,red:0},
+      {player:'Éder Militão',yellow:1,red:0},
+      {player:'Ryan Gravenberch',yellow:1,red:0}
+     ]
+    };
+    for(const ownerKey of ['nikitin','zargana']){
+     for(const incoming of uclRound1Rows[ownerKey]){
+      const existing=x.penalties[ownerKey].find(row=>String(row.player||'').trim().toLowerCase()===incoming.player.toLowerCase());
+      if(existing){
+       existing.yellow=(Number(existing.yellow)||0)+(Number(incoming.yellow)||0);
+       existing.red=(Number(existing.red)||0)+(Number(incoming.red)||0);
+      }else{
+       x.penalties[ownerKey].push(incoming);
+      }
+     }
+    }
+    x.penaltyImports.push(uclRound1DisciplineImport);
+   }
    localStorage.setItem(KEY,JSON.stringify(x));
    // Migration is copy-only: keep the source key as a recoverable backup.
    // Never filter or delete match, UCL, or penalty records during startup.
