@@ -515,42 +515,46 @@ function renderUCLScorers(maxRound=selectedUCLRound||1){
  });
  renderScorers('scorers-ucl',rows,{note:'Сводка Лиги чемпионов до '+maxRound+'-го тура. Матчи команд Никитина и Зарганы внесены по скриншотам; остальные результаты и голы — по реальным матчам указанных пар. Автоголы в личный зачёт не включены.'});
 }
-async function importUCLRound1Data(){
- const importId='2026-27-ucl-round-1-results-scorers-v1';
+async function importUCLRoundData(){
+ const roundImportIds={1:'2026-27-ucl-round-1-results-scorers-v1',2:'2026-27-ucl-round-2-results-scorers-v1',3:'2026-27-ucl-round-3-results-scorers-v1',4:'2026-27-ucl-round-4-results-scorers-v1',5:'2026-27-ucl-round-5-results-scorers-v1'};
  db.ucl=db.ucl||{};db.ucl.matches=Array.isArray(db.ucl.matches)?db.ucl.matches:[];
  db.ucl.imports=Array.isArray(db.ucl.imports)?db.ucl.imports:[];
- if(db.ucl.imports.includes(importId)){renderUCLScorers(selectedUCLRound||1);return;}
- try{
-  const response=await fetch('data/ucl-rounds/2026-2027/round-1.json?v=20261223-01',{cache:'no-store'});
-  if(!response.ok)throw new Error('Файл результатов первого тура Лиги чемпионов недоступен');
-  const payload=await response.json();
-  if(payload.schema!=='pesleague-ucl-round-results-v1'||payload.season!=='2026/2027'||payload.round!==1||!Array.isArray(payload.matches)||payload.matches.length!==13)throw new Error('Некорректная структура результатов первого тура Лиги чемпионов');
-  for(const incoming of payload.matches){
-   const fixture=(UCL_FIXTURES[0]||[]).some(([a,b])=>a===incoming.home&&b===incoming.away);
-   if(incoming.round!==1||!fixture||!Number.isInteger(incoming.homeGoals)||!Number.isInteger(incoming.awayGoals)||incoming.homeGoals<0||incoming.awayGoals<0||!Array.isArray(incoming.scorers))throw new Error('Некорректный результат: '+(incoming.home||'?')+' — '+(incoming.away||'?'));
-   let homeScorerGoals=0,awayScorerGoals=0;
-   for(const scorer of incoming.scorers){
-    if(!scorer||typeof scorer.player!=='string'||!scorer.player.trim()||![incoming.home,incoming.away].includes(scorer.team)||!Number.isInteger(scorer.goals)||scorer.goals<1)throw new Error('Некорректная запись бомбардира матча '+incoming.home+' — '+incoming.away);
-    if(scorer.team===incoming.home)homeScorerGoals+=scorer.goals;else awayScorerGoals+=scorer.goals;
+ let added=0,scorersAdded=0,conflicts=0,failed=[];
+ for(let round=1;round<=5;round++){
+  const importId=roundImportIds[round];
+  if(db.ucl.imports.includes(importId))continue;
+  try{
+   const response=await fetch('data/ucl-rounds/2026-2027/round-'+round+'.json?v=20261222-01',{cache:'no-store'});
+   if(!response.ok)throw new Error('Файл результатов тура '+round+' Лиги чемпионов недоступен');
+   const payload=await response.json();
+   if(payload.schema!=='pesleague-ucl-round-results-v1'||payload.season!=='2026/2027'||payload.round!==round||!Array.isArray(payload.matches)||!payload.matches.length)throw new Error('Некорректная структура результатов тура '+round+' Лиги чемпионов');
+   for(const incoming of payload.matches){
+    const fixture=(UCL_FIXTURES[round-1]||[]).some(([a,b])=>a===incoming.home&&b===incoming.away);
+    if(incoming.round!==round||!fixture||!Number.isInteger(incoming.homeGoals)||!Number.isInteger(incoming.awayGoals)||incoming.homeGoals<0||incoming.awayGoals<0||!Array.isArray(incoming.scorers))throw new Error('Некорректный результат: '+(incoming.home||'?')+' — '+(incoming.away||'?'));
+    let homeScorerGoals=0,awayScorerGoals=0;
+    for(const scorer of incoming.scorers){
+     if(!scorer||typeof scorer.player!=='string'||!scorer.player.trim()||![incoming.home,incoming.away].includes(scorer.team)||!Number.isInteger(scorer.goals)||scorer.goals<1)throw new Error('Некорректная запись бомбардира матча '+incoming.home+' — '+incoming.away);
+     if(scorer.team===incoming.home)homeScorerGoals+=scorer.goals;else awayScorerGoals+=scorer.goals;
+    }
+    if(homeScorerGoals>incoming.homeGoals||awayScorerGoals>incoming.awayGoals)throw new Error('Число голов бомбардиров превышает счёт матча '+incoming.home+' — '+incoming.away);
    }
-   if(homeScorerGoals>incoming.homeGoals||awayScorerGoals>incoming.awayGoals)throw new Error('Число голов бомбардиров превышает счёт матча '+incoming.home+' — '+incoming.away);
-  }
-  let added=0,scorersAdded=0,conflicts=0;
-  for(const incoming of payload.matches){
-   const existing=db.ucl.matches.find(m=>m.round===1&&((m.home===incoming.home&&m.away===incoming.away)||(m.home===incoming.away&&m.away===incoming.home)));
-   if(!existing){db.ucl.matches.push({...incoming});added++;continue;}
-   const sameScore=existing.home===incoming.home
-    ?existing.homeGoals===incoming.homeGoals&&existing.awayGoals===incoming.awayGoals
-    :existing.homeGoals===incoming.awayGoals&&existing.awayGoals===incoming.homeGoals;
-   if(!sameScore){conflicts++;continue;}
-   if(!Array.isArray(existing.scorers)||!existing.scorers.length){existing.scorers=incoming.scorers;scorersAdded++;}
-  }
-  db.ucl.imports.push(importId);
-  localStorage.setItem(KEY,JSON.stringify(db));
-  renderUCL();
-  if(conflicts)console.warn('Импорт UCL: сохранены существующие результаты с конфликтующим счётом; не перезаписывались.',conflicts);
-  console.info('Импорт UCL: добавлено матчей',added,'добавлено списков бомбардиров',scorersAdded);
- }catch(error){console.warn('Не удалось импортировать результаты и бомбардиров UCL:',error);renderUCLScorers(selectedUCLRound||1);}
+   for(const incoming of payload.matches){
+    const existing=db.ucl.matches.find(m=>m.round===round&&((m.home===incoming.home&&m.away===incoming.away)||(m.home===incoming.away&&m.away===incoming.home)));
+    if(!existing){db.ucl.matches.push({...incoming});added++;continue;}
+    const sameScore=existing.home===incoming.home
+     ?existing.homeGoals===incoming.homeGoals&&existing.awayGoals===incoming.awayGoals
+     :existing.homeGoals===incoming.awayGoals&&existing.awayGoals===incoming.homeGoals;
+    if(!sameScore){conflicts++;continue;}
+    if((!Array.isArray(existing.scorers)||!existing.scorers.length)&&incoming.scorers.length){existing.scorers=incoming.scorers;scorersAdded++;}
+   }
+   db.ucl.imports.push(importId);
+  }catch(error){failed.push('Тур '+round+': '+error.message);console.warn('Не удалось импортировать тур '+round+' Лиги чемпионов:',error);}
+ }
+ localStorage.setItem(KEY,JSON.stringify(db));
+ renderUCL();
+ if(conflicts)console.warn('Импорт UCL: сохранены существующие результаты с конфликтующим счётом; не перезаписывались.',conflicts);
+ console.info('Импорт UCL: добавлено матчей',added,'добавлено списков бомбардиров',scorersAdded);
+ if(failed.length)console.warn(failed.join('; '));
 }
 let selectedUCLRound = null;
 function uclResultFor(round,home,away){
@@ -705,7 +709,7 @@ async function loadTopScorers(){
  renderUCLScorers(selectedUCLRound||1);
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m),isKnownFixture:(m)=>(FULL_FIXTURES[m.league]||[]).some(f=>f.round===m.round&&((f.home===m.home&&f.away===m.away)||(f.home===m.away&&f.away===m.home))),refresh:()=>{renderAll();loadTopScorers();}};
-renderUCL();renderAll();loadTopScorers();importUCLRound1Data();
+renderUCL();renderAll();loadTopScorers();importUCLRoundData();
 </script>
 <script src="openmatchday-feed-client.js?v=20261216-02"></script>
 <script src="manual-match-results-client.js?v=20261216-02"></script>
