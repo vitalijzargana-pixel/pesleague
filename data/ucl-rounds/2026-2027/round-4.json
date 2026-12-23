@@ -1,0 +1,117 @@
+{
+  "schema": "pesleague-ucl-round-results-v1",
+  "season": "2026/2027",
+  "round": 4,
+  "note": "Only real-world exact-pair matches already played and not involving owner-managed teams without screenshots. Scores with own goals retain the team score; own goals are omitted from scorers.",
+  "matches": [
+    {
+      "id": "ucl-r4-psv-atletico",
+      "round": 4,
+      "home": "ПСВ Эйндховен",
+      "away": "Атлетико Мадрид",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-12-09",
+      "sourceUrl": "https://www.psv.nl/en/match-center/wedstrijd/psv-atletico-madrid-09-12-2026?toplevel=timeline",
+      "scorers": [
+        {
+          "player": "Ricardo Pepi",
+          "team": "ПСВ Эйндховен",
+          "goals": 1
+        },
+        {
+          "player": "Alejandro Grimaldo",
+          "team": "Атлетико Мадрид",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r4-galatasaray-villa",
+      "round": 4,
+      "home": "Галатасарай",
+      "away": "Астон Вилла",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-24",
+      "sourceUrl": "https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/galatasaray-1-0-aston-villa/61463",
+      "scorers": [
+        {
+          "player": "Deniz Gül",
+          "team": "Галатасарай",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r4-arsenal-dortmund",
+      "round": 4,
+      "home": "Арсенал",
+      "away": "Боруссия Дортмунд",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-24",
+      "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/arsenal-fc-borussia-dortmund-match-report-highlights-matchday-5-40134",
+      "scorers": [
+        {
+          "player": "Viktor Gyökeres",
+          "team": "Арсенал",
+          "goals": 1
+        },
+        {
+          "player": "Maximilian Beier",
+          "team": "Боруссия Дортмунд",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r4-feyenoord-porto",
+      "round": 4,
+      "home": "Фейеноорд",
+      "away": "Порту",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-24",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/match/2049628/",
+      "scorers": []
+    },
+    {
+      "id": "ucl-r4-brugge-lens",
+      "round": 4,
+      "home": "Брюгге",
+      "away": "Ланс",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-21",
+      "sourceUrl": "https://www.uefa.com/newsfiles/UCL/2027/2049603_FR.pdf",
+      "scorers": [
+        {
+          "player": "Hans Vanaken",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "Joaquin Seys",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "Carlos Forbs",
+          "team": "Брюгге",
+          "goals": 1
+        }
+      ]
+    }
+  ]
+}
