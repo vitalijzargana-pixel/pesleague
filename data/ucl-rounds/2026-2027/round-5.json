@@ -1,0 +1,61 @@
+{
+  "schema": "pesleague-ucl-round-results-v1",
+  "season": "2026/2027",
+  "round": 5,
+  "note": "Only real-world exact-pair matches already played and not involving owner-managed teams without screenshots. Scores with own goals retain the team score; own goals are omitted from scorers.",
+  "matches": [
+    {
+      "id": "ucl-r5-napoli-brugge",
+      "round": 5,
+      "home": "Наполи",
+      "away": "Брюгге",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-12-09",
+      "sourceUrl": "https://sscnapoli.it/en/news/champions-league-match-report-napoli-club-brugge",
+      "scorers": [
+        {
+          "player": "Rasmus Højlund",
+          "team": "Наполи",
+          "goals": 1
+        },
+        {
+          "player": "Nicolò Tresoldi",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "Kevin De Bruyne",
+          "team": "Наполи",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r5-sporting-manutd",
+      "round": 5,
+      "home": "Спортинг",
+      "away": "Манчестер Юнайтед",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-25",
+      "sourceUrl": "https://www.manutd.com/en/news/match-report-sporting-lisbon-manchester-united-25-november-2026",
+      "scorers": [
+        {
+          "player": "Luis Suárez",
+          "team": "Спортинг",
+          "goals": 2
+        },
+        {
+          "player": "Bruno Fernandes",
+          "team": "Манчестер Юнайтед",
+          "goals": 2
+        }
+      ]
+    }
+  ]
+}
