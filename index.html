@@ -522,7 +522,6 @@ async function importUCLRoundData(){
  let added=0,scorersAdded=0,conflicts=0,failed=[];
  for(let round=1;round<=5;round++){
   const importId=roundImportIds[round];
-  if(db.ucl.imports.includes(importId))continue;
   try{
    const response=await fetch('data/ucl-rounds/2026-2027/round-'+round+'.json?v=20261222-01',{cache:'no-store'});
    if(!response.ok)throw new Error('Файл результатов тура '+round+' Лиги чемпионов недоступен');
