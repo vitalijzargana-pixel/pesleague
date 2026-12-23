@@ -1,0 +1,206 @@
+{
+  "schema": "pesleague-ucl-round-results-v1",
+  "season": "2026/2027",
+  "round": 2,
+  "note": "Only real-world exact-pair matches already played and not involving owner-managed teams without screenshots. Scores with own goals retain the team score; own goals are omitted from scorers.",
+  "matches": [
+    {
+      "id": "ucl-r2-brugge-villa",
+      "round": 2,
+      "home": "Брюгге",
+      "away": "Астон Вилла",
+      "homeGoals": 2,
+      "awayGoals": 3,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-09-08",
+      "sourceUrl": "https://www.premierleague.com/ar/news/4713139/club-brugge-2-3-aston-villa",
+      "scorers": [
+        {
+          "player": "Hugo Vetlesen",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "Nicolò Tresoldi",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "John McGinn",
+          "team": "Астон Вилла",
+          "goals": 1
+        },
+        {
+          "player": "Emiliano Buendía",
+          "team": "Астон Вилла",
+          "goals": 1
+        },
+        {
+          "player": "Nicolas Jackson",
+          "team": "Астон Вилла",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-lens-sporting",
+      "round": 2,
+      "home": "Ланс",
+      "away": "Спортинг",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-13",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/match/2049577--lens-vs-sporting-cp/",
+      "scorers": [
+        {
+          "player": "Luis Suárez",
+          "team": "Спортинг",
+          "goals": 1
+        },
+        {
+          "player": "Issa Doumbia",
+          "team": "Спортинг",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-villarreal-napoli",
+      "round": 2,
+      "home": "Вильярреал",
+      "away": "Наполи",
+      "homeGoals": 3,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-13",
+      "sourceUrl": "https://sscnapoli.it/en/news/champions-league-match-report-villarreal-napoli-3-1",
+      "scorers": [
+        {
+          "player": "Georges Mikautadze",
+          "team": "Вильярреал",
+          "goals": 1
+        },
+        {
+          "player": "Santiago Mouriño",
+          "team": "Вильярреал",
+          "goals": 1
+        },
+        {
+          "player": "Tani Oluwaseyi",
+          "team": "Вильярреал",
+          "goals": 1
+        },
+        {
+          "player": "Amir Rrahmani",
+          "team": "Наполи",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-arsenal-lille",
+      "round": 2,
+      "home": "Арсенал",
+      "away": "Лилль",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-13",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/match/2049572--arsenal-vs-lille/",
+      "scorers": [
+        {
+          "player": "Jurrien Timber",
+          "team": "Арсенал",
+          "goals": 1
+        },
+        {
+          "player": "Eberechi Eze",
+          "team": "Арсенал",
+          "goals": 1
+        },
+        {
+          "player": "Bukayo Saka",
+          "team": "Арсенал",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-porto-psv",
+      "round": 2,
+      "home": "Порту",
+      "away": "ПСВ Эйндховен",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-20",
+      "sourceUrl": "https://www.psv.nl/en/match-center/wedstrijd/fc-porto-psv-20-10-2026?toplevel=timeline",
+      "scorers": [
+        {
+          "player": "Guus Til",
+          "team": "ПСВ Эйндховен",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-como-manutd",
+      "round": 2,
+      "home": "Комо",
+      "away": "Манчестер Юнайтед",
+      "homeGoals": 4,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-21",
+      "sourceUrl": "https://www.manutd.com/en/matches/mens-team/calcio-como-1907-v-manchester-united-uefa-champions-league-20261021",
+      "scorers": [
+        {
+          "player": "Nico Paz",
+          "team": "Комо",
+          "goals": 2
+        },
+        {
+          "player": "Anastasios Douvikas",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Jacobo Ramón",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Joshua Zirkzee",
+          "team": "Манчестер Юнайтед",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r2-betis-feyenoord",
+      "round": 2,
+      "home": "Бетис",
+      "away": "Фейеноорд",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-21",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/match/2049609--real-betis-vs-feyenoord/",
+      "scorers": [
+        {
+          "player": "Isco",
+          "team": "Бетис",
+          "goals": 1
+        }
+      ]
+    }
+  ]
+}
