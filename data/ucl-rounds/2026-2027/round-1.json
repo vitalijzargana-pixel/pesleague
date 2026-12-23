@@ -1,0 +1,355 @@
+{
+  "schema": "pesleague-ucl-round-results-v1",
+  "season": "2026/2027",
+  "round": 1,
+  "note": "Six owner-team results and scorers are transcribed from user-provided eFootball screenshots. The other seven fixtures use real-world match results and credited scorers for the same club pairings; their reference match dates may differ from this custom PESLEAGUE round. Own goals are included in scores but excluded from individual scorer totals.",
+  "matches": [
+    {
+      "id": "ucl-r1-real-inter",
+      "round": 1,
+      "home": "Реал",
+      "away": "Интер",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Kylian Mbappé",
+          "team": "Реал",
+          "goals": 2
+        },
+        {
+          "player": "Marcus Thuram",
+          "team": "Интер",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-lille-betis",
+      "round": 1,
+      "home": "Лилль",
+      "away": "Бетис",
+      "homeGoals": 2,
+      "awayGoals": 3,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-09-08",
+      "referenceMatchday": 1,
+      "sourceUrl": "https://www.losc.fr/match/2026-2027/uefa-champions-league/lille-vs-real-betis",
+      "scorers": [
+        {
+          "player": "Ayase Ueda",
+          "team": "Лилль",
+          "goals": 1
+        },
+        {
+          "player": "Alexsandro",
+          "team": "Лилль",
+          "goals": 1
+        },
+        {
+          "player": "Marc Bartra",
+          "team": "Бетис",
+          "goals": 2
+        },
+        {
+          "player": "Troy Parrott",
+          "team": "Бетис",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-porto-city",
+      "round": 1,
+      "home": "Порту",
+      "away": "Манчестер Сити",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Pepê",
+          "team": "Порту",
+          "goals": 1
+        },
+        {
+          "player": "Erling Haaland",
+          "team": "Манчестер Сити",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-dortmund-villarreal",
+      "round": 1,
+      "home": "Боруссия Дортмунд",
+      "away": "Вильярреал",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-09-08",
+      "referenceMatchday": 1,
+      "sourceUrl": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/9/8/Late-Game-Urgency-Sees-BVB-Bag-First-Champions-League-Win.html",
+      "scorers": [
+        {
+          "player": "Santiago Mouriño",
+          "team": "Вильярреал",
+          "goals": 1
+        },
+        {
+          "player": "Serhou Guirassy",
+          "team": "Боруссия Дортмунд",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-napoli-arsenal",
+      "round": 1,
+      "home": "Наполи",
+      "away": "Арсенал",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-09-09",
+      "referenceMatchday": 1,
+      "sourceUrl": "https://sscnapoli.it/en/news/champions-league-match-report-napoli-arsenal-0-1",
+      "scorers": [
+        {
+          "player": "Martin Ødegaard",
+          "team": "Арсенал",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-sporting-galatasaray",
+      "round": 1,
+      "home": "Спортинг",
+      "away": "Галатасарай",
+      "homeGoals": 3,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-09-09",
+      "referenceMatchday": 1,
+      "sourceUrl": "https://www.tff.org/Default.aspx?ftxtId=51292&pageId=200",
+      "scorers": [
+        {
+          "player": "Geny Catamo",
+          "team": "Спортинг",
+          "goals": 1
+        },
+        {
+          "player": "Luis Suárez",
+          "team": "Спортинг",
+          "goals": 1
+        },
+        {
+          "player": "Rodrigo Zalazar",
+          "team": "Спортинг",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-fenerbahce-roma",
+      "round": 1,
+      "home": "Фенербахче",
+      "away": "Рома",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Romelu Lukaku",
+          "team": "Фенербахче",
+          "goals": 1
+        },
+        {
+          "player": "Matías Soulé",
+          "team": "Рома",
+          "goals": 1
+        },
+        {
+          "player": "Donyell Malen",
+          "team": "Рома",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-feyenoord-como",
+      "round": 1,
+      "home": "Фейеноорд",
+      "away": "Комо",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-14",
+      "referenceMatchday": 2,
+      "sourceUrl": "https://comofootball.com/en/feyenoord-v-como-1907-3-2-ucl-match-report/",
+      "scorers": [
+        {
+          "player": "Assane Diao",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Gjivai Zechiël",
+          "team": "Фейеноорд",
+          "goals": 1
+        },
+        {
+          "player": "Anis Hadj Moussa",
+          "team": "Фейеноорд",
+          "goals": 1
+        },
+        {
+          "player": "Tasos Douvikas",
+          "team": "Комо",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-psg-aston-villa",
+      "round": 1,
+      "home": "ПСЖ",
+      "away": "Астон Вилла",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Fabián Ruiz",
+          "team": "ПСЖ",
+          "goals": 1
+        },
+        {
+          "player": "Ferran Torres",
+          "team": "ПСЖ",
+          "goals": 1
+        },
+        {
+          "player": "Nicolas Jackson",
+          "team": "Астон Вилла",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-atletico-man-utd",
+      "round": 1,
+      "home": "Атлетико Мадрид",
+      "away": "Манчестер Юнайтед",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-13",
+      "referenceMatchday": 2,
+      "sourceUrl": "https://www.manutd.com/en/matches/mens-team/atletico-de-madrid-v-manchester-united-uefa-champions-league-20261013",
+      "scorers": [
+        {
+          "player": "Pablo Barrios",
+          "team": "Атлетико Мадрид",
+          "goals": 1
+        },
+        {
+          "player": "Ademola Lookman",
+          "team": "Атлетико Мадрид",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-liverpool-lens",
+      "round": 1,
+      "home": "Ливерпуль",
+      "away": "Ланс",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Dominik Szoboszlai",
+          "team": "Ливерпуль",
+          "goals": 1
+        },
+        {
+          "player": "Cody Gakpo",
+          "team": "Ливерпуль",
+          "goals": 1
+        },
+        {
+          "player": "Odsonne Édouard",
+          "team": "Ланс",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-psv-brugge",
+      "round": 1,
+      "home": "ПСВ Эйндховен",
+      "away": "Брюгге",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-04",
+      "referenceMatchday": 3,
+      "sourceUrl": "https://www.psv.nl/match-center/wedstrijd/psv-club-brugge-04-11-2026?toplevel=timeline",
+      "scorers": [
+        {
+          "player": "Kodai Sano",
+          "team": "ПСВ Эйндховен",
+          "goals": 1
+        },
+        {
+          "player": "Nicolo Tresoldi",
+          "team": "Брюгге",
+          "goals": 1
+        },
+        {
+          "player": "Carlos Forbs",
+          "team": "Брюгге",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r1-barcelona-marseille",
+      "round": 1,
+      "home": "Барселона",
+      "away": "Марсель",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot",
+      "scorers": [
+        {
+          "player": "Gabriel Jesus",
+          "team": "Барселона",
+          "goals": 1
+        },
+        {
+          "player": "Amine Gouiri",
+          "team": "Марсель",
+          "goals": 2
+        }
+      ]
+    }
+  ]
+}

@@ -491,6 +491,67 @@ const UCL_FIXTURES=[
  [["Комо","ПСЖ"],["Манчестер Юнайтед","Рома"],["ПСВ Эйндховен","Атлетико Мадрид"],["Галатасарай","Астон Вилла"],["Арсенал","Боруссия Дортмунд"],["Фейеноорд","Порту"],["Манчестер Сити","Наполи"],["Лилль","Реал"],["Ливерпуль","Бетис"],["Спортинг","Барселона"],["Интер","Марсель"],["Фенербахче","Вильярреал"],["Брюгге","Ланс"]],
  [["Наполи","Брюгге"],["Ланс","Манчестер Сити"],["Марсель","Ливерпуль"],["Интер","ПСВ Эйндховен"],["Реал","Порту"],["Спортинг","Манчестер Юнайтед"],["Атлетико Мадрид","Фенербахче"],["Вильярреал","ПСЖ"],["Галатасарай","Фейеноорд"],["Астон Вилла","Боруссия Дортмунд"],["Бетис","Арсенал"],["Барселона","Комо"],["Рома","Лилль"]]
 ];
+function renderUCLScorers(maxRound=selectedUCLRound||1){
+ const matches=(db.ucl.matches||[]).filter(m=>Number.isInteger(m.round)&&m.round>=1&&m.round<=maxRound&&Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals));
+ const teamGames=new Map(),players=new Map();
+ for(const match of matches){
+  const matchKey=String(match.round)+'|'+[match.home,match.away].sort().join('|');
+  for(const team of [match.home,match.away])teamGames.set(team,(teamGames.get(team)||0)+1);
+  for(const scorer of Array.isArray(match.scorers)?match.scorers:[]){
+   if(!scorer||typeof scorer.player!=='string'||!scorer.player.trim()||![match.home,match.away].includes(scorer.team)||!Number.isInteger(scorer.goals)||scorer.goals<1)continue;
+   const key=scorer.player.trim().toLocaleLowerCase('en')+'|'+scorer.team;
+   let row=players.get(key);
+   if(!row){row={player:scorer.player.trim(),team:scorer.team,goals:0,matches:new Set()};players.set(key,row);}
+   row.goals+=scorer.goals;row.matches.add(matchKey);
+  }
+ }
+ const sorted=[...players.values()].sort((a,b)=>b.goals-a.goals||a.player.localeCompare(b.player));
+ let previousGoals=null,previousPlace=0;
+ const rows=sorted.map((row,index)=>{
+  const place=row.goals===previousGoals?previousPlace:index+1;
+  previousGoals=row.goals;previousPlace=place;
+  const games=uclOwner(row.team)?(teamGames.get(row.team)||0):row.matches.size;
+  return {place,player:row.player,team:row.team,games,goals:row.goals};
+ });
+ renderScorers('scorers-ucl',rows,{note:'Сводка Лиги чемпионов до '+maxRound+'-го тура. Матчи команд Никитина и Зарганы внесены по скриншотам; остальные результаты и голы — по реальным матчам указанных пар. Автоголы в личный зачёт не включены.'});
+}
+async function importUCLRound1Data(){
+ const importId='2026-27-ucl-round-1-results-scorers-v1';
+ db.ucl=db.ucl||{};db.ucl.matches=Array.isArray(db.ucl.matches)?db.ucl.matches:[];
+ db.ucl.imports=Array.isArray(db.ucl.imports)?db.ucl.imports:[];
+ if(db.ucl.imports.includes(importId)){renderUCLScorers(selectedUCLRound||1);return;}
+ try{
+  const response=await fetch('data/ucl-rounds/2026-2027/round-1.json?v=20261223-01',{cache:'no-store'});
+  if(!response.ok)throw new Error('Файл результатов первого тура Лиги чемпионов недоступен');
+  const payload=await response.json();
+  if(payload.schema!=='pesleague-ucl-round-results-v1'||payload.season!=='2026/2027'||payload.round!==1||!Array.isArray(payload.matches)||payload.matches.length!==13)throw new Error('Некорректная структура результатов первого тура Лиги чемпионов');
+  for(const incoming of payload.matches){
+   const fixture=(UCL_FIXTURES[0]||[]).some(([a,b])=>a===incoming.home&&b===incoming.away);
+   if(incoming.round!==1||!fixture||!Number.isInteger(incoming.homeGoals)||!Number.isInteger(incoming.awayGoals)||incoming.homeGoals<0||incoming.awayGoals<0||!Array.isArray(incoming.scorers))throw new Error('Некорректный результат: '+(incoming.home||'?')+' — '+(incoming.away||'?'));
+   let homeScorerGoals=0,awayScorerGoals=0;
+   for(const scorer of incoming.scorers){
+    if(!scorer||typeof scorer.player!=='string'||!scorer.player.trim()||![incoming.home,incoming.away].includes(scorer.team)||!Number.isInteger(scorer.goals)||scorer.goals<1)throw new Error('Некорректная запись бомбардира матча '+incoming.home+' — '+incoming.away);
+    if(scorer.team===incoming.home)homeScorerGoals+=scorer.goals;else awayScorerGoals+=scorer.goals;
+   }
+   if(homeScorerGoals>incoming.homeGoals||awayScorerGoals>incoming.awayGoals)throw new Error('Число голов бомбардиров превышает счёт матча '+incoming.home+' — '+incoming.away);
+  }
+  let added=0,scorersAdded=0,conflicts=0;
+  for(const incoming of payload.matches){
+   const existing=db.ucl.matches.find(m=>m.round===1&&((m.home===incoming.home&&m.away===incoming.away)||(m.home===incoming.away&&m.away===incoming.home)));
+   if(!existing){db.ucl.matches.push({...incoming});added++;continue;}
+   const sameScore=existing.home===incoming.home
+    ?existing.homeGoals===incoming.homeGoals&&existing.awayGoals===incoming.awayGoals
+    :existing.homeGoals===incoming.awayGoals&&existing.awayGoals===incoming.homeGoals;
+   if(!sameScore){conflicts++;continue;}
+   if(!Array.isArray(existing.scorers)||!existing.scorers.length){existing.scorers=incoming.scorers;scorersAdded++;}
+  }
+  db.ucl.imports.push(importId);
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderUCL();
+  if(conflicts)console.warn('Импорт UCL: сохранены существующие результаты с конфликтующим счётом; не перезаписывались.',conflicts);
+  console.info('Импорт UCL: добавлено матчей',added,'добавлено списков бомбардиров',scorersAdded);
+ }catch(error){console.warn('Не удалось импортировать результаты и бомбардиров UCL:',error);renderUCLScorers(selectedUCLRound||1);}
+}
 let selectedUCLRound = null;
 function uclResultFor(round,home,away){
  return (db.ucl.matches||[]).find(m=>m.round===round&&((m.home===home&&m.away===away)||(m.home===away&&m.away===home))&&Number.isInteger(m.homeGoals)&&Number.isInteger(m.awayGoals)&&m.homeGoals>=0&&m.awayGoals>=0);
@@ -519,8 +580,8 @@ function renderUCL(){
  const rows=uclStats(selected);
  const closed=uclRoundIsComplete(selected);
  document.getElementById('uclTable').innerHTML=`<h3 style="margin-top:16px">Турнирная таблица</h3><div class="standings-toolbar"><label for="uclRoundFilter">Показать статистику по туру:</label><select id="uclRoundFilter">${UCL_FIXTURES.map((round,i)=>`<option value="${i+1}" ${i+1===selected?'selected':''}>${i+1} тур</option>`).join('')}</select><span class="hint">Всего 5 туров</span></div><div class="round-status" id="uclRoundStatus">${closed?'Тур '+selected+' закрыт полностью.':'Тур '+selected+' ещё не закрыт полностью — учитываются только уже внесённые результаты до этого тура.'}</div><div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>И</th><th>Г</th><th>РМ</th><th>О</th><th>В</th><th>Н</th><th>П</th></tr></thead><tbody>${rows.map((r,i)=>{const o=uclOwner(r.team);return `<tr class="owner-row-${o}"><td>${i+1}</td><td class="team"><div class="teamcell">${teamMark(r.team)}<span class="teamname ${ownerClass(o)}" title="${safe(r.team)}">${safe(r.team)}</span></div></td><td>${r.p}</td><td title="Забитые : пропущенные">${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td></tr>`}).join('')}</tbody></table></div>`;
- document.getElementById('uclRounds').innerHTML=`<div class="panel" style="margin-top:10px"><h3>Матчи выбранного тура — ${selected} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${(UCL_FIXTURES[selected-1]||[]).map(([a,b])=>{const result=uclResultFor(selected,a,b);let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b class="teamname ${ownerClass(uclOwner(a))}">${safe(a)}</b></span><span class="ucl-vs" title="${result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':''}">${score}${result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':''}</span><span class="ucl-club right"><b class="teamname ${ownerClass(uclOwner(b))}">${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`;
-
+ document.getElementById('uclRounds').innerHTML=`<div class="panel" style="margin-top:10px"><h3>Матчи выбранного тура — ${selected} <span class="muted" style="font-weight:400;font-size:11px">· 13 матчей</span></h3><div class="ucl-fixtures">${(UCL_FIXTURES[selected-1]||[]).map(([a,b])=>{const result=uclResultFor(selected,a,b);let score='—';if(result)score=result.home===a?`${result.homeGoals}:${result.awayGoals}`:`${result.awayGoals}:${result.homeGoals}`;return `<div class="ucl-fixture"><span class="ucl-club">${teamMark(a)}<b class="teamname ${ownerClass(uclOwner(a))}">${safe(a)}</b></span><span class="ucl-vs" title="${result?.sourceProvider==='verified-user-screenshot'?'Подтверждено скриншотом':result?.sourceProvider==='real-world-official'?'Результат и бомбардиры реального матча':result?.source==='manual-test'?'ТЕСТ · ручной счёт':result?.source==='UEFA-test'?'UEFA · реальный счёт':''}">${score}${result?.sourceProvider==='verified-user-screenshot'?'<small style="display:block;font-size:8px">СКРИНШОТ</small>':result?.sourceProvider==='real-world-official'?'<small style="display:block;font-size:8px">РЕАЛЬНЫЙ МАТЧ</small>':result?.source==='manual-test'?'<small style="display:block;font-size:8px">ТЕСТ</small>':result?.source==='UEFA-test'?'<small style="display:block;font-size:8px">UEFA</small>':''}</span><span class="ucl-club right"><b class="teamname ${ownerClass(uclOwner(b))}">${safe(b)}</b>${teamMark(b)}</span></div>`}).join('')}</div></div>`;
+ renderUCLScorers(selected);
 }
 
 const PENALTY_OWNERS=[['nikitin','Никитин'],['zargana','Заргана']];
@@ -641,10 +702,10 @@ async function loadTopScorers(){
    renderScorers('scorers-'+key,[],{emptyText:'Проверенная сводка до '+round+'-го тура ещё не собрана.'});
   }
  }
- renderScorers('scorers-ucl',[],{emptyText:'Статистика бомбардиров Лиги чемпионов будет подключена отдельным этапом после проверки покрытия матчей.'});
+ renderUCLScorers(selectedUCLRound||1);
 }
 window.pesleagueOpenMatchdayAPI={getDb:()=>db,save:()=>save(),validate:(m)=>validate(m),matchIsManualRequired:(m)=>matchIsManualRequired(m),isKnownFixture:(m)=>(FULL_FIXTURES[m.league]||[]).some(f=>f.round===m.round&&((f.home===m.home&&f.away===m.away)||(f.home===m.away&&f.away===m.home))),refresh:()=>{renderAll();loadTopScorers();}};
-renderUCL();renderAll();loadTopScorers();
+renderUCL();renderAll();loadTopScorers();importUCLRound1Data();
 </script>
 <script src="openmatchday-feed-client.js?v=20261216-02"></script>
 <script src="manual-match-results-client.js?v=20261216-02"></script>
