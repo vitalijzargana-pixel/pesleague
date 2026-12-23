@@ -1,0 +1,193 @@
+{
+  "schema": "pesleague-ucl-round-results-v1",
+  "season": "2026/2027",
+  "round": 3,
+  "note": "Only real-world exact-pair matches already played and not involving owner-managed teams without screenshots. Scores with own goals retain the team score; own goals are omitted from scorers.",
+  "matches": [
+    {
+      "id": "ucl-r3-villa-fenerbahce",
+      "round": 3,
+      "home": "Астон Вилла",
+      "away": "Фенербахче",
+      "homeGoals": 6,
+      "awayGoals": 0,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-14",
+      "sourceUrl": "https://www.premierleague.com/en/news/4737205/aston-villa-6-0-fenerbahce",
+      "scorers": [
+        {
+          "player": "Johan Manzambi",
+          "team": "Астон Вилла",
+          "goals": 1
+        },
+        {
+          "player": "Nicolas Jackson",
+          "team": "Астон Вилла",
+          "goals": 2
+        },
+        {
+          "player": "Ross Barkley",
+          "team": "Астон Вилла",
+          "goals": 2
+        },
+        {
+          "player": "Tammy Abraham",
+          "team": "Астон Вилла",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r3-lille-galatasaray",
+      "round": 3,
+      "home": "Лилль",
+      "away": "Галатасарай",
+      "homeGoals": 2,
+      "awayGoals": 4,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-10-21",
+      "sourceUrl": "https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/lille-2-4-galatasaray/61191",
+      "scorers": [
+        {
+          "player": "Soriba Diaoune",
+          "team": "Лилль",
+          "goals": 2
+        },
+        {
+          "player": "Yunus Akgün",
+          "team": "Галатасарай",
+          "goals": 1
+        },
+        {
+          "player": "Aleksey Batrakov",
+          "team": "Галатасарай",
+          "goals": 1
+        },
+        {
+          "player": "Victor Osimhen",
+          "team": "Галатасарай",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r3-lens-como",
+      "round": 3,
+      "home": "Ланс",
+      "away": "Комо",
+      "homeGoals": 1,
+      "awayGoals": 9,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-04",
+      "sourceUrl": "https://www.comofootball.com/rc-lens-como-1907-1-9-match-report-uefa-champions-league/",
+      "scorers": [
+        {
+          "player": "Ruben Aguilar",
+          "team": "Ланс",
+          "goals": 1
+        },
+        {
+          "player": "Nico Paz",
+          "team": "Комо",
+          "goals": 2
+        },
+        {
+          "player": "Anastasios Douvikas",
+          "team": "Комо",
+          "goals": 3
+        },
+        {
+          "player": "Lucas da Cunha",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Martin Baturina",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Mattia Liberali",
+          "team": "Комо",
+          "goals": 1
+        },
+        {
+          "player": "Matteo Papaccioli",
+          "team": "Комо",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r3-porto-napoli",
+      "round": 3,
+      "home": "Порту",
+      "away": "Наполи",
+      "homeGoals": 4,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-04",
+      "sourceUrl": "https://sscnapoli.it/en/news/champions-league-match-report-porto-napoli-4-1",
+      "scorers": [
+        {
+          "player": "Jan Bednarek",
+          "team": "Порту",
+          "goals": 1
+        },
+        {
+          "player": "Scott McTominay",
+          "team": "Наполи",
+          "goals": 1
+        },
+        {
+          "player": "Gabri Veiga",
+          "team": "Порту",
+          "goals": 1
+        },
+        {
+          "player": "Jakub Kiwior",
+          "team": "Порту",
+          "goals": 1
+        },
+        {
+          "player": "Samu Aghehowa",
+          "team": "Порту",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "id": "ucl-r3-dortmund-betis",
+      "round": 3,
+      "home": "Боруссия Дортмунд",
+      "away": "Бетис",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "source": "real-world-reference",
+      "sourceProvider": "real-world-official",
+      "referenceDate": "2026-11-04",
+      "sourceUrl": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/4/BVB-Earns-Hard-Fought-Victory-Over-Betis.html",
+      "scorers": [
+        {
+          "player": "Fábio Silva",
+          "team": "Боруссия Дортмунд",
+          "goals": 1
+        },
+        {
+          "player": "Aitor Ruibal",
+          "team": "Бетис",
+          "goals": 1
+        },
+        {
+          "player": "Konstantinos Karetsas",
+          "team": "Боруссия Дортмунд",
+          "goals": 1
+        }
+      ]
+    }
+  ]
+}
