@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-22 11:49 UTC",
+  "updated_at": "2026-12-23 11:40 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -1204,7 +1204,7 @@
       "competition": "Serie A",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 63,
+      "scorer_count": 64,
       "scorers": [
         {
           "player": "Malen Donyell",
@@ -1294,6 +1294,15 @@
           "team_id": "8Sa8HInO",
           "team_logo": "https://static.flashscore.com/res/image/data/htYjIjFa-KtCfnbWp.png",
           "appearances": 13,
+          "goals": 6
+        },
+        {
+          "player": "Isaksen Gustav",
+          "player_id": "d0vohCHH",
+          "team": "Lazio",
+          "team_id": "URcSl02h",
+          "team_logo": "https://static.flashscore.com/res/image/data/zXqymff5-EaFfQ9z6.png",
+          "appearances": 16,
           "goals": 6
         },
         {
