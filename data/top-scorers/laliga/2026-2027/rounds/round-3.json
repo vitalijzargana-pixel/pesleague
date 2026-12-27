@@ -1457,5 +1457,29 @@
       }
     ],
     "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
-  }
+  },
+  "manual_user_round3_scorers": [
+    {
+      "player_id": "manual-r3-laliga-pedri",
+      "player_name": "Pedri",
+      "goals": 1,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-laliga-barcelona"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    }
+  ]
 }
