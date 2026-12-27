@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 26,
   "selected_round_completed_matches": 8,
-  "goals_total": 73,
+  "goals_total": 79,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -68,6 +68,30 @@
       "matches_played": 3,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "hMMX02Fm",
+      "player_name": "Marcus Thuram",
+      "goals": 3,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 3
+        }
+      ],
+      "team_name": "Inter",
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes",
+      "matches_played_match_ids": [
+        "user-round-3-seriea-inter"
+      ],
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "0WWy1lhR",
@@ -184,8 +208,32 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
-      "player_id": "hMMX02Fm",
-      "player_name": "Marcus Thuram",
+      "player_id": "manual-r3-seriea-kenanyldz",
+      "player_name": "Kenan Yıldız",
+      "goals": 2,
+      "team_ids": [
+        "C06aJvIB"
+      ],
+      "teams": [
+        {
+          "team_id": "C06aJvIB",
+          "team_name": "Juventus",
+          "goals": 2
+        }
+      ],
+      "team_name": "Juventus",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-juventus"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
       "goals": 2,
       "team_ids": [
         "Iw7eKK25"
@@ -198,9 +246,14 @@
         }
       ],
       "team_name": "Inter",
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_rule": "validated_match_minutes",
+      "matches_played_match_ids": [
+        "user-round-3-seriea-inter"
+      ],
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "fXK87Cpf",
@@ -315,6 +368,30 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r3-seriea-christianpulisic",
+      "player_name": "Christian Pulisic",
+      "goals": 1,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "team_name": "Milan",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-milan"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "xfB3Fqzl",
@@ -448,6 +525,30 @@
       "matches_played": 3,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r3-seriea-giovane",
+      "player_name": "Giovane",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "team_name": "Napoli",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-napoli"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "6m566fII",
@@ -636,25 +737,6 @@
       ],
       "team_name": "Frosinone",
       "matches_played": 3,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
-    },
-    {
-      "player_id": "QHk1CXUh",
-      "player_name": "Lautaro Martínez",
-      "goals": 1,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 1
-        }
-      ],
-      "team_name": "Inter",
-      "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
     },
@@ -1422,5 +1504,56 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round3": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Juventus",
+        "away": "Milan",
+        "score": [
+          2,
+          1
+        ],
+        "scorers": [
+          {
+            "player": "Kenan Yıldız",
+            "team": "Juventus",
+            "goals": 2
+          },
+          {
+            "player": "Christian Pulisic",
+            "team": "Milan",
+            "goals": 1
+          }
+        ]
+      },
+      {
+        "home": "Inter",
+        "away": "Napoli",
+        "score": [
+          2,
+          1
+        ],
+        "scorers": [
+          {
+            "player": "Marcus Thuram",
+            "team": "Inter",
+            "goals": 1
+          },
+          {
+            "player": "Lautaro Martínez",
+            "team": "Inter",
+            "goals": 1
+          },
+          {
+            "player": "Giovane",
+            "team": "Napoli",
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
+  }
 }
