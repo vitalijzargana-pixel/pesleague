@@ -666,7 +666,8 @@ async function loadTopScorers(){
      const manualBlock=sourceSnapshot['manual_user_round'+sourceRound]||null;
      if(sourceRound===2&&manualBlock)manualRound2=manualBlock;
      if(sourceRound===3&&manualBlock)manualRound3=manualBlock;
-     for(const source of (sourceSnapshot.scorers||[])){
+     const roundRows=sourceSnapshot['manual_user_round'+sourceRound+'_scorers']||sourceSnapshot.scorers||[];
+     for(const source of roundRows){
       const manualPrefix='user-round-'+sourceRound+'-';
       const sourceIds=(source.matches_played_match_ids||[]).map(String).filter(id=>id.startsWith(manualPrefix));
       if(!sourceIds.length)continue;
