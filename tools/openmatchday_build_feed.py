@@ -10,6 +10,8 @@ import csv
 import io
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -103,16 +105,34 @@ def fetch_rows(league: str, cfg: dict) -> list[dict[str, str]]:
     request = urllib.request.Request(
         url, headers={"User-Agent": "PESLEAGUE-HUB-Open-Matchday/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=40) as response:
-        if response.status != 200:
-            raise RuntimeError(f"{league}: upstream HTTP {response.status}")
-        payload = response.read().decode("utf-8-sig")
+    payload = None
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"{league}: upstream HTTP {response.status}")
+                payload = response.read().decode("utf-8-sig")
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504} or attempt == 4:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = min(30, max(1, int(retry_after))) if retry_after else 2 ** (attempt + 1)
+            except ValueError:
+                delay = 2 ** (attempt + 1)
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 4:
+                raise
+            time.sleep(2 ** (attempt + 1))
+    if payload is None:
+        raise RuntimeError(f"{league}: upstream CSV unavailable after retries")
     reader = csv.DictReader(io.StringIO(payload))
     missing = REQUIRED - set(reader.fieldnames or [])
     if missing:
         raise RuntimeError(f"{league}: missing CSV columns {sorted(missing)}")
     return list(reader)
-
 
 def normalize_team(league: str, name: str) -> str:
     cfg = LEAGUES[league]
