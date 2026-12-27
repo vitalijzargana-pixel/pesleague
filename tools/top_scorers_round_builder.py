@@ -251,7 +251,11 @@ def build_from_directory(data_root, competition, season, selected_round):
                 and isinstance(ri.get("round_number"), int) and ri["round_number"] <= selected_round):
             path = Path(entry["raw_path"])
             if not path.exists():
-                path = Path.cwd() / path
+                evidence_root = Path(data_root).parent.parent
+                candidates = (evidence_root / path, Path.cwd() / path)
+                path = next((candidate for candidate in candidates if candidate.exists()), path)
+            if not path.exists():
+                raise RoundBuildError(f"missing raw snapshot for {mid}: {path}")
             raw[str(mid)] = json.loads(path.read_text("utf-8"))
     manual_path = root / "manual.json"
     manual = json.loads(manual_path.read_text("utf-8")).get("matches", {}) if manual_path.exists() else {}
