@@ -119,50 +119,6 @@
       "date": "2026-12-22",
       "round_number": 2
     },
-    "OvnzmiZQ": {
-      "status": "manual_verified",
-      "competition": "ligue-1",
-      "season": "2026-2027",
-      "match_id": "OvnzmiZQ",
-      "covered_team_ids": [
-        "pfDZL71o",
-        "CjhkPw0k"
-      ],
-      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
-      "fixture_identity": "exact_home_away",
-      "player_goals": [
-        {
-          "player_id": "manual-r2-fabi-n-ruiz",
-          "player_name": "Fabián Ruiz",
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        },
-        {
-          "player_id": "manual-r2-ferran-torres",
-          "player_name": "Ferran Torres",
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        },
-        {
-          "player_id": "manual-r2-vitinha",
-          "player_name": "Vitinha",
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        }
-      ],
-      "player_appearances": [],
-      "home": "Lille",
-      "away": "Paris Saint-Germain",
-      "home_team_id": "pfDZL71o",
-      "away_team_id": "CjhkPw0k",
-      "home_score": 0,
-      "away_score": 4,
-      "date": "2026-12-22",
-      "round_number": 2
-    },
     "88oKeLHb": {
       "status": "manual_verified",
       "competition": "ligue-1",
@@ -264,6 +220,50 @@
       "away_score": 1,
       "date": "2026-12-22",
       "round_number": 3
+    },
+    "INhYSVse": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "INhYSVse",
+      "covered_team_ids": [
+        "pfDZL71o",
+        "CjhkPw0k"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-fabi-n-ruiz",
+          "player_name": "Fabián Ruiz",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-ferran-torres",
+          "player_name": "Ferran Torres",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-vitinha",
+          "player_name": "Vitinha",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Lille",
+      "away": "Paris Saint-Germain",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "CjhkPw0k",
+      "home_score": 0,
+      "away_score": 4,
+      "date": "2026-12-22",
+      "round_number": 2
     }
   }
 }
