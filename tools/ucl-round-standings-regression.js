@@ -47,6 +47,7 @@ const context = {
   UCL_TEAMS: teams, UCL_FIXTURES: fixtures, db: { ucl: { matches } },
   teamMark: () => '', ownerClass: value => value ? 'owner-' + value : '',
   safe: value => String(value),
+  renderUCLScorers: () => {},
   document: { getElementById(id) {
     if (!nodes[id]) nodes[id] = { innerHTML: '', textContent: '', value: '', addEventListener(type, fn) { this.handlers = this.handlers || {}; this.handlers[type] = fn; } };
     return nodes[id];
@@ -72,6 +73,9 @@ assert.match(nodes.uclTable.innerHTML, /Тур 5 ещё не закрыт пол
   'incomplete selected UCL round must remain marked open');
 assert.match(nodes.uclRounds.innerHTML, /Матчи выбранного тура — 5/,
   'UCL fixtures panel must switch to the selected round');
+assert.ok(html.includes('data-scorers-toggle="ucl"'), 'UCL scorer toggle must be present');
+assert.ok(html.includes("button.textContent=active?'К таблице':'Бомбардиры'"),
+  'UCL toggle must switch both directions');
 
 console.log(JSON.stringify({
   status: 'PASS',

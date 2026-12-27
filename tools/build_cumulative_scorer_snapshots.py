@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from top_scorers_round_builder import CONTROLLED_TEAM_IDS, build_from_directory
+from top_scorers_round_builder import OWNED_TEAMS, build_from_directory
 
 
 EXPECTED_MATCHES_PER_ROUND = {
@@ -52,7 +52,6 @@ def build_all(data_root, season="2026-2027"):
                 and isinstance(record.get("round_number"), int)
                 and record["round_number"] <= number
             }
-            controlled_ids = CONTROLLED_TEAM_IDS.get(competition, set())
             expected_matches = 0
             expected_round_matches = 0
             for mid, entry in (index.get("matches") or {}).items():
@@ -60,7 +59,21 @@ def build_all(data_root, season="2026-2027"):
                 rn = round_info.get("round_number")
                 if entry.get("state") != "validated" or round_info.get("stage") != "regular" or not isinstance(rn, int) or rn > number:
                     continue
-                controlled_fixture = bool({str(entry.get("home_team_id") or ""), str(entry.get("away_team_id") or "")} & controlled_ids)
+                fixture_names = {
+                    str(entry.get("home_team_name") or ""),
+                    str(entry.get("away_team_name") or ""),
+                }
+                raw_path = entry.get("raw_path")
+                if raw_path:
+                    raw_file = Path(data_root) / competition / season / raw_path.split("/" + competition + "/" + season + "/", 1)[-1]
+                    if raw_file.exists():
+                        raw = json.loads(raw_file.read_text("utf-8"))
+                        raw_match = raw.get("raw_match") or {}
+                        fixture_names.update({
+                            str((raw_match.get("home") or {}).get("name") or ""),
+                            str((raw_match.get("away") or {}).get("name") or ""),
+                        })
+                controlled_fixture = bool(fixture_names & OWNED_TEAMS.get(competition, set()))
                 if controlled_fixture and str(mid) not in verified_manual_ids:
                     continue
                 expected_matches += 1

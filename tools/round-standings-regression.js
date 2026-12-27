@@ -4,13 +4,37 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const leagueMatch = html.match(/const LEAGUES=(\{[\s\S]*?\});\s*const FULL_FIXTURES=/);
-const fixtureMatch = html.match(/const FULL_FIXTURES=(\{[\s\S]*?\});\n/);
-const ownerMatch = html.match(/const OWNERS=(\{[\s\S]*?\});\s*\/\/ Короткие/);
+function extractObject(name) {
+  const marker = `const ${name}=`;
+  const markerAt = html.indexOf(marker);
+  assert.ok(markerAt >= 0, `${name} must be present`);
+  const start = html.indexOf('{', markerAt + marker.length);
+  assert.ok(start >= 0, `${name} object must be present`);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const char = html[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"') { quote = char; continue; }
+    if (char === '{') depth++;
+    else if (char === '}') {
+      depth--;
+      if (depth === 0) return html.slice(start, i + 1);
+    }
+  }
+  assert.fail(`${name} object is not closed`);
+}
+const leagueMatch = extractObject('LEAGUES');
+const fixtureMatch = extractObject('FULL_FIXTURES');
+const ownerMatch = extractObject('OWNERS');
 assert.ok(leagueMatch && fixtureMatch && ownerMatch, 'league, fixture and owner config must be present');
 
-const config = vm.runInNewContext('({LEAGUES:' + leagueMatch[1] + ',OWNERS:' + ownerMatch[1] + '})');
-const fixtures = JSON.parse(fixtureMatch[1]);
+const config = vm.runInNewContext('({LEAGUES:' + leagueMatch + ',OWNERS:' + ownerMatch + '})');
+const fixtures = JSON.parse(fixtureMatch);
 const start = html.indexOf('function fixtureResult(');
 const end = html.indexOf('function renderMatch(', start);
 assert.ok(start >= 0 && end > start, 'round-aware standings functions must exist');
