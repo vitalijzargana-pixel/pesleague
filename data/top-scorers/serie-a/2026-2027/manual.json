@@ -95,6 +95,175 @@
       "away_score": 3,
       "date": "2026-08-23",
       "round_number": 1
+    },
+    "fciFyZo2": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "fciFyZo2",
+      "covered_team_ids": [
+        "8Sa8HInO",
+        "MkPmVv50"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-gon-alo-ramos",
+          "player_name": "Gonçalo Ramos",
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 2
+        },
+        {
+          "player_id": "manual-r2-ruben-loftus-cheek",
+          "player_name": "Ruben Loftus-Cheek",
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-lamine-fanne",
+          "player_name": "Lamine Fanne",
+          "team_id": "MkPmVv50",
+          "team_name": "Venezia",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-lion-lauberbach",
+          "player_name": "Lion Lauberbach",
+          "team_id": "MkPmVv50",
+          "team_name": "Venezia",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Milan",
+      "away": "Venezia",
+      "home_team_id": "8Sa8HInO",
+      "away_team_id": "MkPmVv50",
+      "home_score": 3,
+      "away_score": 2,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "U9xYyrto": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "U9xYyrto",
+      "covered_team_ids": [
+        "SCGVmKHb",
+        "Iw7eKK25"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-kevin-carlos",
+          "player_name": "Kevin Carlos",
+          "team_id": "SCGVmKHb",
+          "team_name": "Cagliari",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-ange-yoan-bonny",
+          "player_name": "Ange-Yoan Bonny",
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Cagliari",
+      "away": "Inter",
+      "home_team_id": "SCGVmKHb",
+      "away_team_id": "Iw7eKK25",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "G4XZ0kFD": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "G4XZ0kFD",
+      "covered_team_ids": [
+        "C06aJvIB",
+        "8Sa8HInO"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r3-seriea-kenanyldz",
+          "player_name": "Kenan Yıldız",
+          "team_id": "C06aJvIB",
+          "team_name": "Juventus",
+          "goals": 2
+        },
+        {
+          "player_id": "manual-r3-seriea-christianpulisic",
+          "player_name": "Christian Pulisic",
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Juventus",
+      "away": "Milan",
+      "home_team_id": "C06aJvIB",
+      "away_team_id": "8Sa8HInO",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-12-22",
+      "round_number": 3
+    },
+    "8vUR2Bp1": {
+      "status": "manual_verified",
+      "competition": "serie-a",
+      "season": "2026-2027",
+      "match_id": "8vUR2Bp1",
+      "covered_team_ids": [
+        "Iw7eKK25",
+        "69Dxbc61"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "hMMX02Fm",
+          "player_name": "Marcus Thuram",
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        },
+        {
+          "player_id": "QHk1CXUh",
+          "player_name": "Lautaro Martínez",
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-seriea-giovane",
+          "player_name": "Giovane",
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Inter",
+      "away": "Napoli",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "69Dxbc61",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-12-22",
+      "round_number": 3
     }
   }
 }

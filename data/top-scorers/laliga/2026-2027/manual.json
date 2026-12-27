@@ -95,6 +95,139 @@
       "away_score": 0,
       "date": "2026-08-26",
       "round_number": 1
+    },
+    "l8fgco7b": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "l8fgco7b",
+      "covered_team_ids": [
+        "QFfPdh1J",
+        "W8mj7MDD"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-roberto-fern-ndez",
+          "player_name": "Roberto Fernández",
+          "team_id": "QFfPdh1J",
+          "team_name": "Espanyol",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-kylian-mbapp-",
+          "player_name": "Kylian Mbappé",
+          "team_id": "W8mj7MDD",
+          "team_name": "Real Madrid",
+          "goals": 2
+        }
+      ],
+      "player_appearances": [],
+      "home": "Espanyol",
+      "away": "Real Madrid",
+      "home_team_id": "QFfPdh1J",
+      "away_team_id": "W8mj7MDD",
+      "home_score": 1,
+      "away_score": 2,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "Gfdoa7xn": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "Gfdoa7xn",
+      "covered_team_ids": [
+        "4jl02tPF",
+        "SKbpVP5K"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-ezequiel-ponce",
+          "player_name": "Ezequiel Ponce",
+          "team_id": "4jl02tPF",
+          "team_name": "Elche",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-karim-adeyemi",
+          "player_name": "Karim Adeyemi",
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-raphinha",
+          "player_name": "Raphinha",
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Elche",
+      "away": "Barcelona",
+      "home_team_id": "4jl02tPF",
+      "away_team_id": "SKbpVP5K",
+      "home_score": 1,
+      "away_score": 2,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "K8SaDccd": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "K8SaDccd",
+      "covered_team_ids": [
+        "W8mj7MDD",
+        "25tIqYiJ"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [],
+      "player_appearances": [],
+      "home": "Real Madrid",
+      "away": "Málaga",
+      "home_team_id": "W8mj7MDD",
+      "away_team_id": "25tIqYiJ",
+      "home_score": 0,
+      "away_score": 0,
+      "date": "2026-12-22",
+      "round_number": 3
+    },
+    "GvI6ON5c": {
+      "status": "manual_verified",
+      "competition": "laliga",
+      "season": "2026-2027",
+      "match_id": "GvI6ON5c",
+      "covered_team_ids": [
+        "SKbpVP5K",
+        "8bcjFy6O"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r3-laliga-pedri",
+          "player_name": "Pedri",
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Barcelona",
+      "away": "Rayo Vallecano",
+      "home_team_id": "SKbpVP5K",
+      "away_team_id": "8bcjFy6O",
+      "home_score": 1,
+      "away_score": 0,
+      "date": "2026-12-22",
+      "round_number": 3
     }
   }
 }

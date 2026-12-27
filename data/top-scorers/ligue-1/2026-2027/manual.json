@@ -88,6 +88,182 @@
       "away_score": 1,
       "date": "2026-08-23",
       "round_number": 1
+    },
+    "IsqSlD4E": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "IsqSlD4E",
+      "covered_team_ids": [
+        "2akflumR",
+        "CIEe04GT"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-corentin-tolisso",
+          "player_name": "Corentin Tolisso",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Lyon",
+      "away": "Le Havre",
+      "home_team_id": "2akflumR",
+      "away_team_id": "CIEe04GT",
+      "home_score": 1,
+      "away_score": 0,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "OvnzmiZQ": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "OvnzmiZQ",
+      "covered_team_ids": [
+        "pfDZL71o",
+        "CjhkPw0k"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-fabi-n-ruiz",
+          "player_name": "Fabián Ruiz",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-ferran-torres",
+          "player_name": "Ferran Torres",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-vitinha",
+          "player_name": "Vitinha",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Lille",
+      "away": "Paris Saint-Germain",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "CjhkPw0k",
+      "home_score": 0,
+      "away_score": 4,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "88oKeLHb": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "88oKeLHb",
+      "covered_team_ids": [
+        "CjhkPw0k",
+        "2PIvr8o4"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "zsMC2Ec0",
+          "player_name": "Ousmane Dembélé",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-ferran-torres",
+          "player_name": "Ferran Torres",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-ligue1-khvichakvaratskhelia",
+          "player_name": "Khvicha Kvaratskhelia",
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-ligue1-takumiminamino",
+          "player_name": "Takumi Minamino",
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-ligue1-folarinbalogun",
+          "player_name": "Folarin Balogun",
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
+          "goals": 2
+        }
+      ],
+      "player_appearances": [],
+      "home": "Paris Saint-Germain",
+      "away": "Monaco",
+      "home_team_id": "CjhkPw0k",
+      "away_team_id": "2PIvr8o4",
+      "home_score": 3,
+      "away_score": 3,
+      "date": "2026-12-22",
+      "round_number": 3
+    },
+    "I7EghnB6": {
+      "status": "manual_verified",
+      "competition": "ligue-1",
+      "season": "2026-2027",
+      "match_id": "I7EghnB6",
+      "covered_team_ids": [
+        "2akflumR",
+        "MTLr36WA"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r3-ligue1-ernestnuamah",
+          "player_name": "Ernest Nuamah",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        },
+        {
+          "player_id": "IN2MK7Jo",
+          "player_name": "Lois Openda",
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-ligue1-romainfaivre",
+          "player_name": "Romain Faivre",
+          "team_id": "MTLr36WA",
+          "team_name": "Auxerre",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Lyon",
+      "away": "Auxerre",
+      "home_team_id": "2akflumR",
+      "away_team_id": "MTLr36WA",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-12-22",
+      "round_number": 3
     }
   }
 }

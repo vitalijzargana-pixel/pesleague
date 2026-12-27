@@ -81,6 +81,174 @@
       "away_score": 1,
       "date": "2026-08-23",
       "round_number": 1
+    },
+    "C0b6Sk9l": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "C0b6Sk9l",
+      "covered_team_ids": [
+        "AovF1Mia",
+        "Wtn9Stg0"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-jean-philippe-mateta",
+          "player_name": "Jean-Philippe Mateta",
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 2
+        },
+        {
+          "player_id": "manual-r2-anan-khalaili",
+          "player_name": "Anan Khalaili",
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Crystal Palace",
+      "away": "Manchester City",
+      "home_team_id": "AovF1Mia",
+      "away_team_id": "Wtn9Stg0",
+      "home_score": 3,
+      "away_score": 2,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "CYJLO78D": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "CYJLO78D",
+      "covered_team_ids": [
+        "lId4TMwf",
+        "UsushcZr"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r2-cody-gakpo",
+          "player_name": "Cody Gakpo",
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-florian-wirtz",
+          "player_name": "Florian Wirtz",
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-chris-wood",
+          "player_name": "Chris Wood",
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 3
+        },
+        {
+          "player_id": "manual-r2-arnaud-kalimuendo",
+          "player_name": "Arnaud Kalimuendo",
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r2-neco-williams",
+          "player_name": "Neco Williams",
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Liverpool",
+      "away": "Nottingham Forest",
+      "home_team_id": "lId4TMwf",
+      "away_team_id": "UsushcZr",
+      "home_score": 2,
+      "away_score": 5,
+      "date": "2026-12-22",
+      "round_number": 2
+    },
+    "2sLj8RMt": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "2sLj8RMt",
+      "covered_team_ids": [
+        "Wtn9Stg0",
+        "GOvB22xg"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [
+        {
+          "player_id": "manual-r3-epl-enzofernandez",
+          "player_name": "Enzo Fernández",
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-epl-philfoden",
+          "player_name": "Phil Foden",
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-epl-ellissimms",
+          "player_name": "Ellis Simms",
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        },
+        {
+          "player_id": "manual-r3-epl-yanngboho",
+          "player_name": "Yann Gboho",
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        }
+      ],
+      "player_appearances": [],
+      "home": "Manchester City",
+      "away": "Coventry City",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "GOvB22xg",
+      "home_score": 2,
+      "away_score": 2,
+      "date": "2026-12-22",
+      "round_number": 3
+    },
+    "CIuslOyP": {
+      "status": "manual_verified",
+      "competition": "epl",
+      "season": "2026-2027",
+      "match_id": "CIuslOyP",
+      "covered_team_ids": [
+        "thqhB2MB",
+        "lId4TMwf"
+      ],
+      "source": "user-provided PESLEAGUE gameplay screenshots; replaces Flashscore rows for both teams in this exact fixture",
+      "fixture_identity": "exact_home_away",
+      "player_goals": [],
+      "player_appearances": [],
+      "home": "Ipswich Town",
+      "away": "Liverpool",
+      "home_team_id": "thqhB2MB",
+      "away_team_id": "lId4TMwf",
+      "home_score": 0,
+      "away_score": 0,
+      "date": "2026-12-22",
+      "round_number": 3
     }
   }
 }
