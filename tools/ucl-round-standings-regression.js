@@ -4,11 +4,32 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const teamsMatch = html.match(/const UCL_TEAMS=(\[[\s\S]*?\]);\s*\/\/ Матчи/);
-const fixturesMatch = html.match(/const UCL_FIXTURES=(\[[\s\S]*?\]);\s*let selectedUCLRound/);
-assert.ok(teamsMatch && fixturesMatch, 'UCL teams and fixtures must be present');
-const teams = vm.runInNewContext(teamsMatch[1]);
-const fixtures = vm.runInNewContext(fixturesMatch[1]);
+function extractArray(name) {
+  const marker = `const ${name}`;
+  const markerAt = html.indexOf(marker);
+  assert.ok(markerAt >= 0, `${name} must be present`);
+  const start = html.indexOf('[', markerAt + marker.length);
+  assert.ok(start >= 0, `${name} array must be present`);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const char = html[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"') { quote = char; continue; }
+    if (char === '[') depth++;
+    else if (char === ']') {
+      depth--;
+      if (depth === 0) return html.slice(start, i + 1);
+    }
+  }
+  assert.fail(`${name} array is not closed`);
+}
+const teams = vm.runInNewContext(extractArray('UCL_TEAMS'));
+const fixtures = vm.runInNewContext(extractArray('UCL_FIXTURES'));
 const start = html.indexOf('let selectedUCLRound = null;');
 const end = html.indexOf('const PENALTY_OWNERS=', start);
 assert.ok(start >= 0 && end > start, 'UCL round-aware functions must exist');
