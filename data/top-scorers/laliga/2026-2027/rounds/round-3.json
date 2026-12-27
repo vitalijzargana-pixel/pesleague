@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 26,
   "selected_round_completed_matches": 8,
-  "goals_total": 68,
+  "goals_total": 69,
   "scorers": [
     {
       "player_id": "Wl4EyKZk",
@@ -830,6 +830,30 @@
       "matches_played_rule": "scored_match_minimum"
     },
     {
+      "player_id": "manual-r3-laliga-pedri",
+      "player_name": "Pedri",
+      "goals": 1,
+      "team_ids": [
+        "SKbpVP5K"
+      ],
+      "teams": [
+        {
+          "team_id": "SKbpVP5K",
+          "team_name": "Barcelona",
+          "goals": 1
+        }
+      ],
+      "team_name": "Barcelona",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-laliga-barcelona"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
       "player_id": "j3Hk0qEj",
       "player_name": "Pepe Nicolas",
       "goals": 1,
@@ -1403,5 +1427,35 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round3": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Real Madrid",
+        "away": "Málaga",
+        "score": [
+          0,
+          0
+        ],
+        "scorers": []
+      },
+      {
+        "home": "Barcelona",
+        "away": "Rayo Vallecano",
+        "score": [
+          1,
+          0
+        ],
+        "scorers": [
+          {
+            "player": "Pedri",
+            "team": "Barcelona",
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
+  }
 }
