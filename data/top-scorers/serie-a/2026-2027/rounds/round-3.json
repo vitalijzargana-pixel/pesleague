@@ -1555,5 +1555,117 @@
       }
     ],
     "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
-  }
+  },
+  "manual_user_round3_scorers": [
+    {
+      "player_id": "manual-r3-seriea-kenanyldz",
+      "player_name": "Kenan Yıldız",
+      "goals": 2,
+      "team_ids": [
+        "C06aJvIB"
+      ],
+      "teams": [
+        {
+          "team_id": "C06aJvIB",
+          "team_name": "Juventus",
+          "goals": 2
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-juventus"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-seriea-christianpulisic",
+      "player_name": "Christian Pulisic",
+      "goals": 1,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-milan"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "hMMX02Fm",
+      "player_name": "Marcus Thuram",
+      "goals": 1,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-inter"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
+      "goals": 1,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-inter"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-seriea-giovane",
+      "player_name": "Giovane",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-seriea-napoli"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    }
+  ]
 }
