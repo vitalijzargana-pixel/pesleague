@@ -10,11 +10,12 @@ SEASON = "2026-2027"
 COMPETITIONS = ("epl", "laliga", "serie-a", "ligue-1")
 
 
-def main():
+def main(data_root=ROOT):
+    data_root = Path(data_root)
     summaries = []
     scorer_team_names = set()
     for competition in COMPETITIONS:
-        root = ROOT / competition / SEASON
+        root = data_root / competition / SEASON
         manual_path = root / "manual.json"
         if not manual_path.exists():
             raise SystemExit(f"Missing verified screenshot ledger: {manual_path}")
@@ -34,7 +35,7 @@ def main():
 
         league_summary = []
         for round_number in rounds:
-            output = build_from_directory(ROOT, competition, SEASON, round_number)
+            output = build_from_directory(data_root, competition, SEASON, round_number)
             snapshot = json.loads(output.read_text("utf-8"))
             expected = {
                 str(mid) for mid, row in (manual.get("matches") or {}).items()
@@ -103,4 +104,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, default=ROOT,
+                        help="Directory containing competition/season/index.json data")
+    args = parser.parse_args()
+    main(args.data_root)
