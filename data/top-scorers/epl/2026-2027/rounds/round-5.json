@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 5
   },
-  "generated_at": "2026-12-17T15:54:23.246969+00:00",
+  "generated_at": "2026-12-27T23:22:38.683494+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 42,
+  "completed_matches_in_scope": 46,
   "selected_round_completed_matches": 8,
-  "goals_total": 111,
+  "goals_total": 125,
   "scorers": [
     {
       "player_id": "0WmBe6U2",
@@ -38,6 +38,30 @@
         "pjhHs7d2"
       ],
       "matches_played": 5,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-chris-wood",
+      "player_name": "Chris Wood",
+      "goals": 3,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 3
+        }
+      ],
+      "team_name": "Nottingham Forest",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "CYJLO78D"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -423,6 +447,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-jean-philippe-mateta",
+      "player_name": "Jean-Philippe Mateta",
+      "goals": 2,
+      "team_ids": [
+        "AovF1Mia"
+      ],
+      "teams": [
+        {
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 2
+        }
+      ],
+      "team_name": "Crystal Palace",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C0b6Sk9l"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "tnnZhru5",
       "player_name": "King Joshua",
       "goals": 2,
@@ -747,6 +795,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-anan-khalaili",
+      "player_name": "Anan Khalaili",
+      "goals": 1,
+      "team_ids": [
+        "AovF1Mia"
+      ],
+      "teams": [
+        {
+          "team_id": "AovF1Mia",
+          "team_name": "Crystal Palace",
+          "goals": 1
+        }
+      ],
+      "team_name": "Crystal Palace",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C0b6Sk9l"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "dGwvkF1K",
       "player_name": "Andres Chema",
       "goals": 1,
@@ -824,6 +896,30 @@
         "ObA4gvV1"
       ],
       "matches_played": 5,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-arnaud-kalimuendo",
+      "player_name": "Arnaud Kalimuendo",
+      "goals": 1,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 1
+        }
+      ],
+      "team_name": "Nottingham Forest",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "CYJLO78D"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1039,6 +1135,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-cody-gakpo",
+      "player_name": "Cody Gakpo",
+      "goals": 1,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "team_name": "Liverpool",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "CYJLO78D"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "bq5QzRdb",
       "player_name": "Cunha Matheus",
       "goals": 1,
@@ -1202,6 +1322,54 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r3-epl-ellissimms",
+      "player_name": "Ellis Simms",
+      "goals": 1,
+      "team_ids": [
+        "GOvB22xg"
+      ],
+      "teams": [
+        {
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        }
+      ],
+      "team_name": "Coventry City",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2sLj8RMt"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r3-epl-enzofernandez",
+      "player_name": "Enzo Fernández",
+      "goals": 1,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        }
+      ],
+      "team_name": "Manchester City",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2sLj8RMt"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "UmV9iQmE",
       "player_name": "Erling Haaland",
       "goals": 1,
@@ -1248,6 +1416,30 @@
         "rDKcFLiL"
       ],
       "matches_played": 2,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-florian-wirtz",
+      "player_name": "Florian Wirtz",
+      "goals": 1,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "team_name": "Liverpool",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "CYJLO78D"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1783,6 +1975,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-neco-williams",
+      "player_name": "Neco Williams",
+      "goals": 1,
+      "team_ids": [
+        "UsushcZr"
+      ],
+      "teams": [
+        {
+          "team_id": "UsushcZr",
+          "team_name": "Nottingham Forest",
+          "goals": 1
+        }
+      ],
+      "team_name": "Nottingham Forest",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "CYJLO78D"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "lxtnUkIP",
       "player_name": "Neto Pedro",
       "goals": 1,
@@ -1863,6 +2079,30 @@
         "zBcwskOs"
       ],
       "matches_played": 4,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r3-epl-philfoden",
+      "player_name": "Phil Foden",
+      "goals": 1,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        }
+      ],
+      "team_name": "Manchester City",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2sLj8RMt"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2188,11 +2428,39 @@
       ],
       "matches_played": 4,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r3-epl-yanngboho",
+      "player_name": "Yann Gboho",
+      "goals": 1,
+      "team_ids": [
+        "GOvB22xg"
+      ],
+      "teams": [
+        {
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        }
+      ],
+      "team_name": "Coventry City",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2sLj8RMt"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
     "4xKntFxe",
-    "ILLvry8r"
+    "ILLvry8r",
+    "C0b6Sk9l",
+    "CYJLO78D",
+    "2sLj8RMt",
+    "CIuslOyP"
   ],
   "match_sources": [
     {
@@ -2430,6 +2698,32 @@
       "away_score": 1
     },
     {
+      "match_id": "C0b6Sk9l",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "f3ccc686ab3c0622bcb90bf58d4406789904173d8f022492e941b7f73eb48365",
+      "home_team_id": "AovF1Mia",
+      "away_team_id": "Wtn9Stg0",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Manchester City",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "CYJLO78D",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "311edbee7c942b1a7687f2db11b3be5b07cea36196c21ddd91f869ee77531e87",
+      "home_team_id": "lId4TMwf",
+      "away_team_id": "UsushcZr",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Nottingham Forest",
+      "home_score": 2,
+      "away_score": 5
+    },
+    {
       "match_id": "25c1yohJ",
       "round_number": 3,
       "date": "2026-09-05",
@@ -2532,6 +2826,32 @@
       "away_team_name": "Manchester Utd",
       "home_score": 2,
       "away_score": 2
+    },
+    {
+      "match_id": "2sLj8RMt",
+      "round_number": 3,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "c47780347e19703b520ae4b242b55ace2e1e1cd074b6fb22779a9bbff0bedcc5",
+      "home_team_id": "Wtn9Stg0",
+      "away_team_id": "GOvB22xg",
+      "home_team_name": "Manchester City",
+      "away_team_name": "Coventry City",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "CIuslOyP",
+      "round_number": 3,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "30dba8c3c417c4e911eb0814cd9013299ab6645d94598fd88f39df5baafed998",
+      "home_team_id": "thqhB2MB",
+      "away_team_id": "lId4TMwf",
+      "home_team_name": "Ipswich Town",
+      "away_team_name": "Liverpool",
+      "home_score": 0,
+      "away_score": 0
     },
     {
       "match_id": "G8yViRgc",

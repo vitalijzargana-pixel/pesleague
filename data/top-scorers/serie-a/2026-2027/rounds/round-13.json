@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 13
   },
-  "generated_at": "2026-12-17T15:54:34.521577+00:00",
+  "generated_at": "2026-12-27T23:22:55.760966+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 118,
+  "completed_matches_in_scope": 120,
   "selected_round_completed_matches": 9,
-  "goals_total": 341,
+  "goals_total": 351,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -289,38 +289,6 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "WOEPeZlj",
-      "player_name": "Cisse Alphadjo",
-      "goals": 5,
-      "team_ids": [
-        "8Sa8HInO"
-      ],
-      "teams": [
-        {
-          "team_id": "8Sa8HInO",
-          "team_name": "AC Milan",
-          "goals": 5
-        }
-      ],
-      "team_name": "AC Milan",
-      "flashscore_match_appearances": 9,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 4,
-      "matches_played_match_ids": [
-        "G2j3GqXj",
-        "G4XZ0kFD",
-        "MFkKOMs1",
-        "MwxmYTFj",
-        "U35idt2t",
-        "UaV3yLr4",
-        "fciFyZo2",
-        "vDDqlbS9",
-        "vJU3gPT8"
-      ],
-      "matches_played": 9,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
       "player_id": "WlVuvCqU",
       "player_name": "Frattesi Davide",
       "goals": 5,
@@ -476,13 +444,12 @@
         }
       ],
       "team_name": "AC Milan",
-      "flashscore_match_appearances": 8,
+      "flashscore_match_appearances": 7,
       "screenshot_match_appearances": 1,
       "scored_match_minimum": 3,
       "matches_played_match_ids": [
         "ClKl2gCt",
         "G2j3GqXj",
-        "G4XZ0kFD",
         "MFkKOMs1",
         "UaV3yLr4",
         "dQiVS43U",
@@ -490,7 +457,7 @@
         "vDDqlbS9",
         "vJU3gPT8"
       ],
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -559,6 +526,36 @@
         "r9rkvmPc"
       ],
       "matches_played": 10,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "WOEPeZlj",
+      "player_name": "Cisse Alphadjo",
+      "goals": 4,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "AC Milan",
+          "goals": 4
+        }
+      ],
+      "team_name": "AC Milan",
+      "flashscore_match_appearances": 7,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 3,
+      "matches_played_match_ids": [
+        "G2j3GqXj",
+        "MFkKOMs1",
+        "MwxmYTFj",
+        "U35idt2t",
+        "UaV3yLr4",
+        "vDDqlbS9",
+        "vJU3gPT8"
+      ],
+      "matches_played": 7,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -746,21 +743,19 @@
         }
       ],
       "team_name": "AC Milan",
-      "flashscore_match_appearances": 9,
+      "flashscore_match_appearances": 7,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 4,
       "matches_played_match_ids": [
         "ClKl2gCt",
         "G2j3GqXj",
-        "G4XZ0kFD",
         "MFkKOMs1",
         "UaV3yLr4",
         "dzaTNndE",
-        "fciFyZo2",
         "vDDqlbS9",
         "vJU3gPT8"
       ],
-      "matches_played": 9,
+      "matches_played": 7,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -906,12 +901,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 13,
+      "flashscore_match_appearances": 12,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 3,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "KATRuLHa",
         "MPvurjRO",
@@ -924,7 +918,7 @@
         "nwHinxcM",
         "zu5gLmy9"
       ],
-      "matches_played": 13,
+      "matches_played": 12,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -995,6 +989,31 @@
         "tMNkSG5j"
       ],
       "matches_played": 11,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "hMMX02Fm",
+      "player_name": "Marcus Thuram",
+      "goals": 3,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 3
+        }
+      ],
+      "team_name": "Inter",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 2,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "8Mn7Y8Zh",
+        "8vUR2Bp1"
+      ],
+      "matches_played": 2,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1164,40 +1183,6 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "xfW2M1Tt",
-      "player_name": "Ramos Goncalo",
-      "goals": 3,
-      "team_ids": [
-        "8Sa8HInO"
-      ],
-      "teams": [
-        {
-          "team_id": "8Sa8HInO",
-          "team_name": "AC Milan",
-          "goals": 3
-        }
-      ],
-      "team_name": "AC Milan",
-      "flashscore_match_appearances": 11,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 3,
-      "matches_played_match_ids": [
-        "ClKl2gCt",
-        "G2j3GqXj",
-        "G4XZ0kFD",
-        "MFkKOMs1",
-        "MwxmYTFj",
-        "U35idt2t",
-        "UaV3yLr4",
-        "dzaTNndE",
-        "fciFyZo2",
-        "vDDqlbS9",
-        "vJU3gPT8"
-      ],
-      "matches_played": 11,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
       "player_id": "K6CFRcvF",
       "player_name": "Robinson Jay",
       "goals": 3,
@@ -1281,7 +1266,7 @@
         }
       ],
       "team_name": "Venezia",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 2,
       "matches_played_match_ids": [
@@ -1292,13 +1277,12 @@
         "GxLyDAQb",
         "SARc2lmK",
         "Y5VnonJb",
-        "fciFyZo2",
         "lWCq62DE",
         "phmJte3n",
         "vsVlAghR",
         "zLEaa6Ek"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1728,6 +1712,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-gon-alo-ramos",
+      "player_name": "Gonçalo Ramos",
+      "goals": 2,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 2
+        }
+      ],
+      "team_name": "Milan",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "fciFyZo2"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "hO2RGEGC",
       "player_name": "Hainaut Antoine",
       "goals": 2,
@@ -1742,7 +1750,7 @@
         }
       ],
       "team_name": "Venezia",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 2,
       "matches_played_match_ids": [
@@ -1753,13 +1761,12 @@
         "GxLyDAQb",
         "SARc2lmK",
         "Y5VnonJb",
-        "fciFyZo2",
         "lWCq62DE",
         "phmJte3n",
         "vsVlAghR",
         "zLEaa6Ek"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1866,8 +1873,8 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "WKBRZ6Y6",
-      "player_name": "Kolo Muani Randal",
+      "player_id": "manual-r3-seriea-kenanyldz",
+      "player_name": "Kenan Yıldız",
       "goals": 2,
       "team_ids": [
         "C06aJvIB"
@@ -1880,30 +1887,18 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 13,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "2BrDVUfo",
-        "G4XZ0kFD",
-        "I7AFjxWH",
-        "KATRuLHa",
-        "MPvurjRO",
-        "S0KqGzw8",
-        "UTSRcP24",
-        "juNkpLje",
-        "l2iCQrDl",
-        "ljJqBleB",
-        "nD9kGRJO",
-        "nwHinxcM",
-        "zu5gLmy9"
+        "G4XZ0kFD"
       ],
-      "matches_played": 13,
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "lOCjQkeo",
-      "player_name": "Koopmeiners Teun",
+      "player_id": "WKBRZ6Y6",
+      "player_name": "Kolo Muani Randal",
       "goals": 2,
       "team_ids": [
         "C06aJvIB"
@@ -1921,7 +1916,41 @@
       "scored_match_minimum": 2,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
+        "I7AFjxWH",
+        "KATRuLHa",
+        "MPvurjRO",
+        "S0KqGzw8",
+        "UTSRcP24",
+        "juNkpLje",
+        "l2iCQrDl",
+        "ljJqBleB",
+        "nD9kGRJO",
+        "nwHinxcM",
+        "zu5gLmy9"
+      ],
+      "matches_played": 12,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "lOCjQkeo",
+      "player_name": "Koopmeiners Teun",
+      "goals": 2,
+      "team_ids": [
+        "C06aJvIB"
+      ],
+      "teams": [
+        {
+          "team_id": "C06aJvIB",
+          "team_name": "Juventus",
+          "goals": 2
+        }
+      ],
+      "team_name": "Juventus",
+      "flashscore_match_appearances": 11,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "2BrDVUfo",
         "I7AFjxWH",
         "KATRuLHa",
         "MPvurjRO",
@@ -1933,7 +1962,7 @@
         "nwHinxcM",
         "zu5gLmy9"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2004,6 +2033,31 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
+      "goals": 2,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 2
+        }
+      ],
+      "team_name": "Inter",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 2,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "8Mn7Y8Zh",
+        "8vUR2Bp1"
+      ],
+      "matches_played": 2,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "2NVk7LPo",
       "player_name": "Lulli Emanuele",
       "goals": 2,
@@ -2033,30 +2087,6 @@
         "z7Hi9SPN"
       ],
       "matches_played": 9,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "hMMX02Fm",
-      "player_name": "Marcus Thuram",
-      "goals": 2,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 2
-        }
-      ],
-      "team_name": "Inter",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh"
-      ],
-      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2283,6 +2313,38 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "xfW2M1Tt",
+      "player_name": "Ramos Goncalo",
+      "goals": 2,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "AC Milan",
+          "goals": 2
+        }
+      ],
+      "team_name": "AC Milan",
+      "flashscore_match_appearances": 9,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "ClKl2gCt",
+        "G2j3GqXj",
+        "MFkKOMs1",
+        "MwxmYTFj",
+        "U35idt2t",
+        "UaV3yLr4",
+        "dzaTNndE",
+        "vDDqlbS9",
+        "vJU3gPT8"
+      ],
+      "matches_played": 9,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "hnBeXvEK",
       "player_name": "Romero David",
       "goals": 2,
@@ -2399,12 +2461,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 11,
+      "flashscore_match_appearances": 10,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 2,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "KATRuLHa",
         "MPvurjRO",
@@ -2415,7 +2476,7 @@
         "nwHinxcM",
         "zu5gLmy9"
       ],
-      "matches_played": 11,
+      "matches_played": 10,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2498,12 +2559,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 10,
+      "flashscore_match_appearances": 9,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "MPvurjRO",
         "S0KqGzw8",
@@ -2513,7 +2573,7 @@
         "nD9kGRJO",
         "zu5gLmy9"
       ],
-      "matches_played": 10,
+      "matches_played": 9,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2566,12 +2626,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "KATRuLHa",
         "MPvurjRO",
@@ -2583,7 +2642,7 @@
         "nwHinxcM",
         "zu5gLmy9"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2615,6 +2674,30 @@
         "rFwuw4qS"
       ],
       "matches_played": 8,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-ange-yoan-bonny",
+      "player_name": "Ange-Yoan Bonny",
+      "goals": 1,
+      "team_ids": [
+        "Iw7eKK25"
+      ],
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "team_name": "Inter",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "U9xYyrto"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2695,7 +2778,7 @@
         }
       ],
       "team_name": "Venezia",
-      "flashscore_match_appearances": 7,
+      "flashscore_match_appearances": 6,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
@@ -2703,11 +2786,10 @@
         "6ms9zQuK",
         "GxLyDAQb",
         "Y5VnonJb",
-        "fciFyZo2",
         "phmJte3n",
         "zLEaa6Ek"
       ],
-      "matches_played": 7,
+      "matches_played": 6,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2783,12 +2865,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 9,
+      "flashscore_match_appearances": 8,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "KATRuLHa",
         "S0KqGzw8",
@@ -2797,7 +2878,7 @@
         "nD9kGRJO",
         "zu5gLmy9"
       ],
-      "matches_played": 9,
+      "matches_played": 8,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2996,6 +3077,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r3-seriea-christianpulisic",
+      "player_name": "Christian Pulisic",
+      "goals": 1,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "team_name": "Milan",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "G4XZ0kFD"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "lAAgG4hD",
       "player_name": "Cichella Matteo",
       "goals": 1,
@@ -3077,11 +3182,10 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 8,
+      "flashscore_match_appearances": 7,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "G4XZ0kFD",
         "MPvurjRO",
         "S0KqGzw8",
         "UTSRcP24",
@@ -3090,7 +3194,7 @@
         "nD9kGRJO",
         "nwHinxcM"
       ],
-      "matches_played": 8,
+      "matches_played": 7,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -3272,12 +3376,11 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "2BrDVUfo",
-        "G4XZ0kFD",
         "I7AFjxWH",
         "KATRuLHa",
         "MPvurjRO",
@@ -3289,7 +3392,7 @@
         "nD9kGRJO",
         "zu5gLmy9"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -3604,36 +3707,6 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "SCvJDma8",
-      "player_name": "Gatti Federico",
-      "goals": 1,
-      "team_ids": [
-        "C06aJvIB"
-      ],
-      "teams": [
-        {
-          "team_id": "C06aJvIB",
-          "team_name": "Juventus",
-          "goals": 1
-        }
-      ],
-      "team_name": "Juventus",
-      "flashscore_match_appearances": 7,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "2BrDVUfo",
-        "G4XZ0kFD",
-        "I7AFjxWH",
-        "KATRuLHa",
-        "l2iCQrDl",
-        "nwHinxcM",
-        "zu5gLmy9"
-      ],
-      "matches_played": 7,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
       "player_id": "fDYy3Ls1",
       "player_name": "Ghedjemis Fares",
       "goals": 1,
@@ -3713,21 +3786,19 @@
         }
       ],
       "team_name": "AC Milan",
-      "flashscore_match_appearances": 9,
+      "flashscore_match_appearances": 7,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "ClKl2gCt",
         "G2j3GqXj",
-        "G4XZ0kFD",
         "MFkKOMs1",
         "UaV3yLr4",
         "dzaTNndE",
-        "fciFyZo2",
         "vDDqlbS9",
         "vJU3gPT8"
       ],
-      "matches_played": 9,
+      "matches_played": 7,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -3760,6 +3831,30 @@
         "zu5gLmy9"
       ],
       "matches_played": 9,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r3-seriea-giovane",
+      "player_name": "Giovane",
+      "goals": 1,
+      "team_ids": [
+        "69Dxbc61"
+      ],
+      "teams": [
+        {
+          "team_id": "69Dxbc61",
+          "team_name": "Napoli",
+          "goals": 1
+        }
+      ],
+      "team_name": "Napoli",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "8vUR2Bp1"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -3808,18 +3903,17 @@
         }
       ],
       "team_name": "Juventus",
-      "flashscore_match_appearances": 6,
+      "flashscore_match_appearances": 5,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "G4XZ0kFD",
         "MPvurjRO",
         "S0KqGzw8",
         "UTSRcP24",
         "juNkpLje",
         "ljJqBleB"
       ],
-      "matches_played": 6,
+      "matches_played": 5,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -3924,21 +4018,19 @@
         }
       ],
       "team_name": "AC Milan",
-      "flashscore_match_appearances": 9,
+      "flashscore_match_appearances": 7,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "G2j3GqXj",
-        "G4XZ0kFD",
         "MFkKOMs1",
         "MwxmYTFj",
         "U35idt2t",
         "UaV3yLr4",
         "dzaTNndE",
-        "fciFyZo2",
         "vDDqlbS9"
       ],
-      "matches_played": 9,
+      "matches_played": 7,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -4104,6 +4196,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-kevin-carlos",
+      "player_name": "Kevin Carlos",
+      "goals": 1,
+      "team_ids": [
+        "SCGVmKHb"
+      ],
+      "teams": [
+        {
+          "team_id": "SCGVmKHb",
+          "team_name": "Cagliari",
+          "goals": 1
+        }
+      ],
+      "team_name": "Cagliari",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "U9xYyrto"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "OYLWZmbK",
       "player_name": "Kouadio Eddy",
       "goals": 1,
@@ -4135,6 +4251,30 @@
         "xQYBZbDG"
       ],
       "matches_played": 11,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-lamine-fanne",
+      "player_name": "Lamine Fanne",
+      "goals": 1,
+      "team_ids": [
+        "MkPmVv50"
+      ],
+      "teams": [
+        {
+          "team_id": "MkPmVv50",
+          "team_name": "Venezia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Venezia",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "fciFyZo2"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -4172,30 +4312,6 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
-      "player_id": "QHk1CXUh",
-      "player_name": "Lautaro Martínez",
-      "goals": 1,
-      "team_ids": [
-        "Iw7eKK25"
-      ],
-      "teams": [
-        {
-          "team_id": "Iw7eKK25",
-          "team_name": "Inter",
-          "goals": 1
-        }
-      ],
-      "team_name": "Inter",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "8Mn7Y8Zh"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
       "player_id": "jPkQ5QDP",
       "player_name": "Liberali Mattia",
       "goals": 1,
@@ -4222,6 +4338,30 @@
         "zLEaa6Ek"
       ],
       "matches_played": 6,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-lion-lauberbach",
+      "player_name": "Lion Lauberbach",
+      "goals": 1,
+      "team_ids": [
+        "MkPmVv50"
+      ],
+      "teams": [
+        {
+          "team_id": "MkPmVv50",
+          "team_name": "Venezia",
+          "goals": 1
+        }
+      ],
+      "team_name": "Venezia",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "fciFyZo2"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -4667,7 +4807,7 @@
         }
       ],
       "team_name": "Venezia",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
@@ -4678,13 +4818,12 @@
         "GxLyDAQb",
         "SARc2lmK",
         "Y5VnonJb",
-        "fciFyZo2",
         "lWCq62DE",
         "phmJte3n",
         "vsVlAghR",
         "zLEaa6Ek"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -4910,6 +5049,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-ruben-loftus-cheek",
+      "player_name": "Ruben Loftus-Cheek",
+      "goals": 1,
+      "team_ids": [
+        "8Sa8HInO"
+      ],
+      "teams": [
+        {
+          "team_id": "8Sa8HInO",
+          "team_name": "Milan",
+          "goals": 1
+        }
+      ],
+      "team_name": "Milan",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "fciFyZo2"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "lj2aOZGT",
       "player_name": "Sagrado Richie",
       "goals": 1,
@@ -4986,19 +5149,17 @@
         }
       ],
       "team_name": "Milan",
-      "flashscore_match_appearances": 6,
+      "flashscore_match_appearances": 4,
       "screenshot_match_appearances": 1,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
         "ClKl2gCt",
         "G2j3GqXj",
-        "G4XZ0kFD",
         "dQiVS43U",
         "dzaTNndE",
-        "fciFyZo2",
         "vJU3gPT8"
       ],
-      "matches_played": 7,
+      "matches_played": 5,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -5402,7 +5563,7 @@
         }
       ],
       "team_name": "Venezia",
-      "flashscore_match_appearances": 12,
+      "flashscore_match_appearances": 11,
       "screenshot_match_appearances": 0,
       "scored_match_minimum": 1,
       "matches_played_match_ids": [
@@ -5413,13 +5574,12 @@
         "GxLyDAQb",
         "SARc2lmK",
         "Y5VnonJb",
-        "fciFyZo2",
         "lWCq62DE",
         "phmJte3n",
         "vsVlAghR",
         "zLEaa6Ek"
       ],
-      "matches_played": 12,
+      "matches_played": 11,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -5520,7 +5680,11 @@
   ],
   "screenshot_replaced_match_ids": [
     "8Mn7Y8Zh",
-    "dQiVS43U"
+    "dQiVS43U",
+    "U9xYyrto",
+    "fciFyZo2",
+    "8vUR2Bp1",
+    "G4XZ0kFD"
   ],
   "match_sources": [
     {
@@ -5654,19 +5818,6 @@
       "away_score": 1
     },
     {
-      "match_id": "fciFyZo2",
-      "round_number": 2,
-      "date": "2026-08-28",
-      "source": "flashscore",
-      "snapshot_sha256": "3ce1069502d43b1f0312b17056df0bfd0df53e7b2b94d32d9790c0c5dddb6e45",
-      "home_team_id": "8Sa8HInO",
-      "away_team_id": "MkPmVv50",
-      "home_team_name": "AC Milan",
-      "away_team_name": "Venezia",
-      "home_score": 2,
-      "away_score": 0
-    },
-    {
       "match_id": "M3PJaoYi",
       "round_number": 2,
       "date": "2026-08-29",
@@ -5771,6 +5922,32 @@
       "away_score": 0
     },
     {
+      "match_id": "U9xYyrto",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "fba1d98a7338e92373707fc024e9fa4a2991eb449341b30b2337de6d07763f70",
+      "home_team_id": "SCGVmKHb",
+      "away_team_id": "Iw7eKK25",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Inter",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "fciFyZo2",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "3ce1069502d43b1f0312b17056df0bfd0df53e7b2b94d32d9790c0c5dddb6e45",
+      "home_team_id": "8Sa8HInO",
+      "away_team_id": "MkPmVv50",
+      "home_team_name": "Milan",
+      "away_team_name": "Venezia",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
       "match_id": "zDGK4XFl",
       "round_number": 3,
       "date": "2026-09-04",
@@ -5819,19 +5996,6 @@
       "away_team_id": "4YSMlwj7",
       "home_team_name": "Parma",
       "away_team_name": "Monza",
-      "home_score": 1,
-      "away_score": 1
-    },
-    {
-      "match_id": "G4XZ0kFD",
-      "round_number": 3,
-      "date": "2026-09-06",
-      "source": "flashscore",
-      "snapshot_sha256": "1a19b4de833de35911af319c0e6cf9ccee142ebb20c34edfd2e936846fcb48e6",
-      "home_team_id": "C06aJvIB",
-      "away_team_id": "8Sa8HInO",
-      "home_team_name": "Juventus",
-      "away_team_name": "AC Milan",
       "home_score": 1,
       "away_score": 1
     },
@@ -5886,6 +6050,32 @@
       "away_team_name": "Lazio",
       "home_score": 1,
       "away_score": 2
+    },
+    {
+      "match_id": "8vUR2Bp1",
+      "round_number": 3,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "622fda4610c69835b8a78e92e61c109810ad5eb087833b4306c86136430f4951",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "69Dxbc61",
+      "home_team_name": "Inter",
+      "away_team_name": "Napoli",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "G4XZ0kFD",
+      "round_number": 3,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "1a19b4de833de35911af319c0e6cf9ccee142ebb20c34edfd2e936846fcb48e6",
+      "home_team_id": "C06aJvIB",
+      "away_team_id": "8Sa8HInO",
+      "home_team_name": "Juventus",
+      "away_team_name": "Milan",
+      "home_score": 2,
+      "away_score": 1
     },
     {
       "match_id": "lWCq62DE",

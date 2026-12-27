@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 2
   },
-  "generated_at": "2026-12-17T15:54:35.642703+00:00",
+  "generated_at": "2026-12-27T23:22:57.452534+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 16,
-  "selected_round_completed_matches": 7,
-  "goals_total": 51,
+  "completed_matches_in_scope": 18,
+  "selected_round_completed_matches": 9,
+  "goals_total": 55,
   "scorers": [
     {
       "player_id": "GGw2OEMr",
@@ -334,6 +334,30 @@
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
+      "player_id": "manual-r2-corentin-tolisso",
+      "player_name": "Corentin Tolisso",
+      "goals": 1,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "IsqSlD4E"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
       "player_id": "hnER3xyT",
       "player_name": "Del Castillo Romain",
       "goals": 1,
@@ -431,6 +455,54 @@
         "lYTqhFje"
       ],
       "matches_played": 2,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-fabi-n-ruiz",
+      "player_name": "Fabián Ruiz",
+      "goals": 1,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "INhYSVse"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-ferran-torres",
+      "player_name": "Ferran Torres",
+      "goals": 1,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "INhYSVse"
+      ],
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -946,11 +1018,37 @@
       ],
       "matches_played": 2,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r2-vitinha",
+      "player_name": "Vitinha",
+      "goals": 1,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "INhYSVse"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
     "C82JQZdK",
-    "p2AX2W4D"
+    "p2AX2W4D",
+    "INhYSVse",
+    "IsqSlD4E"
   ],
   "match_sources": [
     {
@@ -1160,6 +1258,32 @@
       "away_team_name": "Le Mans",
       "home_score": 3,
       "away_score": 2
+    },
+    {
+      "match_id": "INhYSVse",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "17e6a774eab87ddabef1b467be0cb7a2c16749d4337b401522ff36cf7df4e9cc",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "CjhkPw0k",
+      "home_team_name": "Lille",
+      "away_team_name": "Paris Saint-Germain",
+      "home_score": 0,
+      "away_score": 4
+    },
+    {
+      "match_id": "IsqSlD4E",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "63a94a44ef2b76e45ce866737c39c98e8747fc76e84153f03a3d9ac8b15f984a",
+      "home_team_id": "2akflumR",
+      "away_team_id": "CIEe04GT",
+      "home_team_name": "Lyon",
+      "away_team_name": "Le Havre",
+      "home_score": 1,
+      "away_score": 0
     }
   ],
   "games": null,
