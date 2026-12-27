@@ -1506,5 +1506,95 @@
       }
     ],
     "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
-  }
+  },
+  "manual_user_round3_scorers": [
+    {
+      "player_id": "manual-r3-epl-enzofernandez",
+      "player_name": "Enzo Fernández",
+      "goals": 1,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-epl-manchestercity"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-epl-philfoden",
+      "player_name": "Phil Foden",
+      "goals": 1,
+      "team_ids": [
+        "Wtn9Stg0"
+      ],
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-epl-manchestercity"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-epl-ellissimms",
+      "player_name": "Ellis Simms",
+      "goals": 1,
+      "team_ids": [
+        "GOvB22xg"
+      ],
+      "teams": [
+        {
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-epl-coventrycity"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-epl-yanngboho",
+      "player_name": "Yann Gboho",
+      "goals": 1,
+      "team_ids": [
+        "GOvB22xg"
+      ],
+      "teams": [
+        {
+          "team_id": "GOvB22xg",
+          "team_name": "Coventry City",
+          "goals": 1
+        }
+      ],
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-epl-coventrycity"
+      ],
+      "matches_played_method": "user screenshot result",
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    }
+  ]
 }
