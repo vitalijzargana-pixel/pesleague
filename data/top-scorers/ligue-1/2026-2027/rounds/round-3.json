@@ -10,7 +10,7 @@
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 23,
   "selected_round_completed_matches": 7,
-  "goals_total": 73,
+  "goals_total": 82,
   "scorers": [
     {
       "player_id": "be0ej409",
@@ -51,6 +51,30 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "IN2MK7Jo",
+      "player_name": "Lois Openda",
+      "goals": 4,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 4
+        }
+      ],
+      "team_name": "Lyon",
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes",
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-lyon"
+      ],
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
       "player_id": "ALL2QBYu",
       "player_name": "Sinayoko Lassine",
       "goals": 4,
@@ -89,25 +113,6 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
-      "player_id": "IN2MK7Jo",
-      "player_name": "Lois Openda",
-      "goals": 3,
-      "team_ids": [
-        "2akflumR"
-      ],
-      "teams": [
-        {
-          "team_id": "2akflumR",
-          "team_name": "Lyon",
-          "goals": 3
-        }
-      ],
-      "team_name": "Lyon",
-      "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
-    },
-    {
       "player_id": "MFLAEEaI",
       "player_name": "Mafouta Louis",
       "goals": 3,
@@ -125,6 +130,30 @@
       "matches_played": 3,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "zsMC2Ec0",
+      "player_name": "Ousmane Dembélé",
+      "goals": 3,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 3
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 2,
+      "matches_played_complete": true,
+      "matches_played_rule": "validated_match_minutes",
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-parissaintgermain"
+      ],
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "SMbMSc26",
@@ -184,23 +213,28 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
-      "player_id": "zsMC2Ec0",
-      "player_name": "Ousmane Dembélé",
+      "player_id": "manual-r3-ligue1-folarinbalogun",
+      "player_name": "Folarin Balogun",
       "goals": 2,
       "team_ids": [
-        "CjhkPw0k"
+        "2PIvr8o4"
       ],
       "teams": [
         {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
           "goals": 2
         }
       ],
-      "team_name": "Paris Saint-Germain",
+      "team_name": "Monaco",
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-monaco"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "2o4NnnE9",
@@ -412,6 +446,54 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r3-ligue1-ernestnuamah",
+      "player_name": "Ernest Nuamah",
+      "goals": 1,
+      "team_ids": [
+        "2akflumR"
+      ],
+      "teams": [
+        {
+          "team_id": "2akflumR",
+          "team_name": "Lyon",
+          "goals": 1
+        }
+      ],
+      "team_name": "Lyon",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-lyon"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r2-ferran-torres",
+      "player_name": "Ferran Torres",
+      "goals": 1,
+      "team_ids": [
+        "manual-paris-saint-germain"
+      ],
+      "teams": [
+        {
+          "team_id": "manual-paris-saint-germain",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-parissaintgermain"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
       "player_id": "z9gPzOPu",
       "player_name": "Fofana Rayan",
       "goals": 1,
@@ -581,6 +663,30 @@
       "matches_played": 1,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r3-ligue1-khvichakvaratskhelia",
+      "player_name": "Khvicha Kvaratskhelia",
+      "goals": 1,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 1
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-parissaintgermain"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "hn7q2wRi",
@@ -830,6 +936,30 @@
       "matches_played_rule": "validated_match_minutes"
     },
     {
+      "player_id": "manual-r3-ligue1-romainfaivre",
+      "player_name": "Romain Faivre",
+      "goals": 1,
+      "team_ids": [
+        "MTLr36WA"
+      ],
+      "teams": [
+        {
+          "team_id": "MTLr36WA",
+          "team_name": "Auxerre",
+          "goals": 1
+        }
+      ],
+      "team_name": "Auxerre",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-auxerre"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
       "player_id": "pQEvn0aK",
       "player_name": "Rongier Valentin",
       "goals": 1,
@@ -923,6 +1053,30 @@
       "matches_played": 2,
       "matches_played_complete": true,
       "matches_played_rule": "validated_match_minutes"
+    },
+    {
+      "player_id": "manual-r3-ligue1-takumiminamino",
+      "player_name": "Takumi Minamino",
+      "goals": 1,
+      "team_ids": [
+        "2PIvr8o4"
+      ],
+      "teams": [
+        {
+          "team_id": "2PIvr8o4",
+          "team_name": "Monaco",
+          "goals": 1
+        }
+      ],
+      "team_name": "Monaco",
+      "matches_played": 1,
+      "matches_played_match_ids": [
+        "user-round-3-ligue1-monaco"
+      ],
+      "matches_played_method": "user screenshot result",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
     },
     {
       "player_id": "K2jcA1Lk",
@@ -1307,5 +1461,71 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "games_note": "Omitted until appearance validation is formally approved.",
+  "manual_user_round3": {
+    "date": "2026-12-22",
+    "games": [
+      {
+        "home": "Paris Saint-Germain",
+        "away": "Monaco",
+        "score": [
+          3,
+          3
+        ],
+        "scorers": [
+          {
+            "player": "Ousmane Dembélé",
+            "team": "Paris Saint-Germain",
+            "goals": 1
+          },
+          {
+            "player": "Ferran Torres",
+            "team": "Paris Saint-Germain",
+            "goals": 1
+          },
+          {
+            "player": "Khvicha Kvaratskhelia",
+            "team": "Paris Saint-Germain",
+            "goals": 1
+          },
+          {
+            "player": "Takumi Minamino",
+            "team": "Monaco",
+            "goals": 1
+          },
+          {
+            "player": "Folarin Balogun",
+            "team": "Monaco",
+            "goals": 2
+          }
+        ]
+      },
+      {
+        "home": "Lyon",
+        "away": "Auxerre",
+        "score": [
+          2,
+          1
+        ],
+        "scorers": [
+          {
+            "player": "Ernest Nuamah",
+            "team": "Lyon",
+            "goals": 1
+          },
+          {
+            "player": "Lois Openda",
+            "team": "Lyon",
+            "goals": 1
+          },
+          {
+            "player": "Romain Faivre",
+            "team": "Auxerre",
+            "goals": 1
+          }
+        ]
+      }
+    ],
+    "note": "Подтверждённые пользователем результаты и авторы голов третьего тура. Для контролируемых команд число матчей игрока равно сыгранным матчам команды."
+  }
 }
