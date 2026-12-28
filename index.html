@@ -477,6 +477,32 @@ function load(){
     }
     x.penaltyImports.push(round3DisciplineCorrection);
    }
+   // Round 4 national-league cards confirmed by screenshots and user clarification.
+   // Brest vs PSG (Zargana) means Nikitin controlled free club Brest.
+   // Manchester City and Barcelona belong to Nikitin; Real Madrid belongs to Zargana.
+   const round4DisciplineImport='2026-12-28-round-4-national-discipline-v1';
+   if(!x.penaltyImports.includes(round4DisciplineImport)){
+    const round4Rows={
+     nikitin:[
+      {player:'Hugo Magnetti',yellow:1,red:0},
+      {player:"Nico O'Reilly",yellow:0,red:1},
+      {player:'Guido Rodríguez',yellow:1,red:0}
+     ],
+     zargana:[
+      {player:'Aurélien Tchouaméni',yellow:1,red:0}
+     ]
+    };
+    for(const ownerKey of ['nikitin','zargana']){
+     for(const incoming of round4Rows[ownerKey]){
+      const existing=x.penalties[ownerKey].find(row=>String(row.player||'').trim().toLowerCase()===incoming.player.toLowerCase());
+      if(existing){
+       existing.yellow=(Number(existing.yellow)||0)+(Number(incoming.yellow)||0);
+       existing.red=(Number(existing.red)||0)+(Number(incoming.red)||0);
+      }else{x.penalties[ownerKey].push(incoming);}
+     }
+    }
+    x.penaltyImports.push(round4DisciplineImport);
+   }
    localStorage.setItem(KEY,JSON.stringify(x));
    // Migration is copy-only: keep the source key as a recoverable backup.
    // Never filter or delete match, UCL, or penalty records during startup.
