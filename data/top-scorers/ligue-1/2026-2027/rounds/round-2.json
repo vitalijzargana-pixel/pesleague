@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 2
   },
-  "generated_at": "2026-12-17T16:25:32.846051+00:00",
+  "generated_at": "2026-12-28T00:04:30.855521+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 16,
-  "selected_round_completed_matches": 7,
-  "goals_total": 56,
+  "completed_matches_in_scope": 18,
+  "selected_round_completed_matches": 9,
+  "goals_total": 55,
   "scorers": [
     {
       "player_id": "GGw2OEMr",
@@ -27,9 +27,15 @@
         }
       ],
       "team_name": "Rennes",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "SzyEu9R0",
+        "p2AX2W4D"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "IN2MK7Jo",
@@ -46,10 +52,14 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C82JQZdK"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "MFLAEEaI",
@@ -66,29 +76,15 @@
         }
       ],
       "team_name": "Le Mans",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
-    },
-    {
-      "player_id": "zsMC2Ec0",
-      "player_name": "Ousmane Dembélé",
-      "goals": 3,
-      "team_ids": [
-        "CjhkPw0k"
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "2eKwEdDE",
+        "SzyEu9R0"
       ],
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 3
-        }
-      ],
-      "team_name": "Paris Saint-Germain",
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "SMbMSc26",
@@ -105,9 +101,15 @@
         }
       ],
       "team_name": "Lens",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "z1vMwmdD",
+        "z9IoCzrR"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "roRHXioT",
@@ -124,9 +126,15 @@
         }
       ],
       "team_name": "Monaco",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "OvnzmiZQ",
+        "zkSijgL7"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "be0ej409",
@@ -143,9 +151,15 @@
         }
       ],
       "team_name": "Brest",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 2,
+      "matches_played_match_ids": [
+        "2eKwEdDE",
+        "AckQUiDr"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "K0zFVdU8",
@@ -162,9 +176,39 @@
         }
       ],
       "team_name": "Marseille",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "6i9H6E5l",
+        "OvnzmiZQ"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "zsMC2Ec0",
+      "player_name": "Ousmane Dembélé",
+      "goals": 2,
+      "team_ids": [
+        "CjhkPw0k"
+      ],
+      "teams": [
+        {
+          "team_id": "CjhkPw0k",
+          "team_name": "Paris Saint-Germain",
+          "goals": 2
+        }
+      ],
+      "team_name": "Paris Saint-Germain",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "p2AX2W4D"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "2o4NnnE9",
@@ -181,9 +225,15 @@
         }
       ],
       "team_name": "Strasbourg",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "6i9H6E5l",
+        "z1vMwmdD"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "YisRM9NA",
@@ -200,9 +250,15 @@
         }
       ],
       "team_name": "Marseille",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "6i9H6E5l",
+        "OvnzmiZQ"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "OOentN4R",
@@ -219,10 +275,14 @@
         }
       ],
       "team_name": "Lens",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "z9IoCzrR"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "MPlU0iTh",
@@ -239,9 +299,15 @@
         }
       ],
       "team_name": "Brest",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2eKwEdDE",
+        "AckQUiDr"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "C4Q8WADc",
@@ -258,32 +324,38 @@
         }
       ],
       "team_name": "Paris FC",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "KAX5sVdl"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "manual-r2-corentin-tolisso",
       "player_name": "Corentin Tolisso",
       "goals": 1,
       "team_ids": [
-        "manual-lyon"
+        "2akflumR"
       ],
       "teams": [
         {
-          "team_id": "manual-lyon",
+          "team_id": "2akflumR",
           "team_name": "Lyon",
           "goals": 1
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 2,
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "user-round-2-lyon"
+        "IsqSlD4E"
       ],
-      "matches_played_method": "managed team matches played",
-      "matches_played_complete": true,
-      "matches_played_rule": "team_match_count_independent_of_player_appearance"
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "hnER3xyT",
@@ -300,9 +372,15 @@
         }
       ],
       "team_name": "Brest",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2eKwEdDE",
+        "AckQUiDr"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "MXQtjBQt",
@@ -319,9 +397,15 @@
         }
       ],
       "team_name": "Monaco",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "OvnzmiZQ",
+        "zkSijgL7"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "2yoUyLGt",
@@ -338,9 +422,15 @@
         }
       ],
       "team_name": "Angers",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL",
+        "lYTqhFje"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "2muhBh6C",
@@ -357,55 +447,63 @@
         }
       ],
       "team_name": "Angers",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL",
+        "lYTqhFje"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "manual-r2-fabi-n-ruiz",
       "player_name": "Fabián Ruiz",
       "goals": 1,
       "team_ids": [
-        "manual-paris-saint-germain"
+        "CjhkPw0k"
       ],
       "teams": [
         {
-          "team_id": "manual-paris-saint-germain",
+          "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
           "goals": 1
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 2,
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "user-round-2-paris-saint-germain"
+        "INhYSVse"
       ],
-      "matches_played_method": "managed team matches played",
-      "matches_played_complete": true,
-      "matches_played_rule": "team_match_count_independent_of_player_appearance"
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "manual-r2-ferran-torres",
       "player_name": "Ferran Torres",
       "goals": 1,
       "team_ids": [
-        "manual-paris-saint-germain"
+        "CjhkPw0k"
       ],
       "teams": [
         {
-          "team_id": "manual-paris-saint-germain",
+          "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
           "goals": 1
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 2,
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "user-round-2-paris-saint-germain"
+        "INhYSVse"
       ],
-      "matches_played_method": "managed team matches played",
-      "matches_played_complete": true,
-      "matches_played_rule": "team_match_count_independent_of_player_appearance"
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "zmYn0a9a",
@@ -422,9 +520,15 @@
         }
       ],
       "team_name": "Lens",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "z1vMwmdD",
+        "z9IoCzrR"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "AJPBp2as",
@@ -441,10 +545,14 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "lYTqhFje"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "p0ByzzI7",
@@ -461,9 +569,15 @@
         }
       ],
       "team_name": "Le Mans",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2eKwEdDE",
+        "SzyEu9R0"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "ITwS8wMo",
@@ -480,9 +594,15 @@
         }
       ],
       "team_name": "Marseille",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "6i9H6E5l",
+        "OvnzmiZQ"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "ldJFtfPD",
@@ -499,9 +619,15 @@
         }
       ],
       "team_name": "Lens",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "z1vMwmdD",
+        "z9IoCzrR"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "hCbYVsXQ",
@@ -518,10 +644,14 @@
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "p2AX2W4D"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "00OiLLms",
@@ -538,9 +668,14 @@
         }
       ],
       "team_name": "Auxerre",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL"
+      ],
       "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "xbhlstRe",
@@ -557,10 +692,14 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C82JQZdK"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "KShf9Z3h",
@@ -577,9 +716,15 @@
         }
       ],
       "team_name": "Lorient",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "ClCP4hz1",
+        "jyitR9C7"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "6Ze5jFyJ",
@@ -596,9 +741,14 @@
         }
       ],
       "team_name": "Paris FC",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "KAX5sVdl"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "8IfBwmXp",
@@ -615,9 +765,14 @@
         }
       ],
       "team_name": "Troyes",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "jyitR9C7"
+      ],
       "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "hCFyjZam",
@@ -634,9 +789,15 @@
         }
       ],
       "team_name": "Auxerre",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL",
+        "z9IoCzrR"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "ENIcNoqj",
@@ -653,10 +814,14 @@
         }
       ],
       "team_name": "Lyon",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C82JQZdK"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "IHXHPyfp",
@@ -673,9 +838,15 @@
         }
       ],
       "team_name": "Troyes",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "jyitR9C7",
+        "rigkLDKs"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "pQEvn0aK",
@@ -692,9 +863,14 @@
         }
       ],
       "team_name": "Rennes",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "SzyEu9R0"
+      ],
       "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "dzTXj2Mu",
@@ -711,9 +887,14 @@
         }
       ],
       "team_name": "Toulouse",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "AckQUiDr"
+      ],
       "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "vBypn8GA",
@@ -730,10 +911,14 @@
         }
       ],
       "team_name": "Lille",
-      "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "verified round 1 appearance plus round 2 credited goal",
-      "matches_played_method": "verified participation across rounds"
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "lYTqhFje"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "ALL2QBYu",
@@ -750,9 +935,15 @@
         }
       ],
       "team_name": "Paris FC",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "KAX5sVdl",
+        "rigkLDKs"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "8vZE0ZJC",
@@ -769,9 +960,15 @@
         }
       ],
       "team_name": "Auxerre",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL",
+        "z9IoCzrR"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "K2jcA1Lk",
@@ -788,9 +985,14 @@
         }
       ],
       "team_name": "Toulouse",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "AckQUiDr"
+      ],
       "matches_played": 1,
-      "matches_played_complete": false,
-      "matches_played_rule": "scored_match_minimum"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "nmGmcgb6",
@@ -807,37 +1009,46 @@
         }
       ],
       "team_name": "Angers",
+      "flashscore_match_appearances": 2,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EDlezEkL",
+        "lYTqhFje"
+      ],
       "matches_played": 2,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "manual-r2-vitinha",
       "player_name": "Vitinha",
       "goals": 1,
       "team_ids": [
-        "manual-paris-saint-germain"
+        "CjhkPw0k"
       ],
       "teams": [
         {
-          "team_id": "manual-paris-saint-germain",
+          "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
           "goals": 1
         }
       ],
       "team_name": "Paris Saint-Germain",
-      "matches_played": 2,
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "user-round-2-paris-saint-germain"
+        "INhYSVse"
       ],
-      "matches_played_method": "managed team matches played",
-      "matches_played_complete": true,
-      "matches_played_rule": "team_match_count_independent_of_player_appearance"
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
     "C82JQZdK",
-    "p2AX2W4D"
+    "p2AX2W4D",
+    "INhYSVse",
+    "IsqSlD4E"
   ],
   "match_sources": [
     {
@@ -1047,31 +1258,34 @@
       "away_team_name": "Le Mans",
       "home_score": 3,
       "away_score": 2
+    },
+    {
+      "match_id": "INhYSVse",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "17e6a774eab87ddabef1b467be0cb7a2c16749d4337b401522ff36cf7df4e9cc",
+      "home_team_id": "pfDZL71o",
+      "away_team_id": "CjhkPw0k",
+      "home_team_name": "Lille",
+      "away_team_name": "Paris Saint-Germain",
+      "home_score": 0,
+      "away_score": 4
+    },
+    {
+      "match_id": "IsqSlD4E",
+      "round_number": 2,
+      "date": "2026-12-22",
+      "source": "screenshot",
+      "snapshot_sha256": "63a94a44ef2b76e45ce866737c39c98e8747fc76e84153f03a3d9ac8b15f984a",
+      "home_team_id": "2akflumR",
+      "away_team_id": "CIEe04GT",
+      "home_team_name": "Lyon",
+      "away_team_name": "Le Havre",
+      "home_score": 1,
+      "away_score": 0
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved.",
-  "manual_user_round2": {
-    "date": "2026-12-22",
-    "games": [
-      {
-        "home": "Lyon",
-        "away": "Le Havre",
-        "score": [
-          1,
-          0
-        ]
-      },
-      {
-        "home": "Lille",
-        "away": "Paris Saint-Germain",
-        "score": [
-          0,
-          4
-        ]
-      }
-    ],
-    "note": "User-confirmed scorers from gameplay screenshots; own goal excluded from player scorer totals."
-  },
-  "matches_played_policy": "For Nikitin/Zargana managed clubs, every scorer's matches_played equals the number of completed team matches through the selected round, regardless of individual appearances; other clubs retain verified player appearances."
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
 }

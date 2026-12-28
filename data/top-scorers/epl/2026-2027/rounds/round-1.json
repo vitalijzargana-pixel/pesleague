@@ -6,7 +6,7 @@
     "stage": "regular",
     "round_number": 1
   },
-  "generated_at": "2026-12-17T16:25:18.844231+00:00",
+  "generated_at": "2026-12-28T00:04:11.120024+00:00",
   "aggregation": "cumulative_through_selected_round",
   "completed_matches_in_scope": 10,
   "selected_round_completed_matches": 10,
@@ -27,9 +27,14 @@
         }
       ],
       "team_name": "Brighton",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "Mkz9mcpL"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "2qbYQ9um",
@@ -46,9 +51,14 @@
         }
       ],
       "team_name": "Hull",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "zc0VjBZF"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "p41IV42c",
@@ -65,9 +75,14 @@
         }
       ],
       "team_name": "Liverpool",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "4xKntFxe"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "GtWYwr5H",
@@ -84,9 +99,14 @@
         }
       ],
       "team_name": "Sunderland",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "Cxf9qTRk"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "dOlRWlZ6",
@@ -103,9 +123,14 @@
         }
       ],
       "team_name": "Newcastle United",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "4xKntFxe"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "KYQuxWEL",
@@ -122,9 +147,14 @@
         }
       ],
       "team_name": "Everton",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "rN3wkk4S"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "fTyETuhb",
@@ -141,9 +171,14 @@
         }
       ],
       "team_name": "Ipswich",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "Cxf9qTRk"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "GGc6kPWT",
@@ -160,9 +195,14 @@
         }
       ],
       "team_name": "Brighton",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "Mkz9mcpL"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "p2OLMO3D",
@@ -179,9 +219,14 @@
         }
       ],
       "team_name": "Everton",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "rN3wkk4S"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "48J66oWK",
@@ -198,9 +243,14 @@
         }
       ],
       "team_name": "Ipswich",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "Cxf9qTRk"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "UmV9iQmE",
@@ -217,9 +267,14 @@
         }
       ],
       "team_name": "Manchester City",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "ILLvry8r"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "pWxyEyDA",
@@ -236,9 +291,14 @@
         }
       ],
       "team_name": "Fulham",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C2Nfvg77"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "rH8BZWiI",
@@ -255,9 +315,14 @@
         }
       ],
       "team_name": "Arsenal",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2q2NhX43"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "pSeiTOw5",
@@ -274,9 +339,14 @@
         }
       ],
       "team_name": "Brentford",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EPW0kJF8"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "CAmJERl2",
@@ -293,9 +363,14 @@
         }
       ],
       "team_name": "Chelsea",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C2Nfvg77"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "EBZ36WE4",
@@ -312,9 +387,14 @@
         }
       ],
       "team_name": "Newcastle United",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "4xKntFxe"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "CrxJQ1Q8",
@@ -331,9 +411,14 @@
         }
       ],
       "team_name": "Brentford",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EPW0kJF8"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "tnnZhru5",
@@ -350,9 +435,14 @@
         }
       ],
       "team_name": "Fulham",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C2Nfvg77"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "UyeRftbc",
@@ -369,9 +459,14 @@
         }
       ],
       "team_name": "Brentford",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "EPW0kJF8"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "by4YfNNK",
@@ -388,9 +483,14 @@
         }
       ],
       "team_name": "Hull",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "zc0VjBZF"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "ID32TGhp",
@@ -407,9 +507,14 @@
         }
       ],
       "team_name": "Arsenal",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2q2NhX43"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "h8agbDt7",
@@ -426,9 +531,14 @@
         }
       ],
       "team_name": "Chelsea",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C2Nfvg77"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "lp4jm80n",
@@ -445,9 +555,14 @@
         }
       ],
       "team_name": "Chelsea",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "C2Nfvg77"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "08NLEo06",
@@ -464,9 +579,14 @@
         }
       ],
       "team_name": "Arsenal",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "2q2NhX43"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "h8i6ur8L",
@@ -483,9 +603,14 @@
         }
       ],
       "team_name": "Leeds",
+      "flashscore_match_appearances": 1,
+      "screenshot_match_appearances": 0,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "pjhHs7d2"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "CWnkAe9t",
@@ -502,9 +627,14 @@
         }
       ],
       "team_name": "Bournemouth",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "ILLvry8r"
+      ],
       "matches_played": 1,
-      "matches_played_complete": true,
-      "matches_played_rule": "validated_match_minutes"
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -644,5 +774,5 @@
     }
   ],
   "games": null,
-  "games_note": "Omitted until appearance validation is formally approved."
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
 }
