@@ -13,24 +13,32 @@ const rows = [
 ];
 for (const [owner, player] of rows) {
   assert.ok(html.includes(`player:'${player}'`), `${owner}: ${player} must be imported`);
-  assert.ok(html.includes(`{player:'${player}',yellow:1,red:0}`),
-    `${player} must be imported as exactly one yellow card`);
+  if (player === 'Jay Dasilva') {
+    assert.ok(html.includes(`{player:'Jay Dasilva',yellow:2,red:1}`),
+      'Jay Dasilva must be imported as two yellows and one red');
+  } else {
+    assert.ok(html.includes(`{player:'${player}',yellow:1,red:0}`),
+      `${player} must be imported as exactly one yellow card`);
+  }
 }
 
 assert.match(html, /Málaga vs Real Madrid \(Zargana\)/);
 assert.match(html, /Ipswich vs Liverpool \(Zargana\)/);
 assert.match(html, /Coventry vs Manchester City \(Nikitin\)/);
-assert.equal((html.match(/2026-12-28-round-3-discipline-v1/g)||[]).length, 1,
-  'Round 3 marker must appear only once');
+assert.ok(html.includes("const round3DisciplineImport='2026-12-28-round-3-discipline-v1'"),
+  'Round 3 marker must be defined once');
+assert.ok(html.includes('2026-12-28-round-3-discipline-correction-v2'),
+  'Jay Dasilva correction migration marker must exist');
+assert.match(html,/Jay Dasilva.*received two[\s\S]*yellow cards[\s\S]*then one red card/i);
 
 const nikitinYellow = 5 + 2;
-const zarganaYellow = 11 + 1;
-const zarganaRed = 1;
+const zarganaYellow = 11 + 2;
+const zarganaRed = 1 + 1;
 const nikitinFee = nikitinYellow * 5;
 const zarganaFee = zarganaYellow * 5 + zarganaRed * 20;
 assert.equal(nikitinFee, 35);
-assert.equal(zarganaFee, 80);
-assert.equal(nikitinFee + zarganaFee, 115);
+assert.equal(zarganaFee, 105);
+assert.equal(nikitinFee + zarganaFee, 140);
 
 console.log(JSON.stringify({
   status: 'PASS',

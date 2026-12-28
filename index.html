@@ -438,6 +438,7 @@ function load(){
    // Free-club ownership is determined from the opponent in each exact match:
    // Málaga vs Real Madrid (Zargana) and Ipswich vs Liverpool (Zargana) belong to Nikitin;
    // Coventry vs Manchester City (Nikitin) belongs to Zargana.
+    const round3V1WasPresent=x.penaltyImports.includes('2026-12-28-round-3-discipline-v1');
    const round3DisciplineImport='2026-12-28-round-3-discipline-v1';
    if(!x.penaltyImports.includes(round3DisciplineImport)){
     const round3Rows={
@@ -446,7 +447,7 @@ function load(){
       {player:'Abdoul Ouattara',yellow:1,red:0}
      ],
      zargana:[
-      {player:'Jay Dasilva',yellow:1,red:0}
+      {player:'Jay Dasilva',yellow:2,red:1}
      ]
     };
     for(const ownerKey of ['nikitin','zargana']){
@@ -459,6 +460,22 @@ function load(){
      }
     }
     x.penaltyImports.push(round3DisciplineImport);
+   }
+   // Correction of the earlier Round 3 migration: Jay Dasilva received two
+   // yellow cards and then one red card. Existing wrong 1-yellow row is
+   // corrected only by the missing counts, never by clearing or resetting it.
+   const round3DisciplineCorrection='2026-12-28-round-3-discipline-correction-v2';
+   if(!x.penaltyImports.includes(round3DisciplineCorrection)){
+    if(round3V1WasPresent){
+     const jay=x.penalties.zargana.find(row=>String(row.player||'').trim().toLowerCase().includes('jay dasilva'));
+     if(jay){
+      jay.yellow=(Number(jay.yellow)||0)+Math.max(0,2-(Number(jay.yellow)||0));
+      jay.red=(Number(jay.red)||0)+Math.max(0,1-(Number(jay.red)||0));
+     }else{
+      x.penalties.zargana.push({player:'Jay Dasilva',yellow:2,red:1});
+     }
+    }
+    x.penaltyImports.push(round3DisciplineCorrection);
    }
    localStorage.setItem(KEY,JSON.stringify(x));
    // Migration is copy-only: keep the source key as a recoverable backup.
