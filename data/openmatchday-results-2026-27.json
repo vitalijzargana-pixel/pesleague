@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-28T00:22:25.358456+00:00",
+  "generated_at": "2026-12-28T08:22:05.014744+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,13 +15,13 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 167,
-      "mapped_completed_matches": 167,
-      "importable_matches": 134,
+      "source_rows": 170,
+      "mapped_completed_matches": 170,
+      "importable_matches": 137,
       "excluded_for_manual_entry": 33,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 167
+        "fixturedl": 170
       }
     },
     "La Liga": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 499,
+  "count": 502,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1661,6 +1661,42 @@
       "home": "Tottenham Hotspur",
       "away": "Bournemouth",
       "homeGoals": 1,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-27-coventry-city-chelsea",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-27",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-27-crystal-palace-arsenal",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-27",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-27-manchester-united-nottingham-forest",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-27",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "homeGoals": 2,
       "awayGoals": 0,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
