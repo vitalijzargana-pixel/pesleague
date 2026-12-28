@@ -10,6 +10,7 @@ on:
     paths:
       - 'data/top-scorers/*/2026-2027/manual.json'
       - 'tools/build_verified_top_scorers.py'
+      - 'tools/merge_manual_top_scorer_overrides.py'
       - 'tools/top_scorers_round_builder.py'
       - 'tools/test_top_scorers_*.py'
       - 'index.html'
@@ -68,11 +69,9 @@ jobs:
         if: github.ref_name == 'main'
         run: |
           set -euo pipefail
-          for competition in epl laliga serie-a ligue-1; do
-            mkdir -p "data/top-scorers/$competition/2026-2027/rounds"
-            cp source/data/top-scorers/"$competition"/2026-2027/rounds/round-*.json \
-              "data/top-scorers/$competition/2026-2027/rounds/"
-          done
+          python tools/merge_manual_top_scorer_overrides.py \
+            --generated-root source/data/top-scorers \
+            --target-root data/top-scorers
       - name: Commit validated cumulative scorer snapshots
         run: |
           git config user.name "github-actions[bot]"

@@ -8,9 +8,9 @@
   },
   "generated_at": "2026-12-28T12:34:49.951803+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 38,
-  "selected_round_completed_matches": 8,
-  "goals_total": 113,
+  "completed_matches_in_scope": 40,
+  "selected_round_completed_matches": 10,
+  "goals_total": 120,
   "scorers": [
     {
       "player_id": "KOdKXsao",
@@ -2113,7 +2113,9 @@
     "U9xYyrto",
     "fciFyZo2",
     "8vUR2Bp1",
-    "G4XZ0kFD"
+    "G4XZ0kFD",
+    "user-round-4-serie-a-inter-udinese",
+    "user-round-4-serie-a-lazio-milan"
   ],
   "match_sources": [
     {
@@ -2609,8 +2611,118 @@
       "away_team_name": "Parma",
       "home_score": 2,
       "away_score": 1
+    },
+    {
+      "match_id": "user-round-4-serie-a-inter-udinese",
+      "round_number": 4,
+      "date": "2026-12-28",
+      "source": "screenshot",
+      "home_team_id": "Iw7eKK25",
+      "away_team_id": "rXw8YKDE",
+      "home_team_name": "Inter",
+      "away_team_name": "Udinese",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "user-round-4-serie-a-lazio-milan",
+      "round_number": 4,
+      "date": "2026-12-28",
+      "source": "screenshot",
+      "home_team_id": "URcSl02h",
+      "away_team_id": "8Sa8HInO",
+      "home_team_name": "Lazio",
+      "away_team_name": "Milan",
+      "home_score": 3,
+      "away_score": 0
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
+  "manual_user_round4": {
+    "games": [
+      {
+        "home": "Inter",
+        "away": "Udinese"
+      },
+      {
+        "home": "Lazio",
+        "away": "Milan"
+      }
+    ]
+  },
+  "manual_user_round4_scorers": [
+    {
+      "player_id": "manual-r4-serie-a-hakan-calhanoglu",
+      "player_name": "Hakan Çalhanoğlu",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-serie-a-inter-udinese"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "QHk1CXUh",
+      "player_name": "Lautaro Martínez",
+      "goals": 2,
+      "teams": [
+        {
+          "team_id": "Iw7eKK25",
+          "team_name": "Inter",
+          "goals": 2
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-serie-a-inter-udinese"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r4-serie-a-nicolo-zaniolo",
+      "player_name": "Nicolò Zaniolo",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "rXw8YKDE",
+          "team_name": "Udinese",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-serie-a-inter-udinese"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "bHCOu1Tl",
+      "player_name": "Albert Guðmundsson",
+      "goals": 3,
+      "teams": [
+        {
+          "team_id": "URcSl02h",
+          "team_name": "Lazio",
+          "goals": 3
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-serie-a-lazio-milan"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    }
+  ]
 }
