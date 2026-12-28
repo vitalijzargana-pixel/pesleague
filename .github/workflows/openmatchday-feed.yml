@@ -10,6 +10,7 @@ on:
       - "tools/openmatchday_client_regression.js"
       - "tools/round-standings-regression.js"
       - "tools/ucl-round-standings-regression.js"
+      - "tools/penalty-discipline-regression.js"
       - "openmatchday-feed-client.js"
       - "index.html"
       - ".github/workflows/openmatchday-feed.yml"
@@ -44,6 +45,8 @@ jobs:
         run: node tools/round-standings-regression.js
       - name: Test Champions League round standings
         run: node tools/ucl-round-standings-regression.js
+      - name: Test penalty discipline imports
+        run: node tools/penalty-discipline-regression.js
       - name: Commit feed if changed
         run: |
           git config user.name "github-actions[bot]"

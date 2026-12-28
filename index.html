@@ -434,6 +434,32 @@ function load(){
     }
     x.penaltyImports.push(uclRound1DisciplineImport);
    }
+   // One-time import of user-confirmed Round 3 national-league cards.
+   // Free-club ownership is determined from the opponent in each exact match:
+   // Málaga vs Real Madrid (Zargana) and Ipswich vs Liverpool (Zargana) belong to Nikitin;
+   // Coventry vs Manchester City (Nikitin) belongs to Zargana.
+   const round3DisciplineImport='2026-12-28-round-3-discipline-v1';
+   if(!x.penaltyImports.includes(round3DisciplineImport)){
+    const round3Rows={
+     nikitin:[
+      {player:'Fernando Calero',yellow:1,red:0},
+      {player:'Abdoul Ouattara',yellow:1,red:0}
+     ],
+     zargana:[
+      {player:'Jay Dasilva',yellow:1,red:0}
+     ]
+    };
+    for(const ownerKey of ['nikitin','zargana']){
+     for(const incoming of round3Rows[ownerKey]){
+      const existing=x.penalties[ownerKey].find(row=>String(row.player||'').trim().toLowerCase()===incoming.player.toLowerCase());
+      if(existing){
+       existing.yellow=(Number(existing.yellow)||0)+(Number(incoming.yellow)||0);
+       existing.red=(Number(existing.red)||0)+(Number(incoming.red)||0);
+      }else{x.penalties[ownerKey].push(incoming);}
+     }
+    }
+    x.penaltyImports.push(round3DisciplineImport);
+   }
    localStorage.setItem(KEY,JSON.stringify(x));
    // Migration is copy-only: keep the source key as a recoverable backup.
    // Never filter or delete match, UCL, or penalty records during startup.
