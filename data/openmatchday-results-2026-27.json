@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-23T07:23:53.881685+00:00",
+  "generated_at": "2026-12-28T00:04:08.437339+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,13 +15,13 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 160,
-      "mapped_completed_matches": 160,
-      "importable_matches": 129,
-      "excluded_for_manual_entry": 31,
+      "source_rows": 167,
+      "mapped_completed_matches": 167,
+      "importable_matches": 134,
+      "excluded_for_manual_entry": 33,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 160
+        "fixturedl": 167
       }
     },
     "La Liga": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 494,
+  "count": 499,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1602,6 +1602,66 @@
       "away": "Aston Villa",
       "homeGoals": 0,
       "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-26-aston-villa-leeds-united",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-26",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-26-everton-sunderland",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-26",
+      "home": "Everton",
+      "away": "Sunderland",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-26-fulham-brighton",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-26",
+      "home": "Fulham",
+      "away": "Brighton",
+      "homeGoals": 0,
+      "awayGoals": 4,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-26-ipswich-town-brentford",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-26",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "homeGoals": 0,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-26-tottenham-hotspur-bournemouth",
+      "league": "EPL",
+      "round": 17,
+      "date": "2026-12-26",
+      "home": "Tottenham Hotspur",
+      "away": "Bournemouth",
+      "homeGoals": 1,
+      "awayGoals": 0,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
