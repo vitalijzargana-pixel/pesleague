@@ -702,6 +702,7 @@ async function loadTopScorers(){
    if(token!==scorerLoadToken)return;
    let manualRound2=snapshot.manual_user_round2||null;
    let manualRound3=snapshot.manual_user_round3||null;
+   let manualRound4=snapshot.manual_user_round4||null;
    if(round>2){
     const norm=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('ru').replace(/[^a-zа-яё0-9]/gi,'');
     for(let sourceRound=2;sourceRound<=round;sourceRound++){
@@ -709,6 +710,7 @@ async function loadTopScorers(){
      const manualBlock=sourceSnapshot['manual_user_round'+sourceRound]||null;
      if(sourceRound===2&&manualBlock)manualRound2=manualBlock;
      if(sourceRound===3&&manualBlock)manualRound3=manualBlock;
+     if(sourceRound===4&&manualBlock)manualRound4=manualBlock;
      const roundRows=sourceSnapshot['manual_user_round'+sourceRound+'_scorers']||sourceSnapshot.scorers||[];
      for(const source of roundRows){
       const manualPrefix='user-round-'+sourceRound+'-';
@@ -725,7 +727,7 @@ async function loadTopScorers(){
        const alreadyApplied=target&&sourceIds.every(id=>(target.matches_played_match_ids||[]).map(String).includes(id));
        if(alreadyApplied)continue;
        if(!target){
-        target={...source,goals:0,team_ids:[],teams:[],matches_played:0,matches_played_match_ids:[],screenshot_match_appearances:0,scored_match_minimum:0};
+        target={...source,team_name:source.team_name||sourceTeam.team_name,goals:0,team_ids:[],teams:[],matches_played:0,matches_played_match_ids:[],screenshot_match_appearances:0,scored_match_minimum:0};
         snapshot.scorers.push(target);
        }
        let targetTeam=(target.teams||[]).find(team=>norm(team.team_name)===teamKey);
@@ -758,6 +760,7 @@ async function loadTopScorers(){
    (snapshot.match_sources||[]).forEach(m=>addTeamFixture(m.home_team_name,m.away_team_name,m.round_number));
    if(manualRound2&&Array.isArray(manualRound2.games))manualRound2.games.forEach(g=>addTeamFixture(g.home,g.away,2));
    if(manualRound3&&Array.isArray(manualRound3.games))manualRound3.games.forEach(g=>addTeamFixture(g.home,g.away,3));
+   if(manualRound4&&Array.isArray(manualRound4.games))manualRound4.games.forEach(g=>addTeamFixture(g.home,g.away,4));
    const teamMatchCounts=new Map();for(const teams of teamFixtures.values())for(const name of teams){const k=teamKey(name);teamMatchCounts.set(k,(teamMatchCounts.get(k)||0)+1);}
    const managedTeams=Object.keys(OWNERS[leagueKey]||{});
    let previousGoals=null,previousPlace=0;

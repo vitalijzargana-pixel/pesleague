@@ -619,3 +619,13 @@ The push-triggered test workflow is working now. A future release step must deci
 
 ---
 
+## 2026-12-28 — Результаты 4-го тура национальных лиг
+
+- Из скриншотов в подтверждённый ручной фид добавлены 8 результатов: Liverpool 1:1 Fulham; Manchester United 2:2 Manchester City; Valencia 0:0 Barcelona; Real Betis 4:5 Real Madrid; Inter 3:1 Udinese; Lazio 3:0 Milan; Brest 0:3 Paris Saint-Germain; Paris FC 4:0 Lyon.
+- Для бомбардиров добавлено 29 подтверждённых голов: Ekitike, Muniz, Mbeumo, Šeško, Foden; Ferran Torres, João Neves, Kvaratskhelia, Matondo, Traoré, Krasso; Çalhanoğlu, Martínez, Zaniolo, Guðmundsson; Cucho Hernández, Troy Parrott, Kylian Mbappé, Vinícius Júnior и Yan Diomande. Матч Valencia — Barcelona не добавляет бомбардиров.
+- Эмблема в кадре 4:5 подтверждает Real Betis, а `FULL_FIXTURES` тура 4 — пару Real Betis — Real Madrid. Авторы голов объясняют счёт полностью: Betis — Cucho Hernández (1), Troy Parrott (3); Real Madrid — Kylian Mbappé (2), Vinícius Júnior (2), Yan Diomande (1).
+- Проверены пары с календарём 4-го тура, сумма голов по каждому счёту, повторные ID и источники кадров. Ручные записи и результаты других соревнований сохранены.
+- Данные защищены как ручные; существующие записи, карточки и результаты других соревнований не перезаписывались.
+
+---
+
