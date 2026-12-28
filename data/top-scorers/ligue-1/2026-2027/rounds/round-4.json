@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-28T11:38:04Z",
+  "generated_at": "2026-12-28T12:34:54.578059+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 36,
-  "selected_round_completed_matches": 9,
-  "goals_total": 106,
+  "completed_matches_in_scope": 34,
+  "selected_round_completed_matches": 7,
+  "goals_total": 99,
   "scorers": [
     {
       "player_id": "be0ej409",
@@ -305,7 +305,7 @@
     {
       "player_id": "manual-r2-ferran-torres",
       "player_name": "Ferran Torres",
-      "goals": 3,
+      "goals": 2,
       "team_ids": [
         "CjhkPw0k"
       ],
@@ -313,19 +313,18 @@
         {
           "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
-          "goals": 3
+          "goals": 2
         }
       ],
       "team_name": "Paris Saint-Germain",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 3,
-      "scored_match_minimum": 3,
+      "screenshot_match_appearances": 2,
+      "scored_match_minimum": 2,
       "matches_played_match_ids": [
         "88oKeLHb",
-        "INhYSVse",
-        "user-round-4-ligue1-brest-paris-saint-germain"
+        "INhYSVse"
       ],
-      "matches_played": 3,
+      "matches_played": 2,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1024,7 +1023,7 @@
     {
       "player_id": "hCbYVsXQ",
       "player_name": "João Neves",
-      "goals": 2,
+      "goals": 1,
       "team_ids": [
         "CjhkPw0k"
       ],
@@ -1032,24 +1031,23 @@
         {
           "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
-          "goals": 2
+          "goals": 1
         }
       ],
       "team_name": "Paris Saint-Germain",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 2,
-      "scored_match_minimum": 2,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "p2AX2W4D",
-        "user-round-4-ligue1-brest-paris-saint-germain"
+        "p2AX2W4D"
       ],
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
       "player_id": "manual-r3-ligue1-khvichakvaratskhelia",
       "player_name": "Khvicha Kvaratskhelia",
-      "goals": 2,
+      "goals": 1,
       "team_ids": [
         "CjhkPw0k"
       ],
@@ -1057,18 +1055,17 @@
         {
           "team_id": "CjhkPw0k",
           "team_name": "Paris Saint-Germain",
-          "goals": 2
+          "goals": 1
         }
       ],
       "team_name": "Paris Saint-Germain",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 2,
-      "scored_match_minimum": 2,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "88oKeLHb",
-        "user-round-4-ligue1-brest-paris-saint-germain"
+        "88oKeLHb"
       ],
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1817,78 +1814,6 @@
       ],
       "matches_played": 3,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "manual-r4-ligue1-rudy-matondo",
-      "player_name": "Rudy Matondo",
-      "goals": 2,
-      "team_ids": [
-        "0OEHEprs"
-      ],
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 2
-        }
-      ],
-      "team_name": "Paris FC",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "manual-r4-ligue1-hamari-traore",
-      "player_name": "Hamari Traoré",
-      "goals": 1,
-      "team_ids": [
-        "0OEHEprs"
-      ],
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 1
-        }
-      ],
-      "team_name": "Paris FC",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "manual-r4-ligue1-jean-philippe-krasso",
-      "player_name": "Jean-Philippe Krasso",
-      "goals": 1,
-      "team_ids": [
-        "0OEHEprs"
-      ],
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 1
-        }
-      ],
-      "team_name": "Paris FC",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -1897,9 +1822,7 @@
     "INhYSVse",
     "IsqSlD4E",
     "88oKeLHb",
-    "I7EghnB6",
-    "user-round-4-ligue1-brest-paris-saint-germain",
-    "user-round-4-ligue1-paris-fc-lyon"
+    "I7EghnB6"
   ],
   "match_sources": [
     {
@@ -2343,154 +2266,8 @@
       "away_team_name": "Troyes",
       "home_score": 2,
       "away_score": 0
-    },
-    {
-      "match_id": "user-round-4-ligue1-brest-paris-saint-germain",
-      "round_number": 4,
-      "date": "2026-12-28",
-      "source": "screenshot",
-      "home_team_id": "Cr4VGaUl",
-      "away_team_id": "CjhkPw0k",
-      "home_team_name": "Brest",
-      "away_team_name": "Paris Saint-Germain",
-      "home_score": 0,
-      "away_score": 3
-    },
-    {
-      "match_id": "user-round-4-ligue1-paris-fc-lyon",
-      "round_number": 4,
-      "date": "2026-12-28",
-      "source": "screenshot",
-      "home_team_id": "0OEHEprs",
-      "away_team_id": "2akflumR",
-      "home_team_name": "Paris FC",
-      "away_team_name": "Lyon",
-      "home_score": 4,
-      "away_score": 0
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
-  "manual_user_round4": {
-    "games": [
-      {
-        "home": "Brest",
-        "away": "Paris Saint-Germain"
-      },
-      {
-        "home": "Paris FC",
-        "away": "Lyon"
-      }
-    ]
-  },
-  "manual_user_round4_scorers": [
-    {
-      "player_id": "manual-r2-ferran-torres",
-      "player_name": "Ferran Torres",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-brest-paris-saint-germain"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "hCbYVsXQ",
-      "player_name": "João Neves",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-brest-paris-saint-germain"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r3-ligue1-khvichakvaratskhelia",
-      "player_name": "Khvicha Kvaratskhelia",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "CjhkPw0k",
-          "team_name": "Paris Saint-Germain",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-brest-paris-saint-germain"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r4-ligue1-rudy-matondo",
-      "player_name": "Rudy Matondo",
-      "goals": 2,
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 2
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r4-ligue1-hamari-traore",
-      "player_name": "Hamari Traoré",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r4-ligue1-jean-philippe-krasso",
-      "player_name": "Jean-Philippe Krasso",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "0OEHEprs",
-          "team_name": "Paris FC",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-ligue1-paris-fc-lyon"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    }
-  ]
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
 }

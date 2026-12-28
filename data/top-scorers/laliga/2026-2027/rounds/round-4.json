@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-28T11:55:48Z",
+  "generated_at": "2026-12-28T12:34:44.320058+00:00",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 40,
-  "selected_round_completed_matches": 10,
-  "goals_total": 112,
+  "completed_matches_in_scope": 38,
+  "selected_round_completed_matches": 8,
+  "goals_total": 103,
   "scorers": [
     {
       "player_id": "Wl4EyKZk",
@@ -287,7 +287,7 @@
     {
       "player_id": "manual-r2-kylian-mbapp-",
       "player_name": "Kylian Mbappé",
-      "goals": 4,
+      "goals": 2,
       "team_ids": [
         "W8mj7MDD"
       ],
@@ -295,18 +295,17 @@
         {
           "team_id": "W8mj7MDD",
           "team_name": "Real Madrid",
-          "goals": 4
+          "goals": 2
         }
       ],
       "team_name": "Real Madrid",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 2,
-      "scored_match_minimum": 2,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "l8fgco7b",
-        "user-round-4-laliga-real-betis-real-madrid"
+        "l8fgco7b"
       ],
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1937,7 +1936,7 @@
     {
       "player_id": "CbwQ4Mws",
       "player_name": "Vinícius Júnior",
-      "goals": 3,
+      "goals": 1,
       "team_ids": [
         "W8mj7MDD"
       ],
@@ -1945,18 +1944,17 @@
         {
           "team_id": "W8mj7MDD",
           "team_name": "Real Madrid",
-          "goals": 3
+          "goals": 1
         }
       ],
       "team_name": "Real Madrid",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 2,
-      "scored_match_minimum": 2,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
       "matches_played_match_ids": [
-        "EXneuDoD",
-        "user-round-4-laliga-real-betis-real-madrid"
+        "EXneuDoD"
       ],
-      "matches_played": 2,
+      "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1984,78 +1982,6 @@
       ],
       "matches_played": 3,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "65KF7LTO",
-      "player_name": "Cucho Hernández",
-      "goals": 1,
-      "team_ids": [
-        "vJbTeCGP"
-      ],
-      "teams": [
-        {
-          "team_id": "vJbTeCGP",
-          "team_name": "Betis",
-          "goals": 1
-        }
-      ],
-      "team_name": "Betis",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "K6H9Uptn",
-      "player_name": "Troy Parrott",
-      "goals": 3,
-      "team_ids": [
-        "vJbTeCGP"
-      ],
-      "teams": [
-        {
-          "team_id": "vJbTeCGP",
-          "team_name": "Betis",
-          "goals": 3
-        }
-      ],
-      "team_name": "Betis",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
-    },
-    {
-      "player_id": "manual-r4-laliga-yan-diomande",
-      "player_name": "Yan Diomande",
-      "goals": 1,
-      "team_ids": [
-        "W8mj7MDD"
-      ],
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "team_name": "Real Madrid",
-      "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -2064,9 +1990,7 @@
     "Gfdoa7xn",
     "l8fgco7b",
     "GvI6ON5c",
-    "K8SaDccd",
-    "user-round-4-laliga-valencia-barcelona",
-    "user-round-4-laliga-real-betis-real-madrid"
+    "K8SaDccd"
   ],
   "match_sources": [
     {
@@ -2562,136 +2486,8 @@
       "away_team_name": "Real Sociedad",
       "home_score": 2,
       "away_score": 3
-    },
-    {
-      "match_id": "user-round-4-laliga-valencia-barcelona",
-      "round_number": 4,
-      "date": "2026-12-28",
-      "source": "screenshot",
-      "home_team_id": "CQeaytrD",
-      "away_team_id": "SKbpVP5K",
-      "home_team_name": "Valencia",
-      "away_team_name": "Barcelona",
-      "home_score": 0,
-      "away_score": 0
-    },
-    {
-      "match_id": "user-round-4-laliga-real-betis-real-madrid",
-      "round_number": 4,
-      "date": "2026-12-28",
-      "source": "screenshot",
-      "home_team_id": "vJbTeCGP",
-      "away_team_id": "W8mj7MDD",
-      "home_team_name": "Real Betis",
-      "away_team_name": "Real Madrid",
-      "home_score": 4,
-      "away_score": 5
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
-  "manual_user_round4": {
-    "games": [
-      {
-        "home": "Valencia",
-        "away": "Barcelona"
-      },
-      {
-        "home": "Real Betis",
-        "away": "Real Madrid"
-      }
-    ]
-  },
-  "manual_user_round4_scorers": [
-    {
-      "player_id": "65KF7LTO",
-      "player_name": "Cucho Hernández",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "vJbTeCGP",
-          "team_name": "Betis",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "K6H9Uptn",
-      "player_name": "Troy Parrott",
-      "goals": 3,
-      "teams": [
-        {
-          "team_id": "vJbTeCGP",
-          "team_name": "Betis",
-          "goals": 3
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r2-kylian-mbapp-",
-      "player_name": "Kylian Mbappé",
-      "goals": 2,
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 2
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "CbwQ4Mws",
-      "player_name": "Vinícius Júnior",
-      "goals": 2,
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 2
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    },
-    {
-      "player_id": "manual-r4-laliga-yan-diomande",
-      "player_name": "Yan Diomande",
-      "goals": 1,
-      "teams": [
-        {
-          "team_id": "W8mj7MDD",
-          "team_name": "Real Madrid",
-          "goals": 1
-        }
-      ],
-      "matches_played_match_ids": [
-        "user-round-4-laliga-real-betis-real-madrid"
-      ],
-      "matches_played": 1,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1
-    }
-  ]
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
 }
