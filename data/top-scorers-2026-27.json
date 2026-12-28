@@ -2,14 +2,14 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-27 11:17 UTC",
+  "updated_at": "2026-12-28 13:24 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 63,
+      "scorer_count": 64,
       "scorers": [
         {
           "player": "Haaland Erling",
@@ -53,7 +53,7 @@
           "team": "Manchester Utd",
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 7
         },
         {
@@ -80,7 +80,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 6
         },
         {
@@ -106,7 +106,7 @@
           "player_id": "0IBtygvF",
           "team": "Brighton",
           "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
           "appearances": 11,
           "goals": 5
         },
@@ -115,7 +115,7 @@
           "player_id": "GA3CqpgC",
           "team": "Brighton",
           "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
           "appearances": 17,
           "goals": 5
         },
@@ -134,7 +134,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 5
         },
         {
@@ -142,7 +142,7 @@
           "player_id": "vTrnQI0N",
           "team": "Brighton",
           "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
           "appearances": 16,
           "goals": 4
         },
@@ -152,7 +152,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 4
         },
         {
@@ -206,7 +206,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 3
         },
         {
@@ -224,7 +224,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 3
         },
         {
@@ -233,7 +233,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -295,7 +295,7 @@
           "player_id": "GGc6kPWT",
           "team": "Brighton",
           "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
           "appearances": 17,
           "goals": 2
         },
@@ -305,7 +305,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 2
         },
         {
@@ -332,7 +332,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 2
         },
         {
@@ -367,7 +367,7 @@
           "player_id": "jq2xC9XI",
           "team": "Brighton",
           "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-b92lfEJC.png",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
           "appearances": 10,
           "goals": 2
         },
@@ -494,7 +494,16 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 16,
+          "appearances": 17,
+          "goals": 1
+        },
+        {
+          "player": "Mason-Clark Ephron",
+          "player_id": "Mq74esLD",
+          "team": "Coventry",
+          "team_id": "GOvB22xg",
+          "team_logo": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
+          "appearances": 11,
           "goals": 1
         },
         {
@@ -503,7 +512,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -557,7 +566,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         },
         {
@@ -575,7 +584,7 @@
           "team": "Manchester Utd",
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         }
       ]
