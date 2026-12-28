@@ -2,7 +2,7 @@
   "schema": "pesleague-manual-match-results-v1",
   "season": "2026/2027",
   "source": "user-provided PESLEAGUE gameplay screenshots",
-  "count": 31,
+  "count": 32,
   "safety": {
     "screenshot_verified": true,
     "official_round_required": true,
@@ -333,6 +333,18 @@
       "away": "Barcelona",
       "homeGoals": 0,
       "awayGoals": 0,
+      "source": "manual",
+      "sourceProvider": "verified-user-screenshot"
+    },
+    {
+      "id": "screenshot-r4-laliga-real-betis-real-madrid",
+      "league": "La Liga",
+      "round": 4,
+      "date": "2026-12-28",
+      "home": "Real Betis",
+      "away": "Real Madrid",
+      "homeGoals": 4,
+      "awayGoals": 5,
       "source": "manual",
       "sourceProvider": "verified-user-screenshot"
     },
