@@ -6,11 +6,11 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-28T00:22:28.638003+00:00",
+  "generated_at": "2026-12-28T11:41:44Z",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 38,
-  "selected_round_completed_matches": 8,
-  "goals_total": 108,
+  "completed_matches_in_scope": 40,
+  "selected_round_completed_matches": 10,
+  "goals_total": 114,
   "scorers": [
     {
       "player_id": "0WmBe6U2",
@@ -460,7 +460,7 @@
     {
       "player_id": "8KDrOl80",
       "player_name": "Mbeumo Bryan",
-      "goals": 2,
+      "goals": 3,
       "team_ids": [
         "ppjDR086"
       ],
@@ -468,19 +468,20 @@
         {
           "team_id": "ppjDR086",
           "team_name": "Manchester Utd",
-          "goals": 2
+          "goals": 3
         }
       ],
       "team_name": "Manchester Utd",
       "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 2,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 3,
       "matches_played_match_ids": [
         "4S67nB0K",
         "QsyJgS7m",
-        "zc0VjBZF"
+        "zc0VjBZF",
+        "user-round-4-epl-manchester-united-manchester-city"
       ],
-      "matches_played": 3,
+      "matches_played": 4,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1752,7 +1753,7 @@
     {
       "player_id": "manual-r3-epl-philfoden",
       "player_name": "Phil Foden",
-      "goals": 1,
+      "goals": 3,
       "team_ids": [
         "Wtn9Stg0"
       ],
@@ -1760,17 +1761,18 @@
         {
           "team_id": "Wtn9Stg0",
           "team_name": "Manchester City",
-          "goals": 1
+          "goals": 3
         }
       ],
       "team_name": "Manchester City",
       "flashscore_match_appearances": 0,
-      "screenshot_match_appearances": 1,
-      "scored_match_minimum": 1,
+      "screenshot_match_appearances": 2,
+      "scored_match_minimum": 2,
       "matches_played_match_ids": [
-        "2sLj8RMt"
+        "2sLj8RMt",
+        "user-round-4-epl-manchester-united-manchester-city"
       ],
-      "matches_played": 1,
+      "matches_played": 2,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -1827,7 +1829,7 @@
     {
       "player_id": "QDozP4IN",
       "player_name": "Sesko Benjamin",
-      "goals": 1,
+      "goals": 2,
       "team_ids": [
         "ppjDR086"
       ],
@@ -1835,19 +1837,20 @@
         {
           "team_id": "ppjDR086",
           "team_name": "Manchester Utd",
-          "goals": 1
+          "goals": 2
         }
       ],
       "team_name": "Manchester Utd",
       "flashscore_match_appearances": 3,
-      "screenshot_match_appearances": 0,
-      "scored_match_minimum": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 2,
       "matches_played_match_ids": [
         "4S67nB0K",
         "QsyJgS7m",
-        "zc0VjBZF"
+        "zc0VjBZF",
+        "user-round-4-epl-manchester-united-manchester-city"
       ],
-      "matches_played": 3,
+      "matches_played": 4,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
     },
     {
@@ -2032,6 +2035,54 @@
       ],
       "matches_played": 1,
       "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "manual-r4-epl-hugo-ekitike",
+      "player_name": "Hugo Ekitike",
+      "goals": 1,
+      "team_ids": [
+        "lId4TMwf"
+      ],
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "team_name": "Liverpool",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "user-round-4-epl-liverpool-fulham"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
+    },
+    {
+      "player_id": "A5ZlWABs",
+      "player_name": "Rodrigo Muniz",
+      "goals": 1,
+      "team_ids": [
+        "69ZiU2Om"
+      ],
+      "teams": [
+        {
+          "team_id": "69ZiU2Om",
+          "team_name": "Fulham",
+          "goals": 1
+        }
+      ],
+      "team_name": "Fulham",
+      "flashscore_match_appearances": 0,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1,
+      "matches_played_match_ids": [
+        "user-round-4-epl-liverpool-fulham"
+      ],
+      "matches_played": 1,
+      "matches_played_method": "distinct matches with verified participation or a credited goal"
     }
   ],
   "screenshot_replaced_match_ids": [
@@ -2040,7 +2091,9 @@
     "C0b6Sk9l",
     "CYJLO78D",
     "2sLj8RMt",
-    "CIuslOyP"
+    "CIuslOyP",
+    "user-round-4-epl-liverpool-fulham",
+    "user-round-4-epl-manchester-united-manchester-city"
   ],
   "match_sources": [
     {
@@ -2536,8 +2589,136 @@
       "away_team_name": "Newcastle",
       "home_score": 4,
       "away_score": 1
+    },
+    {
+      "match_id": "user-round-4-epl-liverpool-fulham",
+      "round_number": 4,
+      "date": "2026-12-28",
+      "source": "screenshot",
+      "home_team_id": "lId4TMwf",
+      "away_team_id": "69ZiU2Om",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Fulham",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "user-round-4-epl-manchester-united-manchester-city",
+      "round_number": 4,
+      "date": "2026-12-28",
+      "source": "screenshot",
+      "home_team_id": "ppjDR086",
+      "away_team_id": "Wtn9Stg0",
+      "home_team_name": "Manchester Utd",
+      "away_team_name": "Manchester City",
+      "home_score": 2,
+      "away_score": 2
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
+  "manual_user_round4": {
+    "games": [
+      {
+        "home": "Liverpool",
+        "away": "Fulham"
+      },
+      {
+        "home": "Manchester Utd",
+        "away": "Manchester City"
+      }
+    ]
+  },
+  "manual_user_round4_scorers": [
+    {
+      "player_id": "manual-r4-epl-hugo-ekitike",
+      "player_name": "Hugo Ekitike",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "lId4TMwf",
+          "team_name": "Liverpool",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-epl-liverpool-fulham"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "A5ZlWABs",
+      "player_name": "Rodrigo Muniz",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "69ZiU2Om",
+          "team_name": "Fulham",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-epl-liverpool-fulham"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "8KDrOl80",
+      "player_name": "Bryan Mbeumo",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "ppjDR086",
+          "team_name": "Manchester Utd",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-epl-manchester-united-manchester-city"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "QDozP4IN",
+      "player_name": "Benjamin Šeško",
+      "goals": 1,
+      "teams": [
+        {
+          "team_id": "ppjDR086",
+          "team_name": "Manchester Utd",
+          "goals": 1
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-epl-manchester-united-manchester-city"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    },
+    {
+      "player_id": "manual-r3-epl-philfoden",
+      "player_name": "Phil Foden",
+      "goals": 2,
+      "teams": [
+        {
+          "team_id": "Wtn9Stg0",
+          "team_name": "Manchester City",
+          "goals": 2
+        }
+      ],
+      "matches_played_match_ids": [
+        "user-round-4-epl-manchester-united-manchester-city"
+      ],
+      "matches_played": 1,
+      "screenshot_match_appearances": 1,
+      "scored_match_minimum": 1
+    }
+  ]
 }

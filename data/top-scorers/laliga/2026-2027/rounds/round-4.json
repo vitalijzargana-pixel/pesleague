@@ -6,10 +6,10 @@
     "stage": "regular",
     "round_number": 4
   },
-  "generated_at": "2026-12-28T00:22:33.330047+00:00",
+  "generated_at": "2026-12-28T11:38:04Z",
   "aggregation": "cumulative_through_selected_round",
-  "completed_matches_in_scope": 38,
-  "selected_round_completed_matches": 8,
+  "completed_matches_in_scope": 39,
+  "selected_round_completed_matches": 9,
   "goals_total": 103,
   "scorers": [
     {
@@ -1990,7 +1990,8 @@
     "Gfdoa7xn",
     "l8fgco7b",
     "GvI6ON5c",
-    "K8SaDccd"
+    "K8SaDccd",
+    "user-round-4-laliga-valencia-barcelona"
   ],
   "match_sources": [
     {
@@ -2486,8 +2487,29 @@
       "away_team_name": "Real Sociedad",
       "home_score": 2,
       "away_score": 3
+    },
+    {
+      "match_id": "user-round-4-laliga-valencia-barcelona",
+      "round_number": 4,
+      "date": "2026-12-28",
+      "source": "screenshot",
+      "home_team_id": "CQeaytrD",
+      "away_team_id": "SKbpVP5K",
+      "home_team_name": "Valencia",
+      "away_team_name": "Barcelona",
+      "home_score": 0,
+      "away_score": 0
     }
   ],
   "games": null,
-  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count."
+  "matches_played_policy": "one per distinct match with source-verified participation or a credited goal; minutes do not weight the count.",
+  "manual_user_round4": {
+    "games": [
+      {
+        "home": "Valencia",
+        "away": "Barcelona"
+      }
+    ]
+  },
+  "manual_user_round4_scorers": []
 }

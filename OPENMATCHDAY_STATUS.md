@@ -619,3 +619,12 @@ The push-triggered test workflow is working now. A future release step must deci
 
 ---
 
+## 2026-12-28 — Результаты 4-го тура национальных лиг
+
+- Из скриншотов в подтверждённый ручной фид добавлены 7 результатов: Liverpool 1:1 Fulham; Manchester United 2:2 Manchester City; Valencia 0:0 Barcelona; Inter 3:1 Udinese; Lazio 3:0 Milan; Brest 0:3 Paris Saint-Germain; Paris FC 4:0 Lyon.
+- Для бомбардиров добавлено 20 подтверждённых голов: Ekitike, Muniz, Mbeumo, Šeško, Foden; Çalhanoğlu, Martínez, Zaniolo, Guðmundsson; Ferran Torres, João Neves, Kvaratskhelia, Matondo, Traoré, Krasso. Матч Valencia — Barcelona не добавляет бомбардиров.
+- Исправно сверены счёт с авторскими голами, каждая пара с календарём 4-го тура, повторные ID и источники кадров. Скриншот Sevilla 4:5 Real Madrid оставлен без записи: эти клубы играют с другими соперниками в календаре тура.
+- Данные защищены как ручные; существующие записи, карточки и результаты других соревнований не перезаписывались.
+
+---
+
