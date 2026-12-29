@@ -11,6 +11,7 @@ on:
       - "tools/round-standings-regression.js"
       - "tools/ucl-round-standings-regression.js"
       - "tools/penalty-discipline-regression.js"
+      - "tools/big-wins-regression.js"
       - "openmatchday-feed-client.js"
       - "index.html"
       - ".github/workflows/openmatchday-feed.yml"
@@ -47,6 +48,8 @@ jobs:
         run: node tools/ucl-round-standings-regression.js
       - name: Test penalty discipline imports
         run: node tools/penalty-discipline-regression.js
+      - name: Test large-win ownership and inclusion
+        run: node tools/big-wins-regression.js
       - name: Commit feed if changed
         run: |
           git config user.name "github-actions[bot]"
