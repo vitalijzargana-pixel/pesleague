@@ -2,7 +2,7 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-29 12:48 UTC",
+  "updated_at": "2026-12-30 12:02 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
@@ -17,7 +17,7 @@
           "team": "Manchester City",
           "team_id": "Wtn9Stg0",
           "team_logo": "https://static.flashscore.com/res/image/data/UXcqj7HG-lQuhqN8N.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 16
         },
         {
@@ -26,8 +26,8 @@
           "team": "Leeds",
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
-          "appearances": 17,
-          "goals": 10
+          "appearances": 18,
+          "goals": 11
         },
         {
           "player": "Barnes Harvey",
@@ -44,7 +44,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 7
         },
         {
@@ -75,6 +75,15 @@
           "goals": 6
         },
         {
+          "player": "Kostoulas Charalampos",
+          "player_id": "GA3CqpgC",
+          "team": "Brighton",
+          "team_id": "2XrRecc3",
+          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
+          "appearances": 18,
+          "goals": 6
+        },
+        {
           "player": "Rogers Morgan",
           "player_id": "lp4jm80n",
           "team": "Chelsea",
@@ -98,7 +107,7 @@
           "team": "Manchester City",
           "team_id": "Wtn9Stg0",
           "team_logo": "https://static.flashscore.com/res/image/data/UXcqj7HG-lQuhqN8N.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 5
         },
         {
@@ -107,16 +116,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
-          "appearances": 11,
-          "goals": 5
-        },
-        {
-          "player": "Kostoulas Charalampos",
-          "player_id": "GA3CqpgC",
-          "team": "Brighton",
-          "team_id": "2XrRecc3",
-          "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
-          "appearances": 17,
+          "appearances": 12,
           "goals": 5
         },
         {
@@ -143,7 +143,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 4
         },
         {
@@ -188,7 +188,7 @@
           "team": "Manchester City",
           "team_id": "Wtn9Stg0",
           "team_logo": "https://static.flashscore.com/res/image/data/UXcqj7HG-lQuhqN8N.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -296,7 +296,7 @@
           "team": "Brighton",
           "team_id": "2XrRecc3",
           "team_logo": "https://static.flashscore.com/res/image/data/40juIezB-020QhbUk.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 2
         },
         {
@@ -306,6 +306,15 @@
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
           "appearances": 14,
+          "goals": 2
+        },
+        {
+          "player": "Justin James",
+          "player_id": "vqYXNUDI",
+          "team": "Leeds",
+          "team_id": "tUxUbLR2",
+          "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
+          "appearances": 18,
           "goals": 2
         },
         {
@@ -341,7 +350,7 @@
           "team": "Tottenham",
           "team_id": "UDg08Ohm",
           "team_logo": "https://static.flashscore.com/res/image/data/ARC62UAr-Ig5FKJZ5.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 2
         },
         {
@@ -404,7 +413,7 @@
           "team": "Manchester City",
           "team_id": "Wtn9Stg0",
           "team_logo": "https://static.flashscore.com/res/image/data/UXcqj7HG-lQuhqN8N.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 1
         },
         {
@@ -449,7 +458,7 @@
           "team": "Tottenham",
           "team_id": "UDg08Ohm",
           "team_logo": "https://static.flashscore.com/res/image/data/ARC62UAr-Ig5FKJZ5.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -467,7 +476,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 1
         },
         {
@@ -477,15 +486,6 @@
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
           "appearances": 7,
-          "goals": 1
-        },
-        {
-          "player": "Justin James",
-          "player_id": "vqYXNUDI",
-          "team": "Leeds",
-          "team_id": "tUxUbLR2",
-          "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
-          "appearances": 17,
           "goals": 1
         },
         {
@@ -557,7 +557,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 1
         },
         {
