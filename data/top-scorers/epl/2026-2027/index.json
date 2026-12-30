@@ -2,9 +2,9 @@
   "schema_version": 1,
   "competition": "epl",
   "season": "2026-2027",
-  "updated_at": "2026-12-29T15:02:21.734046+00:00",
-  "results_rows_seen": 175,
-  "completed_rows_seen": 170,
+  "updated_at": "2026-12-30T14:22:24.337296+00:00",
+  "results_rows_seen": 177,
+  "completed_rows_seen": 173,
   "matches": {
     "2q2NhX43": {
       "state": "validated",
@@ -3064,6 +3064,60 @@
       "score": [
         2,
         0
+      ]
+    },
+    "CrmTS2cf": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-29",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/CrmTS2cf/590b9d47c8eb37f1ad3c3f88092eef5c1e292e107a28f091b26b9e7ceda3cbd7.json",
+      "snapshot_sha256": "590b9d47c8eb37f1ad3c3f88092eef5c1e292e107a28f091b26b9e7ceda3cbd7",
+      "fetched_at": "2026-12-30T14:22:22.326579+00:00",
+      "home_team_id": "KluSTr9s",
+      "away_team_id": "Wtn9Stg0",
+      "score": [
+        0,
+        0
+      ]
+    },
+    "GWmGwKBC": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-29",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/GWmGwKBC/7f5279450f9c29299d94e585ba66a342c1869e33405d26302bf6c9190ed1ae29.json",
+      "snapshot_sha256": "7f5279450f9c29299d94e585ba66a342c1869e33405d26302bf6c9190ed1ae29",
+      "fetched_at": "2026-12-30T14:22:23.360996+00:00",
+      "home_team_id": "UDg08Ohm",
+      "away_team_id": "2XrRecc3",
+      "score": [
+        1,
+        1
+      ]
+    },
+    "hMlqPKdJ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-29",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/hMlqPKdJ/abb965bc751b1c3a06902e8e048bcccec70f11d66f048ded27f498e71f0b0393.json",
+      "snapshot_sha256": "abb965bc751b1c3a06902e8e048bcccec70f11d66f048ded27f498e71f0b0393",
+      "fetched_at": "2026-12-30T14:22:24.307299+00:00",
+      "home_team_id": "S66R0t75",
+      "away_team_id": "tUxUbLR2",
+      "score": [
+        0,
+        5
       ]
     }
   }
