@@ -2,9 +2,9 @@
   "schema_version": 1,
   "competition": "epl",
   "season": "2026-2027",
-  "updated_at": "2026-12-30T14:22:24.337296+00:00",
-  "results_rows_seen": 177,
-  "completed_rows_seen": 173,
+  "updated_at": "2026-12-31T14:34:29.489386+00:00",
+  "results_rows_seen": 189,
+  "completed_rows_seen": 180,
   "matches": {
     "2q2NhX43": {
       "state": "validated",
@@ -3118,6 +3118,132 @@
       "score": [
         0,
         5
+      ]
+    },
+    "2kB3CsDD": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/2kB3CsDD/1c7a32db1f9531ddd8dc1e86eaf79e660a51e25ed006d25b362cf7adcd5b7268.json",
+      "snapshot_sha256": "1c7a32db1f9531ddd8dc1e86eaf79e660a51e25ed006d25b362cf7adcd5b7268",
+      "fetched_at": "2026-12-31T14:34:22.959759+00:00",
+      "home_team_id": "W00wmLO0",
+      "away_team_id": "lId4TMwf",
+      "score": [
+        2,
+        5
+      ]
+    },
+    "86p8uts0": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/86p8uts0/48ea3f4334f7b4d37955c5959027fb86e75073a8ee27c5cf4b44ce96d1fb02a5.json",
+      "snapshot_sha256": "48ea3f4334f7b4d37955c5959027fb86e75073a8ee27c5cf4b44ce96d1fb02a5",
+      "fetched_at": "2026-12-31T14:34:24.170230+00:00",
+      "home_team_id": "p6ahwuwJ",
+      "away_team_id": "UsushcZr",
+      "score": [
+        2,
+        2
+      ]
+    },
+    "K8jyRtS6": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/K8jyRtS6/47772fde532b14e5123a975a22237f3cc02eb747a1fc67a1f342e35cd91e09f4.json",
+      "snapshot_sha256": "47772fde532b14e5123a975a22237f3cc02eb747a1fc67a1f342e35cd91e09f4",
+      "fetched_at": "2026-12-31T14:34:25.464368+00:00",
+      "home_team_id": "69ZiU2Om",
+      "away_team_id": "hA1Zm19f",
+      "score": [
+        1,
+        2
+      ]
+    },
+    "KStVnOlQ": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/KStVnOlQ/ddd232bcf8c4e2f0c50dddfe034df06468a4b1764b740e37a5f0a662060a3b65.json",
+      "snapshot_sha256": "ddd232bcf8c4e2f0c50dddfe034df06468a4b1764b740e37a5f0a662060a3b65",
+      "fetched_at": "2026-12-31T14:34:26.385446+00:00",
+      "home_team_id": "thqhB2MB",
+      "away_team_id": "4fGZN2oK",
+      "score": [
+        0,
+        4
+      ]
+    },
+    "QRlLUOSs": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/QRlLUOSs/a0cc54b821e6c239eb6cdaf79872e811fcad21736d08b82beed748be64954bee.json",
+      "snapshot_sha256": "a0cc54b821e6c239eb6cdaf79872e811fcad21736d08b82beed748be64954bee",
+      "fetched_at": "2026-12-31T14:34:27.554475+00:00",
+      "home_team_id": "AovF1Mia",
+      "away_team_id": "OtpNdwrc",
+      "score": [
+        0,
+        2
+      ]
+    },
+    "Ue3kzo5K": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/Ue3kzo5K/fe2c057113ddd1694874b6df9a2112892da7ce14871421c10f2c95e0cfe794ff.json",
+      "snapshot_sha256": "fe2c057113ddd1694874b6df9a2112892da7ce14871421c10f2c95e0cfe794ff",
+      "fetched_at": "2026-12-31T14:34:28.368539+00:00",
+      "home_team_id": "GOvB22xg",
+      "away_team_id": "xYe7DwID",
+      "score": [
+        1,
+        3
+      ]
+    },
+    "zgn0s2Cm": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 18,
+        "raw_label": "Round 18"
+      },
+      "date": "2026-12-30",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/zgn0s2Cm/b22a10adf8c393bc0eb885df68bc0c507441b1ad9ee81316f87a50e2d5a95c87.json",
+      "snapshot_sha256": "b22a10adf8c393bc0eb885df68bc0c507441b1ad9ee81316f87a50e2d5a95c87",
+      "fetched_at": "2026-12-31T14:34:29.472744+00:00",
+      "home_team_id": "ppjDR086",
+      "away_team_id": "WSzc94ws",
+      "score": [
+        2,
+        0
       ]
     }
   }
