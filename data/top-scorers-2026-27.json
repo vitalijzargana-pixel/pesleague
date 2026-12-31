@@ -2,14 +2,14 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-30 12:02 UTC",
+  "updated_at": "2026-12-31 12:31 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 64,
+      "scorer_count": 66,
       "scorers": [
         {
           "player": "Haaland Erling",
@@ -35,6 +35,15 @@
           "team": "Newcastle",
           "team_id": "p6ahwuwJ",
           "team_logo": "https://static.flashscore.com/res/image/data/rgS2eBYg-2yb2tbAr.png",
+          "appearances": 18,
+          "goals": 10
+        },
+        {
+          "player": "Fernandes Bruno",
+          "player_id": "GYvAMDm2",
+          "team": "Manchester Utd",
+          "team_id": "ppjDR086",
+          "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
           "appearances": 17,
           "goals": 8
         },
@@ -48,21 +57,21 @@
           "goals": 7
         },
         {
-          "player": "Fernandes Bruno",
-          "player_id": "GYvAMDm2",
-          "team": "Manchester Utd",
-          "team_id": "ppjDR086",
-          "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 16,
-          "goals": 7
-        },
-        {
           "player": "Isak Alexander",
           "player_id": "p41IV42c",
           "team": "Liverpool",
           "team_id": "lId4TMwf",
           "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-          "appearances": 16,
+          "appearances": 17,
+          "goals": 7
+        },
+        {
+          "player": "Rogers Morgan",
+          "player_id": "lp4jm80n",
+          "team": "Chelsea",
+          "team_id": "4fGZN2oK",
+          "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
+          "appearances": 18,
           "goals": 7
         },
         {
@@ -71,7 +80,7 @@
           "team": "Bournemouth",
           "team_id": "OtpNdwrc",
           "team_logo": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 6
         },
         {
@@ -84,21 +93,12 @@
           "goals": 6
         },
         {
-          "player": "Rogers Morgan",
-          "player_id": "lp4jm80n",
-          "team": "Chelsea",
-          "team_id": "4fGZN2oK",
-          "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 17,
-          "goals": 6
-        },
-        {
           "player": "Tavernier Marcus",
           "player_id": "jFqXIRZj",
           "team": "Bournemouth",
           "team_id": "OtpNdwrc",
           "team_logo": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 6
         },
         {
@@ -134,6 +134,15 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
+          "appearances": 18,
+          "goals": 5
+        },
+        {
+          "player": "Rudoni Jack",
+          "player_id": "Y99MfHQJ",
+          "team": "Coventry",
+          "team_id": "GOvB22xg",
+          "team_logo": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
           "appearances": 17,
           "goals": 5
         },
@@ -147,12 +156,21 @@
           "goals": 4
         },
         {
+          "player": "Kluivert Justin",
+          "player_id": "fq4lU5sI",
+          "team": "Bournemouth",
+          "team_id": "OtpNdwrc",
+          "team_logo": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
+          "appearances": 15,
+          "goals": 4
+        },
+        {
           "player": "Palmer Cole",
           "player_id": "h8agbDt7",
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 4
         },
         {
@@ -161,17 +179,35 @@
           "team": "Fulham",
           "team_id": "69ZiU2Om",
           "team_logo": "https://static.flashscore.com/res/image/data/naaAVOzB-ImMEe0UF.png",
+          "appearances": 16,
+          "goals": 4
+        },
+        {
+          "player": "Thiago Igor",
+          "player_id": "MmJb4MzQ",
+          "team": "Brentford",
+          "team_id": "xYe7DwID",
+          "team_logo": "https://static.flashscore.com/res/image/data/bBj3NWfM-r9Mudk7j.png",
           "appearances": 15,
           "goals": 4
         },
         {
-          "player": "Rudoni Jack",
-          "player_id": "Y99MfHQJ",
-          "team": "Coventry",
-          "team_id": "GOvB22xg",
-          "team_logo": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
-          "appearances": 16,
+          "player": "Wirtz Florian",
+          "player_id": "0Q5gjImi",
+          "team": "Liverpool",
+          "team_id": "lId4TMwf",
+          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
+          "appearances": 18,
           "goals": 4
+        },
+        {
+          "player": "Carvalho Fabio",
+          "player_id": "MqsQc0hn",
+          "team": "Brentford",
+          "team_id": "xYe7DwID",
+          "team_logo": "https://static.flashscore.com/res/image/data/bBj3NWfM-r9Mudk7j.png",
+          "appearances": 7,
+          "goals": 3
         },
         {
           "player": "Cunha Matheus",
@@ -192,21 +228,12 @@
           "goals": 3
         },
         {
-          "player": "Kluivert Justin",
-          "player_id": "fq4lU5sI",
-          "team": "Bournemouth",
-          "team_id": "OtpNdwrc",
-          "team_logo": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
-          "appearances": 14,
-          "goals": 3
-        },
-        {
           "player": "Larsen Jorgen",
           "player_id": "lQ5EYyWg",
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 3
         },
         {
@@ -215,7 +242,16 @@
           "team": "Sunderland",
           "team_id": "WSzc94ws",
           "team_logo": "https://static.flashscore.com/res/image/data/ln86XXjl-0d34NJCO.png",
-          "appearances": 12,
+          "appearances": 13,
+          "goals": 3
+        },
+        {
+          "player": "Mac Allister Alexis",
+          "player_id": "fDPhMB8M",
+          "team": "Liverpool",
+          "team_id": "lId4TMwf",
+          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
+          "appearances": 17,
           "goals": 3
         },
         {
@@ -224,7 +260,7 @@
           "team": "Chelsea",
           "team_id": "4fGZN2oK",
           "team_logo": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 3
         },
         {
@@ -233,7 +269,7 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 3
         },
         {
@@ -251,25 +287,7 @@
           "team": "Liverpool",
           "team_id": "lId4TMwf",
           "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-          "appearances": 15,
-          "goals": 3
-        },
-        {
-          "player": "Thiago Igor",
-          "player_id": "MmJb4MzQ",
-          "team": "Brentford",
-          "team_id": "xYe7DwID",
-          "team_logo": "https://static.flashscore.com/res/image/data/bBj3NWfM-r9Mudk7j.png",
-          "appearances": 14,
-          "goals": 3
-        },
-        {
-          "player": "Wirtz Florian",
-          "player_id": "0Q5gjImi",
-          "team": "Liverpool",
-          "team_id": "lId4TMwf",
-          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-          "appearances": 17,
+          "appearances": 16,
           "goals": 3
         },
         {
@@ -279,15 +297,6 @@
           "team_id": "GOvB22xg",
           "team_logo": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
           "appearances": 9,
-          "goals": 2
-        },
-        {
-          "player": "Carvalho Fabio",
-          "player_id": "MqsQc0hn",
-          "team": "Brentford",
-          "team_id": "xYe7DwID",
-          "team_logo": "https://static.flashscore.com/res/image/data/bBj3NWfM-r9Mudk7j.png",
-          "appearances": 6,
           "goals": 2
         },
         {
@@ -305,7 +314,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 2
         },
         {
@@ -318,21 +327,12 @@
           "goals": 2
         },
         {
-          "player": "Mac Allister Alexis",
-          "player_id": "fDPhMB8M",
-          "team": "Liverpool",
-          "team_id": "lId4TMwf",
-          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-          "appearances": 16,
-          "goals": 2
-        },
-        {
           "player": "Madjo Brian",
           "player_id": "UwsMiPon",
           "team": "Aston Villa",
           "team_id": "W00wmLO0",
           "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
-          "appearances": 7,
+          "appearances": 8,
           "goals": 2
         },
         {
@@ -341,7 +341,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 14,
+          "appearances": 15,
           "goals": 2
         },
         {
@@ -359,7 +359,7 @@
           "team": "Newcastle",
           "team_id": "p6ahwuwJ",
           "team_logo": "https://static.flashscore.com/res/image/data/rgS2eBYg-2yb2tbAr.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 2
         },
         {
@@ -404,7 +404,7 @@
           "team": "Ipswich",
           "team_id": "thqhB2MB",
           "team_logo": "https://static.flashscore.com/res/image/data/zm5vbmDa-0C98slBk.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         },
         {
@@ -422,7 +422,7 @@
           "team": "Liverpool",
           "team_id": "lId4TMwf",
           "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 1
         },
         {
@@ -467,7 +467,7 @@
           "team": "Fulham",
           "team_id": "69ZiU2Om",
           "team_logo": "https://static.flashscore.com/res/image/data/naaAVOzB-ImMEe0UF.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 1
         },
         {
@@ -494,7 +494,16 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 17,
+          "appearances": 18,
+          "goals": 1
+        },
+        {
+          "player": "Koumas Lewis",
+          "player_id": "MDHKl4LO",
+          "team": "Liverpool",
+          "team_id": "lId4TMwf",
+          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
+          "appearances": 15,
           "goals": 1
         },
         {
@@ -503,7 +512,7 @@
           "team": "Coventry",
           "team_id": "GOvB22xg",
           "team_logo": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
-          "appearances": 11,
+          "appearances": 12,
           "goals": 1
         },
         {
@@ -512,7 +521,16 @@
           "team": "Crystal Palace",
           "team_id": "AovF1Mia",
           "team_logo": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-          "appearances": 13,
+          "appearances": 14,
+          "goals": 1
+        },
+        {
+          "player": "Nyoni Trey",
+          "player_id": "hIFuMXCf",
+          "team": "Liverpool",
+          "team_id": "lId4TMwf",
+          "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
+          "appearances": 16,
           "goals": 1
         },
         {
@@ -530,7 +548,7 @@
           "team": "Bournemouth",
           "team_id": "OtpNdwrc",
           "team_logo": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
-          "appearances": 17,
+          "appearances": 18,
           "goals": 1
         },
         {
@@ -539,7 +557,7 @@
           "team": "Sunderland",
           "team_id": "WSzc94ws",
           "team_logo": "https://static.flashscore.com/res/image/data/ln86XXjl-0d34NJCO.png",
-          "appearances": 16,
+          "appearances": 17,
           "goals": 1
         },
         {
@@ -566,7 +584,7 @@
           "team": "Arsenal",
           "team_id": "hA1Zm19f",
           "team_logo": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-          "appearances": 12,
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -584,7 +602,7 @@
           "team": "Manchester Utd",
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-          "appearances": 13,
+          "appearances": 14,
           "goals": 1
         }
       ]
