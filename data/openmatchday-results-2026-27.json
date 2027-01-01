@@ -2,7 +2,7 @@
   "schema": "pesleague-open-matchday-feed-v1",
   "season": "2026/2027",
   "source": "Open-Matchday",
-  "generated_at": "2026-12-31T08:02:51.611689+00:00",
+  "generated_at": "2027-01-01T08:34:10.264454+00:00",
   "mode": "AUTOMATED_FEED_PENDING_SITE_IMPORT",
   "safety": {
     "only_finished_matches": true,
@@ -15,13 +15,13 @@
   },
   "summary": {
     "EPL": {
-      "source_rows": 170,
-      "mapped_completed_matches": 170,
-      "importable_matches": 137,
-      "excluded_for_manual_entry": 33,
+      "source_rows": 180,
+      "mapped_completed_matches": 180,
+      "importable_matches": 145,
+      "excluded_for_manual_entry": 35,
       "unfinished_rows_skipped": 0,
       "provider_breakdown": {
-        "fixturedl": 170
+        "fixturedl": 180
       }
     },
     "La Liga": {
@@ -55,7 +55,7 @@
       }
     }
   },
-  "count": 502,
+  "count": 510,
   "matches": [
     {
       "id": "OM-epl-2026-08-21-arsenal-coventry-city",
@@ -1698,6 +1698,102 @@
       "away": "Nottingham Forest",
       "homeGoals": 2,
       "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-29-hull-city-leeds-united",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-29",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "homeGoals": 0,
+      "awayGoals": 5,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-29-tottenham-hotspur-brighton",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-29",
+      "home": "Tottenham Hotspur",
+      "away": "Brighton",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-coventry-city-brentford",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-crystal-palace-bournemouth",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-fulham-arsenal",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-ipswich-town-chelsea",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "homeGoals": 0,
+      "awayGoals": 4,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-manchester-united-sunderland",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "source": "Open-Matchday",
+      "sourceProvider": "fixturedl"
+    },
+    {
+      "id": "OM-epl-2026-12-30-newcastle-united-nottingham-forest",
+      "league": "EPL",
+      "round": 18,
+      "date": "2026-12-30",
+      "home": "Newcastle United",
+      "away": "Nottingham Forest",
+      "homeGoals": 2,
+      "awayGoals": 2,
       "source": "Open-Matchday",
       "sourceProvider": "fixturedl"
     },
