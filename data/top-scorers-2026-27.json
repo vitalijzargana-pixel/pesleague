@@ -2,14 +2,14 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2026-12-31 12:31 UTC",
+  "updated_at": "2027-01-01 12:58 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 66,
+      "scorer_count": 70,
       "scorers": [
         {
           "player": "Haaland Erling",
@@ -36,6 +36,15 @@
           "team_id": "p6ahwuwJ",
           "team_logo": "https://static.flashscore.com/res/image/data/rgS2eBYg-2yb2tbAr.png",
           "appearances": 18,
+          "goals": 10
+        },
+        {
+          "player": "Jackson Nicolas",
+          "player_id": "jXg8d5RJ",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 17,
           "goals": 10
         },
         {
@@ -255,6 +264,24 @@
           "goals": 3
         },
         {
+          "player": "Manzambi Johan",
+          "player_id": "pIqmcnKc",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 15,
+          "goals": 3
+        },
+        {
+          "player": "McGinn John",
+          "player_id": "rgGnzD2e",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 18,
+          "goals": 3
+        },
+        {
           "player": "Neto Pedro",
           "player_id": "lxtnUkIP",
           "team": "Chelsea",
@@ -324,15 +351,6 @@
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
           "appearances": 18,
-          "goals": 2
-        },
-        {
-          "player": "Madjo Brian",
-          "player_id": "UwsMiPon",
-          "team": "Aston Villa",
-          "team_id": "W00wmLO0",
-          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
-          "appearances": 8,
           "goals": 2
         },
         {
@@ -435,6 +453,15 @@
           "goals": 1
         },
         {
+          "player": "Buendia Emiliano",
+          "player_id": "dYDvGYIu",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 16,
+          "goals": 1
+        },
+        {
           "player": "Davies Ben",
           "player_id": "65AlIpKT",
           "team": "Tottenham",
@@ -477,6 +504,15 @@
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
           "appearances": 18,
+          "goals": 1
+        },
+        {
+          "player": "Goretzka Leon",
+          "player_id": "l2JpsMjB",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 9,
           "goals": 1
         },
         {
@@ -1240,7 +1276,7 @@
       "competition": "Serie A",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 64,
+      "scorer_count": 63,
       "scorers": [
         {
           "player": "Malen Donyell",
@@ -1330,15 +1366,6 @@
           "team_id": "8Sa8HInO",
           "team_logo": "https://static.flashscore.com/res/image/data/htYjIjFa-KtCfnbWp.png",
           "appearances": 13,
-          "goals": 6
-        },
-        {
-          "player": "Isaksen Gustav",
-          "player_id": "d0vohCHH",
-          "team": "Lazio",
-          "team_id": "URcSl02h",
-          "team_logo": "https://static.flashscore.com/res/image/data/zXqymff5-EaFfQ9z6.png",
-          "appearances": 16,
           "goals": 6
         },
         {
@@ -1824,7 +1851,7 @@
       "competition": "Ligue 1",
       "season": "2026/2027",
       "team_count": 18,
-      "scorer_count": 41,
+      "scorer_count": 46,
       "scorers": [
         {
           "player": "Lepaul Esteban",
@@ -1926,6 +1953,15 @@
           "goals": 4
         },
         {
+          "player": "Mayulu Senny",
+          "player_id": "za4zLeYc",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 7,
+          "goals": 4
+        },
+        {
           "player": "Nuamah Ernest",
           "player_id": "rsiloRPO",
           "team": "Lyon",
@@ -2007,12 +2043,30 @@
           "goals": 2
         },
         {
+          "player": "Dembele Ousmane",
+          "player_id": "zsMC2Ec0",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 9,
+          "goals": 2
+        },
+        {
           "player": "Diop Sofiane",
           "player_id": "8fA5XmQC",
           "team": "Nice",
           "team_id": "YagoQJpq",
           "team_logo": "https://static.flashscore.com/res/image/data/boyRUvyB-00sqJmg8.png",
           "appearances": 12,
+          "goals": 2
+        },
+        {
+          "player": "Doue Desire",
+          "player_id": "KIUWH2Jq",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 10,
           "goals": 2
         },
         {
@@ -2070,6 +2124,24 @@
           "goals": 2
         },
         {
+          "player": "Vitinha",
+          "player_id": "Sz9SH7zj",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 12,
+          "goals": 2
+        },
+        {
+          "player": "Zabarnyi Ilya",
+          "player_id": "8SehvaqF",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 7,
+          "goals": 2
+        },
+        {
           "player": "Abdi Ali",
           "player_id": "h4HteEDA",
           "team": "Nice",
@@ -2085,6 +2157,15 @@
           "team_id": "IBmris38",
           "team_logo": "https://static.flashscore.com/res/image/data/jqg52CDa-rTEFAmVL.png",
           "appearances": 11,
+          "goals": 1
+        },
+        {
+          "player": "Akliouche Maghnes",
+          "player_id": "0UP6MLGJ",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 13,
           "goals": 1
         },
         {
@@ -2169,15 +2250,6 @@
           "goals": 1
         },
         {
-          "player": "Ndjantou Quentin",
-          "player_id": "ryKUJs2a",
-          "team": "PSG",
-          "team_id": "CjhkPw0k",
-          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
-          "appearances": 5,
-          "goals": 1
-        },
-        {
           "player": "Ortega Jacobo",
           "player_id": "xzNOKcz0",
           "team": "Strasbourg",
@@ -2201,7 +2273,7 @@
       "competition": "UEFA Champions League",
       "season": "2026/2027",
       "team_count": 36,
-      "scorer_count": 230,
+      "scorer_count": 248,
       "scorers": [
         {
           "player": "Mbappe Kylian",
@@ -2330,6 +2402,15 @@
           "goals": 4
         },
         {
+          "player": "Dembele Ousmane",
+          "player_id": "zsMC2Ec0",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 5,
+          "goals": 4
+        },
+        {
           "player": "Demirovic Ermedin",
           "player_id": "dIsZ5Eyb",
           "team": "Stuttgart",
@@ -2357,6 +2438,15 @@
           "goals": 4
         },
         {
+          "player": "Ruiz Fabian",
+          "player_id": "l6HSH2Uo",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 5,
+          "goals": 4
+        },
+        {
           "player": "Tripic Zlatko",
           "player_id": "v7MqvgCp",
           "team": "Viking",
@@ -2381,6 +2471,15 @@
           "team_id": "lId4TMwf",
           "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
           "appearances": 6,
+          "goals": 3
+        },
+        {
+          "player": "Barkley Ross",
+          "player_id": "Stsozgbg",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 5,
           "goals": 3
         },
         {
@@ -2417,6 +2516,15 @@
           "team_id": "ppjDR086",
           "team_logo": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
           "appearances": 5,
+          "goals": 3
+        },
+        {
+          "player": "Doue Desire",
+          "player_id": "KIUWH2Jq",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 3,
           "goals": 3
         },
         {
@@ -2480,6 +2588,15 @@
           "team_id": "lId4TMwf",
           "team_logo": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
           "appearances": 5,
+          "goals": 3
+        },
+        {
+          "player": "Jackson Nicolas",
+          "player_id": "jXg8d5RJ",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 6,
           "goals": 3
         },
         {
@@ -2696,6 +2813,15 @@
           "team_id": "bXAgOWwb",
           "team_logo": "https://static.flashscore.com/res/image/data/bcQTJyeM-xvniPjZd.png",
           "appearances": 6,
+          "goals": 2
+        },
+        {
+          "player": "Buendia Emiliano",
+          "player_id": "dYDvGYIu",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 5,
           "goals": 2
         },
         {
@@ -3041,6 +3167,15 @@
           "goals": 2
         },
         {
+          "player": "Vitinha",
+          "player_id": "Sz9SH7zj",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 6,
+          "goals": 2
+        },
+        {
           "player": "Yilmaz Baris",
           "player_id": "8dwASoxi",
           "team": "Galatasaray",
@@ -3068,11 +3203,29 @@
           "goals": 2
         },
         {
+          "player": "Abraham Tammy",
+          "player_id": "OYhxyduf",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 4,
+          "goals": 1
+        },
+        {
           "player": "Akgun Yunus",
           "player_id": "GMMnzfim",
           "team": "Galatasaray",
           "team_id": "riaqqurF",
           "team_logo": "https://static.flashscore.com/res/image/data/ziy5KsdM-dEXkR0Wq.png",
+          "appearances": 6,
+          "goals": 1
+        },
+        {
+          "player": "Akliouche Maghnes",
+          "player_id": "0UP6MLGJ",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
           "appearances": 6,
           "goals": 1
         },
@@ -3191,6 +3344,15 @@
           "team_id": "S0WZMUNG",
           "team_logo": "https://static.flashscore.com/res/image/data/KKvh8Yjl-G4RlYr20.png",
           "appearances": 9,
+          "goals": 1
+        },
+        {
+          "player": "Boly David",
+          "player_id": "W2ku08Z1",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 1,
           "goals": 1
         },
         {
@@ -3428,6 +3590,15 @@
           "goals": 1
         },
         {
+          "player": "Goretzka Leon",
+          "player_id": "l2JpsMjB",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 5,
+          "goals": 1
+        },
+        {
           "player": "Grimaldo Alejandro",
           "player_id": "6cAIrW5Q",
           "team": "Atl. Madrid",
@@ -3497,6 +3668,15 @@
           "team_id": "bXAgOWwb",
           "team_logo": "https://static.flashscore.com/res/image/data/bcQTJyeM-xvniPjZd.png",
           "appearances": 8,
+          "goals": 1
+        },
+        {
+          "player": "Hernandez Lucas",
+          "player_id": "x2fvnkud",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 6,
           "goals": 1
         },
         {
@@ -3689,6 +3869,15 @@
           "goals": 1
         },
         {
+          "player": "Manzambi Johan",
+          "player_id": "pIqmcnKc",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
+          "appearances": 4,
+          "goals": 1
+        },
+        {
           "player": "Marlon Gomes",
           "player_id": "YwxeWHra",
           "team": "Shakhtar Donetsk",
@@ -3716,11 +3905,29 @@
           "goals": 1
         },
         {
+          "player": "Mayulu Senny",
+          "player_id": "za4zLeYc",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 5,
+          "goals": 1
+        },
+        {
           "player": "McCarthy Aden",
           "player_id": "pf7hz3si",
           "team": "Sabah FC",
           "team_id": "fNGcxbyr",
           "team_logo": "https://static.flashscore.com/res/image/data/QaG2tPEG-O8TAkqbq.png",
+          "appearances": 6,
+          "goals": 1
+        },
+        {
+          "player": "McGinn John",
+          "player_id": "rgGnzD2e",
+          "team": "Aston Villa",
+          "team_id": "W00wmLO0",
+          "team_logo": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
           "appearances": 6,
           "goals": 1
         },
@@ -3779,6 +3986,15 @@
           "goals": 1
         },
         {
+          "player": "Neves Joao",
+          "player_id": "hCbYVsXQ",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 5,
+          "goals": 1
+        },
+        {
           "player": "Nowak Wiktor",
           "player_id": "2VeRfUpi",
           "team": "Slavia Prague",
@@ -3812,6 +4028,15 @@
           "team_id": "riaqqurF",
           "team_logo": "https://static.flashscore.com/res/image/data/ziy5KsdM-dEXkR0Wq.png",
           "appearances": 3,
+          "goals": 1
+        },
+        {
+          "player": "Pacho Willian",
+          "player_id": "KA5AQsy0",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
+          "appearances": 6,
           "goals": 1
         },
         {
@@ -4234,6 +4459,15 @@
           "team": "Real Madrid",
           "team_id": "W8mj7MDD",
           "team_logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png",
+          "appearances": 5,
+          "goals": 1
+        },
+        {
+          "player": "Zabarnyi Ilya",
+          "player_id": "8SehvaqF",
+          "team": "PSG",
+          "team_id": "CjhkPw0k",
+          "team_logo": "https://static.flashscore.com/res/image/data/EskJufg5-A7UDDuOO.png",
           "appearances": 5,
           "goals": 1
         },
