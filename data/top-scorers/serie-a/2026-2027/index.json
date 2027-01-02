@@ -2,9 +2,9 @@
   "schema_version": 1,
   "competition": "serie-a",
   "season": "2026-2027",
-  "updated_at": "2027-01-01T14:58:59.328664+00:00",
-  "results_rows_seen": 167,
-  "completed_rows_seen": 160,
+  "updated_at": "2027-01-02T13:45:52.158156+00:00",
+  "results_rows_seen": 164,
+  "completed_rows_seen": 161,
   "matches": {
     "8Mn7Y8Zh": {
       "state": "validated",
@@ -2884,6 +2884,24 @@
       "score": [
         2,
         2
+      ]
+    },
+    "beL9jok1": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 17,
+        "raw_label": "Round 17"
+      },
+      "date": "2027-01-02",
+      "raw_path": "data/top-scorers/serie-a/2026-2027/raw/beL9jok1/58da8c630bfb859680a19321960dac4fc7b74e66a32715e23a77e43c70b0f462.json",
+      "snapshot_sha256": "58da8c630bfb859680a19321960dac4fc7b74e66a32715e23a77e43c70b0f462",
+      "fetched_at": "2027-01-02T13:45:52.126347+00:00",
+      "home_team_id": "SCGVmKHb",
+      "away_team_id": "d0PJxeie",
+      "score": [
+        2,
+        1
       ]
     }
   }

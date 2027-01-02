@@ -2,9 +2,9 @@
   "schema_version": 1,
   "competition": "epl",
   "season": "2026-2027",
-  "updated_at": "2027-01-01T14:58:58.242323+00:00",
-  "results_rows_seen": 189,
-  "completed_rows_seen": 180,
+  "updated_at": "2027-01-02T13:45:49.344652+00:00",
+  "results_rows_seen": 187,
+  "completed_rows_seen": 181,
   "matches": {
     "2q2NhX43": {
       "state": "validated",
@@ -3244,6 +3244,24 @@
       "score": [
         2,
         0
+      ]
+    },
+    "EVuRHc6j": {
+      "state": "validated",
+      "round": {
+        "stage": "regular",
+        "round_number": 19,
+        "raw_label": "Round 19"
+      },
+      "date": "2027-01-01",
+      "raw_path": "data/top-scorers/epl/2026-2027/raw/EVuRHc6j/05306279a8f256edbb3b23314466a4e8fa69d5519decbfcc8646b4d9ed1e78d3.json",
+      "snapshot_sha256": "05306279a8f256edbb3b23314466a4e8fa69d5519decbfcc8646b4d9ed1e78d3",
+      "fetched_at": "2027-01-02T13:45:49.319161+00:00",
+      "home_team_id": "tUxUbLR2",
+      "away_team_id": "KluSTr9s",
+      "score": [
+        3,
+        1
       ]
     }
   }
