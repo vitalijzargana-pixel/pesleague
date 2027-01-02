@@ -2,14 +2,14 @@
   "schema_version": 2,
   "validated": true,
   "season": "2026/2027",
-  "updated_at": "2027-01-01 12:58 UTC",
+  "updated_at": "2027-01-02 11:38 UTC",
   "source": "Flashscore player career rows by exact season and competition; team squad for club crests",
   "competitions": {
     "EPL": {
       "competition": "Premier League",
       "season": "2026/2027",
       "team_count": 20,
-      "scorer_count": 70,
+      "scorer_count": 71,
       "scorers": [
         {
           "player": "Haaland Erling",
@@ -26,8 +26,8 @@
           "team": "Leeds",
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
-          "appearances": 18,
-          "goals": 11
+          "appearances": 19,
+          "goals": 12
         },
         {
           "player": "Barnes Harvey",
@@ -62,7 +62,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 18,
+          "appearances": 19,
           "goals": 7
         },
         {
@@ -350,7 +350,7 @@
           "team": "Leeds",
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
-          "appearances": 18,
+          "appearances": 19,
           "goals": 2
         },
         {
@@ -423,6 +423,15 @@
           "team_id": "thqhB2MB",
           "team_logo": "https://static.flashscore.com/res/image/data/zm5vbmDa-0C98slBk.png",
           "appearances": 12,
+          "goals": 1
+        },
+        {
+          "player": "Alcaraz Carlos",
+          "player_id": "lYfSUGUK",
+          "team": "Everton",
+          "team_id": "KluSTr9s",
+          "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
+          "appearances": 11,
           "goals": 1
         },
         {
@@ -503,7 +512,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 18,
+          "appearances": 19,
           "goals": 1
         },
         {
@@ -521,7 +530,7 @@
           "team": "Leeds",
           "team_id": "tUxUbLR2",
           "team_logo": "https://static.flashscore.com/res/image/data/rsvCPOh5-MTp25XgE.png",
-          "appearances": 7,
+          "appearances": 8,
           "goals": 1
         },
         {
@@ -611,7 +620,7 @@
           "team": "Everton",
           "team_id": "KluSTr9s",
           "team_logo": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
-          "appearances": 15,
+          "appearances": 16,
           "goals": 1
         },
         {
@@ -1851,7 +1860,7 @@
       "competition": "Ligue 1",
       "season": "2026/2027",
       "team_count": 18,
-      "scorer_count": 46,
+      "scorer_count": 45,
       "scorers": [
         {
           "player": "Lepaul Esteban",
@@ -2070,15 +2079,6 @@
           "goals": 2
         },
         {
-          "player": "Ivanovic Franjo",
-          "player_id": "ldJFtfPD",
-          "team": "Lens",
-          "team_id": "IBmris38",
-          "team_logo": "https://static.flashscore.com/res/image/data/jqg52CDa-rTEFAmVL.png",
-          "appearances": 10,
-          "goals": 2
-        },
-        {
           "player": "Maronnier Lucas",
           "player_id": "8IfBwmXp",
           "team": "Troyes",
@@ -2273,7 +2273,7 @@
       "competition": "UEFA Champions League",
       "season": "2026/2027",
       "team_count": 36,
-      "scorer_count": 248,
+      "scorer_count": 247,
       "scorers": [
         {
           "player": "Mbappe Kylian",
@@ -3686,15 +3686,6 @@
           "team_id": "nVp0wiqd",
           "team_logo": "https://static.flashscore.com/res/image/data/tMir8iCr-SvLFaVNH.png",
           "appearances": 4,
-          "goals": 1
-        },
-        {
-          "player": "Ivanovic Franjo",
-          "player_id": "ldJFtfPD",
-          "team": "Lens",
-          "team_id": "IBmris38",
-          "team_logo": "https://static.flashscore.com/res/image/data/jqg52CDa-rTEFAmVL.png",
-          "appearances": 5,
           "goals": 1
         },
         {
